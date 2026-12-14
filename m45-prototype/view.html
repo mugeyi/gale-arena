@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" /><title>将弈 · 长风隘地形观测</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101819;
+      color: #f4ead7;
+      font:
+        15px 'Microsoft YaHei',
+        sans-serif;
+      overflow: hidden;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #overlay,
+    header,
+    article {
+      pointer-events: none;
+    }
+    header,
+    footer,
+    article {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 3vw;
+    }
+    header {
+      background: linear-gradient(#081115f5, #0a181cc9);
+      border-bottom: 1px solid #f2de9e70;
+    }
+    b {
+      font:
+        700 29px SimSun,
+        serif;
+      letter-spacing: 5px;
+      color: #ffdda0;
+    }
+    #terrain {
+      margin-left: auto;
+      color: #ffdda0;
+    }
+    article {
+      bottom: 94px;
+      background: linear-gradient(transparent, #08171be6);
+      padding-top: 60px;
+      align-items: baseline;
+      text-shadow: 0 1px 4px black;
+    }
+    strong {
+      font-size: 24px;
+    }
+    footer {
+      bottom: 0;
+      background: #08171bf5;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding-top: 8px;
+      padding-bottom: 10px;
+    }
+    button,
+    select {
+      background: #273639;
+      color: #eae6d6;
+      border: 1px solid #526365;
+      border-radius: 4px;
+      font: inherit;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #e8c488;
+      color: #182228;
+    }
+    #bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    input {
+      flex: 1;
+      accent-color: #e6bc75;
+    }
+    #read {
+      min-width: 140px;
+      font-variant-numeric: tabular-nums;
+    }
+    small {
+      color: #c5cfce;
+    }
+    #list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 960px) {
+      small {
+        display: none;
+      }
+      article {
+        bottom: 135px;
+      }
+      button,
+      select {
+        font-size: 12px;
+        padding: 4px;
+      }
+      strong {
+        font-size: 17px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <canvas id="field"></canvas
+  ><canvas id="overlay"></canvas>
+  <header>
+    <b>将弈</b>长风隘　/　地形观测 <small>原 M4.5　·　隔离实验录像</small><span id="terrain">载入中…</span>
+  </header>
+  <article><strong id="title"></strong><span id="caption"></span></article>
+  <footer>
+    <div id="bar">
+      <button id="play">播放</button
+      ><select id="rate">
+        <option>0.1</option>
+        <option selected>0.25</option>
+        <option>1</option>
+        <option>2</option></select
+      ><input type="range" step=".02" id="seek" /><span id="read"></span>
+    </div>
+    <div id="list"></div>
+    <small>拖动旋转　滚轮缩放　空格播放　方向键逐步</small>
+  </footer>
+  <script type="module" src="/m45-prototype/view.js"></script>
+</html>
