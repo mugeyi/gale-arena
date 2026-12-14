@@ -1,0 +1,1054 @@
+{
+  "base": "4c13bd3d2d551f7f144f3444c654e6f260e62840",
+  "branch": "experiment/m46-command-feedback",
+  "statusOutsideStudy": "clean",
+  "runtime": {
+    "node": "v26.14.0",
+    "v8": "14.6.202.34-node.58",
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26300"
+  },
+  "inputs": {
+    "arena.js": "15ef9ba272782353f0dd41011cb0f0a49d53954dbe9e09aee626d5892f47b331",
+    "bypass.js": "8e580e72a5d7de079c5332fda84dc3b784c7f4798622c5c31809a5c2f21e2081",
+    "cavalry.js": "3c83319ea474658a23a537b026c27fa33f1e298484aa1f82bcc3928bf7d2ba9c",
+    "classic.js": "e4917c1420ac8d78a7888a638e922148d8eb686ff17068515f3dffe0ce3e8eef",
+    "conditions.js": "576465279486f13774eceaf7402bd02396ee5b5a4270dfcf5c787c2f42df9e45",
+    "debrief.js": "bc1160a7eff439323345f626111710581d92db8aa5e7f79f18860ed7a9240c81",
+    "local.js": "01b468656afa00412f81ec48b0bf37b646f2e2565b430742cbbbfaca3c7871df",
+    "mount-contact.js": "b4d5ed3355c1a8cdf34068514b51c8bf07c4360ab4c0a9ac08ef8fa9bae59e19",
+    "mount-summary.js": "1d3e55f997b63faef64a78ef17c90c4c66e245919a86097c014f302a170509e3",
+    "mounts.js": "6176a563c9226c01a74b2cbcd3b76ffc501b3298d56faf5a68ebcb036d81530b",
+    "orders.js": "add6ad557a3ea2cac5f81b295814c7204d74aab91a59da60bf862b4c6250bb19",
+    "program.js": "8e8fb0f8983b0ac8e723b9e80082b36de0bf86d9f4e3c5b8a19bd737d6e9492e",
+    "replay.js": "6488df13b27d9133e78d8a3f053d6de69773a89994358962138f910dd2f678fa",
+    "returns.js": "1aa480565c69c98694c01a8fa52ab97a1961b56e6e56e340a638767c14b3aab4",
+    "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+    "terrain.js": "3150c6854a34602256226e3e1fd7507f8ffd7b3da59547c17d825caca444ca2a",
+    "source-inputs.js": "c129acd7586ef119e67f351ab647359b2b69062ef47341f1bbc1241d55904f0a",
+    "m43-round1/plans/P1.json": "016c263d5fe2a706c6d66ac9e07d67cbe5f7af51cea35c6e21960c7bb8a67f6d",
+    "package.json": "d57a3ade90656a670ff567d9ee176e80051046e1f327ea8c2bf0ed48bad6d973",
+    "M46-DESIGN.md": "2049dd6bd41d5f17623dc3a3d7f9455432f30df9debee596ee6c29dd0ccac1a9",
+    "m46-validation/protocol.md": "2d58eba528c3f91ca564f4d9b0aa2399373253c468b26af19228e382d9947688",
+    "m46-validation/io.mjs": "13e0ac86aa5af6dc087fd757614b88c5dd568b4fe2a9978231a2e42e7623967d",
+    "m46-validation/freeze.mjs": "f60e1c6aef2f79a597c969769933cd5f0002e4ba0643d377a30cf66794f5d46a",
+    "m46-validation/observe.mjs": "84573a154d8c8ff57fe0853fe2ae0d5446285724931afbe09df168818308cec5",
+    "m46-validation/run.mjs": "1fd4e5c73650702b7cdb808205bc7d0e33ee9369439b76a50d7f5cc2ef0e02b5",
+    "m46-validation/verify.mjs": "942e4716954f16872966aa22a419f523bbaccb31bc0155503cebee09f4c5d51f"
+  },
+  "engine": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+  "version": "24.0.0",
+  "api": "gale-plan/5",
+  "rules": "gale-m4/3",
+  "format": "gale-cup/4",
+  "hz": 20,
+  "limit": 2400,
+  "movementVersion": 1,
+  "files": {
+    "O0": {
+      "file": "m46-validation/plans/O0.json",
+      "bytes": 3779,
+      "sha256": "6866da0ee7445f825a59c13cf1cef5861789712df23af720c277ee0205bb1c53",
+      "name": "铁壁推进",
+      "cost": 3480,
+      "budget": 65536,
+      "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9"
+    },
+    "O1": {
+      "file": "m46-validation/plans/O1.json",
+      "bytes": 1851,
+      "sha256": "3694da97d6b5f6674ed53bd6f2a188fd0fa10638346f9aa0505b7e8716c0dbb4",
+      "name": "双翼奔袭",
+      "cost": 1058,
+      "budget": 65536,
+      "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91"
+    },
+    "O11": {
+      "file": "m46-validation/plans/O11.json",
+      "bytes": 4488,
+      "sha256": "a02f966e0498778b46ec5af8c5c37645dec73f53c356c92b32dacd6eb02a3e91",
+      "name": "审势合阵",
+      "cost": 9576,
+      "budget": 65536,
+      "id": "409c555d11a178f23c95bb348f77e27e5460ea29a8bef5f091d6083f0fa87fd6"
+    },
+    "O4": {
+      "file": "m46-validation/plans/O4.json",
+      "bytes": 5721,
+      "sha256": "1489c24a912104180e67122267e63b7ea5772cb3c9e781820990dc089d1a1eea",
+      "name": "纵深反击",
+      "cost": 31326,
+      "budget": 65536,
+      "id": "d1833185b73a2957b83303adb29a9a4fc009a4a336e9a24c2384d138663fcd1e"
+    },
+    "P1": {
+      "file": "m46-validation/plans/P1.json",
+      "bytes": 1854,
+      "sha256": "016c263d5fe2a706c6d66ac9e07d67cbe5f7af51cea35c6e21960c7bb8a67f6d",
+      "name": "双翼直追探针",
+      "cost": 1058,
+      "budget": 65536,
+      "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8"
+    },
+    "T": {
+      "file": "m46-validation/plans/T.json",
+      "bytes": 5544,
+      "sha256": "154bf4316debf3f0e4575b8875730d1a4016dd4b9c6c0f8a23456c09b2b96d1b",
+      "name": "审势·双确认",
+      "cost": 10041,
+      "budget": 65536,
+      "id": "4116d1bd404eafe3c6a894d7bd4cace36c8b1f4ee71bf9d19998d37aea6fb290"
+    },
+    "H": {
+      "file": "m46-validation/plans/H.json",
+      "bytes": 8869,
+      "sha256": "8ffd3ac50768faa7092208e9beb014da05ed11f902b63128c8f09d25cfafaf8f",
+      "name": "纵深·临时接替",
+      "cost": 33322,
+      "budget": 65536,
+      "id": "251c417b64cea17a13ce35542d3a41c0d7ff9d4e59dba3a178360d93c4a6516d"
+    }
+  },
+  "oldToNew": {
+    "T": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "H": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "added": {
+    "H": 7
+  },
+  "budget": {
+    "T": 16,
+    "H": 16,
+    "extraPerTopic": 2,
+    "total": 36
+  },
+  "jobs": [
+    {
+      "id": "T-O0-801-O11-0",
+      "topic": "T",
+      "block": "T-O0-801",
+      "seed": 801,
+      "opponent": "O0",
+      "plan": "O11",
+      "side": 0,
+      "red": "O11",
+      "blue": "O0",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-801-O11-1",
+      "topic": "T",
+      "block": "T-O0-801",
+      "seed": 801,
+      "opponent": "O0",
+      "plan": "O11",
+      "side": 1,
+      "red": "O0",
+      "blue": "O11",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-801-T-0",
+      "topic": "T",
+      "block": "T-O0-801",
+      "seed": 801,
+      "opponent": "O0",
+      "plan": "T",
+      "side": 0,
+      "red": "T",
+      "blue": "O0",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-801-T-1",
+      "topic": "T",
+      "block": "T-O0-801",
+      "seed": 801,
+      "opponent": "O0",
+      "plan": "T",
+      "side": 1,
+      "red": "O0",
+      "blue": "T",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-901-O11-0",
+      "topic": "T",
+      "block": "T-O0-901",
+      "seed": 901,
+      "opponent": "O0",
+      "plan": "O11",
+      "side": 0,
+      "red": "O11",
+      "blue": "O0",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-901-O11-1",
+      "topic": "T",
+      "block": "T-O0-901",
+      "seed": 901,
+      "opponent": "O0",
+      "plan": "O11",
+      "side": 1,
+      "red": "O0",
+      "blue": "O11",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-901-T-0",
+      "topic": "T",
+      "block": "T-O0-901",
+      "seed": 901,
+      "opponent": "O0",
+      "plan": "T",
+      "side": 0,
+      "red": "T",
+      "blue": "O0",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O0-901-T-1",
+      "topic": "T",
+      "block": "T-O0-901",
+      "seed": 901,
+      "opponent": "O0",
+      "plan": "T",
+      "side": 1,
+      "red": "O0",
+      "blue": "T",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-801-O11-0",
+      "topic": "T",
+      "block": "T-O1-801",
+      "seed": 801,
+      "opponent": "O1",
+      "plan": "O11",
+      "side": 0,
+      "red": "O11",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-801-O11-1",
+      "topic": "T",
+      "block": "T-O1-801",
+      "seed": 801,
+      "opponent": "O1",
+      "plan": "O11",
+      "side": 1,
+      "red": "O1",
+      "blue": "O11",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-801-T-0",
+      "topic": "T",
+      "block": "T-O1-801",
+      "seed": 801,
+      "opponent": "O1",
+      "plan": "T",
+      "side": 0,
+      "red": "T",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-801-T-1",
+      "topic": "T",
+      "block": "T-O1-801",
+      "seed": 801,
+      "opponent": "O1",
+      "plan": "T",
+      "side": 1,
+      "red": "O1",
+      "blue": "T",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-901-O11-0",
+      "topic": "T",
+      "block": "T-O1-901",
+      "seed": 901,
+      "opponent": "O1",
+      "plan": "O11",
+      "side": 0,
+      "red": "O11",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-901-O11-1",
+      "topic": "T",
+      "block": "T-O1-901",
+      "seed": 901,
+      "opponent": "O1",
+      "plan": "O11",
+      "side": 1,
+      "red": "O1",
+      "blue": "O11",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-901-T-0",
+      "topic": "T",
+      "block": "T-O1-901",
+      "seed": 901,
+      "opponent": "O1",
+      "plan": "T",
+      "side": 0,
+      "red": "T",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "T-O1-901-T-1",
+      "topic": "T",
+      "block": "T-O1-901",
+      "seed": 901,
+      "opponent": "O1",
+      "plan": "T",
+      "side": 1,
+      "red": "O1",
+      "blue": "T",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-1-O4-0",
+      "topic": "H",
+      "block": "H-O1-1",
+      "seed": 1,
+      "opponent": "O1",
+      "plan": "O4",
+      "side": 0,
+      "red": "O4",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-1-O4-1",
+      "topic": "H",
+      "block": "H-O1-1",
+      "seed": 1,
+      "opponent": "O1",
+      "plan": "O4",
+      "side": 1,
+      "red": "O1",
+      "blue": "O4",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-1-H-0",
+      "topic": "H",
+      "block": "H-O1-1",
+      "seed": 1,
+      "opponent": "O1",
+      "plan": "H",
+      "side": 0,
+      "red": "H",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-1-H-1",
+      "topic": "H",
+      "block": "H-O1-1",
+      "seed": 1,
+      "opponent": "O1",
+      "plan": "H",
+      "side": 1,
+      "red": "O1",
+      "blue": "H",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-2-O4-0",
+      "topic": "H",
+      "block": "H-O1-2",
+      "seed": 2,
+      "opponent": "O1",
+      "plan": "O4",
+      "side": 0,
+      "red": "O4",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-2-O4-1",
+      "topic": "H",
+      "block": "H-O1-2",
+      "seed": 2,
+      "opponent": "O1",
+      "plan": "O4",
+      "side": 1,
+      "red": "O1",
+      "blue": "O4",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-2-H-0",
+      "topic": "H",
+      "block": "H-O1-2",
+      "seed": 2,
+      "opponent": "O1",
+      "plan": "H",
+      "side": 0,
+      "red": "H",
+      "blue": "O1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-O1-2-H-1",
+      "topic": "H",
+      "block": "H-O1-2",
+      "seed": 2,
+      "opponent": "O1",
+      "plan": "H",
+      "side": 1,
+      "red": "O1",
+      "blue": "H",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-1-O4-0",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 0,
+      "red": "O4",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-1-O4-1",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 1,
+      "red": "P1",
+      "blue": "O4",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-1-H-0",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 0,
+      "red": "H",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-1-H-1",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 1,
+      "red": "P1",
+      "blue": "H",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-2-O4-0",
+      "topic": "H",
+      "block": "H-P1-2",
+      "seed": 2,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 0,
+      "red": "O4",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-2-O4-1",
+      "topic": "H",
+      "block": "H-P1-2",
+      "seed": 2,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 1,
+      "red": "P1",
+      "blue": "O4",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-2-H-0",
+      "topic": "H",
+      "block": "H-P1-2",
+      "seed": 2,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 0,
+      "red": "H",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    {
+      "id": "H-P1-2-H-1",
+      "topic": "H",
+      "block": "H-P1-2",
+      "seed": 2,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 1,
+      "red": "P1",
+      "blue": "H",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    }
+  ]
+}

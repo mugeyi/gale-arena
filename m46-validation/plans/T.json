@@ -1,0 +1,376 @@
+{
+  "name": "审势·双确认",
+  "rules": [
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -9.15,
+        0
+      ],
+      "leash": 2,
+      "gap": 1.16,
+      "until": 38,
+      "if": "m0"
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "leash": 1,
+      "gap": 1.16,
+      "until": 38,
+      "if": "m0"
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -18,
+        0
+      ],
+      "when": {
+        "danger": 15
+      }
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        6
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "when": {
+        "danger": 20
+      },
+      "leash": 6
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -19,
+        1
+      ]
+    },
+    {
+      "group": "rider",
+      "mode": "kite",
+      "target": "lance",
+      "range": 12
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 8,
+      "if": [
+        "or",
+        [
+          ">",
+          "me.foot",
+          0
+        ],
+        [
+          "<",
+          "danger",
+          14
+        ]
+      ]
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 14
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "cols": 14,
+      "until": 30
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -10,
+        0
+      ],
+      "cols": 12,
+      "until": 30
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "target": "rider",
+      "ignore": 3
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -14,
+        0
+      ],
+      "face": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -7,
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ],
+  "program": [
+    [
+      "m1",
+      [
+        "-",
+        "m2",
+        "wall.x"
+      ]
+    ],
+    [
+      "m2",
+      "wall.x"
+    ],
+    [
+      "m3",
+      [
+        "and",
+        [
+          "and",
+          [
+            "and",
+            [
+              "and",
+              [
+                ">",
+                "wall.size",
+                6
+              ],
+              [
+                ">",
+                "wall.width",
+                6
+              ]
+            ],
+            [
+              "and",
+              [
+                "<",
+                "wall.x",
+                32
+              ],
+              [
+                ">",
+                "wall.x",
+                0
+              ]
+            ]
+          ],
+          [
+            "and",
+            [
+              "<",
+              "wall.ahead",
+              3
+            ],
+            [
+              "and",
+              [
+                ">",
+                "m1",
+                0.45
+              ],
+              [
+                "<",
+                "m1",
+                1.6
+              ]
+            ]
+          ]
+        ],
+        [
+          "and",
+          [
+            "and",
+            [
+              ">",
+              "wall.size",
+              0
+            ],
+            [
+              "=",
+              "m7",
+              "wall.size"
+            ]
+          ],
+          [
+            "<",
+            [
+              "/",
+              [
+                "sum",
+                "enemies",
+                [
+                  "if",
+                  [
+                    "=",
+                    "it.role",
+                    0
+                  ],
+                  "it.vx",
+                  0
+                ]
+              ],
+              [
+                "sum",
+                "enemies",
+                [
+                  "=",
+                  "it.role",
+                  0
+                ]
+              ]
+            ],
+            -0.5
+          ]
+        ]
+      ]
+    ],
+    [
+      "m4",
+      [
+        "if",
+        [
+          "and",
+          [
+            ">",
+            "time",
+            4
+          ],
+          "m3"
+        ],
+        [
+          "min",
+          3,
+          [
+            "+",
+            "m4",
+            1
+          ]
+        ],
+        0
+      ]
+    ],
+    [
+      "m5",
+      [
+        "if",
+        [
+          ">",
+          "wall.ahead",
+          4
+        ],
+        [
+          "min",
+          2,
+          [
+            "+",
+            "m5",
+            1
+          ]
+        ],
+        0
+      ]
+    ],
+    [
+      "m6",
+      [
+        "or",
+        "m6",
+        [
+          "and",
+          [
+            "<",
+            "time",
+            12
+          ],
+          [
+            "and",
+            "m0",
+            [
+              "=",
+              "m5",
+              2
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "m0",
+      [
+        "and",
+        [
+          "not",
+          "m6"
+        ],
+        [
+          "or",
+          "m0",
+          [
+            "and",
+            [
+              "<",
+              "time",
+              12
+            ],
+            [
+              "=",
+              "m4",
+              3
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      "m7",
+      "wall.size"
+    ]
+  ]
+}
