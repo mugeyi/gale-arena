@@ -1,0 +1,3834 @@
+[
+  {
+    "job": {
+      "id": "H-P1-1-O4-0",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 0,
+      "red": "O4",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    "battle": "m46-validation/evidence/H-P1-1-O4-0-v10.json",
+    "trace": "m46-validation/evidence/H-P1-1-O4-0.json.gz",
+    "hashes": [
+      "0c80178288fa72700764fb0c6a757acbb45f56ff8821c6d9f6e75da31ef45a50",
+      "57cb459bb15560edc44f25ef655b28bb08a997d95eeaace1c8d763a854ac4dc9"
+    ],
+    "mirror": {
+      "frames": "81c0d795a10dee249b24b40343d752ea9dcb80df81d85ace8a4d3abb706b558a",
+      "actions": "cb64fe95e6eedcc3ebbcbfcfa1b520557c76d1e9195d8711167b25e275487e22",
+      "orders": "d356fce95e46dadcab3bfc6440ba604ed42dc439687dab757e7d1eef053cfbc1",
+      "motion": "2257583f8201eb7a064434f4cb3ba64a137e9fee3ffec4c211fd4d4914532e09"
+    },
+    "result": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 660
+    },
+    "score": 0,
+    "diagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 0,
+      "firstSent": null
+    },
+    "full": {
+      "start": 0,
+      "end": 660,
+      "group": {
+        "guard": {
+          "out": [
+            19,
+            206,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            19,
+            377,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1828,
+          "travel": 207.44757,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 603
+        },
+        "pair": {
+          "out": [
+            14,
+            194,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            12,
+            141,
+            66
+          ],
+          "shots": 12,
+          "aimedShot": 0,
+          "atIndex": 1122,
+          "travel": 69.31405,
+          "post": 965,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 853
+        },
+        "other": {
+          "out": [
+            180,
+            2240,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            131,
+            1818,
+            418
+          ],
+          "shots": 41,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2640,
+        721
+      ],
+      "taken": [
+        162,
+        2336,
+        484
+      ],
+      "lordDamage": [
+        11,
+        146,
+        66
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3358,
+      "lineSet": 953,
+      "braced": 852,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1422,
+      "danger": 1.14565,
+      "lord": [
+        0,
+        0,
+        657
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "common": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            202,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            17,
+            337,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1816,
+          "travel": 207.3156,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 591
+        },
+        "pair": {
+          "out": [
+            14,
+            194,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            12,
+            141,
+            66
+          ],
+          "shots": 12,
+          "aimedShot": 0,
+          "atIndex": 1122,
+          "travel": 69.31405,
+          "post": 957,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 845
+        },
+        "other": {
+          "out": [
+            177,
+            2191,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            127,
+            1786,
+            413
+          ],
+          "shots": 40,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        209,
+        2587,
+        721
+      ],
+      "taken": [
+        156,
+        2264,
+        479
+      ],
+      "lordDamage": [
+        9,
+        144,
+        61
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3274,
+      "lineSet": 950,
+      "braced": 852,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1350,
+      "danger": 1.14565,
+      "lord": [
+        2,
+        5,
+        0
+      ],
+      "alive": 32,
+      "enemyAlive": 28
+    },
+    "commonDiagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 0,
+      "firstSent": null
+    },
+    "windows": {
+      "before": {
+        "start": 180,
+        "end": 240,
+        "group": {
+          "guard": {
+            "out": [
+              2,
+              32,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 32.25194,
+            "post": 0,
+            "targetThreat": 0,
+            "starts": 4,
+            "vsStarts": 0,
+            "contact": 50
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              12,
+              149,
+              73
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              5,
+              48,
+              16
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          16,
+          211,
+          73
+        ],
+        "taken": [
+          5,
+          48,
+          16
+        ],
+        "lordDamage": [
+          0,
+          0,
+          0
+        ],
+        "firstHit": null,
+        "firstLine": 223,
+        "lineContact": 65,
+        "lineSet": 0,
+        "braced": 5,
+        "firstThreat": null,
+        "threat": 0,
+        "close": 0,
+        "danger": 12.28296,
+        "lord": [
+          146,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 49
+      },
+      "during": {
+        "start": 240,
+        "end": 300,
+        "group": {
+          "guard": {
+            "out": [
+              1,
+              19,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              3,
+              49,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.01533,
+            "post": 0,
+            "targetThreat": 250,
+            "starts": 0,
+            "vsStarts": 0,
+            "contact": 0
+          },
+          "pair": {
+            "out": [
+              2,
+              26,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              19,
+              124,
+              212
+            ],
+            "vsThreat": [
+              2,
+              21,
+              31
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              12,
+              142,
+              64
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          22,
+          169,
+          212
+        ],
+        "taken": [
+          15,
+          191,
+          64
+        ],
+        "lordDamage": [
+          2,
+          76,
+          0
+        ],
+        "firstHit": 268,
+        "firstLine": 241,
+        "lineContact": 180,
+        "lineSet": 0,
+        "braced": 0,
+        "firstThreat": 241,
+        "threat": 218,
+        "close": 75,
+        "danger": 1.73857,
+        "lord": [
+          70,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 48
+      },
+      "after": {
+        "start": 300,
+        "end": 360,
+        "group": {
+          "guard": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              17,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.62124,
+            "post": 0,
+            "targetThreat": 293,
+            "starts": 1,
+            "vsStarts": 1,
+            "contact": 8
+          },
+          "pair": {
+            "out": [
+              1,
+              14,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              33,
+              367,
+              199
+            ],
+            "vsThreat": [
+              17,
+              170,
+              110
+            ],
+            "fromThreatShot": [
+              10,
+              135,
+              0
+            ],
+            "incoming": [
+              18,
+              206,
+              84
+            ],
+            "shots": 10,
+            "aimedShot": 10
+          }
+        },
+        "damage": [
+          34,
+          381,
+          199
+        ],
+        "taken": [
+          19,
+          223,
+          84
+        ],
+        "lordDamage": [
+          2,
+          0,
+          36
+        ],
+        "firstHit": 315,
+        "firstLine": 301,
+        "lineContact": 403,
+        "lineSet": 33,
+        "braced": 0,
+        "firstThreat": 301,
+        "threat": 191,
+        "close": 120,
+        "danger": 1.42365,
+        "lord": [
+          70,
+          30,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 45
+      }
+    },
+    "comparison": {
+      "n": 652,
+      "fork": {
+        "t": 240,
+        "changed": [
+          {
+            "i": 43,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              -0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 44,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 45,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 46,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -13.82,
+              0,
+              -1.82,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 47,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 48,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -10.18,
+              0,
+              -1.82,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          }
+        ]
+      },
+      "raw": 0,
+      "mem": 90,
+      "checked": 240,
+      "physicalAndOrderedEvents": true
+    },
+    "mirrorPassed": true
+  },
+  {
+    "job": {
+      "id": "H-P1-1-O4-1",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "O4",
+      "side": 1,
+      "red": "P1",
+      "blue": "O4",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    "battle": "m46-validation/evidence/H-P1-1-O4-1-v10.json.gz",
+    "trace": "m46-validation/evidence/H-P1-1-O4-1.json.gz",
+    "hashes": [
+      "fe00bd3945a9b5fcc48ab733bf7048d4e87bf76d4cbbe7c3e3cc83d68bdc0080",
+      "4f9b8719c5e052a3fb22d20be24eb9c5e4fc2114885b0965e9553edc8f11630d"
+    ],
+    "mirror": {
+      "frames": "81c0d795a10dee249b24b40343d752ea9dcb80df81d85ace8a4d3abb706b558a",
+      "actions": "cb64fe95e6eedcc3ebbcbfcfa1b520557c76d1e9195d8711167b25e275487e22",
+      "orders": "d356fce95e46dadcab3bfc6440ba604ed42dc439687dab757e7d1eef053cfbc1",
+      "motion": "2257583f8201eb7a064434f4cb3ba64a137e9fee3ffec4c211fd4d4914532e09"
+    },
+    "result": {
+      "winner": 0,
+      "reason": "commander",
+      "tick": 660
+    },
+    "score": 0,
+    "diagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 0,
+      "firstSent": null
+    },
+    "full": {
+      "start": 0,
+      "end": 660,
+      "group": {
+        "guard": {
+          "out": [
+            19,
+            206,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            19,
+            377,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1828,
+          "travel": 207.44757,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 603
+        },
+        "pair": {
+          "out": [
+            14,
+            194,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            12,
+            141,
+            66
+          ],
+          "shots": 12,
+          "aimedShot": 0,
+          "atIndex": 1122,
+          "travel": 69.31405,
+          "post": 965,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 853
+        },
+        "other": {
+          "out": [
+            180,
+            2240,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            131,
+            1818,
+            418
+          ],
+          "shots": 41,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2640,
+        721
+      ],
+      "taken": [
+        162,
+        2336,
+        484
+      ],
+      "lordDamage": [
+        11,
+        146,
+        66
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3358,
+      "lineSet": 953,
+      "braced": 852,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1422,
+      "danger": 1.14565,
+      "lord": [
+        0,
+        0,
+        657
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "common": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            202,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            17,
+            337,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1816,
+          "travel": 207.3156,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 591
+        },
+        "pair": {
+          "out": [
+            14,
+            194,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            12,
+            141,
+            66
+          ],
+          "shots": 12,
+          "aimedShot": 0,
+          "atIndex": 1122,
+          "travel": 69.31405,
+          "post": 957,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 845
+        },
+        "other": {
+          "out": [
+            177,
+            2191,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            127,
+            1786,
+            413
+          ],
+          "shots": 40,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        209,
+        2587,
+        721
+      ],
+      "taken": [
+        156,
+        2264,
+        479
+      ],
+      "lordDamage": [
+        9,
+        144,
+        61
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3274,
+      "lineSet": 950,
+      "braced": 852,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1350,
+      "danger": 1.14565,
+      "lord": [
+        2,
+        5,
+        0
+      ],
+      "alive": 32,
+      "enemyAlive": 28
+    },
+    "commonDiagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 0,
+      "firstSent": null
+    },
+    "windows": {
+      "before": {
+        "start": 180,
+        "end": 240,
+        "group": {
+          "guard": {
+            "out": [
+              2,
+              32,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 32.25194,
+            "post": 0,
+            "targetThreat": 0,
+            "starts": 4,
+            "vsStarts": 0,
+            "contact": 50
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              12,
+              149,
+              73
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              5,
+              48,
+              16
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          16,
+          211,
+          73
+        ],
+        "taken": [
+          5,
+          48,
+          16
+        ],
+        "lordDamage": [
+          0,
+          0,
+          0
+        ],
+        "firstHit": null,
+        "firstLine": 223,
+        "lineContact": 65,
+        "lineSet": 0,
+        "braced": 5,
+        "firstThreat": null,
+        "threat": 0,
+        "close": 0,
+        "danger": 12.28296,
+        "lord": [
+          146,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 49
+      },
+      "during": {
+        "start": 240,
+        "end": 300,
+        "group": {
+          "guard": {
+            "out": [
+              1,
+              19,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              3,
+              49,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.01533,
+            "post": 0,
+            "targetThreat": 250,
+            "starts": 0,
+            "vsStarts": 0,
+            "contact": 0
+          },
+          "pair": {
+            "out": [
+              2,
+              26,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              19,
+              124,
+              212
+            ],
+            "vsThreat": [
+              2,
+              21,
+              31
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              12,
+              142,
+              64
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          22,
+          169,
+          212
+        ],
+        "taken": [
+          15,
+          191,
+          64
+        ],
+        "lordDamage": [
+          2,
+          76,
+          0
+        ],
+        "firstHit": 268,
+        "firstLine": 241,
+        "lineContact": 180,
+        "lineSet": 0,
+        "braced": 0,
+        "firstThreat": 241,
+        "threat": 218,
+        "close": 75,
+        "danger": 1.73857,
+        "lord": [
+          70,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 48
+      },
+      "after": {
+        "start": 300,
+        "end": 360,
+        "group": {
+          "guard": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              17,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.62124,
+            "post": 0,
+            "targetThreat": 293,
+            "starts": 1,
+            "vsStarts": 1,
+            "contact": 8
+          },
+          "pair": {
+            "out": [
+              1,
+              14,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 120,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              33,
+              367,
+              199
+            ],
+            "vsThreat": [
+              17,
+              170,
+              110
+            ],
+            "fromThreatShot": [
+              10,
+              135,
+              0
+            ],
+            "incoming": [
+              18,
+              206,
+              84
+            ],
+            "shots": 10,
+            "aimedShot": 10
+          }
+        },
+        "damage": [
+          34,
+          381,
+          199
+        ],
+        "taken": [
+          19,
+          223,
+          84
+        ],
+        "lordDamage": [
+          2,
+          0,
+          36
+        ],
+        "firstHit": 315,
+        "firstLine": 301,
+        "lineContact": 403,
+        "lineSet": 33,
+        "braced": 0,
+        "firstThreat": 301,
+        "threat": 191,
+        "close": 120,
+        "danger": 1.42365,
+        "lord": [
+          70,
+          30,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 45
+      }
+    },
+    "comparison": {
+      "n": 652,
+      "fork": {
+        "t": 240,
+        "changed": [
+          {
+            "i": 43,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              -0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 44,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 45,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 46,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -13.82,
+              0,
+              -1.82,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 47,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 48,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -10.18,
+              0,
+              -1.82,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          }
+        ]
+      },
+      "raw": 0,
+      "mem": 90,
+      "checked": 240,
+      "physicalAndOrderedEvents": true
+    },
+    "mirrorPassed": true
+  },
+  {
+    "job": {
+      "id": "H-P1-1-H-0",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 0,
+      "red": "H",
+      "blue": "P1",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    "battle": "m46-validation/evidence/H-P1-1-H-0-v10.json",
+    "trace": "m46-validation/evidence/H-P1-1-H-0.json.gz",
+    "hashes": [
+      "3093a7cb662cd17c2c0d683a9d6c13ee6853f0fa5dcbf9a67b90f2aafce7b7e9",
+      "96a9f3ab02f67f672a58a3fe900a5f81ed99a1f564d2654a487ac4ebd931e6a5"
+    ],
+    "mirror": {
+      "frames": "09b0766dfdcd7ca017dfb74bba8358fa7c1d0e4efa872d7908de04a6887a2185",
+      "actions": "8bca9bf9fb812cb5253dc0d5dc7b0b08e0405760707b8274c5ed9d91b8a9aada",
+      "orders": "c9ffa01b95dc74e86153ea29ee6db9f6407358ed9336178afe475b2f4f69d32d",
+      "motion": "e59d787a5673f80a2e9c0a8f136160eb108a8be969ba41973ca811a1055ed2ec"
+    },
+    "result": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 652
+    },
+    "score": 0,
+    "diagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 9,
+      "firstSent": 240
+    },
+    "full": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            204,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            16,
+            314,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1845,
+          "travel": 207.00311,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 605
+        },
+        "pair": {
+          "out": [
+            15,
+            206,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            15,
+            160,
+            114
+          ],
+          "shots": 10,
+          "aimedShot": 0,
+          "atIndex": 90,
+          "travel": 97.79371,
+          "post": 958,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 744
+        },
+        "other": {
+          "out": [
+            180,
+            2287,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            129,
+            1761,
+            466
+          ],
+          "shots": 47,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2697,
+        721
+      ],
+      "taken": [
+        160,
+        2235,
+        580
+      ],
+      "lordDamage": [
+        9,
+        146,
+        36
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3132,
+      "lineSet": 1088,
+      "braced": 1038,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1050,
+      "danger": 1.12863,
+      "lord": [
+        0,
+        30,
+        0
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "common": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            204,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            16,
+            314,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1845,
+          "travel": 207.00311,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 605
+        },
+        "pair": {
+          "out": [
+            15,
+            206,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            15,
+            160,
+            114
+          ],
+          "shots": 10,
+          "aimedShot": 0,
+          "atIndex": 90,
+          "travel": 97.79371,
+          "post": 958,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 744
+        },
+        "other": {
+          "out": [
+            180,
+            2287,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            129,
+            1761,
+            466
+          ],
+          "shots": 47,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2697,
+        721
+      ],
+      "taken": [
+        160,
+        2235,
+        580
+      ],
+      "lordDamage": [
+        9,
+        146,
+        36
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3132,
+      "lineSet": 1088,
+      "braced": 1038,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1050,
+      "danger": 1.12863,
+      "lord": [
+        0,
+        30,
+        0
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "commonDiagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 9,
+      "firstSent": 240
+    },
+    "windows": {
+      "before": {
+        "start": 180,
+        "end": 240,
+        "group": {
+          "guard": {
+            "out": [
+              2,
+              32,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 32.25194,
+            "post": 0,
+            "targetThreat": 0,
+            "starts": 4,
+            "vsStarts": 0,
+            "contact": 50
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              12,
+              149,
+              73
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              5,
+              48,
+              16
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          16,
+          211,
+          73
+        ],
+        "taken": [
+          5,
+          48,
+          16
+        ],
+        "lordDamage": [
+          0,
+          0,
+          0
+        ],
+        "firstHit": null,
+        "firstLine": 223,
+        "lineContact": 65,
+        "lineSet": 0,
+        "braced": 5,
+        "firstThreat": null,
+        "threat": 0,
+        "close": 0,
+        "danger": 12.28296,
+        "lord": [
+          146,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 49
+      },
+      "during": {
+        "start": 240,
+        "end": 300,
+        "group": {
+          "guard": {
+            "out": [
+              1,
+              19,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              3,
+              49,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.01533,
+            "post": 0,
+            "targetThreat": 250,
+            "starts": 0,
+            "vsStarts": 0,
+            "contact": 0
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 90,
+            "travel": 9.52125,
+            "post": 118,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              19,
+              124,
+              212
+            ],
+            "vsThreat": [
+              2,
+              21,
+              31
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              12,
+              142,
+              64
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          22,
+          173,
+          212
+        ],
+        "taken": [
+          15,
+          191,
+          64
+        ],
+        "lordDamage": [
+          2,
+          76,
+          0
+        ],
+        "firstHit": 268,
+        "firstLine": 241,
+        "lineContact": 180,
+        "lineSet": 0,
+        "braced": 0,
+        "firstThreat": 241,
+        "threat": 218,
+        "close": 75,
+        "danger": 1.73857,
+        "lord": [
+          70,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 48
+      },
+      "after": {
+        "start": 300,
+        "end": 360,
+        "group": {
+          "guard": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              17,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.62124,
+            "post": 0,
+            "targetThreat": 293,
+            "starts": 1,
+            "vsStarts": 1,
+            "contact": 8
+          },
+          "pair": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              0,
+              21
+            ],
+            "shots": 1,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 15.8982,
+            "post": 93,
+            "targetThreat": 0,
+            "starts": 1,
+            "vsStarts": 0,
+            "contact": 23
+          },
+          "other": {
+            "out": [
+              34,
+              377,
+              199
+            ],
+            "vsThreat": [
+              17,
+              170,
+              110
+            ],
+            "fromThreatShot": [
+              10,
+              135,
+              0
+            ],
+            "incoming": [
+              16,
+              164,
+              84
+            ],
+            "shots": 13,
+            "aimedShot": 10
+          }
+        },
+        "damage": [
+          34,
+          377,
+          199
+        ],
+        "taken": [
+          18,
+          181,
+          105
+        ],
+        "lordDamage": [
+          2,
+          0,
+          36
+        ],
+        "firstHit": 315,
+        "firstLine": 301,
+        "lineContact": 399,
+        "lineSet": 33,
+        "braced": 0,
+        "firstThreat": 301,
+        "threat": 191,
+        "close": 120,
+        "danger": 1.42365,
+        "lord": [
+          70,
+          30,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 45
+      }
+    },
+    "comparison": {
+      "n": 652,
+      "fork": {
+        "t": 240,
+        "changed": [
+          {
+            "i": 43,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              -0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 44,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 45,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 46,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -13.82,
+              0,
+              -1.82,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 47,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 48,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -10.18,
+              0,
+              -1.82,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          }
+        ]
+      },
+      "raw": 0,
+      "mem": 90,
+      "checked": 240,
+      "physicalAndOrderedEvents": true
+    },
+    "mirrorPassed": true
+  },
+  {
+    "job": {
+      "id": "H-P1-1-H-1",
+      "topic": "H",
+      "block": "H-P1-1",
+      "seed": 1,
+      "opponent": "P1",
+      "plan": "H",
+      "side": 1,
+      "red": "P1",
+      "blue": "H",
+      "counts": [
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ],
+        [
+          14,
+          12,
+          10,
+          7,
+          6
+        ]
+      ],
+      "slopes": false
+    },
+    "battle": "m46-validation/evidence/H-P1-1-H-1-v10.json.gz",
+    "trace": "m46-validation/evidence/H-P1-1-H-1.json.gz",
+    "hashes": [
+      "51800748cde240bb684fe5e8538e7a2510291476365b9c37f576b2de8bd7122a",
+      "cd0819545604e6ba589ee14943656f322d632a58fe9ab9e49d1f43e46219a28a"
+    ],
+    "mirror": {
+      "frames": "09b0766dfdcd7ca017dfb74bba8358fa7c1d0e4efa872d7908de04a6887a2185",
+      "actions": "8bca9bf9fb812cb5253dc0d5dc7b0b08e0405760707b8274c5ed9d91b8a9aada",
+      "orders": "c9ffa01b95dc74e86153ea29ee6db9f6407358ed9336178afe475b2f4f69d32d",
+      "motion": "e59d787a5673f80a2e9c0a8f136160eb108a8be969ba41973ca811a1055ed2ec"
+    },
+    "result": {
+      "winner": 0,
+      "reason": "commander",
+      "tick": 652
+    },
+    "score": 0,
+    "diagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 9,
+      "firstSent": 240
+    },
+    "full": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            204,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            16,
+            314,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1845,
+          "travel": 207.00311,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 605
+        },
+        "pair": {
+          "out": [
+            15,
+            206,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            15,
+            160,
+            114
+          ],
+          "shots": 10,
+          "aimedShot": 0,
+          "atIndex": 90,
+          "travel": 97.79371,
+          "post": 958,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 744
+        },
+        "other": {
+          "out": [
+            180,
+            2287,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            129,
+            1761,
+            466
+          ],
+          "shots": 47,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2697,
+        721
+      ],
+      "taken": [
+        160,
+        2235,
+        580
+      ],
+      "lordDamage": [
+        9,
+        146,
+        36
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3132,
+      "lineSet": 1088,
+      "braced": 1038,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1050,
+      "danger": 1.12863,
+      "lord": [
+        0,
+        30,
+        0
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "common": {
+      "start": 0,
+      "end": 652,
+      "group": {
+        "guard": {
+          "out": [
+            18,
+            204,
+            0
+          ],
+          "vsThreat": [
+            2,
+            14,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            16,
+            314,
+            0
+          ],
+          "shots": 0,
+          "aimedShot": 0,
+          "atIndex": 1845,
+          "travel": 207.00311,
+          "post": 0,
+          "targetThreat": 651,
+          "starts": 20,
+          "vsStarts": 2,
+          "contact": 605
+        },
+        "pair": {
+          "out": [
+            15,
+            206,
+            17
+          ],
+          "vsThreat": [
+            0,
+            0,
+            0
+          ],
+          "fromThreatShot": [
+            0,
+            0,
+            0
+          ],
+          "incoming": [
+            15,
+            160,
+            114
+          ],
+          "shots": 10,
+          "aimedShot": 0,
+          "atIndex": 90,
+          "travel": 97.79371,
+          "post": 958,
+          "targetThreat": 0,
+          "starts": 17,
+          "vsStarts": 0,
+          "contact": 744
+        },
+        "other": {
+          "out": [
+            180,
+            2287,
+            704
+          ],
+          "vsThreat": [
+            22,
+            211,
+            182
+          ],
+          "fromThreatShot": [
+            10,
+            135,
+            0
+          ],
+          "incoming": [
+            129,
+            1761,
+            466
+          ],
+          "shots": 47,
+          "aimedShot": 10
+        }
+      },
+      "damage": [
+        213,
+        2697,
+        721
+      ],
+      "taken": [
+        160,
+        2235,
+        580
+      ],
+      "lordDamage": [
+        9,
+        146,
+        36
+      ],
+      "firstHit": 268,
+      "firstLine": 223,
+      "lineContact": 3132,
+      "lineSet": 1088,
+      "braced": 1038,
+      "firstThreat": 241,
+      "threat": 469,
+      "close": 1050,
+      "danger": 1.12863,
+      "lord": [
+        0,
+        30,
+        0
+      ],
+      "alive": 30,
+      "enemyAlive": 28
+    },
+    "commonDiagnostic": {
+      "window": [
+        240,
+        250,
+        260,
+        270,
+        280,
+        290
+      ],
+      "proxies": {
+        "A": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "slot": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        },
+        "pose": {
+          "compared": 5,
+          "early": 0,
+          "late": 0,
+          "earlyRun": 0,
+          "lateRun": 0
+        }
+      },
+      "noOld": 1,
+      "few": 0,
+      "empty": 0,
+      "nearTransit": 0,
+      "farNot": 0,
+      "eligible": 9,
+      "sent": 9,
+      "firstSent": 240
+    },
+    "windows": {
+      "before": {
+        "start": 180,
+        "end": 240,
+        "group": {
+          "guard": {
+            "out": [
+              2,
+              32,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 32.25194,
+            "post": 0,
+            "targetThreat": 0,
+            "starts": 4,
+            "vsStarts": 0,
+            "contact": 50
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 0,
+            "post": 120,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              12,
+              149,
+              73
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              5,
+              48,
+              16
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          16,
+          211,
+          73
+        ],
+        "taken": [
+          5,
+          48,
+          16
+        ],
+        "lordDamage": [
+          0,
+          0,
+          0
+        ],
+        "firstHit": null,
+        "firstLine": 223,
+        "lineContact": 65,
+        "lineSet": 0,
+        "braced": 5,
+        "firstThreat": null,
+        "threat": 0,
+        "close": 0,
+        "danger": 12.28296,
+        "lord": [
+          146,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 49
+      },
+      "during": {
+        "start": 240,
+        "end": 300,
+        "group": {
+          "guard": {
+            "out": [
+              1,
+              19,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              3,
+              49,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.01533,
+            "post": 0,
+            "targetThreat": 250,
+            "starts": 0,
+            "vsStarts": 0,
+            "contact": 0
+          },
+          "pair": {
+            "out": [
+              2,
+              30,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              0,
+              0,
+              0
+            ],
+            "shots": 2,
+            "aimedShot": 0,
+            "atIndex": 90,
+            "travel": 9.52125,
+            "post": 118,
+            "targetThreat": 0,
+            "starts": 2,
+            "vsStarts": 0,
+            "contact": 120
+          },
+          "other": {
+            "out": [
+              19,
+              124,
+              212
+            ],
+            "vsThreat": [
+              2,
+              21,
+              31
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              12,
+              142,
+              64
+            ],
+            "shots": 4,
+            "aimedShot": 0
+          }
+        },
+        "damage": [
+          22,
+          173,
+          212
+        ],
+        "taken": [
+          15,
+          191,
+          64
+        ],
+        "lordDamage": [
+          2,
+          76,
+          0
+        ],
+        "firstHit": 268,
+        "firstLine": 241,
+        "lineContact": 180,
+        "lineSet": 0,
+        "braced": 0,
+        "firstThreat": 241,
+        "threat": 218,
+        "close": 75,
+        "danger": 1.73857,
+        "lord": [
+          70,
+          66,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 48
+      },
+      "after": {
+        "start": 300,
+        "end": 360,
+        "group": {
+          "guard": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              17,
+              0
+            ],
+            "shots": 0,
+            "aimedShot": 0,
+            "atIndex": 300,
+            "travel": 31.62124,
+            "post": 0,
+            "targetThreat": 293,
+            "starts": 1,
+            "vsStarts": 1,
+            "contact": 8
+          },
+          "pair": {
+            "out": [
+              0,
+              0,
+              0
+            ],
+            "vsThreat": [
+              0,
+              0,
+              0
+            ],
+            "fromThreatShot": [
+              0,
+              0,
+              0
+            ],
+            "incoming": [
+              1,
+              0,
+              21
+            ],
+            "shots": 1,
+            "aimedShot": 0,
+            "atIndex": 0,
+            "travel": 15.8982,
+            "post": 93,
+            "targetThreat": 0,
+            "starts": 1,
+            "vsStarts": 0,
+            "contact": 23
+          },
+          "other": {
+            "out": [
+              34,
+              377,
+              199
+            ],
+            "vsThreat": [
+              17,
+              170,
+              110
+            ],
+            "fromThreatShot": [
+              10,
+              135,
+              0
+            ],
+            "incoming": [
+              16,
+              164,
+              84
+            ],
+            "shots": 13,
+            "aimedShot": 10
+          }
+        },
+        "damage": [
+          34,
+          377,
+          199
+        ],
+        "taken": [
+          18,
+          181,
+          105
+        ],
+        "lordDamage": [
+          2,
+          0,
+          36
+        ],
+        "firstHit": 315,
+        "firstLine": 301,
+        "lineContact": 399,
+        "lineSet": 33,
+        "braced": 0,
+        "firstThreat": 301,
+        "threat": 191,
+        "close": 120,
+        "danger": 1.42365,
+        "lord": [
+          70,
+          30,
+          0
+        ],
+        "alive": 50,
+        "enemyAlive": 45
+      }
+    },
+    "comparison": {
+      "n": 652,
+      "fork": {
+        "t": 240,
+        "changed": [
+          {
+            "i": 43,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              -0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 44,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "kite",
+              90,
+              -17.7004842,
+              -13.2609844,
+              0,
+              0,
+              0.91,
+              7.45,
+              false,
+              12,
+              2.2,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 45,
+            "from": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -13.82,
+              0,
+              0,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 46,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -13.82,
+              0,
+              -1.82,
+              -1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -12,
+              0,
+              0,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 47,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -11,
+              -10.18,
+              0,
+              0,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          },
+          {
+            "i": 48,
+            "from": [
+              "hold",
+              90,
+              -12.82,
+              -10.18,
+              0,
+              -1.82,
+              1.82,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ],
+            "to": [
+              "hold",
+              90,
+              -12.82,
+              -12,
+              0,
+              -1.82,
+              0,
+              7.45,
+              false,
+              13,
+              0,
+              3.3,
+              "auto"
+            ]
+          }
+        ]
+      },
+      "raw": 0,
+      "mem": 90,
+      "checked": 240,
+      "physicalAndOrderedEvents": true
+    },
+    "mirrorPassed": true
+  }
+]
