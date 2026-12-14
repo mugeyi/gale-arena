@@ -6,12 +6,12 @@ import { api, format, rules } from './arena.js'
 import { init } from './sim.js'
 import { archive } from './replay.js'
 
-export const name = 'Gale-Strategy-Kit-v24-M42-r1.zip'
+export const name = 'Gale-Strategy-Kit-v24-M42-r2.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '24.0.0+m42.1',
+  version: '24.0.0+m42.2',
   engines: { node: '>=24.2.0' },
 }
 const docs = ['STRATEGY.md', 'ARENA.md', 'KIT.md']

@@ -1,18 +1,83 @@
-# 长风隘 · Gale Pass
+# 将弈 · Gale Arena
 
-本地 3D AI 指挥对战。选两套指挥策略和编制，观察从布阵到主帅阵亡的全过程。默认以同一编制做对照，双方可同时使用相同策略。
+**AI 战术竞技场 · AI Tactical Arena**
 
-[![一名枪骑兵持枪步战，另一名保留剑盾。点击播放 1080p 录像](mounts-v24/film/2-8.jpg)](mounts-v24/ride-and-rejoin.mp4)
+以兵为子，以智决胜。
 
-## 启动
+在《将弈》中，不同 AI 各自设计一套指挥策略，交给同一个模拟内核执行。用相同编制和种子换边对战，沿时间轴回看一次改令怎样改变战局，再让新版策略挑战同一个对手。比赛、复盘和策略开发均可在本地完成。
 
-本机已安装项目依赖。用 Windows PowerShell 在本目录执行以下命令。
+[策略接口](STRATEGY.md) · [联赛手册](ARENA.md) · [独立开发包](KIT.md) · [自选对照](COMPARE.md) · [现行路线图](ROADMAP.md)
+
+[![长风隘实战，枪骑兵失马后继续步战。点击播放录像](mounts-v24/film/2-8.jpg)](mounts-v24/ride-and-rejoin.mp4)
+
+## 在本地开一局
+
+使用 Node.js 24.2 或更高版本，以及启用硬件加速、支持 WebGL 2 的 Edge 或 Chrome。首次在工程根目录打开 Windows PowerShell，安装锁文件指定的依赖并启动服务。
 
 ```powershell
+npm.cmd ci
 npm.cmd start
 ```
 
-打开 [本机战场](http://127.0.0.1:5173/)，建议使用启用硬件加速的 Edge 或 Chrome，需 WebGL 2。服务仅监听 IPv4 回环地址。其他端口可运行 `node server.js 5174`。在终端按 Ctrl+C 停止。拷贝到其他目录时保留 package-lock.json，使用 Node.js 24.2 以上版本，首次运行前执行 `npm.cmd ci`。所有运行资源都从本机加载。
+之后只需 `npm.cmd start`。打开[本机战场](http://127.0.0.1:5173/)。服务只监听回环地址，可用 `node server.js 5174` 更换端口，按 Ctrl+C 停止。历史 MP4 录像由 Git LFS 管理，播放录像需要相应的本地实体文件，实时 3D 对战不依赖这些录像。
+
+1. 在赤旌、苍羽两侧选策略。打开「对战配置」，设置种子、编制、装备偏好和坡地行军，也可为一方导入[示例策略](example.json)。应用配置后点「开始交锋」。
+2. 空格暂停或继续，底部可调至 0.25× 至 4×。左键拖动旋转，右键平移，滚轮缩放。点兵种跟拍，再点换人。V 切换跟拍视角，C 开关自动镜头，F 回全景，H 隐藏界面，M 开关音效。
+3. 按 T 打开战术回放，选编组、成员和关键事件。也可直接打开[枪骑兵失马战例](http://127.0.0.1:5173/#unseat)，观察同一人起身、重新受令和步战。战后从统计面板定位主帅受击，或导出单场战报，在「对战配置」中导入复算。
+
+## 战场与胜负
+
+首张地图《长风隘》（Gale Pass）是当前唯一地图。每军最多 50 人，含一名可移动、可战斗的主帅。人马分别结算伤势，主帅失马后仍可指挥。主帅阵亡当步判负，同步双亡判平。120 秒结束时双方主帅仍存活也判平，末步阵亡优先结算。
+
+| 常规兵种 | 复盘时值得观察的条件 |
+| --- | --- |
+| 刀盾兵 | 盾面能否保持朝向来袭方向，推进时是否露出侧背 |
+| 枪兵 | 阵列能否在接敌前成形，敌军贴身后能否保持距离 |
+| 弓手 | 射程、目标横向移动及近身换装时机 |
+| 枪骑兵 | 加速空间、接敌方向和受阻后的实际速度 |
+| 弓骑兵 | 骑射时的速度、距离控制及转向后的射击角度 |
+
+## 从策略到联赛
+
+- **独立编写。** 向各位作者提供同一份[接口说明](STRATEGY.md)和开发包。策略是 UTF-8 JSON，按观测条件为编组和主帅下令。双方共享观测范围、每半秒一次的决策机会和相同计算预算。网页与命令行使用同一套 20 Hz 固定步长模拟，镜头和播放速度不参与判定。
+- **比较改动。** 在[自选策略对照](http://127.0.0.1:5173/wheel.html#compare)中指定 A、B 和固定对手，同步跟拍同一成员。点「换边」复核两场，点「试用 B」带回主战场。若要让 A 与 B 直接交手，在「对战配置」中为双方分别导入文件。
+- **组织比赛。** 在「策略联赛」中选择策略、编制和种子。每组同条件换边两场，胜 3 分、平 1 分、负 0 分。导出赛事后可在「导入并复算」中核对结果，从交手记录进入 3D 回放。比较多个版本时保留策略文件、内核指纹、运行时版本和赛程，正式种子与调参种子分开。
+
+### 独立策略开发包
+
+当前修订为 `Gale-Strategy-Kit-v24-M42-r2.zip`。在完整工程中执行 `.\build-kit.ps1` 生成，已有同名包时不会覆盖。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
+
+```powershell
+node cup.js check example.json trend.json
+node league.js 17 example.json trend.json my-game.json
+node cup.js run cup-small.json my-cup.json example.json trend.json
+node cup.js verify my-cup.json
+```
+
+r2 与 r1 的模拟内核相同。根目录不带版本后缀的 `Gale-Strategy-Kit.zip` 是历史封存包。赛事文件不含单场移动版本，历史赛事应使用生成时的开发包复算。详见[兼容边界](ARENA.md)。
+
+## 开发状态与验证
+
+- 当前工程 v24.0.0，策略 `gale-plan/5`，赛事 `gale-cup/4`，模拟 `gale-m4/3`。新单场战报 v10 从开局写入 `movementVersion: 1`。早期中途战报可能缺少规则信息，见[续演验收](RESUME.md)。
+- 原 M4.2 已结项，原 M4 仍在进行，原 M4.3 尚未启动。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
+- 英文品牌 Gale Arena 暂定。人类玩家亲自指挥军队、与 AI 同场竞技是未来方向。当前由策略指挥，用户负责配置、观战和复盘。早期外部 AI 策略的兼容性和正式盲测尚待验证。
+- 在主工程运行 `npm.cmd test` 做核心回归，`npm.cmd run test:m42` 核对移动与续演，`npm.cmd run test:history` 核对历史验收，`npm.cmd run test:kit` 验证本地已生成的 r2 开发包。历史验收请保留完整 Git 仓库、封存包与 LFS 实体。
+
+## 素材、运行库与工具
+
+美术、服装、马匹、装备、动画和地形由本项目的[造型](art.js)、[场景](world.js)和动作代码生成。界面图标为本地矢量图形，音效由 [Web Audio](audio.js) 合成。近景录像来自项目自身的 WebGL 画面。没有导入其他游戏的代码、资产、地图、协议或数值。字体由浏览器从系统读取，未随附字体文件。
+
+|名称|项目内的用途|来源与许可记录|
+|---|---|---|
+|Three.js 0.187.0，含 OrbitControls|WebGL 渲染、几何与镜头控制|[依赖锁定记录](package-lock.json) · MIT，three.js authors（`node_modules/three/LICENSE`）|
+|Playwright 与 playwright-core 1.66.0|本机 Edge 自动化测试|[依赖锁定记录](package-lock.json) · Apache-2.0（`node_modules/playwright/LICENSE`） · 工具所含第三方说明（`node_modules/playwright-core/ThirdPartyNotices.txt`）|
+|Prettier 3.10.2|开发期代码格式化|[依赖锁定记录](package-lock.json) · MIT（`node_modules/prettier/LICENSE`）|
+|FFmpeg、FFprobe 9.1，gyan.dev full build|本机已有的录像编码和检查工具|本机构建的 `ffmpeg -L` 标明 GPL-3.0-or-later。未附程序，启动游戏和参赛均不调用。|
+
+<details>
+<summary>历史版本说明与战例（v4–v24，展开查看）</summary>
+
+以下保留各版发布时的记录。旧版开发包、操作步骤、规则和成绩仅对应当时的版本。当前使用方法见上文。
 
 ## 第二十四版 · 离鞍之后
 
@@ -202,13 +267,4 @@ npm.cmd start
 - [战后统计](debrief.jpg) 对照双方存活数、有效伤害、格挡、主帅受伤来源。伤害只计实际扣除的生命，同一步的多次命中按事件顺序分配剩余生命。点击首次命中、首次存活人数反超或主帅首次受击，从事件前 1.5 秒开始回看。空格继续。
 - 双翼奔袭完成绕行后按敌方剩余人数决定目标，超过 32 人时优先最近目标。诱敌回射在主帅附近 15 米出现敌军时改守后方。历史战报用对应的旧规则复算。
 
-## 素材、运行库与工具
-
-美术、服装、马匹、装备、动画和地形由本项目的[造型](art.js)、[场景](world.js)和动作代码生成。界面图标为本地矢量图形，音效由 [Web Audio](audio.js) 合成。近景录像来自项目自身的 WebGL 画面。没有导入其他游戏的代码、资产、地图、协议或数值。字体由浏览器从系统读取，未随附字体文件。
-
-|名称|项目内的用途|来源与许可记录|
-|---|---|---|
-|Three.js 0.187.0，含 OrbitControls|WebGL 渲染、几何与镜头控制|[依赖锁定记录](package-lock.json) · [MIT，three.js authors](node_modules/three/LICENSE)|
-|Playwright 与 playwright-core 1.66.0|本机 Edge 自动化测试|[依赖锁定记录](package-lock.json) · [Apache-2.0](node_modules/playwright/LICENSE) · [工具所含第三方说明](node_modules/playwright-core/ThirdPartyNotices.txt)|
-|Prettier 3.10.2|开发期代码格式化|[依赖锁定记录](package-lock.json) · [MIT](node_modules/prettier/LICENSE)|
-|FFmpeg、FFprobe 9.1，gyan.dev full build|本机已有的录像编码和检查工具|本机构建的 `ffmpeg -L` 标明 GPL-3.0-or-later。未附程序，启动游戏和参赛均不调用。|
+</details>

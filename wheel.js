@@ -54,7 +54,7 @@ const redraw = () => {
 }
 function save(name, obj) {
   const a = document.createElement('a')
-  a.download = '长风隘-' + name + '.json'
+  a.download = '将弈-' + name + '.json'
   a.href = URL.createObjectURL(new Blob([JSON.stringify(obj)], { type: 'application/json' }))
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
@@ -285,7 +285,7 @@ function configurePresentation(entry) {
   document.body.classList.toggle('custom', custom)
   text($('#edit'), custom ? '修改配置' : '自选对照')
   text($('h1'), custom ? '自选指令对照' : '骑兵指令对照')
-  document.title = '长风隘 · ' + $('h1').textContent
+  document.title = '将弈 · ' + $('h1').textContent
   $('#customHelp').hidden = !custom
   $('#exampleHelp').hidden = custom
   $('#exampleNote').hidden = custom

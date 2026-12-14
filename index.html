@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>长风隘 · AI 指挥对战</title>
+    <title>将弈 · AI 战术竞技场 | Gale Arena</title>
+    <meta name="description" content="将弈 · Gale Arena / AI Tactical Arena。在长风隘用同一编制与种子对战，换边复盘，迭代 AI 指挥策略。" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="cup.css" />
     <script type="importmap">
@@ -29,7 +30,7 @@
           <path d="M28 2 52 23 28 54 4 23Z" fill="none" stroke="currentColor" stroke-width="2" />
           <path d="M3 35 22 12 29 23 35 16 54 38 35 26 31 29 37 40 21 23Z M14 34 22 28 30 44Z" />
         </svg>
-        <div>长风隘<small>GALE PASS</small></div>
+        <div title="AI 战术竞技场 · 以兵为子，以智决胜。">将弈<small>GALE ARENA</small></div>
         <button id="arena">策略联赛</button>
         <a id="duo" href="wheel.html" target="_blank" rel="noopener">指令对照 ↗</a>
       </div>
@@ -104,7 +105,7 @@
       <form class="match" aria-labelledby="matchTitle" autocomplete="off">
         <section class="match-title">
           <h2 id="matchTitle">对战配置</h2>
-          <span>长风隘　·　每军至多 50 人</span>
+          <span title="Gale Pass">地图 · 长风隘　·　每军至多 50 人</span>
           <button type="button" id="swapTeams" title="双方互换策略、偏好和兵力。种子与行军规则保持不变">
             ⇄　互换两军
           </button>
@@ -185,7 +186,7 @@
     <dialog id="cup" aria-label="策略联赛">
       <section class="cup-head">
         <h2>策略联赛</h2>
-        <small>本地循环赛　/　双方同编制　/　每组换边两场</small>
+        <small>长风隘　/　双方同编制　/　每组换边两场</small>
         <button id="exitCup">返回战场</button>
       </section>
       <section class="cup-body">
@@ -211,7 +212,7 @@
           </section>
           <progress id="progress" hidden></progress>
           <section id="emptyCup">
-            <small>GALE PASS　/　LOCAL LEAGUE</small>
+            <small>GALE ARENA　/　LOCAL LEAGUE</small>
             <h2>同一战场，交换阵营</h2>
             <p>勾选内置策略，或一次导入多份策略 JSON。<br />每对策略在所有编制和种子下相遇。</p>
             <p>胜 3 分，平 1 分，负 0 分。同分并列。<br />换边核对通过后，每组只计分一次。</p>

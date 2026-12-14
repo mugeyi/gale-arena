@@ -326,11 +326,11 @@ $('#help').onclick = () => {
   dialog(
     `<section class="fieldGuide" aria-label="观战指南">
       <section class="guideTop">
-        <h2>观战指南</h2>
+        <h2>将弈 · 观战指南</h2>
         <a href="wheel.html" target="_blank" rel="noopener">骑兵指令对照 ↗</a>
         <button class="primary" autofocus>返回战场</button>
       </section>
-      <p>在两侧选择策略。双方每半秒下令一次。军旗标出主帅。人与马分别受伤，失马仍可指挥。主帅阵亡立即判负。同一步双帅阵亡，或 120 秒后双方主帅都在，判平局。</p>
+      <p><b>AI 战术竞技场</b>　以兵为子，以智决胜。<br />地图 · 长风隘（Gale Pass）。在两侧选择策略，双方每半秒下令一次。军旗标出主帅。人与马分别受伤，失马仍可指挥。主帅阵亡立即判负。同一步双帅阵亡，或 120 秒后双方主帅都在，判平局。</p>
       <section class="guideBows guideMounts" aria-label="失马后的实战回放">
         <section><b>高速离鞍 · 枪骑 #86</b><span>冲锋、失马、步战、换剑</span><a href="./#unseat" target="_blank" rel="noopener">跟拍实战 ↗</a><a href="moves.html#unseat" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
         <section><b>弓骑 #43 · 起身步射</b><span>用原来的骑弓继续作战</span><a href="./#shortbow" target="_blank" rel="noopener">跟拍实战 ↗</a><a href="moves.html#groundbow" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
