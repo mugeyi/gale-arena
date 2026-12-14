@@ -1,0 +1,1324 @@
+{
+  "rolesTested": {
+    "bow": {
+      "paired": {
+        "matrix": [
+          [
+            13,
+            0,
+            6
+          ],
+          [
+            21,
+            18,
+            6
+          ],
+          [
+            17,
+            1,
+            14
+          ]
+        ],
+        "unchanged": 45,
+        "changed": 51,
+        "primaryWinsOnly": 6,
+        "sidearmWinsOnly": 17
+      },
+      "bySlope": [
+        {
+          "matrix": [
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              8,
+              11,
+              3
+            ],
+            [
+              9,
+              1,
+              5
+            ]
+          ],
+          "unchanged": 25,
+          "changed": 23,
+          "primaryWinsOnly": 2,
+          "sidearmWinsOnly": 9
+        },
+        {
+          "matrix": [
+            [
+              4,
+              0,
+              4
+            ],
+            [
+              13,
+              7,
+              3
+            ],
+            [
+              8,
+              0,
+              9
+            ]
+          ],
+          "unchanged": 20,
+          "changed": 28,
+          "primaryWinsOnly": 4,
+          "sidearmWinsOnly": 8
+        }
+      ],
+      "bySeed": {
+        "9817": {
+          "matrix": [
+            [
+              6,
+              0,
+              2
+            ],
+            [
+              13,
+              8,
+              3
+            ],
+            [
+              10,
+              0,
+              6
+            ]
+          ],
+          "unchanged": 20,
+          "changed": 28,
+          "primaryWinsOnly": 2,
+          "sidearmWinsOnly": 10
+        },
+        "13127": {
+          "matrix": [
+            [
+              7,
+              0,
+              4
+            ],
+            [
+              8,
+              10,
+              3
+            ],
+            [
+              7,
+              1,
+              8
+            ]
+          ],
+          "unchanged": 25,
+          "changed": 23,
+          "primaryWinsOnly": 4,
+          "sidearmWinsOnly": 7
+        }
+      },
+      "slopeEffects": {
+        "primary": [
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            5,
+            14,
+            3
+          ],
+          [
+            2,
+            6,
+            7
+          ]
+        ],
+        "sidearm": [
+          [
+            13,
+            2,
+            11
+          ],
+          [
+            4,
+            4,
+            4
+          ],
+          [
+            8,
+            1,
+            1
+          ]
+        ],
+        "bothReversed": []
+      },
+      "primary": {
+        "wdl": [
+          19,
+          45,
+          32
+        ],
+        "lossCauses": {
+          "multiple": 6,
+          "lance": 2,
+          "rider": 5,
+          "bow": 14,
+          "lord": 5
+        },
+        "byRoster": {
+          "standard": [
+            2,
+            9,
+            5
+          ],
+          "infantry": [
+            4,
+            8,
+            4
+          ],
+          "mounted": [
+            5,
+            6,
+            5
+          ],
+          "bows": [
+            3,
+            7,
+            6
+          ],
+          "line": [
+            4,
+            7,
+            5
+          ],
+          "mixed": [
+            1,
+            8,
+            7
+          ]
+        },
+        "candidate": {
+          "alive": 447,
+          "lord": 1629,
+          "lost": 587,
+          "fallen": 582,
+          "recovered": 394,
+          "fought": 264,
+          "n": 1280,
+          "aliveK": 348,
+          "close": 238,
+          "risk": 230,
+          "survived": 162,
+          "noSwordDeath": 45,
+          "readyAtPress": 0,
+          "drew": 144,
+          "stopped": 17,
+          "sword": 127,
+          "returning": 32,
+          "noContact": 5,
+          "resumed": 31,
+          "returned": 32,
+          "late": 33,
+          "shot": 21697,
+          "cut": 146,
+          "cutDamage": 1112,
+          "cutHorse": 719,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 1947,
+          "personDamage": 148428,
+          "mountDamage": 9890,
+          "received": 68987,
+          "lateWindow": 235,
+          "survivalPct": 70.43,
+          "noContactPct": 15.63,
+          "resumePct": 96.88
+        },
+        "automatic": {
+          "alive": 523,
+          "lord": 3116,
+          "lost": 575,
+          "fallen": 571,
+          "recovered": 389,
+          "fought": 259,
+          "n": 1280,
+          "aliveK": 401,
+          "close": 255,
+          "risk": 238,
+          "survived": 175,
+          "noSwordDeath": 20,
+          "readyAtPress": 0,
+          "drew": 207,
+          "stopped": 9,
+          "sword": 196,
+          "returning": 58,
+          "noContact": 6,
+          "resumed": 57,
+          "returned": 58,
+          "late": 11,
+          "shot": 21969,
+          "cut": 320,
+          "cutDamage": 3153,
+          "cutHorse": 1014,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 1948,
+          "personDamage": 151547,
+          "mountDamage": 10044,
+          "received": 66189,
+          "lateWindow": 246,
+          "survivalPct": 73.53,
+          "noContactPct": 10.34,
+          "resumePct": 98.28
+        }
+      },
+      "sidearm": {
+        "wdl": [
+          51,
+          19,
+          26
+        ],
+        "lossCauses": {
+          "lord": 6,
+          "multiple": 5,
+          "bow": 10,
+          "guard": 2,
+          "rider": 3
+        },
+        "byRoster": {
+          "standard": [
+            6,
+            3,
+            7
+          ],
+          "infantry": [
+            9,
+            4,
+            3
+          ],
+          "mounted": [
+            7,
+            5,
+            4
+          ],
+          "bows": [
+            11,
+            1,
+            4
+          ],
+          "line": [
+            8,
+            3,
+            5
+          ],
+          "mixed": [
+            10,
+            3,
+            3
+          ]
+        },
+        "candidate": {
+          "alive": 633,
+          "lord": 4606,
+          "lost": 589,
+          "fallen": 585,
+          "recovered": 396,
+          "fought": 260,
+          "n": 1280,
+          "aliveK": 459,
+          "close": 301,
+          "risk": 282,
+          "survived": 215,
+          "noSwordDeath": 9,
+          "readyAtPress": 16,
+          "drew": 349,
+          "stopped": 27,
+          "sword": 327,
+          "returning": 126,
+          "noContact": 55,
+          "resumed": 105,
+          "returned": 121,
+          "late": 9,
+          "shot": 21014,
+          "cut": 546,
+          "cutDamage": 6170,
+          "cutHorse": 1281,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 3027,
+          "personDamage": 145255,
+          "mountDamage": 10681,
+          "received": 62505,
+          "lateWindow": 273,
+          "survivalPct": 76.24,
+          "noContactPct": 43.65,
+          "resumePct": 86.78
+        },
+        "automatic": {
+          "alive": 531,
+          "lord": 2763,
+          "lost": 594,
+          "fallen": 589,
+          "recovered": 407,
+          "fought": 269,
+          "n": 1280,
+          "aliveK": 411,
+          "close": 244,
+          "risk": 236,
+          "survived": 163,
+          "noSwordDeath": 25,
+          "readyAtPress": 1,
+          "drew": 190,
+          "stopped": 15,
+          "sword": 176,
+          "returning": 51,
+          "noContact": 4,
+          "resumed": 47,
+          "returned": 48,
+          "late": 15,
+          "shot": 20978,
+          "cut": 295,
+          "cutDamage": 2954,
+          "cutHorse": 801,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 2081,
+          "personDamage": 143854,
+          "mountDamage": 9607,
+          "received": 65408,
+          "lateWindow": 239,
+          "survivalPct": 69.07,
+          "noContactPct": 7.84,
+          "resumePct": 97.92
+        }
+      }
+    },
+    "lance": {
+      "paired": {
+        "matrix": [
+          [
+            25,
+            0,
+            29
+          ],
+          [
+            2,
+            0,
+            7
+          ],
+          [
+            10,
+            1,
+            22
+          ]
+        ],
+        "unchanged": 47,
+        "changed": 49,
+        "primaryWinsOnly": 29,
+        "sidearmWinsOnly": 10
+      },
+      "bySlope": [
+        {
+          "matrix": [
+            [
+              13,
+              0,
+              17
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              11
+            ]
+          ],
+          "unchanged": 24,
+          "changed": 24,
+          "primaryWinsOnly": 17,
+          "sidearmWinsOnly": 6
+        },
+        {
+          "matrix": [
+            [
+              12,
+              0,
+              12
+            ],
+            [
+              1,
+              0,
+              7
+            ],
+            [
+              4,
+              1,
+              11
+            ]
+          ],
+          "unchanged": 23,
+          "changed": 25,
+          "primaryWinsOnly": 12,
+          "sidearmWinsOnly": 4
+        }
+      ],
+      "bySeed": {
+        "9817": {
+          "matrix": [
+            [
+              11,
+              0,
+              18
+            ],
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              6,
+              0,
+              9
+            ]
+          ],
+          "unchanged": 20,
+          "changed": 28,
+          "primaryWinsOnly": 18,
+          "sidearmWinsOnly": 6
+        },
+        "13127": {
+          "matrix": [
+            [
+              14,
+              0,
+              11
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              4,
+              1,
+              13
+            ]
+          ],
+          "unchanged": 27,
+          "changed": 21,
+          "primaryWinsOnly": 11,
+          "sidearmWinsOnly": 4
+        }
+      },
+      "slopeEffects": {
+        "primary": [
+          [
+            17,
+            3,
+            10
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            7,
+            5,
+            5
+          ]
+        ],
+        "sidearm": [
+          [
+            7,
+            1,
+            12
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            18
+          ]
+        ],
+        "bothReversed": [
+          [
+            385,
+            481,
+            393,
+            489
+          ],
+          [
+            464,
+            560,
+            472,
+            568
+          ],
+          [
+            468,
+            564,
+            476,
+            572
+          ]
+        ]
+      },
+      "primary": {
+        "wdl": [
+          54,
+          9,
+          33
+        ],
+        "lossCauses": {
+          "pike": 3,
+          "lance": 1,
+          "bow": 17,
+          "lord": 3,
+          "multiple": 5,
+          "guard": 1,
+          "rider": 3
+        },
+        "byRoster": {
+          "standard": [
+            12,
+            0,
+            4
+          ],
+          "infantry": [
+            6,
+            2,
+            8
+          ],
+          "mounted": [
+            13,
+            0,
+            3
+          ],
+          "bows": [
+            8,
+            0,
+            8
+          ],
+          "line": [
+            4,
+            7,
+            5
+          ],
+          "mixed": [
+            11,
+            0,
+            5
+          ]
+        },
+        "candidate": {
+          "alive": 929,
+          "lord": 6709,
+          "lost": 575,
+          "fallen": 572,
+          "recovered": 400,
+          "fought": 287,
+          "n": 576,
+          "aliveK": 25,
+          "close": 568,
+          "risk": 568,
+          "survived": 519,
+          "noSwordDeath": 32,
+          "readyAtPress": 0,
+          "drew": 549,
+          "stopped": 81,
+          "sword": 467,
+          "returning": 168,
+          "noContact": 38,
+          "resumed": 160,
+          "returned": 168,
+          "late": 14,
+          "shot": 0,
+          "cut": 1393,
+          "cutDamage": 11885,
+          "cutHorse": 8072,
+          "strike": 2123,
+          "charge": 456,
+          "blocks": 2162,
+          "activeLoss": 4780,
+          "personDamage": 57857,
+          "mountDamage": 16316,
+          "received": 61788,
+          "lateWindow": 568,
+          "survivalPct": 91.37,
+          "noContactPct": 22.62,
+          "resumePct": 95.24
+        },
+        "automatic": {
+          "alive": 739,
+          "lord": 4106,
+          "lost": 537,
+          "fallen": 535,
+          "recovered": 357,
+          "fought": 242,
+          "n": 576,
+          "aliveK": 20,
+          "close": 561,
+          "risk": 561,
+          "survived": 500,
+          "noSwordDeath": 29,
+          "readyAtPress": 0,
+          "drew": 728,
+          "stopped": 68,
+          "sword": 667,
+          "returning": 277,
+          "noContact": 64,
+          "resumed": 239,
+          "returned": 269,
+          "late": 14,
+          "shot": 0,
+          "cut": 1862,
+          "cutDamage": 16264,
+          "cutHorse": 10895,
+          "strike": 1480,
+          "charge": 460,
+          "blocks": 2135,
+          "activeLoss": 5089,
+          "personDamage": 52484,
+          "mountDamage": 19764,
+          "received": 62150,
+          "lateWindow": 561,
+          "survivalPct": 89.13,
+          "noContactPct": 23.1,
+          "resumePct": 88.85
+        }
+      },
+      "sidearm": {
+        "wdl": [
+          37,
+          1,
+          58
+        ],
+        "lossCauses": {
+          "multiple": 14,
+          "guard": 2,
+          "rider": 6,
+          "pike": 6,
+          "bow": 27,
+          "lance": 1,
+          "lord": 2
+        },
+        "byRoster": {
+          "standard": [
+            8,
+            0,
+            8
+          ],
+          "infantry": [
+            4,
+            0,
+            12
+          ],
+          "mounted": [
+            3,
+            0,
+            13
+          ],
+          "bows": [
+            8,
+            0,
+            8
+          ],
+          "line": [
+            7,
+            1,
+            8
+          ],
+          "mixed": [
+            7,
+            0,
+            9
+          ]
+        },
+        "candidate": {
+          "alive": 821,
+          "lord": 4877,
+          "lost": 626,
+          "fallen": 619,
+          "recovered": 422,
+          "fought": 290,
+          "n": 576,
+          "aliveK": 9,
+          "close": 572,
+          "risk": 572,
+          "survived": 546,
+          "noSwordDeath": 0,
+          "readyAtPress": 145,
+          "drew": 823,
+          "stopped": 25,
+          "sword": 802,
+          "returning": 282,
+          "noContact": 63,
+          "resumed": 228,
+          "returned": 277,
+          "late": 0,
+          "shot": 0,
+          "cut": 2544,
+          "cutDamage": 24443,
+          "cutHorse": 11960,
+          "strike": 467,
+          "charge": 352,
+          "blocks": 2035,
+          "activeLoss": 2389,
+          "personDamage": 43224,
+          "mountDamage": 18624,
+          "received": 62904,
+          "lateWindow": 425,
+          "survivalPct": 95.45,
+          "noContactPct": 22.34,
+          "resumePct": 82.31
+        },
+        "automatic": {
+          "alive": 1012,
+          "lord": 7756,
+          "lost": 591,
+          "fallen": 587,
+          "recovered": 443,
+          "fought": 318,
+          "n": 576,
+          "aliveK": 16,
+          "close": 560,
+          "risk": 560,
+          "survived": 497,
+          "noSwordDeath": 38,
+          "readyAtPress": 0,
+          "drew": 735,
+          "stopped": 68,
+          "sword": 671,
+          "returning": 283,
+          "noContact": 64,
+          "resumed": 255,
+          "returned": 279,
+          "late": 18,
+          "shot": 0,
+          "cut": 1926,
+          "cutDamage": 16742,
+          "cutHorse": 11489,
+          "strike": 1445,
+          "charge": 461,
+          "blocks": 2149,
+          "activeLoss": 5006,
+          "personDamage": 52217,
+          "mountDamage": 20354,
+          "received": 62588,
+          "lateWindow": 560,
+          "survivalPct": 88.75,
+          "noContactPct": 22.61,
+          "resumePct": 91.4
+        }
+      }
+    },
+    "rider": {
+      "paired": {
+        "matrix": [
+          [
+            16,
+            0,
+            11
+          ],
+          [
+            17,
+            12,
+            12
+          ],
+          [
+            13,
+            0,
+            15
+          ]
+        ],
+        "unchanged": 43,
+        "changed": 53,
+        "primaryWinsOnly": 11,
+        "sidearmWinsOnly": 13
+      },
+      "bySlope": [
+        {
+          "matrix": [
+            [
+              13,
+              0,
+              5
+            ],
+            [
+              6,
+              6,
+              4
+            ],
+            [
+              6,
+              0,
+              8
+            ]
+          ],
+          "unchanged": 27,
+          "changed": 21,
+          "primaryWinsOnly": 5,
+          "sidearmWinsOnly": 6
+        },
+        {
+          "matrix": [
+            [
+              3,
+              0,
+              6
+            ],
+            [
+              11,
+              6,
+              8
+            ],
+            [
+              7,
+              0,
+              7
+            ]
+          ],
+          "unchanged": 16,
+          "changed": 32,
+          "primaryWinsOnly": 6,
+          "sidearmWinsOnly": 7
+        }
+      ],
+      "bySeed": {
+        "9817": {
+          "matrix": [
+            [
+              7,
+              0,
+              6
+            ],
+            [
+              9,
+              6,
+              8
+            ],
+            [
+              4,
+              0,
+              8
+            ]
+          ],
+          "unchanged": 21,
+          "changed": 27,
+          "primaryWinsOnly": 6,
+          "sidearmWinsOnly": 4
+        },
+        "13127": {
+          "matrix": [
+            [
+              9,
+              0,
+              5
+            ],
+            [
+              8,
+              6,
+              4
+            ],
+            [
+              9,
+              0,
+              7
+            ]
+          ],
+          "unchanged": 22,
+          "changed": 26,
+          "primaryWinsOnly": 5,
+          "sidearmWinsOnly": 9
+        }
+      },
+      "slopeEffects": {
+        "primary": [
+          [
+            4,
+            7,
+            7
+          ],
+          [
+            1,
+            14,
+            1
+          ],
+          [
+            4,
+            4,
+            6
+          ]
+        ],
+        "sidearm": [
+          [
+            11,
+            0,
+            14
+          ],
+          [
+            0,
+            6,
+            0
+          ],
+          [
+            10,
+            0,
+            7
+          ]
+        ],
+        "bothReversed": [
+          [
+            864,
+            960,
+            872,
+            968
+          ]
+        ]
+      },
+      "primary": {
+        "wdl": [
+          27,
+          41,
+          28
+        ],
+        "lossCauses": {
+          "rider": 4,
+          "multiple": 6,
+          "bow": 10,
+          "lord": 3,
+          "pike": 3,
+          "lance": 2
+        },
+        "byRoster": {
+          "standard": [
+            6,
+            4,
+            6
+          ],
+          "infantry": [
+            3,
+            12,
+            1
+          ],
+          "mounted": [
+            4,
+            2,
+            10
+          ],
+          "bows": [
+            9,
+            2,
+            5
+          ],
+          "line": [
+            2,
+            13,
+            1
+          ],
+          "mixed": [
+            3,
+            8,
+            5
+          ]
+        },
+        "candidate": {
+          "alive": 653,
+          "lord": 3168,
+          "lost": 566,
+          "fallen": 562,
+          "recovered": 386,
+          "fought": 261,
+          "n": 480,
+          "aliveK": 64,
+          "close": 388,
+          "risk": 387,
+          "survived": 302,
+          "noSwordDeath": 81,
+          "readyAtPress": 0,
+          "drew": 233,
+          "stopped": 18,
+          "sword": 216,
+          "returning": 43,
+          "noContact": 14,
+          "resumed": 36,
+          "returned": 42,
+          "late": 31,
+          "shot": 2986,
+          "cut": 617,
+          "cutDamage": 1872,
+          "cutHorse": 7007,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 217,
+          "activeLoss": 1212,
+          "personDamage": 27009,
+          "mountDamage": 9843,
+          "received": 34053,
+          "lateWindow": 387,
+          "survivalPct": 78.04,
+          "noContactPct": 32.56,
+          "resumePct": 85.71
+        },
+        "automatic": {
+          "alive": 648,
+          "lord": 2994,
+          "lost": 585,
+          "fallen": 582,
+          "recovered": 395,
+          "fought": 270,
+          "n": 480,
+          "aliveK": 56,
+          "close": 381,
+          "risk": 380,
+          "survived": 298,
+          "noSwordDeath": 78,
+          "readyAtPress": 0,
+          "drew": 257,
+          "stopped": 24,
+          "sword": 234,
+          "returning": 40,
+          "noContact": 18,
+          "resumed": 35,
+          "returned": 39,
+          "late": 30,
+          "shot": 2805,
+          "cut": 732,
+          "cutDamage": 2597,
+          "cutHorse": 7852,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 255,
+          "activeLoss": 1617,
+          "personDamage": 26199,
+          "mountDamage": 10515,
+          "received": 34578,
+          "lateWindow": 380,
+          "survivalPct": 78.42,
+          "noContactPct": 45,
+          "resumePct": 89.74
+        }
+      },
+      "sidearm": {
+        "wdl": [
+          46,
+          12,
+          38
+        ],
+        "lossCauses": {
+          "bow": 16,
+          "multiple": 8,
+          "lord": 3,
+          "guard": 3,
+          "pike": 3,
+          "rider": 5
+        },
+        "byRoster": {
+          "standard": [
+            6,
+            0,
+            10
+          ],
+          "infantry": [
+            8,
+            4,
+            4
+          ],
+          "mounted": [
+            9,
+            0,
+            7
+          ],
+          "bows": [
+            8,
+            0,
+            8
+          ],
+          "line": [
+            9,
+            4,
+            3
+          ],
+          "mixed": [
+            6,
+            4,
+            6
+          ]
+        },
+        "candidate": {
+          "alive": 847,
+          "lord": 6018,
+          "lost": 564,
+          "fallen": 564,
+          "recovered": 405,
+          "fought": 311,
+          "n": 480,
+          "aliveK": 54,
+          "close": 421,
+          "risk": 419,
+          "survived": 356,
+          "noSwordDeath": 9,
+          "readyAtPress": 54,
+          "drew": 440,
+          "stopped": 18,
+          "sword": 422,
+          "returning": 84,
+          "noContact": 39,
+          "resumed": 72,
+          "returned": 82,
+          "late": 9,
+          "shot": 2139,
+          "cut": 1054,
+          "cutDamage": 4359,
+          "cutHorse": 10574,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 356,
+          "activeLoss": 2402,
+          "personDamage": 20913,
+          "mountDamage": 12873,
+          "received": 34796,
+          "lateWindow": 366,
+          "survivalPct": 84.96,
+          "noContactPct": 46.43,
+          "resumePct": 87.8
+        },
+        "automatic": {
+          "alive": 772,
+          "lord": 4739,
+          "lost": 636,
+          "fallen": 632,
+          "recovered": 428,
+          "fought": 290,
+          "n": 480,
+          "aliveK": 50,
+          "close": 381,
+          "risk": 381,
+          "survived": 303,
+          "noSwordDeath": 75,
+          "readyAtPress": 0,
+          "drew": 260,
+          "stopped": 25,
+          "sword": 237,
+          "returning": 52,
+          "noContact": 18,
+          "resumed": 47,
+          "returned": 50,
+          "late": 25,
+          "shot": 2739,
+          "cut": 753,
+          "cutDamage": 2814,
+          "cutHorse": 7841,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 239,
+          "activeLoss": 1623,
+          "personDamage": 26083,
+          "mountDamage": 10319,
+          "received": 35339,
+          "lateWindow": 381,
+          "survivalPct": 79.53,
+          "noContactPct": 34.62,
+          "resumePct": 94
+        }
+      }
+    }
+  },
+  "bookmarks": [
+    {
+      "slug": "kit-lance",
+      "k": 3,
+      "who": 36,
+      "gear": 171,
+      "matches": [
+        {
+          "index": 385,
+          "tick": 873,
+          "winner": 0,
+          "events": 1145
+        },
+        {
+          "index": 481,
+          "tick": 1407,
+          "winner": 1,
+          "events": 1323
+        }
+      ]
+    },
+    {
+      "slug": "kit-ridge",
+      "k": 3,
+      "who": 36,
+      "gear": 171,
+      "matches": [
+        {
+          "index": 393,
+          "tick": 1769,
+          "winner": 1,
+          "events": 1435
+        },
+        {
+          "index": 489,
+          "tick": 1870,
+          "winner": 0,
+          "events": 1417
+        }
+      ]
+    },
+    {
+      "slug": "kit-bow",
+      "k": 2,
+      "who": 35,
+      "gear": 707,
+      "matches": [
+        {
+          "index": 97,
+          "tick": 1866,
+          "winner": 1,
+          "events": 1430
+        },
+        {
+          "index": 193,
+          "tick": 1967,
+          "winner": 0,
+          "events": 1465
+        }
+      ]
+    },
+    {
+      "slug": "kit-rider",
+      "k": 4,
+      "who": 46,
+      "gear": 181,
+      "matches": [
+        {
+          "index": 865,
+          "tick": 1866,
+          "winner": 0,
+          "events": 1436
+        },
+        {
+          "index": 961,
+          "tick": 1637,
+          "winner": 1,
+          "events": 1370
+        }
+      ]
+    }
+  ]
+}

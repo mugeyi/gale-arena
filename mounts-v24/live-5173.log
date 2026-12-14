@@ -1,0 +1,9 @@
+
+> gale-pass@24.0.0 compare-live
+> node compare-live.js
+
+PASS http://127.0.0.1:5173/ kit-ridge 86 171 { winner: 1, reason: 'commander', tick: 1870 } {
+  state: 'a1275434204938dd36cdbf0c23154ac30aff6e849dbf3e97d37cbc3656015794',
+  events: '11904f18d31084a8c3e7ac2baa8f36f0b3a5e736781be4ad847788d0c84aca98',
+  count: 1417
+} [ 1770, false ]

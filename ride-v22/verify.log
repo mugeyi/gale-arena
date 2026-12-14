@@ -1,0 +1,36 @@
+
+> gale-pass@22.0.0 ride-verify
+> node ride-browser.js && node poses-browser.js
+
+http://127.0.0.1:54028
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  dpr: 1,
+  edge: '159.0.4402.55',
+  windows: '10.0.26300',
+  cpu: '12th Gen Intel(R) Core(TM) i9-12900H',
+  memoryMiB: 16176,
+  headed: false,
+  syncPixel: false,
+  avoidBackgroundThrottling: false
+}
+4x, paused, followed cavalry { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+4x, red and blue exchanged { winner: 0, reason: 'commander', tick: 976 } 958 82d0a165ba0c
+downloaded v8 file imported and re-run { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+4x, slopes, same plan, primary vs sidearm { winner: 0, reason: 'commander', tick: 819 } 1016 4c039dc409f7
+http://127.0.0.1:57572
+foot 6
+tight 6
+advance 6
+charge 8
+wheel 8
+horse 8
+halt 8
+return 8
+shield 6
+second 6
+third 6
+open 6
+PASS stage playback, scrubbing, orbit, rate, loop, navigation and layout

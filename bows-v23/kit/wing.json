@@ -1,0 +1,285 @@
+{
+  "name": "护翼回射",
+  "rules": [
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -18,
+        0
+      ],
+      "when": {
+        "danger": 15
+      }
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        [
+          "*",
+          4,
+          "m3"
+        ]
+      ],
+      "face": [
+        "*",
+        45,
+        "m3"
+      ],
+      "quota": 5,
+      "priority": [
+        "if",
+        [
+          "=",
+          "prev",
+          3
+        ],
+        100,
+        [
+          "*",
+          "me.z",
+          "m3"
+        ]
+      ],
+      "leash": 3,
+      "if": [
+        "<",
+        "time",
+        "m2"
+      ]
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        6
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "when": {
+        "danger": 20
+      },
+      "leash": 6,
+      "if": [
+        "not",
+        [
+          "<",
+          "time",
+          "m2"
+        ]
+      ]
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -19,
+        1
+      ]
+    },
+    {
+      "group": "rider",
+      "mode": "kite",
+      "target": "lance",
+      "range": 12
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 8,
+      "if": [
+        "or",
+        [
+          ">",
+          "me.foot",
+          0
+        ],
+        [
+          "<",
+          "danger",
+          14
+        ]
+      ]
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 14
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "cols": 14,
+      "until": 30
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -10,
+        0
+      ],
+      "cols": 12,
+      "until": 30
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "target": "rider",
+      "ignore": 3
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -14,
+        0
+      ],
+      "face": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -7,
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ],
+  "program": [
+    [
+      "m0",
+      [
+        "sum",
+        "enemies",
+        [
+          "and",
+          [
+            "=",
+            "it.role",
+            3
+          ],
+          [
+            "<",
+            [
+              "hypot",
+              [
+                "-",
+                "it.x",
+                "lord.x"
+              ],
+              [
+                "-",
+                "it.z",
+                "lord.z"
+              ]
+            ],
+            24
+          ]
+        ]
+      ]
+    ],
+    [
+      "m1",
+      [
+        "sum",
+        "enemies",
+        [
+          "if",
+          [
+            "and",
+            [
+              "=",
+              "it.role",
+              3
+            ],
+            [
+              "<",
+              [
+                "hypot",
+                [
+                  "-",
+                  "it.x",
+                  "lord.x"
+                ],
+                [
+                  "-",
+                  "it.z",
+                  "lord.z"
+                ]
+              ],
+              24
+            ]
+          ],
+          [
+            "-",
+            "it.z",
+            "lord.z"
+          ],
+          0
+        ]
+      ]
+    ],
+    [
+      "m2",
+      [
+        "if",
+        "m0",
+        [
+          "+",
+          "time",
+          4
+        ],
+        "m2"
+      ]
+    ],
+    [
+      "m3",
+      [
+        "if",
+        "m0",
+        [
+          "if",
+          [
+            "<",
+            "m1",
+            0
+          ],
+          -1,
+          1
+        ],
+        "m3"
+      ]
+    ]
+  ]
+}

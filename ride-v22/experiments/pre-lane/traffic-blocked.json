@@ -1,0 +1,640 @@
+{
+  "records": {
+    "move": {
+      "steps": 25773,
+      "speed": 5.141,
+      "slow": 606,
+      "stalled": 28,
+      "queued": 28,
+      "behind": 6597,
+      "waiting": 392
+    },
+    "open": {
+      "steps": 57131,
+      "speed": 5.579,
+      "slow": 3128,
+      "stalled": 1547,
+      "queued": 1547,
+      "behind": 30503,
+      "waiting": 0
+    },
+    "attack": {
+      "steps": 95439,
+      "speed": 4.193,
+      "slow": 19089,
+      "stalled": 9081,
+      "queued": 9081,
+      "behind": 66142,
+      "waiting": 1719
+    },
+    "approach": {
+      "steps": 52900,
+      "speed": 3.508,
+      "slow": 14940,
+      "stalled": 7532,
+      "queued": 7532,
+      "behind": 43084,
+      "waiting": 562
+    },
+    "close": {
+      "steps": 100101,
+      "speed": 0.687,
+      "slow": 75776,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 61431,
+      "waiting": 71282
+    }
+  },
+  "rows": [
+    {
+      "seed": 17,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 153,
+      "longest": 81,
+      "approach": 863,
+      "peak": {
+        "tick": 374,
+        "id": 36,
+        "block": 40,
+        "role": 3,
+        "angle": 1.18,
+        "wanted": 6.2852989,
+        "distance": 4.37,
+        "drive": 0.3902002,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 886
+      }
+    },
+    {
+      "seed": 17,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 461,
+      "longest": 128,
+      "approach": 1997,
+      "peak": {
+        "tick": 498,
+        "id": 32,
+        "block": 33,
+        "role": 3,
+        "angle": 0.81,
+        "wanted": 6.35,
+        "distance": 4.56,
+        "drive": 0.564929,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1155
+      }
+    },
+    {
+      "seed": 17,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1550,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1155
+      }
+    },
+    {
+      "seed": 17,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 561,
+      "longest": 157,
+      "approach": 3832,
+      "peak": {
+        "tick": 421,
+        "id": 86,
+        "block": 87,
+        "role": 3,
+        "angle": -0.39,
+        "wanted": 6.35,
+        "distance": 5.87,
+        "drive": 0.5144175,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 938
+      }
+    },
+    {
+      "seed": 17,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 99,
+      "longest": 77,
+      "approach": 1661,
+      "peak": {
+        "tick": 242,
+        "id": 92,
+        "block": 90,
+        "role": 3,
+        "angle": -0.74,
+        "wanted": 6.35,
+        "distance": 4.69,
+        "drive": 0.2431791,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1299
+      }
+    },
+    {
+      "seed": 17,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 664,
+      "longest": 92,
+      "approach": 3056,
+      "peak": {
+        "tick": 259,
+        "id": 82,
+        "block": 88,
+        "role": 3,
+        "angle": -0.41,
+        "wanted": 6.35,
+        "distance": 4.62,
+        "drive": 0.4347446,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1546
+      }
+    },
+    {
+      "seed": 53,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 121,
+      "longest": 81,
+      "approach": 809,
+      "peak": {
+        "tick": 374,
+        "id": 36,
+        "block": 40,
+        "role": 3,
+        "angle": 1.18,
+        "wanted": 6.2852989,
+        "distance": 4.37,
+        "drive": 0.3902002,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 982
+      }
+    },
+    {
+      "seed": 53,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 496,
+      "longest": 128,
+      "approach": 1944,
+      "peak": {
+        "tick": 498,
+        "id": 32,
+        "block": 33,
+        "role": 3,
+        "angle": 0.81,
+        "wanted": 6.35,
+        "distance": 4.56,
+        "drive": 0.564929,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 811
+      }
+    },
+    {
+      "seed": 53,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 54,
+      "longest": 64,
+      "approach": 1703,
+      "peak": {
+        "tick": 427,
+        "id": 91,
+        "block": 89,
+        "role": 3,
+        "angle": -1.83,
+        "wanted": 6.35,
+        "distance": 4.48,
+        "drive": 0.563889,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1332
+      }
+    },
+    {
+      "seed": 53,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 570,
+      "longest": 157,
+      "approach": 3793,
+      "peak": {
+        "tick": 421,
+        "id": 86,
+        "block": 87,
+        "role": 3,
+        "angle": -0.39,
+        "wanted": 6.35,
+        "distance": 5.87,
+        "drive": 0.5144175,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1903
+      }
+    },
+    {
+      "seed": 53,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 64,
+      "longest": 77,
+      "approach": 1589,
+      "peak": {
+        "tick": 242,
+        "id": 92,
+        "block": 90,
+        "role": 3,
+        "angle": -0.74,
+        "wanted": 6.35,
+        "distance": 4.69,
+        "drive": 0.2431791,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1859
+      }
+    },
+    {
+      "seed": 53,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 626,
+      "longest": 193,
+      "approach": 2576,
+      "peak": {
+        "tick": 928,
+        "id": 32,
+        "block": 48,
+        "role": 4,
+        "angle": 0.48,
+        "wanted": 6.35,
+        "distance": 10.34,
+        "drive": 0.5680063,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1188
+      }
+    },
+    {
+      "seed": 901,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 220,
+      "longest": 115,
+      "approach": 923,
+      "peak": {
+        "tick": 723,
+        "id": 42,
+        "block": 41,
+        "role": 3,
+        "angle": -0.64,
+        "wanted": 6.35,
+        "distance": 4.06,
+        "drive": 0.4431017,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1013
+      }
+    },
+    {
+      "seed": 901,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 597,
+      "longest": 128,
+      "approach": 2294,
+      "peak": {
+        "tick": 498,
+        "id": 32,
+        "block": 33,
+        "role": 3,
+        "angle": 0.81,
+        "wanted": 6.35,
+        "distance": 4.56,
+        "drive": 0.564929,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 910
+      }
+    },
+    {
+      "seed": 901,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 1,
+      "longest": 20,
+      "approach": 1528,
+      "peak": {
+        "tick": 514,
+        "id": 42,
+        "block": 38,
+        "role": 3,
+        "angle": 3.14,
+        "wanted": 6.35,
+        "distance": 31.2,
+        "drive": 0.2138915,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1072
+      }
+    },
+    {
+      "seed": 901,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 614,
+      "longest": 158,
+      "approach": 4151,
+      "peak": {
+        "tick": 422,
+        "id": 86,
+        "block": 87,
+        "role": 3,
+        "angle": -0.39,
+        "wanted": 6.35,
+        "distance": 5.85,
+        "drive": 0.6630443,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 992
+      }
+    },
+    {
+      "seed": 901,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 673,
+      "longest": 258,
+      "approach": 1825,
+      "peak": {
+        "tick": 874,
+        "id": 40,
+        "block": 37,
+        "role": 3,
+        "angle": -0.59,
+        "wanted": 6.35,
+        "distance": 18.33,
+        "drive": 0.3808925,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1183
+      }
+    },
+    {
+      "seed": 901,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 749,
+      "longest": 92,
+      "approach": 3321,
+      "peak": {
+        "tick": 259,
+        "id": 82,
+        "block": 88,
+        "role": 3,
+        "angle": -0.41,
+        "wanted": 6.35,
+        "distance": 4.61,
+        "drive": 0.4372739,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1340
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 191,
+      "longest": 106,
+      "approach": 899,
+      "peak": {
+        "tick": 714,
+        "id": 42,
+        "block": 41,
+        "role": 3,
+        "angle": -1.07,
+        "wanted": 6.35,
+        "distance": 4.45,
+        "drive": 0.5926781,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 998
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 557,
+      "longest": 128,
+      "approach": 2161,
+      "peak": {
+        "tick": 498,
+        "id": 32,
+        "block": 33,
+        "role": 3,
+        "angle": 0.81,
+        "wanted": 6.35,
+        "distance": 4.56,
+        "drive": 0.564929,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 837
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 7,
+      "longest": 26,
+      "approach": 1547,
+      "peak": {
+        "tick": 388,
+        "id": 91,
+        "block": 89,
+        "role": 3,
+        "angle": -1.58,
+        "wanted": 6.35,
+        "distance": 4.01,
+        "drive": 0.2140392,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1048
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 639,
+      "longest": 157,
+      "approach": 4117,
+      "peak": {
+        "tick": 421,
+        "id": 86,
+        "block": 87,
+        "role": 3,
+        "angle": -0.39,
+        "wanted": 6.35,
+        "distance": 5.87,
+        "drive": 0.5144175,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1509
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 376,
+      "longest": 117,
+      "approach": 1911,
+      "peak": {
+        "tick": 741,
+        "id": 40,
+        "block": 34,
+        "role": 2,
+        "angle": -0.02,
+        "wanted": 6.35,
+        "distance": 13.29,
+        "drive": 0.4759342,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1153
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 616,
+      "longest": 138,
+      "approach": 2850,
+      "peak": {
+        "tick": 1019,
+        "id": 30,
+        "block": 44,
+        "role": 4,
+        "angle": -0.06,
+        "wanted": 6.35,
+        "distance": 6.91,
+        "drive": 0.5435437,
+        "mode": "attack"
+      },
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1301
+      }
+    }
+  ]
+}

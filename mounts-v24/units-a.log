@@ -1,0 +1,5 @@
+PASS rosters count people only, dynamic mirrored binding, unchanged infantry and separate horse records
+PASS the same mounted silhouette routes one contact, invariant under team flip and local rotation
+PASS simultaneous contact routing and commander precedence, both orientations, timeout boundary and inert terminal state
+PASS unseating preserves identity, wounds and cooldown. No guard or attack during recovery, no second loss
+PASS recovery can be interrupted by damage. A downed commander still loses that step

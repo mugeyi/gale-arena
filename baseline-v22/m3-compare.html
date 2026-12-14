@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>长风隘 · M3 同帧对照</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0d171c;color:#d7deda;font:15px system-ui,sans-serif;margin:0 auto;padding:3vh 4vw;max-width:1520px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:600 25px SimSun,serif;color:#f1d093;letter-spacing:3px}
+small{color:#a5b7b6;letter-spacing:1px}
+button,span{font:inherit;color:inherit;background:#192a31;border:1px solid #556269;border-radius:4px;padding:.42em .84em}
+button{cursor:pointer;flex:1 0 auto}button:hover,button[aria-pressed=true]{background:#e9cf96;color:#1d272a}
+figure{position:relative;overflow:hidden;aspect-ratio:16/9;margin:1.3em 0;background:#19272c;border-radius:6px;--edge:42%}
+img,input{width:100%;height:100%;position:absolute;inset:0;margin:0}
+#old{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+i{position:absolute;top:0;bottom:0;left:var(--edge);width:2px;background:#ffedbc}
+i:after{content:'◀ ▶';position:absolute;white-space:nowrap;top:50%;left:1px;transform:translate(-50%,-50%);background:#131e21d9;color:#ffedbc;padding:12px 9px;border-radius:50%;font-size:11px}
+span{position:absolute;top:14px;background:#10181bd9}
+input{cursor:ew-resize;opacity:0}
+figure:focus-within{outline:2px solid #f1d093}
+output{color:#f1d093}
+</style>
+<header><h1>长风隘 · 同帧对照</h1><small>坡地行军　/　种子 901　/　审势合阵 × 铁壁推进</small></header>
+<nav></nav>
+<figure>
+<img id="now" alt="新版"><img id="old" alt="改前"><i></i>
+<span style="left:14px">V18</span><span style="right:14px">V19</span>
+<input type="range" min="0" max="100" value="42" aria-label="改前画面占比">
+</figure>
+<footer><output></output><small>拖动分界线比较同一时刻，点选上方镜头切换场景</small></footer>
+<script>
+const list=[['guard','刀盾',0],['captain','主帅',0],['valley','全景',0],['run','行进',188],['impact','接触',225],['fall','倒地',267],['pike','枪兵',327],['ranks','密集交战',435],['wide','中盘',445],['late','残局',910],['end','终局',1204]]
+const $=s=>document.querySelector(s)
+for(const [key,title,t] of list){
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>{
+  for(const e of document.querySelectorAll('button'))e.setAttribute('aria-pressed',String(e===btn))
+  $('#old').src='baseline-v18/'+key+'.jpg'
+  $('#now').src='m3-'+key+'.jpg'
+  $('output').textContent=title+'　·　第 '+t+' 步　/　'+(t/20).toFixed(2)+' s'
+ }
+ $('nav').append(btn)
+}
+$('input').oninput=e=>$('figure').style.setProperty('--edge',e.target.value+'%')
+$('button').click()
+</script>
+</html>

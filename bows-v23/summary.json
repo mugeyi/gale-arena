@@ -1,0 +1,1410 @@
+{
+  "batch": {
+    "before": {
+      "n": 144,
+      "reasons": {
+        "commander": 120,
+        "both": 24,
+        "timeout": 0
+      },
+      "wdl": {
+        "0-1": [
+          0,
+          0,
+          24
+        ],
+        "0-9": [
+          24,
+          0,
+          0
+        ],
+        "0-11": [
+          11,
+          0,
+          13
+        ],
+        "1-9": [
+          14,
+          0,
+          10
+        ],
+        "1-11": [
+          14,
+          0,
+          10
+        ],
+        "9-11": [
+          0,
+          24,
+          0
+        ]
+      },
+      "bow": {
+        "people": 3648,
+        "survived": 1929,
+        "near": 1260,
+        "sustained": 616,
+        "alive3s": 214,
+        "observed3s": 605,
+        "nearTicks": 41471,
+        "fired": 39223,
+        "atClose": 564,
+        "nearShots": 627,
+        "arrowHits": 27663,
+        "arrowHP": 308310,
+        "cutHits": 0,
+        "cutHP": 0,
+        "cutLord": 0,
+        "cutLordHP": 0,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 6642,
+        "draw": 0,
+        "drawReady": 0,
+        "personsReady": 0,
+        "cancelDraw": 0,
+        "exit": 0,
+        "exitReady": 0,
+        "cancelExit": 0,
+        "swingUsed": 0,
+        "resumed": 0,
+        "short": 0,
+        "earlyReturn": 0,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 0,
+        "spent": 0,
+        "waiting": 0,
+        "finalSword": 0
+      },
+      "rider": {
+        "people": 2112,
+        "survived": 61,
+        "near": 1567,
+        "sustained": 1088,
+        "alive3s": 860,
+        "observed3s": 1088,
+        "nearTicks": 128219,
+        "fired": 9580,
+        "atClose": 1968,
+        "nearShots": 2164,
+        "arrowHits": 7522,
+        "arrowHP": 88081,
+        "cutHits": 0,
+        "cutHP": 0,
+        "cutLord": 0,
+        "cutLordHP": 0,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 8715,
+        "draw": 0,
+        "drawReady": 0,
+        "personsReady": 0,
+        "cancelDraw": 0,
+        "exit": 0,
+        "exitReady": 0,
+        "cancelExit": 0,
+        "swingUsed": 0,
+        "resumed": 0,
+        "short": 0,
+        "earlyReturn": 0,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 0,
+        "spent": 0,
+        "waiting": 0,
+        "finalSword": 0
+      }
+    },
+    "foot": {
+      "n": 144,
+      "reasons": {
+        "commander": 120,
+        "both": 24,
+        "timeout": 0
+      },
+      "wdl": {
+        "0-1": [
+          0,
+          0,
+          24
+        ],
+        "0-9": [
+          24,
+          0,
+          0
+        ],
+        "0-11": [
+          13,
+          0,
+          11
+        ],
+        "1-9": [
+          13,
+          0,
+          11
+        ],
+        "1-11": [
+          13,
+          0,
+          11
+        ],
+        "9-11": [
+          0,
+          24,
+          0
+        ]
+      },
+      "bow": {
+        "people": 3648,
+        "survived": 1837,
+        "near": 1309,
+        "sustained": 720,
+        "alive3s": 307,
+        "observed3s": 695,
+        "nearTicks": 52764,
+        "fired": 39591,
+        "atClose": 126,
+        "nearShots": 166,
+        "arrowHits": 27826,
+        "arrowHP": 315137,
+        "cutHits": 800,
+        "cutHP": 9974,
+        "cutLord": 86,
+        "cutLordHP": 1193,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 7164,
+        "draw": 886,
+        "drawReady": 721,
+        "personsReady": 698,
+        "cancelDraw": 162,
+        "exit": 206,
+        "exitReady": 198,
+        "cancelExit": 2,
+        "swingUsed": 510,
+        "resumed": 181,
+        "short": 19,
+        "earlyReturn": 65,
+        "changingAtEnd": 9,
+        "deadBeforeCut": 138,
+        "spent": 18764,
+        "waiting": 26974,
+        "finalSword": 35
+      },
+      "rider": {
+        "people": 2112,
+        "survived": 67,
+        "near": 1559,
+        "sustained": 1090,
+        "alive3s": 869,
+        "observed3s": 1090,
+        "nearTicks": 127600,
+        "fired": 9687,
+        "atClose": 1944,
+        "nearShots": 2137,
+        "arrowHits": 7566,
+        "arrowHP": 88977,
+        "cutHits": 0,
+        "cutHP": 0,
+        "cutLord": 0,
+        "cutLordHP": 0,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 8666,
+        "draw": 0,
+        "drawReady": 0,
+        "personsReady": 0,
+        "cancelDraw": 0,
+        "exit": 0,
+        "exitReady": 0,
+        "cancelExit": 0,
+        "swingUsed": 0,
+        "resumed": 0,
+        "short": 0,
+        "earlyReturn": 0,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 0,
+        "spent": 0,
+        "waiting": 0,
+        "finalSword": 0
+      },
+      "changed": 6,
+      "tickChanged": 105
+    },
+    "horse": {
+      "n": 144,
+      "reasons": {
+        "commander": 120,
+        "both": 24,
+        "timeout": 0
+      },
+      "wdl": {
+        "0-1": [
+          0,
+          0,
+          24
+        ],
+        "0-9": [
+          24,
+          0,
+          0
+        ],
+        "0-11": [
+          12,
+          0,
+          12
+        ],
+        "1-9": [
+          18,
+          0,
+          6
+        ],
+        "1-11": [
+          18,
+          0,
+          6
+        ],
+        "9-11": [
+          0,
+          24,
+          0
+        ]
+      },
+      "bow": {
+        "people": 3648,
+        "survived": 1903,
+        "near": 1288,
+        "sustained": 636,
+        "alive3s": 208,
+        "observed3s": 622,
+        "nearTicks": 42197,
+        "fired": 38146,
+        "atClose": 547,
+        "nearShots": 620,
+        "arrowHits": 27352,
+        "arrowHP": 299877,
+        "cutHits": 0,
+        "cutHP": 0,
+        "cutLord": 0,
+        "cutLordHP": 0,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 6749,
+        "draw": 0,
+        "drawReady": 0,
+        "personsReady": 0,
+        "cancelDraw": 0,
+        "exit": 0,
+        "exitReady": 0,
+        "cancelExit": 0,
+        "swingUsed": 0,
+        "resumed": 0,
+        "short": 0,
+        "earlyReturn": 0,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 0,
+        "spent": 0,
+        "waiting": 0,
+        "finalSword": 0
+      },
+      "rider": {
+        "people": 2112,
+        "survived": 81,
+        "near": 1558,
+        "sustained": 1074,
+        "alive3s": 853,
+        "observed3s": 1072,
+        "nearTicks": 135655,
+        "fired": 7565,
+        "atClose": 86,
+        "nearShots": 188,
+        "arrowHits": 5535,
+        "arrowHP": 65653,
+        "cutHits": 2475,
+        "cutHP": 30001,
+        "cutLord": 2,
+        "cutLordHP": 22,
+        "open": 1801,
+        "blocks": 2261,
+        "unshielded": 4816,
+        "draw": 1070,
+        "drawReady": 993,
+        "personsReady": 980,
+        "cancelDraw": 77,
+        "exit": 106,
+        "exitReady": 104,
+        "cancelExit": 2,
+        "swingUsed": 879,
+        "resumed": 99,
+        "short": 1,
+        "earlyReturn": 20,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 94,
+        "spent": 24596,
+        "waiting": 75844,
+        "finalSword": 2
+      },
+      "changed": 13,
+      "tickChanged": 138
+    },
+    "after": {
+      "n": 144,
+      "reasons": {
+        "commander": 120,
+        "both": 24,
+        "timeout": 0
+      },
+      "wdl": {
+        "0-1": [
+          0,
+          0,
+          24
+        ],
+        "0-9": [
+          24,
+          0,
+          0
+        ],
+        "0-11": [
+          15,
+          0,
+          9
+        ],
+        "1-9": [
+          17,
+          0,
+          7
+        ],
+        "1-11": [
+          17,
+          0,
+          7
+        ],
+        "9-11": [
+          0,
+          24,
+          0
+        ]
+      },
+      "bow": {
+        "people": 3648,
+        "survived": 1852,
+        "near": 1298,
+        "sustained": 706,
+        "alive3s": 307,
+        "observed3s": 681,
+        "nearTicks": 51591,
+        "fired": 38858,
+        "atClose": 99,
+        "nearShots": 140,
+        "arrowHits": 27546,
+        "arrowHP": 306221,
+        "cutHits": 819,
+        "cutHP": 10277,
+        "cutLord": 64,
+        "cutLordHP": 890,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 7061,
+        "draw": 880,
+        "drawReady": 724,
+        "personsReady": 696,
+        "cancelDraw": 142,
+        "exit": 193,
+        "exitReady": 182,
+        "cancelExit": 4,
+        "swingUsed": 509,
+        "resumed": 167,
+        "short": 25,
+        "earlyReturn": 75,
+        "changingAtEnd": 21,
+        "deadBeforeCut": 128,
+        "spent": 18667,
+        "waiting": 25903,
+        "finalSword": 28
+      },
+      "rider": {
+        "people": 2112,
+        "survived": 67,
+        "near": 1557,
+        "sustained": 1069,
+        "alive3s": 856,
+        "observed3s": 1069,
+        "nearTicks": 135451,
+        "fired": 7688,
+        "atClose": 87,
+        "nearShots": 194,
+        "arrowHits": 5608,
+        "arrowHP": 66591,
+        "cutHits": 2490,
+        "cutHP": 30182,
+        "cutLord": 3,
+        "cutLordHP": 33,
+        "open": 1824,
+        "blocks": 2209,
+        "unshielded": 4886,
+        "draw": 1067,
+        "drawReady": 987,
+        "personsReady": 977,
+        "cancelDraw": 80,
+        "exit": 111,
+        "exitReady": 109,
+        "cancelExit": 2,
+        "swingUsed": 875,
+        "resumed": 105,
+        "short": 4,
+        "earlyReturn": 22,
+        "changingAtEnd": 0,
+        "deadBeforeCut": 90,
+        "spent": 24587,
+        "waiting": 75997,
+        "finalSword": 1
+      },
+      "changed": 20,
+      "tickChanged": 139
+    },
+    "fresh": {
+      "n": 288,
+      "reasons": {
+        "commander": 240,
+        "both": 48,
+        "timeout": 0
+      },
+      "wdl": {
+        "0-1": [
+          0,
+          0,
+          48
+        ],
+        "0-9": [
+          48,
+          0,
+          0
+        ],
+        "0-11": [
+          29,
+          0,
+          19
+        ],
+        "1-9": [
+          37,
+          0,
+          11
+        ],
+        "1-11": [
+          37,
+          0,
+          11
+        ],
+        "9-11": [
+          0,
+          48,
+          0
+        ]
+      },
+      "bow": {
+        "people": 7680,
+        "survived": 4250,
+        "near": 2042,
+        "sustained": 1103,
+        "alive3s": 397,
+        "observed3s": 1074,
+        "nearTicks": 81095,
+        "fired": 84791,
+        "atClose": 156,
+        "nearShots": 205,
+        "arrowHits": 58249,
+        "arrowHP": 629167,
+        "cutHits": 1295,
+        "cutHP": 16114,
+        "cutLord": 211,
+        "cutLordHP": 2887,
+        "open": 0,
+        "blocks": 0,
+        "unshielded": 13779,
+        "draw": 1398,
+        "drawReady": 1110,
+        "personsReady": 1069,
+        "cancelDraw": 269,
+        "exit": 229,
+        "exitReady": 221,
+        "cancelExit": 4,
+        "swingUsed": 805,
+        "resumed": 185,
+        "short": 35,
+        "earlyReturn": 95,
+        "changingAtEnd": 23,
+        "deadBeforeCut": 193,
+        "spent": 27767,
+        "waiting": 39044,
+        "finalSword": 63
+      },
+      "rider": {
+        "people": 2880,
+        "survived": 104,
+        "near": 2124,
+        "sustained": 1439,
+        "alive3s": 1131,
+        "observed3s": 1438,
+        "nearTicks": 179187,
+        "fired": 10497,
+        "atClose": 127,
+        "nearShots": 274,
+        "arrowHits": 7306,
+        "arrowHP": 86419,
+        "cutHits": 3308,
+        "cutHP": 39975,
+        "cutLord": 0,
+        "cutLordHP": 0,
+        "open": 2197,
+        "blocks": 2930,
+        "unshielded": 6849,
+        "draw": 1454,
+        "drawReady": 1329,
+        "personsReady": 1311,
+        "cancelDraw": 124,
+        "exit": 203,
+        "exitReady": 191,
+        "cancelExit": 12,
+        "swingUsed": 1177,
+        "resumed": 188,
+        "short": 10,
+        "earlyReturn": 51,
+        "changingAtEnd": 1,
+        "deadBeforeCut": 101,
+        "spent": 34294,
+        "waiting": 101552,
+        "finalSword": 3
+      }
+    }
+  },
+  "policy": {
+    "bow": {
+      "auto/preferPrimary": {
+        "wdl": [
+          19,
+          10,
+          19
+        ],
+        "reason": {
+          "commander": 38,
+          "both": 10,
+          "timeout": 0
+        },
+        "fired": [
+          7823,
+          7917
+        ],
+        "arrowHP": [
+          56483,
+          58459
+        ],
+        "cutHits": [
+          221,
+          129
+        ],
+        "cutHP": [
+          2630,
+          1443
+        ],
+        "drawReady": [
+          123,
+          85
+        ],
+        "resumed": [
+          46,
+          30
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "survived": [
+          140,
+          123
+        ],
+        "atClose": [
+          12,
+          30
+        ]
+      },
+      "auto/preferSidearm": {
+        "wdl": [
+          7,
+          5,
+          36
+        ],
+        "reason": {
+          "commander": 43,
+          "both": 5,
+          "timeout": 0
+        },
+        "fired": [
+          7279,
+          7629
+        ],
+        "arrowHP": [
+          52725,
+          55390
+        ],
+        "cutHits": [
+          237,
+          538
+        ],
+        "cutHP": [
+          2895,
+          7091
+        ],
+        "drawReady": [
+          145,
+          197
+        ],
+        "resumed": [
+          55,
+          81
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "survived": [
+          90,
+          184
+        ],
+        "atClose": [
+          10,
+          4
+        ]
+      },
+      "preferPrimary/preferSidearm": {
+        "wdl": [
+          8,
+          4,
+          36
+        ],
+        "reason": {
+          "commander": 44,
+          "both": 4,
+          "timeout": 0
+        },
+        "fired": [
+          7441,
+          7627
+        ],
+        "arrowHP": [
+          54636,
+          54939
+        ],
+        "cutHits": [
+          112,
+          525
+        ],
+        "cutHP": [
+          1226,
+          6882
+        ],
+        "drawReady": [
+          82,
+          195
+        ],
+        "resumed": [
+          32,
+          92
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "survived": [
+          101,
+          182
+        ],
+        "atClose": [
+          33,
+          3
+        ]
+      }
+    },
+    "rider": {
+      "auto/preferPrimary": {
+        "wdl": [
+          20,
+          2,
+          26
+        ],
+        "reason": {
+          "commander": 46,
+          "both": 2,
+          "timeout": 0
+        },
+        "fired": [
+          2819,
+          2942
+        ],
+        "arrowHP": [
+          26085,
+          26741
+        ],
+        "cutHits": [
+          711,
+          568
+        ],
+        "cutHP": [
+          8451,
+          6721
+        ],
+        "drawReady": [
+          246,
+          244
+        ],
+        "resumed": [
+          25,
+          27
+        ],
+        "blocks": [
+          699,
+          590
+        ],
+        "survived": [
+          94,
+          97
+        ],
+        "atClose": [
+          13,
+          79
+        ]
+      },
+      "auto/preferSidearm": {
+        "wdl": [
+          26,
+          0,
+          22
+        ],
+        "reason": {
+          "commander": 48,
+          "both": 0,
+          "timeout": 0
+        },
+        "fired": [
+          2623,
+          2130
+        ],
+        "arrowHP": [
+          24171,
+          19256
+        ],
+        "cutHits": [
+          729,
+          984
+        ],
+        "cutHP": [
+          8625,
+          12068
+        ],
+        "drawReady": [
+          238,
+          272
+        ],
+        "resumed": [
+          23,
+          27
+        ],
+        "blocks": [
+          723,
+          870
+        ],
+        "survived": [
+          92,
+          79
+        ],
+        "atClose": [
+          11,
+          2
+        ]
+      },
+      "preferPrimary/preferSidearm": {
+        "wdl": [
+          26,
+          0,
+          22
+        ],
+        "reason": {
+          "commander": 48,
+          "both": 0,
+          "timeout": 0
+        },
+        "fired": [
+          2710,
+          2122
+        ],
+        "arrowHP": [
+          25586,
+          19186
+        ],
+        "cutHits": [
+          539,
+          972
+        ],
+        "cutHP": [
+          6345,
+          11938
+        ],
+        "drawReady": [
+          231,
+          272
+        ],
+        "resumed": [
+          23,
+          32
+        ],
+        "blocks": [
+          564,
+          858
+        ],
+        "survived": [
+          95,
+          84
+        ],
+        "atClose": [
+          80,
+          2
+        ]
+      }
+    }
+  },
+  "movement": {
+    "bow": {
+      "attack/kite": {
+        "wdl": [
+          26,
+          0,
+          22
+        ],
+        "reason": {
+          "commander": 48,
+          "both": 0,
+          "timeout": 0
+        },
+        "fired": [
+          6557,
+          5261
+        ],
+        "arrowHP": [
+          44430,
+          39917
+        ],
+        "cutHits": [
+          113,
+          0
+        ],
+        "cutHP": [
+          1435,
+          0
+        ],
+        "drawReady": [
+          101,
+          0
+        ],
+        "resumed": [
+          16,
+          0
+        ],
+        "blocks": [
+          0,
+          0
+        ],
+        "survived": [
+          511,
+          531
+        ],
+        "atClose": [
+          19,
+          0
+        ]
+      }
+    },
+    "rider": {
+      "attack/kite": {
+        "wdl": [
+          18,
+          0,
+          30
+        ],
+        "reason": {
+          "commander": 48,
+          "both": 0,
+          "timeout": 0
+        },
+        "fired": [
+          1003,
+          2044
+        ],
+        "arrowHP": [
+          8367,
+          15194
+        ],
+        "cutHits": [
+          685,
+          68
+        ],
+        "cutHP": [
+          7991,
+          816
+        ],
+        "drawReady": [
+          259,
+          125
+        ],
+        "resumed": [
+          0,
+          56
+        ],
+        "blocks": [
+          736,
+          56
+        ],
+        "survived": [
+          0,
+          47
+        ],
+        "atClose": [
+          26,
+          8
+        ]
+      }
+    }
+  },
+  "first": {
+    "changes": 2925,
+    "ready": 2534,
+    "short": 184,
+    "shortKite": 168,
+    "shortByRole": [
+      131,
+      53
+    ]
+  },
+  "pressure": {
+    "changes": 1947,
+    "ready": 1711,
+    "short": 29,
+    "shortKite": 3,
+    "shortByRole": [
+      25,
+      4
+    ]
+  },
+  "old": {
+    "scores": [
+      {
+        "i": 0,
+        "name": "铁壁推进",
+        "wdl": [
+          96,
+          0,
+          36
+        ]
+      },
+      {
+        "i": 1,
+        "name": "双翼奔袭",
+        "wdl": [
+          130,
+          0,
+          2
+        ]
+      },
+      {
+        "i": 2,
+        "name": "诱敌回射",
+        "wdl": [
+          27,
+          0,
+          105
+        ]
+      },
+      {
+        "i": 3,
+        "name": "游阵应变",
+        "wdl": [
+          24,
+          0,
+          108
+        ]
+      },
+      {
+        "i": 4,
+        "name": "纵深反击",
+        "wdl": [
+          81,
+          0,
+          51
+        ]
+      },
+      {
+        "i": 5,
+        "name": "机动补位",
+        "wdl": [
+          90,
+          1,
+          41
+        ]
+      },
+      {
+        "i": 6,
+        "name": "择机增援",
+        "wdl": [
+          93,
+          2,
+          37
+        ]
+      },
+      {
+        "i": 7,
+        "name": "侧翼重整",
+        "wdl": [
+          57,
+          0,
+          75
+        ]
+      },
+      {
+        "i": 8,
+        "name": "步骑轮换",
+        "wdl": [
+          86,
+          1,
+          45
+        ]
+      },
+      {
+        "i": 9,
+        "name": "依阵回射",
+        "wdl": [
+          31,
+          12,
+          89
+        ]
+      },
+      {
+        "i": 10,
+        "name": "盾枪合阵",
+        "wdl": [
+          21,
+          0,
+          111
+        ]
+      },
+      {
+        "i": 11,
+        "name": "审势合阵",
+        "wdl": [
+          42,
+          12,
+          78
+        ]
+      }
+    ],
+    "reason": {
+      "commander": 778,
+      "both": 14,
+      "timeout": 0
+    },
+    "self": 144,
+    "only": {
+      "0": 185,
+      "1": 172,
+      "2": 278,
+      "3": 14,
+      "4": 18,
+      "5": 57
+    },
+    "mixed": 54,
+    "withBowCuts": 0
+  },
+  "league": {
+    "scores": [
+      {
+        "i": 0,
+        "name": "铁壁推进",
+        "wdl": [
+          103,
+          1,
+          28
+        ]
+      },
+      {
+        "i": 1,
+        "name": "双翼奔袭",
+        "wdl": [
+          126,
+          0,
+          6
+        ]
+      },
+      {
+        "i": 2,
+        "name": "诱敌回射",
+        "wdl": [
+          20,
+          0,
+          112
+        ]
+      },
+      {
+        "i": 3,
+        "name": "游阵应变",
+        "wdl": [
+          21,
+          1,
+          110
+        ]
+      },
+      {
+        "i": 4,
+        "name": "纵深反击",
+        "wdl": [
+          80,
+          2,
+          50
+        ]
+      },
+      {
+        "i": 5,
+        "name": "机动补位",
+        "wdl": [
+          92,
+          3,
+          37
+        ]
+      },
+      {
+        "i": 6,
+        "name": "择机增援",
+        "wdl": [
+          90,
+          6,
+          36
+        ]
+      },
+      {
+        "i": 7,
+        "name": "侧翼重整",
+        "wdl": [
+          62,
+          2,
+          68
+        ]
+      },
+      {
+        "i": 8,
+        "name": "步骑轮换",
+        "wdl": [
+          86,
+          2,
+          44
+        ]
+      },
+      {
+        "i": 9,
+        "name": "依阵回射",
+        "wdl": [
+          32,
+          12,
+          88
+        ]
+      },
+      {
+        "i": 10,
+        "name": "盾枪合阵",
+        "wdl": [
+          20,
+          1,
+          111
+        ]
+      },
+      {
+        "i": 11,
+        "name": "审势合阵",
+        "wdl": [
+          39,
+          12,
+          81
+        ]
+      }
+    ],
+    "reason": {
+      "commander": 771,
+      "both": 21,
+      "timeout": 0
+    },
+    "self": 144,
+    "only": {
+      "0": 214,
+      "1": 143,
+      "2": 268,
+      "3": 4,
+      "4": 33,
+      "5": 62
+    },
+    "mixed": 47,
+    "withBowCuts": 9
+  },
+  "performance": {
+    "performance-high": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 453,
+        "fps": 164.847,
+        "avgMs": 6.066,
+        "p95": 8.3
+      },
+      {
+        "from": 220,
+        "until": 520,
+        "alive": [
+          100,
+          77
+        ],
+        "frames": 2460,
+        "fps": 164.003,
+        "avgMs": 6.097,
+        "p95": 8.1
+      }
+    ],
+    "performance-low": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 451,
+        "fps": 164.275,
+        "avgMs": 6.087,
+        "p95": 7.9
+      },
+      {
+        "from": 220,
+        "until": 520,
+        "alive": [
+          100,
+          77
+        ],
+        "frames": 2467,
+        "fps": 164.472,
+        "avgMs": 6.08,
+        "p95": 7.8
+      }
+    ],
+    "performance-sync-high": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 382,
+        "fps": 139.091,
+        "avgMs": 7.19,
+        "p95": 9.3
+      },
+      {
+        "from": 220,
+        "until": 520,
+        "alive": [
+          100,
+          77
+        ],
+        "frames": 2170,
+        "fps": 144.667,
+        "avgMs": 6.912,
+        "p95": 8.7
+      }
+    ],
+    "performance-sync-low": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 445,
+        "fps": 161.789,
+        "avgMs": 6.181,
+        "p95": 7.8
+      },
+      {
+        "from": 220,
+        "until": 520,
+        "alive": [
+          100,
+          77
+        ],
+        "frames": 2418,
+        "fps": 161.208,
+        "avgMs": 6.203,
+        "p95": 7.7
+      }
+    ],
+    "close/performance-sync-high": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 433,
+        "fps": 157.69,
+        "avgMs": 6.342,
+        "p95": 8.2
+      },
+      {
+        "from": 265,
+        "until": 565,
+        "alive": [
+          100,
+          71
+        ],
+        "frames": 2430,
+        "fps": 162.006,
+        "avgMs": 6.173,
+        "p95": 7.8
+      }
+    ],
+    "close/performance-sync-low": [
+      {
+        "from": 220,
+        "until": 275,
+        "alive": [
+          100,
+          100
+        ],
+        "frames": 453,
+        "fps": 164.973,
+        "avgMs": 6.062,
+        "p95": 6.7
+      },
+      {
+        "from": 265,
+        "until": 565,
+        "alive": [
+          100,
+          71
+        ],
+        "frames": 2471,
+        "fps": 164.743,
+        "avgMs": 6.07,
+        "p95": 7.4
+      }
+    ]
+  }
+}

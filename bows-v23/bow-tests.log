@@ -1,0 +1,11 @@
+PASS short crossing vs sustained contact, withdrawal vs blocked kite under the same orders
+PASS timing preferences, local targets, no handover during movement, formation transit or an uncommitted march
+PASS committed action, both handovers, cooldown floor, event order and no sword pursuit of a retreat
+PASS movement interrupts a new attack without refund, rapid order changes cannot reset a handover
+PASS a real arrow carries its release data after the shooter begins a change or dies
+PASS shield only when held and facing attack, no new armour on foot, cancelled transitions stay cancelled
+PASS public reach and held equipment only, private readiness and escape pressure, scoped mixed order
+PASS debrief follows shield state per hit and attributes effective damage to arrow or blade only once
+PASS intermediate view checkpoints survive rewinds, archive repeats both orientations, reject masks and private-state tampering
+PASS same-step commander death is final during transfer, simultaneous deaths and timeout draw
+PASS v8 production archives, order of events and matching v22 tournament rows retain the frozen rule book

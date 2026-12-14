@@ -1,0 +1,97 @@
+{
+  "info": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "edge": "159.0.4402.55",
+    "headed": true,
+    "importTest": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 881
+    },
+    "source": "edge-window.json",
+    "overviewTicks": [
+      205,
+      304
+    ],
+    "trackingTicks": [
+      350,
+      454
+    ]
+  },
+  "runs": [
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "精细",
+      "events": 770,
+      "eventsHash": "4069c82a1e766b48e4224a3f730e4c268c23bcb2310ab243932902f34a5a6876",
+      "stateHash": "14b9d8893392cdb44c24ad08e06a655953b43357de71df22e3a1afe7d97b6025",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 937
+      },
+      "frames": 824,
+      "avgMs": 6.073058252430801,
+      "fps": 164.6616841851863,
+      "p95": 6.899999998509884,
+      "alive": [
+        100,
+        93
+      ],
+      "ms100": 6.056521739130435,
+      "fps100": 165.11127063890882,
+      "frames100": 115,
+      "tracking": {
+        "frames": 856,
+        "avgMs": 6.13306074766181,
+        "fps": 163.0507247757563,
+        "p95": 6.899999998509884,
+        "alive": [
+          89,
+          75
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "流畅",
+      "events": 770,
+      "eventsHash": "4069c82a1e766b48e4224a3f730e4c268c23bcb2310ab243932902f34a5a6876",
+      "stateHash": "14b9d8893392cdb44c24ad08e06a655953b43357de71df22e3a1afe7d97b6025",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 937
+      },
+      "frames": 823,
+      "avgMs": 6.0749696233238515,
+      "fps": 164.60987659274272,
+      "p95": 6.5,
+      "alive": [
+        100,
+        93
+      ],
+      "ms100": 6.06347826084365,
+      "fps100": 164.92184138891656,
+      "frames100": 115,
+      "tracking": {
+        "frames": 865,
+        "avgMs": 6.061965317912184,
+        "fps": 164.963002517542,
+        "p95": 6.799999997019768,
+        "alive": [
+          89,
+          75
+        ]
+      }
+    }
+  ]
+}

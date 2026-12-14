@@ -1,0 +1,92 @@
+{
+  "edge": "159.0.4402.55",
+  "fresh": "de7e04ab7513803129aa2ef7b23ac582b74f49a4653ab69b6d4e5c38f3c419d7",
+  "runs": [
+    {
+      "name": "choices-0",
+      "role": "firstAction",
+      "who": 0,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 0,
+      "index": 0,
+      "id": 44,
+      "tick": 348,
+      "note": "HP 65 / 80 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 高 0.3 m · 朝向坡速 94% · 自动 · 剑盾 · 击中坐骑 16 · 小盾格挡 · 近战 1.75 m · 净距 0.30 m · 落后盾线 1.0 m · 7 m 内友 8 / 敌 9 · 最近步兵 3.6 m",
+      "intermediate": "ec250afcc507135ba251ab4f38a0acefc81cf2bbf12cd43438a06b6137a91e8d",
+      "packet": {
+        "state": "2cf7c419639b17daa4be6e44ccf937a592f50869906a5d20e1da414db3b9aab0",
+        "events": "9d558a1ab39a25e072242be0969924b372ec24ac1d6186f881afa59bad5aa234"
+      }
+    },
+    {
+      "name": "choices-1",
+      "role": "captain",
+      "who": 1,
+      "enemy": 0,
+      "field": "mounted",
+      "swap": 1,
+      "index": 8,
+      "id": 49,
+      "tick": 799,
+      "note": "HP 87 / 146 · 坐骑倒地 · 起身 1.50 s · 马受击 63 · 速度 0.0 m/s · 高 0.1 m · 朝向坡速 94% · 暂停攻击和格挡 · 保留主帅装备 · 7 m 内友 11 / 敌 3 · 最近步兵 4.1 m",
+      "intermediate": "ea98904db0a53d277daa924dc6352b5896f41efdd479ab07268b7c0a57203e5e",
+      "packet": {
+        "state": "91275515913b2ac80c105813199ec98c6316405ab45a0cf67bab794a12c871ac",
+        "events": "9267d5338fb1cf09a1456ba90d549ca5b684cbac8881dd48971257dae44463db"
+      }
+    },
+    {
+      "name": "choices-2",
+      "role": "row",
+      "who": 2,
+      "enemy": 3,
+      "field": "bows",
+      "swap": 0,
+      "index": 132,
+      "id": 43,
+      "tick": 274,
+      "note": "HP 5 / 80 · 坐骑倒地 · 起身 1.50 s · 马受击 18 · 速度 0.0 m/s · 高 0.5 m · 朝向坡速 100% · 暂停攻击和格挡 · 保留剑盾 · 领先盾线 7.4 m · 7 m 内友 5 / 敌 7 · 最近步兵 14.7 m",
+      "intermediate": "f5465c08df28f9c1ee0671c9c70166a18a8c0c53e8134f35065145afa57cbfa7",
+      "packet": {
+        "state": "d21c5f83d7cd422ad560fb8d88f8c1ae9facd469da112de69df32bcbd5d05abf",
+        "events": "dc8629e7ef0b470015936817eb8aade2beec42b3a0e51ed602cfed849e369243"
+      }
+    },
+    {
+      "name": "choices-3",
+      "role": "firstAction",
+      "who": 3,
+      "enemy": 2,
+      "field": "line",
+      "swap": 1,
+      "index": 136,
+      "id": 47,
+      "tick": 508,
+      "note": "HP 19 / 80 · 坐骑倒地 · 步行 · 速度 0.0 m/s · 高 0.2 m · 朝向坡速 99% · 自动 · 骑弓 · 已放箭 · 小盾收挂 · 射程 18 m · 净距 1.06 m · 目标 1.9 m · 落后盾线 8.1 m · 7 m 内友 12 / 敌 1 · 最近步兵 8.3 m",
+      "intermediate": "f94aa99124a69aacf4a23abd53aa5b3569c371f644d6dafec42c1ce8113ff1d1",
+      "packet": {
+        "state": "34b85a0961237b77fc09010cb6bbc189bd432758653c6f30248172b29104a763",
+        "events": "4afa2908d30f8c04faec1b2c8589ec5d8f46aa89c8b8d1ee143e173b66a532b4"
+      }
+    },
+    {
+      "name": "choices-4",
+      "role": "captain",
+      "who": 2,
+      "enemy": 3,
+      "field": "mixed",
+      "swap": 0,
+      "index": 143,
+      "id": 49,
+      "tick": 1584,
+      "note": "HP 146 / 146 · 坐骑倒地 · 起身 1.50 s · 马受击 21 · 速度 0.0 m/s · 高 0.1 m · 朝向坡速 100% · 暂停攻击和格挡 · 保留主帅装备 · 7 m 内友 0 / 敌 0 · 最近步兵 无",
+      "intermediate": "7d34d2833bd0f0d1bf74d6995717b7270bfdef6f58cd7e5c5a28a7f9390f8aa2",
+      "packet": {
+        "state": "29910e3f55e58bfeead8a9c1127b718a175853dd1611d9ed95b821afe0d78db0",
+        "events": "7cfd71514225776f13b8fd7fce70186839534a07cbb02351ba84daf1c91de5bd"
+      }
+    }
+  ],
+  "errors": []
+}

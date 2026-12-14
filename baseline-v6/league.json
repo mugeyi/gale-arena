@@ -1,0 +1,2800 @@
+[
+  {
+    "i": 0,
+    "j": 0,
+    "counts": [
+      12,
+      0,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1526,
+        "final": [
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1526
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2067,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2067
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2017,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2017
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1743,
+        "final": [
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1743
+        },
+        "alive": [
+          3,
+          3
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1527,
+        "final": [
+          [
+            4,
+            "arrow"
+          ],
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1527
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1504,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1504
+        },
+        "alive": [
+          2,
+          2
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1582,
+        "final": [
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1582
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1527,
+        "final": [
+          [
+            4,
+            "arrow"
+          ],
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1527
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2009,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2009
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2146,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2146
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1464,
+        "final": [
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1464
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2196,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2196
+        },
+        "alive": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "i": 0,
+    "j": 1,
+    "counts": [
+      0,
+      0,
+      12
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 907,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 907
+        },
+        "alive": [
+          1,
+          27
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 981,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 981
+        },
+        "alive": [
+          4,
+          23
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1016,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1016
+        },
+        "alive": [
+          1,
+          21
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1014,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1014
+        },
+        "alive": [
+          0,
+          25
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1006,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1006
+        },
+        "alive": [
+          2,
+          23
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1139,
+        "final": [
+          [
+            1,
+            "brace"
+          ],
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1139
+        },
+        "alive": [
+          0,
+          19
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1022,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1022
+        },
+        "alive": [
+          0,
+          23
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1030,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1030
+        },
+        "alive": [
+          0,
+          22
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1052,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1052
+        },
+        "alive": [
+          0,
+          22
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 991,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 991
+        },
+        "alive": [
+          0,
+          24
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1035,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1035
+        },
+        "alive": [
+          3,
+          21
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 985,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 985
+        },
+        "alive": [
+          2,
+          24
+        ]
+      }
+    ]
+  },
+  {
+    "i": 0,
+    "j": 2,
+    "counts": [
+      0,
+      12,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 921,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 921
+        },
+        "alive": [
+          36,
+          10
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 917,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 917
+        },
+        "alive": [
+          35,
+          10
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 933,
+        "final": [
+          [
+            0,
+            "strike"
+          ],
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 933
+        },
+        "alive": [
+          33,
+          10
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 937,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 937
+        },
+        "alive": [
+          31,
+          10
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 961,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 961
+        },
+        "alive": [
+          30,
+          10
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 898,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 898
+        },
+        "alive": [
+          32,
+          10
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 941,
+        "final": [
+          [
+            0,
+            "strike"
+          ],
+          [
+            1,
+            "strike"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 941
+        },
+        "alive": [
+          31,
+          10
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 935,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 935
+        },
+        "alive": [
+          29,
+          10
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 897,
+        "final": [
+          [
+            0,
+            "strike"
+          ],
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 897
+        },
+        "alive": [
+          35,
+          10
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 909,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 909
+        },
+        "alive": [
+          35,
+          10
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 939,
+        "final": [
+          [
+            0,
+            "strike"
+          ],
+          [
+            1,
+            "strike"
+          ],
+          [
+            1,
+            "strike"
+          ],
+          [
+            4,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 939
+        },
+        "alive": [
+          32,
+          10
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 904,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 904
+        },
+        "alive": [
+          37,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "i": 0,
+    "j": 3,
+    "counts": [
+      0,
+      11,
+      1
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1272,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1272
+        },
+        "alive": [
+          6,
+          8
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 963,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 963
+        },
+        "alive": [
+          17,
+          9
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1278,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1278
+        },
+        "alive": [
+          0,
+          14
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 969,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 969
+        },
+        "alive": [
+          17,
+          10
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1119,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1119
+        },
+        "alive": [
+          13,
+          7
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 845,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 845
+        },
+        "alive": [
+          33,
+          8
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 927,
+        "final": [
+          [
+            1,
+            "strike"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 927
+        },
+        "alive": [
+          22,
+          9
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1003,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1003
+        },
+        "alive": [
+          17,
+          9
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1299,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1299
+        },
+        "alive": [
+          4,
+          10
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 899,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 899
+        },
+        "alive": [
+          24,
+          10
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 984,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 984
+        },
+        "alive": [
+          19,
+          9
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1062,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1062
+        },
+        "alive": [
+          15,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "j": 1,
+    "counts": [
+      12,
+      0,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1967,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1967
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1967,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1967
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1967,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1967
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2035,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2035
+        },
+        "alive": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "j": 2,
+    "counts": [
+      0,
+      12,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 769,
+        "final": [
+          [
+            3,
+            "charge"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 769
+        },
+        "alive": [
+          33,
+          22
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 723,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 723
+        },
+        "alive": [
+          34,
+          22
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 736,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 736
+        },
+        "alive": [
+          33,
+          22
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 731,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 731
+        },
+        "alive": [
+          33,
+          21
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 769,
+        "final": [
+          [
+            3,
+            "charge"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 769
+        },
+        "alive": [
+          34,
+          21
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 727,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 727
+        },
+        "alive": [
+          36,
+          21
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 731,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 731
+        },
+        "alive": [
+          33,
+          21
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 704,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 704
+        },
+        "alive": [
+          36,
+          22
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 747,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 747
+        },
+        "alive": [
+          33,
+          22
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 826,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 826
+        },
+        "alive": [
+          30,
+          21
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 768,
+        "final": [
+          [
+            3,
+            "charge"
+          ],
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 768
+        },
+        "alive": [
+          30,
+          20
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 723,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 723
+        },
+        "alive": [
+          34,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "j": 3,
+    "counts": [
+      0,
+      11,
+      1
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 639,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 639
+        },
+        "alive": [
+          24,
+          32
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 604,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 604
+        },
+        "alive": [
+          28,
+          32
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 600,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 600
+        },
+        "alive": [
+          30,
+          27
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 690,
+        "final": [
+          [
+            3,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 690
+        },
+        "alive": [
+          18,
+          28
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 829,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 829
+        },
+        "alive": [
+          14,
+          16
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 598,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 598
+        },
+        "alive": [
+          30,
+          32
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 652,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 652
+        },
+        "alive": [
+          27,
+          26
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 602,
+        "final": [
+          [
+            1,
+            "strike"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 602
+        },
+        "alive": [
+          27,
+          31
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1187,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1187
+        },
+        "alive": [
+          3,
+          10
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1039,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1039
+        },
+        "alive": [
+          0,
+          22
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 597,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 597
+        },
+        "alive": [
+          30,
+          34
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 561,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 561
+        },
+        "alive": [
+          30,
+          35
+        ]
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "j": 2,
+    "counts": [
+      12,
+      0,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2016,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2016
+        },
+        "alive": [
+          5,
+          5
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2033,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2033
+        },
+        "alive": [
+          2,
+          2
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2154,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2154
+        },
+        "alive": [
+          3,
+          3
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2029,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2029
+        },
+        "alive": [
+          3,
+          3
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1921,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1921
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1949,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1949
+        },
+        "alive": [
+          5,
+          5
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2145,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2145
+        },
+        "alive": [
+          2,
+          2
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2004,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2004
+        },
+        "alive": [
+          3,
+          3
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2015,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2015
+        },
+        "alive": [
+          4,
+          4
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2004,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2004
+        },
+        "alive": [
+          7,
+          7
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1992,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1992
+        },
+        "alive": [
+          3,
+          3
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": -1,
+        "reason": "both",
+        "tick": 2050,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 2050
+        },
+        "alive": [
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "j": 3,
+    "counts": [
+      0,
+      4,
+      8
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1701,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1701
+        },
+        "alive": [
+          7,
+          10
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1883,
+        "final": [
+          [
+            5,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1883
+        },
+        "alive": [
+          1,
+          10
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1116,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1116
+        },
+        "alive": [
+          9,
+          25
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1281,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1281
+        },
+        "alive": [
+          6,
+          20
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1124,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1124
+        },
+        "alive": [
+          6,
+          30
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1418,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1418
+        },
+        "alive": [
+          15,
+          1
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1183,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1183
+        },
+        "alive": [
+          5,
+          24
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1117,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1117
+        },
+        "alive": [
+          2,
+          30
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1187,
+        "final": [
+          [
+            1,
+            "brace"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1187
+        },
+        "alive": [
+          10,
+          20
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1240,
+        "final": [
+          [
+            0,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1240
+        },
+        "alive": [
+          10,
+          18
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1224,
+        "final": [
+          [
+            1,
+            "strike"
+          ]
+        ],
+        "swap": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1224
+        },
+        "alive": [
+          11,
+          17
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1530,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1530
+        },
+        "alive": [
+          11,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "i": 3,
+    "j": 3,
+    "counts": [
+      12,
+      0,
+      0
+    ],
+    "log": [
+      {
+        "seed": 1,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1518,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1518
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 2,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1547,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1547
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 3,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1524,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1524
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 4,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1485,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1485
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 5,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1614,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1614
+        },
+        "alive": [
+          9,
+          9
+        ]
+      },
+      {
+        "seed": 6,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1543,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1543
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 7,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1522,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1522
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 8,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1645,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1645
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 9,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1424,
+        "final": [
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1424
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 10,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1400,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1400
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 11,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1652,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1652
+        },
+        "alive": [
+          10,
+          10
+        ]
+      },
+      {
+        "seed": 12,
+        "winner": -1,
+        "reason": "both",
+        "tick": 1573,
+        "final": [
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ],
+          [
+            2,
+            "arrow"
+          ]
+        ],
+        "swap": {
+          "winner": -1,
+          "reason": "both",
+          "tick": 1573
+        },
+        "alive": [
+          10,
+          10
+        ]
+      }
+    ]
+  }
+]

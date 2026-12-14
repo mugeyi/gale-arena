@@ -1,0 +1,36 @@
+http://127.0.0.1:61487
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  dpr: 1,
+  edge: '159.0.4402.55',
+  windows: '10.0.26300',
+  cpu: '12th Gen Intel(R) Core(TM) i9-12900H',
+  memoryMiB: 16176,
+  headed: false,
+  syncPixel: false,
+  avoidBackgroundThrottling: false
+}
+[[".units.43.oldLook",1.6538582473193075,1.6538582473193078],[".units.43.look",1.6538582473193075,1.6538582473193078],[".units.93.oldLook",1.9906941952178414,1.9906941952178416],[".units.93.look",1.9906941952178414,1.9906941952178416],[".units.98.oldLook",0.23734502582517425,0.23734502582517428],[".units.98.look",0.23734502582517425,0.23734502582517428]]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'c3aced8744723cd5b5dfe1807f1df193bb4e485c8523476fc23475daf483da42'
+- 'be71fed31e71a5031ffd864b7096c6c244d85ba39e69654a463987ae4a81dd60'
+
+    at same (<PROJECT>/mount-browser.js:93:12)
+    at async <PROJECT>/mount-browser.js:253:19 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'c3aced8744723cd5b5dfe1807f1df193bb4e485c8523476fc23475daf483da42',
+  expected: 'be71fed31e71a5031ffd864b7096c6c244d85ba39e69654a463987ae4a81dd60',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

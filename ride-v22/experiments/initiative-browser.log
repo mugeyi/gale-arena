@@ -1,0 +1,18 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /全部换边/. Input:
+
+'赛事复算不一致，拒绝采信原成绩'
+
+    at <PROJECT>/ride-import.js:31:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '赛事复算不一致，拒绝采信原成绩',
+  expected: /全部换边/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

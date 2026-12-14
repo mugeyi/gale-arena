@@ -1,0 +1,206 @@
+{
+  "seeds": [
+    727,
+    1387,
+    22003,
+    50923
+  ],
+  "whole": {
+    "games": 288,
+    "earlyWDL": [
+      125,
+      105,
+      58
+    ],
+    "cuts": [
+      581,
+      1301
+    ],
+    "both": 105,
+    "timeout": 0
+  },
+  "plans": [
+    {
+      "id": 0,
+      "games": 48,
+      "earlyWDL": [
+        37,
+        1,
+        10
+      ],
+      "cuts": [
+        371,
+        822
+      ],
+      "both": 1,
+      "timeout": 0
+    },
+    {
+      "id": 1,
+      "games": 48,
+      "earlyWDL": [
+        27,
+        8,
+        13
+      ],
+      "cuts": [
+        89,
+        222
+      ],
+      "both": 8,
+      "timeout": 0
+    },
+    {
+      "id": 2,
+      "games": 48,
+      "earlyWDL": [
+        14,
+        25,
+        9
+      ],
+      "cuts": [
+        25,
+        42
+      ],
+      "both": 25,
+      "timeout": 0
+    },
+    {
+      "id": 6,
+      "games": 48,
+      "earlyWDL": [
+        1,
+        47,
+        0
+      ],
+      "cuts": [
+        0,
+        3
+      ],
+      "both": 47,
+      "timeout": 0
+    },
+    {
+      "id": 9,
+      "games": 48,
+      "earlyWDL": [
+        23,
+        12,
+        13
+      ],
+      "cuts": [
+        48,
+        106
+      ],
+      "both": 12,
+      "timeout": 0
+    },
+    {
+      "id": 11,
+      "games": 48,
+      "earlyWDL": [
+        23,
+        12,
+        13
+      ],
+      "cuts": [
+        48,
+        106
+      ],
+      "both": 12,
+      "timeout": 0
+    }
+  ],
+  "fields": [
+    {
+      "field": "standard",
+      "games": 48,
+      "earlyWDL": [
+        29,
+        11,
+        8
+      ],
+      "cuts": [
+        110,
+        295
+      ],
+      "both": 11,
+      "timeout": 0
+    },
+    {
+      "field": "infantry",
+      "games": 48,
+      "earlyWDL": [
+        18,
+        26,
+        4
+      ],
+      "cuts": [
+        104,
+        205
+      ],
+      "both": 26,
+      "timeout": 0
+    },
+    {
+      "field": "mounted",
+      "games": 48,
+      "earlyWDL": [
+        20,
+        15,
+        13
+      ],
+      "cuts": [
+        81,
+        173
+      ],
+      "both": 15,
+      "timeout": 0
+    },
+    {
+      "field": "bows",
+      "games": 48,
+      "earlyWDL": [
+        14,
+        20,
+        14
+      ],
+      "cuts": [
+        72,
+        160
+      ],
+      "both": 20,
+      "timeout": 0
+    },
+    {
+      "field": "line",
+      "games": 48,
+      "earlyWDL": [
+        21,
+        23,
+        4
+      ],
+      "cuts": [
+        112,
+        231
+      ],
+      "both": 23,
+      "timeout": 0
+    },
+    {
+      "field": "mixed",
+      "games": 48,
+      "earlyWDL": [
+        23,
+        10,
+        15
+      ],
+      "cuts": [
+        102,
+        237
+      ],
+      "both": 10,
+      "timeout": 0
+    }
+  ]
+}

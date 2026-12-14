@@ -1,0 +1,278 @@
+{
+  "source": "mounts-v24/fresh.json",
+  "cases": [
+    {
+      "index": 53,
+      "seed": 4069,
+      "slopes": false,
+      "join": 391,
+      "ready": 494,
+      "off": [],
+      "jam": 8,
+      "army": 116,
+      "state600": "9210c5e785828ccee57be48f141141ecb464cd7218adb1dd45504e5cd775ff72",
+      "state601": "900bf903af76e62de55620afa914cec346f255a96d2a1bacfd30ab64871972a5"
+    },
+    {
+      "index": 59,
+      "seed": 8681,
+      "slopes": false,
+      "join": 391,
+      "ready": 463,
+      "off": [],
+      "jam": 54,
+      "army": 144,
+      "state600": "f2a02c65a5d29b15db0b8016153a7bb8863d626c0918b1d28d72c0f97043e398",
+      "state601": "d6e3ced5729e7fbbf00be6f8043b8356ebce922512ba96441b748925a0f6df0d"
+    },
+    {
+      "index": 65,
+      "seed": 19319,
+      "slopes": false,
+      "join": 391,
+      "ready": 500,
+      "off": [],
+      "jam": 21,
+      "army": 149,
+      "state600": "06207cb202ffd0e986cd532a7b9c36e6f98c34739272b0ff3101de9d02dd94ce",
+      "state601": "aa24c33ce98da398beb2936ada1ae75294d9d549d7366cacde5b8b587f0db130"
+    },
+    {
+      "index": 71,
+      "seed": 30251,
+      "slopes": false,
+      "join": 411,
+      "ready": null,
+      "off": [
+        23
+      ],
+      "jam": 92,
+      "army": 284,
+      "state600": "3a838ed3913bf332fb80ddac02a47d3736f35f00704a0f2696e144c26646e1ff",
+      "state601": "a6bc7029abc2760b7c6d56c6dc75c71c00acbabae091e653e7f04bdb8dd7bd3b"
+    },
+    {
+      "index": 77,
+      "seed": 4069,
+      "slopes": true,
+      "join": 451,
+      "ready": null,
+      "off": [
+        21,
+        23,
+        31
+      ],
+      "jam": 181,
+      "army": 333,
+      "state600": "3147cc4b0203ccac5fdb7182e53fdbf3ad7f65cd9fdcf8ba262eda3301ea7984",
+      "state601": "956b528e5c77b9a6b99c59354c49a540ee82210016a3a7e6915b0dca3a951fbc"
+    },
+    {
+      "index": 83,
+      "seed": 8681,
+      "slopes": true,
+      "join": 451,
+      "ready": null,
+      "off": [
+        21,
+        23,
+        31
+      ],
+      "jam": 173,
+      "army": 367,
+      "state600": "c712aa62a8c5f3d7d7ee0263bccabe3643e87fbc95e7dfc55b66f95c92c02638",
+      "state601": "1eb27b3ee5c52bf4e5ecec06ca8e6700ecc5fdfad2afc817392f3495f06e4994"
+    },
+    {
+      "index": 89,
+      "seed": 19319,
+      "slopes": true,
+      "join": 401,
+      "ready": null,
+      "off": [
+        23
+      ],
+      "jam": 84,
+      "army": 129,
+      "state600": "5c749207add9cdb3a67aad21c0ca31f947e50457f3a2e58eac2308ba4624ae17",
+      "state601": "6f2f3fcc54994a35987b0815108d269a0930baa74f4cf214555821f1c55a1497"
+    },
+    {
+      "index": 95,
+      "seed": 30251,
+      "slopes": true,
+      "join": 391,
+      "ready": null,
+      "off": [
+        23,
+        31
+      ],
+      "jam": 194,
+      "army": 501,
+      "state600": "05538ec83942b613ad52e9deb720a85beadd544fd4ab6d9a9b8aaa8b174bbb41",
+      "state601": "39c67c55a5fdacffe8f7d055838db6e7fd47a6947f9f9fb733a0085e19f5c816"
+    }
+  ],
+  "blockerColumns": [
+    "subject/id/role/group",
+    "contactSteps",
+    "opposingSteps",
+    "contactRanges",
+    "opposingRanges"
+  ],
+  "solverContacts": {
+    "31/42/2/6": [
+      25,
+      15,
+      [
+        [
+          422,
+          436
+        ],
+        [
+          447,
+          456
+        ]
+      ],
+      [
+        [
+          422,
+          436
+        ]
+      ]
+    ],
+    "23/33/1/9": [
+      11,
+      11,
+      [
+        [
+          430,
+          440
+        ]
+      ],
+      [
+        [
+          430,
+          440
+        ]
+      ]
+    ],
+    "31/14/0/8": [
+      162,
+      162,
+      [
+        [
+          439,
+          600
+        ]
+      ],
+      [
+        [
+          439,
+          600
+        ]
+      ]
+    ],
+    "31/43/2/6": [
+      162,
+      162,
+      [
+        [
+          439,
+          600
+        ]
+      ],
+      [
+        [
+          439,
+          600
+        ]
+      ]
+    ],
+    "23/24/1/9": [
+      153,
+      153,
+      [
+        [
+          448,
+          600
+        ]
+      ],
+      [
+        [
+          448,
+          600
+        ]
+      ]
+    ],
+    "23/32/1/9": [
+      3,
+      3,
+      [
+        [
+          451,
+          453
+        ]
+      ],
+      [
+        [
+          451,
+          453
+        ]
+      ]
+    ],
+    "23/25/1/9": [
+      13,
+      0,
+      [
+        [
+          454,
+          460
+        ],
+        [
+          465,
+          465
+        ],
+        [
+          469,
+          470
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          524,
+          524
+        ],
+        [
+          580,
+          580
+        ]
+      ],
+      []
+    ],
+    "31/5/0/8": [
+      2,
+      0,
+      [
+        [
+          469,
+          470
+        ]
+      ],
+      []
+    ],
+    "31/4/0/8": [
+      2,
+      0,
+      [
+        [
+          482,
+          483
+        ]
+      ],
+      []
+    ]
+  }
+}

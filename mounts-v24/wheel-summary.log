@@ -1,0 +1,76 @@
+PASS 24 training, 192 original, 48 additional. Unique scenarios 192
+{
+  "n": 192,
+  "flips": 34,
+  "gain": 9,
+  "loss": 25,
+  "base": {
+    "wdl": [
+      150,
+      0,
+      42
+    ],
+    "causes": {
+      "commander": 192
+    },
+    "duration": 58.257,
+    "people": 1152,
+    "first": 0,
+    "clear": 345,
+    "fast": 272,
+    "qualified": 199,
+    "second": 119,
+    "fall": 700,
+    "died": 1080,
+    "riding": 50,
+    "charges": 641,
+    "damage": 78310,
+    "meanSpeed": 3.634,
+    "crowdPercent": 20.672,
+    "movingPercent": 0,
+    "initial": {
+      "n": 263,
+      "clear": 64,
+      "fast": 58,
+      "charge": 32,
+      "lost": 106,
+      "dead": 153,
+      "censored": 0
+    }
+  },
+  "slant": {
+    "wdl": [
+      134,
+      0,
+      58
+    ],
+    "causes": {
+      "commander": 192
+    },
+    "duration": 63.214,
+    "people": 1152,
+    "first": 1128,
+    "clear": 974,
+    "fast": 949,
+    "qualified": 516,
+    "second": 273,
+    "fall": 512,
+    "died": 960,
+    "riding": 160,
+    "charges": 1111,
+    "damage": 77229,
+    "meanSpeed": 4.419,
+    "crowdPercent": 12.404,
+    "movingPercent": 23.529,
+    "initial": {
+      "n": 263,
+      "clear": 205,
+      "fast": 177,
+      "charge": 59,
+      "lost": 48,
+      "dead": 106,
+      "censored": 0
+    }
+  }
+}
+PASS public strategy, sample replays and 58 paired browser observations

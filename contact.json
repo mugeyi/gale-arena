@@ -1,0 +1,176 @@
+[
+  {
+    "modern": false,
+    "duels": [
+      {
+        "dist": 1.2,
+        "gap": 0,
+        "offset": 0,
+        "first": 21,
+        "kind": "strike",
+        "hits": 4,
+        "damage": 84,
+        "alive": 1
+      },
+      {
+        "dist": 2.4,
+        "gap": 0,
+        "offset": 0,
+        "first": 21,
+        "kind": "strike",
+        "hits": 4,
+        "damage": 84,
+        "alive": 1
+      },
+      {
+        "dist": 20,
+        "gap": 0,
+        "offset": 0,
+        "first": 58,
+        "kind": "charge",
+        "hits": 2,
+        "damage": 79,
+        "alive": 1
+      },
+      {
+        "dist": 20,
+        "gap": 1.2,
+        "offset": 0,
+        "first": 11,
+        "kind": "checked",
+        "hits": 2,
+        "damage": 22,
+        "alive": 3
+      },
+      {
+        "dist": 20,
+        "gap": 1.2,
+        "offset": 1.4,
+        "first": 58,
+        "kind": "charge",
+        "hits": 2,
+        "damage": 69,
+        "alive": 3
+      }
+    ],
+    "screens": [
+      {
+        "depth": 0,
+        "broken": false,
+        "formed": 5,
+        "breach": null,
+        "infantryDamage": 210,
+        "incoming": 98,
+        "charges": 0,
+        "alive": 5
+      },
+      {
+        "depth": 0,
+        "broken": true,
+        "formed": 1,
+        "breach": null,
+        "infantryDamage": 104,
+        "incoming": 172,
+        "charges": 1,
+        "alive": 3
+      },
+      {
+        "depth": -6,
+        "broken": false,
+        "formed": 5,
+        "breach": 3.95,
+        "infantryDamage": 121,
+        "incoming": 126,
+        "charges": 0,
+        "alive": 5
+      }
+    ]
+  },
+  {
+    "modern": true,
+    "duels": [
+      {
+        "dist": 1.2,
+        "gap": 0,
+        "offset": 0,
+        "first": 13,
+        "kind": "strike",
+        "hits": 4,
+        "damage": 52,
+        "alive": 1
+      },
+      {
+        "dist": 2.4,
+        "gap": 0,
+        "offset": 0,
+        "first": 21,
+        "kind": "strike",
+        "hits": 4,
+        "damage": 84,
+        "alive": 1
+      },
+      {
+        "dist": 20,
+        "gap": 0,
+        "offset": 0,
+        "first": 58,
+        "kind": "charge",
+        "hits": 2,
+        "damage": 71,
+        "alive": 1
+      },
+      {
+        "dist": 20,
+        "gap": 1.2,
+        "offset": 0,
+        "first": 11,
+        "kind": "checked",
+        "hits": 2,
+        "damage": 22,
+        "alive": 3
+      },
+      {
+        "dist": 20,
+        "gap": 1.2,
+        "offset": 1.4,
+        "first": 58,
+        "kind": "charge",
+        "hits": 2,
+        "damage": 69,
+        "alive": 3
+      }
+    ],
+    "screens": [
+      {
+        "depth": 0,
+        "broken": false,
+        "formed": 5,
+        "breach": null,
+        "infantryDamage": 210,
+        "incoming": 98,
+        "charges": 0,
+        "alive": 5
+      },
+      {
+        "depth": 0,
+        "broken": true,
+        "formed": 1,
+        "breach": null,
+        "infantryDamage": 104,
+        "incoming": 170,
+        "charges": 1,
+        "alive": 4
+      },
+      {
+        "depth": -6,
+        "broken": false,
+        "formed": 5,
+        "breach": 3.95,
+        "infantryDamage": 121,
+        "incoming": 118,
+        "charges": 0,
+        "alive": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · 双排回正</title>
+    <link rel="stylesheet" href="turn.css" />
+    <style>
+      main {
+        padding: clamp(12px, 2vw, 26px);
+      }
+      h1 {
+        font-size: 30px;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button,
+      nav select,
+      .points button {
+        padding: 5px 10px;
+        font-size: 14px;
+      }
+      button[aria-pressed='true'] {
+        background: #eac389;
+        color: #132021;
+        border-color: #eac389;
+      }
+      .points {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .stats {
+        gap: 16px;
+        padding: 9px 14px;
+      }
+      .field {
+        height: clamp(280px, 47vh, 660px);
+      }
+      #context {
+        margin: 8px 0 12px;
+        color: #dbd7c7;
+      }
+      .distances {
+        padding: 7px 14px;
+        display: flex;
+        gap: 1em;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .distances span {
+        color: #eee9db;
+      }
+      .distances b {
+        display: inline;
+        color: inherit;
+        font-size: 14px;
+      }
+      .bar {
+        margin-top: 12px;
+      }
+      @media (max-width: 850px) {
+        .field {
+          height: 29vh;
+          min-height: 180px;
+        }
+        .stats {
+          padding: 4px 8px;
+          gap: 10px;
+        }
+        .distances {
+          font-size: 12px;
+          padding: 4px 6px;
+          gap: 4px;
+        }
+        h2 {
+          font-size: 15px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>长风隘　/　步行阵型研究　·　种子 17</small>
+          <h1>七列双排回正　<span>90° → 0°</span></h1>
+        </div>
+        <nav aria-label="跟踪成员">
+          <select id="team" aria-label="观测方">
+            <option>赤方</option>
+            <option>蓝方</option>
+          </select>
+          <button data-id="all" aria-pressed="true">全队</button>
+          <button data-id="7">7 号</button><button data-id="10">10 号</button
+          ><button data-id="11">11 号</button>
+        </nav>
+      </header>
+      <div class="points" aria-label="关键时刻">
+        <button data-t="65">65 · 首段到齐</button><button data-t="100">100 · 改令前</button
+        ><button data-t="101">101 · 回正</button> <button data-t="127">127 · 首次交叉接触</button
+        ><button data-t="211">211 · 改后到齐</button><button data-t="235">235 · 交叉受阻</button>
+        <button data-t="600">600 · 复核</button><button data-t="2399">2399 · 窗口末</button>
+      </div>
+      <p id="context">正在复算两条轨迹…</p>
+      <section aria-label="同步对照"></section>
+      <template>
+        <article>
+          <div class="stats">
+            <h2></h2>
+            <div>全员稳定到位<b class="arrival"></b></div>
+            <div>累计受阻<b class="total"></b></div>
+          </div>
+          <div class="field">
+            <canvas></canvas><canvas class="overlay"></canvas><output class="now"></output>
+          </div>
+          <div class="distances" aria-label="距各自阵位"></div>
+        </article>
+      </template>
+      <div class="bar">
+        <button id="play" disabled>播放</button><button id="back" aria-label="上一步">−1</button
+        ><button id="next" aria-label="下一步">+1</button>
+        <input type="range" id="time" min="0" max="2399" value="100" aria-label="模拟步" />
+        <output id="clock"></output>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.25">¼ ×</option>
+          <option value="0.5">½ ×</option>
+          <option value="1" selected>1 ×</option>
+          <option value="2">2 ×</option>
+          <option value="8">8 ×</option>
+          <option value="32">32 ×</option>
+        </select>
+      </div>
+      <footer>
+        <label
+          ><input type="checkbox" id="marks" checked /> 虚线指向目标阵位，<span>橙圈</span>
+          标记当步受阻</label
+        >
+        <div>拖动旋转 · 滚轮缩放 · 双窗同步　<button id="reset">复位镜头</button></div>
+      </footer>
+      <p>
+        同一移动令　·　前 100 步朝 90° 到 (−40, 0)，第 101 步改为朝 0° 到 (−30,
+        0)　·　无渐进转向　·　20 步/秒
+      </p>
+      <p>
+        两窗都按 14 人距各自阵位小于 1.2 米，持续至本段结束计稳定到位。编组反馈只要求至少 11
+        人到位，每 10 步更新一次。
+      </p>
+    </main>
+    <script type="module" src="rank-view.js"></script>
+  </body>
+</html>

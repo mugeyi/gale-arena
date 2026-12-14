@@ -1,0 +1,91 @@
+{
+  "info": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "edge": "159.0.4402.55",
+    "headed": true
+  },
+  "runs": [
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "精细",
+      "events": 922,
+      "eventsHash": "7dd4bd3dd7ee52c48d8319f47c1ea545f7999b7f1d0fb4508b9ba4da8c630344",
+      "stateHash": "c0e99b072d0f73cfdf10ab6d35f17cce98442b61a49576a1d2d4a1b298bb2c89",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 961
+      },
+      "frames": 811,
+      "low1": 108.17307692888907,
+      "firstEvent": 222,
+      "avgMs": 6.163255240442059,
+      "fps": 162.25192061464506,
+      "p95": 7.299999997019768,
+      "alive": [
+        100,
+        97
+      ],
+      "ms100": 6.180808080811843,
+      "fps100": 161.79114234342168,
+      "frames100": 396,
+      "low100": 109.58904111826033,
+      "tracking": {
+        "frames": 756,
+        "low1": 66.44518272507484,
+        "avgMs": 6.947883597885569,
+        "fps": 143.92872101431396,
+        "p95": 9.699999995529652,
+        "alive": [
+          96,
+          84
+        ]
+      }
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "流畅",
+      "events": 922,
+      "eventsHash": "7dd4bd3dd7ee52c48d8319f47c1ea545f7999b7f1d0fb4508b9ba4da8c630344",
+      "stateHash": "c0e99b072d0f73cfdf10ab6d35f17cce98442b61a49576a1d2d4a1b298bb2c89",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 961
+      },
+      "frames": 818,
+      "low1": 76.7918088766492,
+      "firstEvent": 222,
+      "avgMs": 6.117481662593509,
+      "fps": 163.46595791446143,
+      "p95": 6.899999998509884,
+      "alive": [
+        100,
+        97
+      ],
+      "ms100": 6.106982543637182,
+      "fps100": 163.74698844389073,
+      "frames100": 401,
+      "low100": 79.11392405622891,
+      "tracking": {
+        "frames": 866,
+        "low1": 110.02444986171646,
+        "avgMs": 6.060623556581986,
+        "fps": 164.9995236734305,
+        "p95": 6.9000000059604645,
+        "alive": [
+          96,
+          84
+        ]
+      }
+    }
+  ]
+}

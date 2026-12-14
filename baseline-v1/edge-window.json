@@ -1,0 +1,172 @@
+{
+  "info": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "edge": "159.0.4402.55",
+    "headed": true,
+    "importTest": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 432
+    }
+  },
+  "runs": [
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "精细",
+      "events": 448,
+      "eventsHash": "566ac6f4ded2284d7671c5cd7243ba6f9161b041dee96e1aa0efbb63c73ae722",
+      "stateHash": "40477bd9b6a8d740c283add84bdf3058df7f358bf110eb9822ad17479fda3fdf",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 186
+      },
+      "frames": 705,
+      "avgMs": 6.375602836875205,
+      "fps": 156.8479131441816,
+      "p95": 8.700000002980232,
+      "alive": [
+        100,
+        75
+      ],
+      "ms100": 6.219999999925494,
+      "fps100": 160.77170418199012,
+      "frames100": 40
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "pause": false,
+      "speed": 1,
+      "quality": "流畅",
+      "events": 448,
+      "eventsHash": "566ac6f4ded2284d7671c5cd7243ba6f9161b041dee96e1aa0efbb63c73ae722",
+      "stateHash": "40477bd9b6a8d740c283add84bdf3058df7f358bf110eb9822ad17479fda3fdf",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 186
+      },
+      "frames": 736,
+      "avgMs": 6.122826086954497,
+      "fps": 163.32327356653724,
+      "p95": 7.5,
+      "alive": [
+        100,
+        75
+      ],
+      "ms100": 6.190476190476191,
+      "fps100": 161.53846153846152,
+      "frames100": 42
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "pause": true,
+      "speed": 1,
+      "quality": "流畅",
+      "events": 448,
+      "eventsHash": "566ac6f4ded2284d7671c5cd7243ba6f9161b041dee96e1aa0efbb63c73ae722",
+      "stateHash": "40477bd9b6a8d740c283add84bdf3058df7f358bf110eb9822ad17479fda3fdf",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 186
+      },
+      "frames": 175,
+      "avgMs": 6.434857142865658,
+      "fps": 155.4036053634388,
+      "p95": 8.899999998509884,
+      "alive": [
+        100,
+        75
+      ],
+      "ms100": 8.25,
+      "fps100": 121.21212121212122,
+      "frames100": 8
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "pause": false,
+      "speed": 3,
+      "quality": "流畅",
+      "events": 448,
+      "eventsHash": "bd94f50caa79a249682aea730ab5ca07dffc3a99033da36ac900a616974c10eb",
+      "stateHash": "d53d604696bdf4550edf17e7707e58fa462e911222f7b720fc991b9ccbc9f797",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 186
+      },
+      "frames": 174,
+      "avgMs": 6.505747126436781,
+      "fps": 153.71024734982333,
+      "p95": 9.300000004470348,
+      "alive": [
+        100,
+        75
+      ],
+      "ms100": 6.172727272591808,
+      "fps100": 162.0029455116554,
+      "frames100": 11
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "pause": false,
+      "speed": 3,
+      "quality": "流畅",
+      "events": 399,
+      "eventsHash": "082401c24ce0160a907bbfe0aa668209ed01ffef469bdea138fac9b5c601531d",
+      "stateHash": "e0b21347cb3e73fe7592a0ab01c0d49e95a1a97ba78fbd39dea59923b485b0a9",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 156
+      },
+      "frames": 160,
+      "avgMs": 7.0762499999720605,
+      "fps": 141.31778837716988,
+      "p95": 10.399999998509884,
+      "alive": [
+        100,
+        76
+      ],
+      "ms100": 7.061904761904762,
+      "fps100": 141.6048550236008,
+      "frames100": 105
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "pause": false,
+      "speed": 3,
+      "quality": "流畅",
+      "events": 972,
+      "eventsHash": "defe1419655d26cbf74343042b28e3b9a0c336d52f13098d453bf55f3e0d3d54",
+      "stateHash": "17d1d828579db9bbd08740935736df2ca7be2d1b7f97576cd3c1904d388046de",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 755
+      },
+      "frames": 162,
+      "avgMs": 6.937037037018641,
+      "fps": 144.15376401533155,
+      "p95": 10,
+      "alive": [
+        100,
+        93
+      ],
+      "ms100": 6.918181818317283,
+      "fps100": 144.54664914303035,
+      "frames100": 11
+    }
+  ]
+}

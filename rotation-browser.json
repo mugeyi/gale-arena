@@ -1,0 +1,52 @@
+{
+  "edge": "159.0.4402.55",
+  "seed": 4,
+  "counts": [
+    14,
+    12,
+    10,
+    7,
+    6
+  ],
+  "results": [
+    {
+      "a": 8,
+      "b": 2,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1304,
+      "events": 966,
+      "note": "HP 115 · 速度 3.7 m/s · 助跑 0.0 m · 最近敌军 4.5 m · 候选 3 / 名额 2 · 步兵支援 12 · 7 m 内友 16 / 敌 5 · 最近步兵 1.7 m",
+      "detail": [
+        [
+          37,
+          "move"
+        ],
+        [
+          39,
+          "move"
+        ],
+        [
+          40,
+          "attack"
+        ],
+        [
+          41,
+          "attack"
+        ],
+        [
+          42,
+          "attack"
+        ]
+      ]
+    },
+    {
+      "a": 2,
+      "b": 8,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1304,
+      "events": 966
+    }
+  ]
+}

@@ -1,0 +1,1421 @@
+{
+  "edge": "159.0.4402.55",
+  "checks": [
+    {
+      "name": "break",
+      "id": 36,
+      "actual": [
+        {
+          "state": "6b661776d9ac3a2b49c9689648abb5489ec73eedc71599b0bac89f3e53f2e7c1",
+          "events": "a69b13144bdc3fbd94b6c994fe973c8f950490a91716542247fd8237dd1e8c38"
+        },
+        {
+          "state": "fc163726471639d17b22e9581c66005a511f53c4b8915220e3b13fcd55bcf682",
+          "events": "679e02a048ba5f335121de3a363970c80b3c2ced9da9ce773915451f6c58d0ec"
+        }
+      ],
+      "phases": [
+        {
+          "who": 36,
+          "tick": 165,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6fefb067746a5589edc59eb5d5dc4741cb36e53efac9ff3e6acab25d7383c05b",
+              "events": "a9c01bec844fd2190024015405e1b79d562c5fb37d1c33d67c504d50a819fe21"
+            },
+            {
+              "state": "fc952710add6babf36223bdab63adc754c392b25ffbc7f0f885b502880e402ce",
+              "events": "a9c01bec844fd2190024015405e1b79d562c5fb37d1c33d67c504d50a819fe21"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 210,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "0214655a701fb5191e906e9faee14e9b373683d816a1a52fc850a5572cd670d5",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            },
+            {
+              "state": "544b62a3005b126da78d7465fe059872d28981e12d20207f1ef5f06221993f13",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 165,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6fefb067746a5589edc59eb5d5dc4741cb36e53efac9ff3e6acab25d7383c05b",
+              "events": "a9c01bec844fd2190024015405e1b79d562c5fb37d1c33d67c504d50a819fe21"
+            },
+            {
+              "state": "fc952710add6babf36223bdab63adc754c392b25ffbc7f0f885b502880e402ce",
+              "events": "a9c01bec844fd2190024015405e1b79d562c5fb37d1c33d67c504d50a819fe21"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 211,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "e464a1338644ffc854fe3e0e8c097d5716efd4cd8b402dc6a7b5c5c55abda3c0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            },
+            {
+              "state": "7721ff3b257bdc55e3265069cb27dab0a9494a1beaae2c489f15db70b00e74b0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 262,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "3601f3e2b3f5a7df2cf222671c8870f81bde4de1ef0e391a589306ee1610deca",
+              "events": "7a65054f3d143b33cbfcd6bdb996d7f40a8d77c777b54b3d2dfb7a7fd09c3d95"
+            },
+            {
+              "state": "ab2cbdf71077dbbc9b7f15f00f148706ec2c9d42f3e8b59ddc679c612300b91d",
+              "events": "7ec93f48925d913771d95a4b114628b421fa23100bb59a79b403f8c7f4ef2fd9"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 344,
+          "pins": [
+            false,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "c548f3f561152e995780fcba5f5376e5dcee2f936ed3b906adc6ec7427627491",
+              "events": "90914535a62bc8a7f4342e58b8a3053a8ba4c5e2eb2303a8b0db211a2304f2c4"
+            },
+            {
+              "state": "46b735e9dd2d1981a63bf5e96053e01eab0ce5f7d7caa0a1f7a79c484ca88b4e",
+              "events": "f9d06f221ad3ab9dfde12bd1cc6bce571135c0872b191ff2cffafa2b02817b91"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 261,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6c59848cead0bd7179c34830082446167697df67f6f500c3dc0a7e33fab6ed3d",
+              "events": "220469dd65b1990f00870af7cd8c105fa1a127b2dee33beeb279b037a19758ba"
+            },
+            {
+              "state": "df1ea00363ad7bbbcf2cb297af7bdb6deb0668fbe77202f23c622a3efab97ab5",
+              "events": "5438d8502340e716705d96703596cd015dafc5743c78ec219e1dba5b258de580"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 744,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "6b661776d9ac3a2b49c9689648abb5489ec73eedc71599b0bac89f3e53f2e7c1",
+              "events": "a69b13144bdc3fbd94b6c994fe973c8f950490a91716542247fd8237dd1e8c38"
+            },
+            {
+              "state": "fc163726471639d17b22e9581c66005a511f53c4b8915220e3b13fcd55bcf682",
+              "events": "679e02a048ba5f335121de3a363970c80b3c2ced9da9ce773915451f6c58d0ec"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 730,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "6b661776d9ac3a2b49c9689648abb5489ec73eedc71599b0bac89f3e53f2e7c1",
+              "events": "a69b13144bdc3fbd94b6c994fe973c8f950490a91716542247fd8237dd1e8c38"
+            },
+            {
+              "state": "99cc5d9fbeed90d2345fd11cfa6a2cee071b6bf78ce5d7ad44664d917d519aec",
+              "events": "740ce40fa831bb4e8ed3583682c0232ce975d4d48cbd20706be56f20f3230695"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 239,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "243c7c3e11eb14f7cc06388d65d7c937c3d048044188757cf25d4cd0c44d7616",
+              "events": "6592e334deae0f3e692d4089f07aaf5283398eec0495024aa726d4a05241570a"
+            },
+            {
+              "state": "5edd5a1c303a39a3cbedf7bc5f4def2356b23651531704b4a96dce843538f662",
+              "events": "c4add1806f0d4ad6af867d2d70d6a5eeaeda363f0d2d9d58f545d14f35fa50c7"
+            }
+          ]
+        },
+        {
+          "who": 37,
+          "tick": 239,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "243c7c3e11eb14f7cc06388d65d7c937c3d048044188757cf25d4cd0c44d7616",
+              "events": "6592e334deae0f3e692d4089f07aaf5283398eec0495024aa726d4a05241570a"
+            },
+            {
+              "state": "5edd5a1c303a39a3cbedf7bc5f4def2356b23651531704b4a96dce843538f662",
+              "events": "c4add1806f0d4ad6af867d2d70d6a5eeaeda363f0d2d9d58f545d14f35fa50c7"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 212,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "5d79643039a6ff6424cccd66e8a8f8f890178efbd9d79aee8d79a3d77a76306b",
+              "events": "af6259e4297f2a653216f01a3e4449cce35f5e0e1a11ad5de1f9e8074985a000"
+            },
+            {
+              "state": "e69f75ac483c845f48bb1c04a987e872d2b1343e1f45465a051e520347c0899c",
+              "events": "af6259e4297f2a653216f01a3e4449cce35f5e0e1a11ad5de1f9e8074985a000"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 211,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "e464a1338644ffc854fe3e0e8c097d5716efd4cd8b402dc6a7b5c5c55abda3c0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            },
+            {
+              "state": "7721ff3b257bdc55e3265069cb27dab0a9494a1beaae2c489f15db70b00e74b0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 191,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "02921ab4216c47acff18e513404e524eee291f595f9f7f9a8aee67fadc66284e",
+              "events": "eb2b8c44f7603c51233c05dd83794cbbf7528357624e11a1e4ad45f9d2984ea5"
+            },
+            {
+              "state": "88f558395be550beed43f6101e71ab324a2177f4c1074357b4d27304fbd0b83c",
+              "events": "eb2b8c44f7603c51233c05dd83794cbbf7528357624e11a1e4ad45f9d2984ea5"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 191,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "02921ab4216c47acff18e513404e524eee291f595f9f7f9a8aee67fadc66284e",
+              "events": "eb2b8c44f7603c51233c05dd83794cbbf7528357624e11a1e4ad45f9d2984ea5"
+            },
+            {
+              "state": "88f558395be550beed43f6101e71ab324a2177f4c1074357b4d27304fbd0b83c",
+              "events": "eb2b8c44f7603c51233c05dd83794cbbf7528357624e11a1e4ad45f9d2984ea5"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 211,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "e464a1338644ffc854fe3e0e8c097d5716efd4cd8b402dc6a7b5c5c55abda3c0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            },
+            {
+              "state": "7721ff3b257bdc55e3265069cb27dab0a9494a1beaae2c489f15db70b00e74b0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 211,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "e464a1338644ffc854fe3e0e8c097d5716efd4cd8b402dc6a7b5c5c55abda3c0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            },
+            {
+              "state": "7721ff3b257bdc55e3265069cb27dab0a9494a1beaae2c489f15db70b00e74b0",
+              "events": "9ddeed2428ea933e4756c3a50e3129f03b5014f37af778814316b7faf7c8da6a"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 276,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "f708228f77823a85bbf52a696c24528aba37a848b00b485205732172d12501be",
+              "events": "1f50d11d96db20e44c2f27e87e32553c1691e595298990db150873dc028a9a8f"
+            },
+            {
+              "state": "c59012489feb679fac5b96a9c13f6f8493127395f912081ea8c4f557b3ea9804",
+              "events": "4cc871a8af645128e43e1e1e70c8eee2708b7f000696b18c47416bb3ebe5d86f"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        [
+          "前奏",
+          165
+        ],
+        [
+          "首次改令",
+          211
+        ],
+        [
+          "恢复高速",
+          262
+        ],
+        [
+          "首次冲击",
+          344
+        ],
+        [
+          "失马",
+          261
+        ],
+        [
+          "终局",
+          744
+        ]
+      ]
+    },
+    {
+      "name": "ridge",
+      "id": 45,
+      "actual": [
+        {
+          "state": "1af29876256b95f7fc6de8beeb39f413061f63f1d2aeaa6405ff0ff8ffaadc76",
+          "events": "e77dab0bda57368b414639ce53a2c593d25fb310cb14033e9915ae80df6aa2ef"
+        },
+        {
+          "state": "729ca4bd15c23abe588f62f626b4d0710fbed6df546354f83dd7382c824d1375",
+          "events": "7faaa87ff15f0b0e606cff70eef672658c17668ff9eb9a10d74979741d0a3be5"
+        }
+      ],
+      "phases": [
+        {
+          "who": 45,
+          "tick": 185,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "b6899454dcd843aa7d135624302f1f2212462fc58f0a8e84eb0462c2925aaef5",
+              "events": "a95f9c697b3e029174729a1f491c58699752c1d8111249b16e0c257d003cd701"
+            },
+            {
+              "state": "7ad009ae31c98dc24e667d0a92593961ed8a4ef6c99c54f6b0fabae96c917b80",
+              "events": "a95f9c697b3e029174729a1f491c58699752c1d8111249b16e0c257d003cd701"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 230,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "eefa3ed0c7b54a96a3735a9130cb622787fd3bf0196ac88fcf4f33640bd3aa52",
+              "events": "9a88e5b91f628f8135dc3556362ac7490855feb1748084c43eb49fd317f357c6"
+            },
+            {
+              "state": "0678732c93c65cdb84660f7b722a9186a72f38fbe6bd90554ef404439c63a4b5",
+              "events": "9a88e5b91f628f8135dc3556362ac7490855feb1748084c43eb49fd317f357c6"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 185,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "b6899454dcd843aa7d135624302f1f2212462fc58f0a8e84eb0462c2925aaef5",
+              "events": "a95f9c697b3e029174729a1f491c58699752c1d8111249b16e0c257d003cd701"
+            },
+            {
+              "state": "7ad009ae31c98dc24e667d0a92593961ed8a4ef6c99c54f6b0fabae96c917b80",
+              "events": "a95f9c697b3e029174729a1f491c58699752c1d8111249b16e0c257d003cd701"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 231,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "a22cfb226bc1f7b381f281a7d1f0aa92ec654a2f2fdc8b4d487664f9a1ba4501",
+              "events": "9a88e5b91f628f8135dc3556362ac7490855feb1748084c43eb49fd317f357c6"
+            },
+            {
+              "state": "12eae213f0f4edbe524de3f1f2289a5719852f55605199fe3ec5d19f68b3eecc",
+              "events": "9a88e5b91f628f8135dc3556362ac7490855feb1748084c43eb49fd317f357c6"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 284,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "835c0f4cbffb1742c9494dd63adb57b625e225d0c864e9cfd6bfaca22cc5a3da",
+              "events": "f9bae04a371ddcf67c6c6a4fc0c373515465b375d6321176b758bd8e3723a918"
+            },
+            {
+              "state": "d37798dc846edcfadc4ec71c0efeddf849bc3c030129b3f82c2b9d506290f575",
+              "events": "bb2ae7dab47ee12fdcbe261eb78ed003c5bf98581f935649658c492e854ee5ee"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 380,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "96b444d82458514fdac312e312465a4a6894b3f133842b29c022f96e2aa4b64a",
+              "events": "84b4787cfe8906d9bc766ffa5ecdbdceb8960073b6bcde2fbc12f12f7d1b0e56"
+            },
+            {
+              "state": "43f8ba53b07d264e825aa5a8efc421269d108c8e798458b0620f6e0382af2e19",
+              "events": "d1467f9d257238f937fa66324f2f71f3b2f7298eaabe180f47a7bc02dd3d0ad1"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 1838,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "1af29876256b95f7fc6de8beeb39f413061f63f1d2aeaa6405ff0ff8ffaadc76",
+              "events": "e77dab0bda57368b414639ce53a2c593d25fb310cb14033e9915ae80df6aa2ef"
+            },
+            {
+              "state": "729ca4bd15c23abe588f62f626b4d0710fbed6df546354f83dd7382c824d1375",
+              "events": "7faaa87ff15f0b0e606cff70eef672658c17668ff9eb9a10d74979741d0a3be5"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 1167,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "6dc3b39c1a366b5277ed56a68f59eb3ed3919310855fb5672fb2467a4bcaf682",
+              "events": "e9756bc0db8a1c3e8fad91017345c3f768d54fbd10e276fba92279a3a75a3b1a"
+            },
+            {
+              "state": "729ca4bd15c23abe588f62f626b4d0710fbed6df546354f83dd7382c824d1375",
+              "events": "7faaa87ff15f0b0e606cff70eef672658c17668ff9eb9a10d74979741d0a3be5"
+            }
+          ]
+        },
+        {
+          "who": 45,
+          "tick": 568,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "73e316cf1cee97fc9481a99474e25107bc87bddd23b13c044b2feec33cd78c5a",
+              "events": "4acae2862278e84144ce8beca3a358d716c7f3726049e3e648ea1794b1b38767"
+            },
+            {
+              "state": "4d463219c36d4c8396fd6302db09709f7ba5266bd2b79e2a62d69faba734284c",
+              "events": "ccebc6419a3a1bb6a24f7e2fff5beec05a54c2cc9e327ca4b52994356f4127ae"
+            }
+          ]
+        },
+        {
+          "who": 44,
+          "tick": 568,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "73e316cf1cee97fc9481a99474e25107bc87bddd23b13c044b2feec33cd78c5a",
+              "events": "4acae2862278e84144ce8beca3a358d716c7f3726049e3e648ea1794b1b38767"
+            },
+            {
+              "state": "4d463219c36d4c8396fd6302db09709f7ba5266bd2b79e2a62d69faba734284c",
+              "events": "ccebc6419a3a1bb6a24f7e2fff5beec05a54c2cc9e327ca4b52994356f4127ae"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        [
+          "前奏",
+          185
+        ],
+        [
+          "首次改令",
+          231
+        ],
+        [
+          "恢复高速",
+          284
+        ],
+        [
+          "再次冲击",
+          380
+        ],
+        [
+          "终局",
+          1838
+        ]
+      ]
+    },
+    {
+      "name": "trap",
+      "id": 36,
+      "actual": [
+        {
+          "state": "a54595aac6ed4d5b701201e056070ac94283d723023b9e7b91fcf01a4d262d20",
+          "events": "d6f19f1c918bf3b776dcde9dcfc5e695d85561ceaf7555f7bc4e0de5870ce114"
+        },
+        {
+          "state": "81bad4d270c3b8edd54872355ee503472cf748af7edb06a70da6e85939fa77ea",
+          "events": "3f91f848564c640233c563d35e74f16cc676a70abf3568d72494929fde9ef966"
+        }
+      ],
+      "phases": [
+        {
+          "who": 36,
+          "tick": 185,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "5001700f203bba457a5e0be6ecb6e5503bcf6142319dd54f5291c44cfc4754df",
+              "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "state": "0286875d8daef2e2c8d75447db7771b5f888d0906a59abddd2f0c0879431ccb6",
+              "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 230,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "c0875b939dd9a2480e85f87b0775e85109f6cfa8744da929398f22764fb9a5ee",
+              "events": "8fbb778acb93715ab3cb1a8d2db7f3e895600ed17f3540dbc31cd4a91100e1da"
+            },
+            {
+              "state": "592022944d9c5ef1d94a8d1ff0d76b8a49ebcafa2dce9cbf4aae9dab281a0af7",
+              "events": "8fbb778acb93715ab3cb1a8d2db7f3e895600ed17f3540dbc31cd4a91100e1da"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 185,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "5001700f203bba457a5e0be6ecb6e5503bcf6142319dd54f5291c44cfc4754df",
+              "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            },
+            {
+              "state": "0286875d8daef2e2c8d75447db7771b5f888d0906a59abddd2f0c0879431ccb6",
+              "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 231,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "323ab9b295075e4e53aeee3e6eb88aa9d5ceb9fbfc0710a82aacb05615441a11",
+              "events": "50a455858747a596341861a834e89282d4e9b72afdd8e2d332ba971bbadbed9f"
+            },
+            {
+              "state": "6e082cfca55d21311f68c6154e2e99e4dbeb94bc9d2ed0b3c3b7ab88d392ff8c",
+              "events": "50a455858747a596341861a834e89282d4e9b72afdd8e2d332ba971bbadbed9f"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 279,
+          "pins": [
+            true,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "0babfded0dda7c6ac38c04eea8002930914be31cc04fb0f8c37b66246b6d9c08",
+              "events": "8197d48448f52ef8e13e96ec55c8d3391173e360bb607869b97201636538ac23"
+            },
+            {
+              "state": "cb6df1b4c80642e84b23a7a0657a397f4080bb5bf7a8a7063331b2f50ecc9ea8",
+              "events": "a5cd93eb9556ef0c91cebeea34d181e087e4fa7c59c798ac490fafdc32f8dee1"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 1167,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "a54595aac6ed4d5b701201e056070ac94283d723023b9e7b91fcf01a4d262d20",
+              "events": "d6f19f1c918bf3b776dcde9dcfc5e695d85561ceaf7555f7bc4e0de5870ce114"
+            },
+            {
+              "state": "81bad4d270c3b8edd54872355ee503472cf748af7edb06a70da6e85939fa77ea",
+              "events": "3f91f848564c640233c563d35e74f16cc676a70abf3568d72494929fde9ef966"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 1001,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "a54595aac6ed4d5b701201e056070ac94283d723023b9e7b91fcf01a4d262d20",
+              "events": "d6f19f1c918bf3b776dcde9dcfc5e695d85561ceaf7555f7bc4e0de5870ce114"
+            },
+            {
+              "state": "ae49e516b102124b91022c4107646b445f19387467e4a4308cde7d372dc64af8",
+              "events": "bf1d32cc788a17528108998c24ef919a2a057d746c3136adfc915404ea9b6f00"
+            }
+          ]
+        },
+        {
+          "who": 36,
+          "tick": 254,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "ea28ca9932f4bfa76c55271ad14ea06636f4910664297d95282b2d06beaba83e",
+              "events": "b42597ce12f36141289007bc628dac571a172f9a4300e87e9bf3139c5d8aba50"
+            },
+            {
+              "state": "7a3c1b5a3df262391eaedbd94fca3553162f46b6f30e003b9e9cebf449a25376",
+              "events": "26e4bb8b53effaa5c313f99f303dd72d6bf7805a6b38d3e02ef77836cfe585a2"
+            }
+          ]
+        },
+        {
+          "who": 37,
+          "tick": 254,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "ea28ca9932f4bfa76c55271ad14ea06636f4910664297d95282b2d06beaba83e",
+              "events": "b42597ce12f36141289007bc628dac571a172f9a4300e87e9bf3139c5d8aba50"
+            },
+            {
+              "state": "7a3c1b5a3df262391eaedbd94fca3553162f46b6f30e003b9e9cebf449a25376",
+              "events": "26e4bb8b53effaa5c313f99f303dd72d6bf7805a6b38d3e02ef77836cfe585a2"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        [
+          "前奏",
+          185
+        ],
+        [
+          "首次改令",
+          231
+        ],
+        [
+          "失马",
+          279
+        ],
+        [
+          "终局",
+          1167
+        ]
+      ]
+    },
+    {
+      "name": "flank",
+      "id": 38,
+      "actual": [
+        {
+          "state": "9846ecf94f4ce455be37f9853b3b2c06e0d052813c37e7511600799d1aeefcac",
+          "events": "3e3510e0efb58c9bb50b5f840269aded336898b171cf87a8b8746971ac5cef7f"
+        },
+        {
+          "state": "0abdeb958968f49d926191df9ffa08812e24c516cd6cf80d428c8a5a8a1758df",
+          "events": "aa9226eabeb88e10b739d81c4d0de39aba06804f29d032b6c5f961a6af68e9c8"
+        }
+      ],
+      "phases": [
+        {
+          "who": 38,
+          "tick": 165,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6a8d7e1c28f29f51e7fccbd27378787e87dc7a9ac46333689a2d5b751f76cd54",
+              "events": "a1476c9c62d3caafcaa345cfbe0ca0ad14496a6a285ec487ff2c0d2df4c17afd"
+            },
+            {
+              "state": "8fdf253d74682a8e10ffd461658f0c9b76199331aad9cb60e5eddad8d1d2f577",
+              "events": "a1476c9c62d3caafcaa345cfbe0ca0ad14496a6a285ec487ff2c0d2df4c17afd"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 210,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "69da939f98c3151d8f397792632131e134b8f9aae61e3fdd105dd8930ac9c07e",
+              "events": "fef2b378328aeccc07947032516e3bfbdd95d5d0e3afcb9933bcf822ceb0b6e6"
+            },
+            {
+              "state": "ec3f72c9a5934ce78c0b745d12dde88e30eb128e9ba2d2adaaebbfb94a46198e",
+              "events": "fef2b378328aeccc07947032516e3bfbdd95d5d0e3afcb9933bcf822ceb0b6e6"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 165,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6a8d7e1c28f29f51e7fccbd27378787e87dc7a9ac46333689a2d5b751f76cd54",
+              "events": "a1476c9c62d3caafcaa345cfbe0ca0ad14496a6a285ec487ff2c0d2df4c17afd"
+            },
+            {
+              "state": "8fdf253d74682a8e10ffd461658f0c9b76199331aad9cb60e5eddad8d1d2f577",
+              "events": "a1476c9c62d3caafcaa345cfbe0ca0ad14496a6a285ec487ff2c0d2df4c17afd"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 211,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "3934986ea5651abc24dea01c6ca2f860db7b30208c82dc3a6d2e417a7cdf6db8",
+              "events": "9efb211ce7551c9a0fb3950181bc2f728339ef5310d81b43394cadd47f29e22c"
+            },
+            {
+              "state": "54d45124d7173640b441a27c44f43bfcc81acea6431931a119eff1553624c8e7",
+              "events": "9efb211ce7551c9a0fb3950181bc2f728339ef5310d81b43394cadd47f29e22c"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 251,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "588d00b7d7bcc2efa8f755db3f63585ee4397963c3ce5596724278184ab20383",
+              "events": "26a6d0e45f3ea1595ef6f0e72c8c7a66b70cf7aef49515231583a3f29900a3e6"
+            },
+            {
+              "state": "406cba8a1a3cb191378a687d725b41287c7b8c23b4f144b8452bd2c05306010f",
+              "events": "ee07526c1e3addf32cd557f3bcae94214946b8bc26f804201779b3137698f808"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 421,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "824484c726411af7eaf13cf21d1d2443a738114f482885c476a61718c74a9c54",
+              "events": "579fe589b54268b292b0c1caeaea941b9f0627a520cfd956f7fe985b132f1d94"
+            },
+            {
+              "state": "eeda05ef4cf9a7226036f23a5dd6e77c5a8ce360de5d33017c0b2621798fc896",
+              "events": "9c0e6507ddc109558f63bdba3ef7977eae448c71706d1db1809a9ee864e8f8c8"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 1806,
+          "pins": [
+            false,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "9846ecf94f4ce455be37f9853b3b2c06e0d052813c37e7511600799d1aeefcac",
+              "events": "3e3510e0efb58c9bb50b5f840269aded336898b171cf87a8b8746971ac5cef7f"
+            },
+            {
+              "state": "0abdeb958968f49d926191df9ffa08812e24c516cd6cf80d428c8a5a8a1758df",
+              "events": "aa9226eabeb88e10b739d81c4d0de39aba06804f29d032b6c5f961a6af68e9c8"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 921,
+          "pins": [
+            false,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "bc91277690c72b0e6c5826a449928e3560c9c595c7ec7dd836e66be5d6c6d879",
+              "events": "10492989fcf7dfce99ab3095ea9dbd286979b111b84b4883b3c26b87b17d7a85"
+            },
+            {
+              "state": "0abdeb958968f49d926191df9ffa08812e24c516cd6cf80d428c8a5a8a1758df",
+              "events": "aa9226eabeb88e10b739d81c4d0de39aba06804f29d032b6c5f961a6af68e9c8"
+            }
+          ]
+        },
+        {
+          "who": 38,
+          "tick": 664,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "d455c2a7aeabd0a5fed14fe488626157ab7cf434dc33f00d14dd94fe94558e7f",
+              "events": "aad2e96f47418bf942659fa5c7f623a19f3ddeefeb703f79f8861ee5161c6b4f"
+            },
+            {
+              "state": "a5375af1bbede20178cc534cfad45d7dd6fb629f16770ef05bf0df6e1db6d040",
+              "events": "5652b1de30b354ec8f2b6c62490b9c85002a6d7e367753deb245efd98408ad16"
+            }
+          ]
+        },
+        {
+          "who": 28,
+          "tick": 664,
+          "pins": [
+            true,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "d455c2a7aeabd0a5fed14fe488626157ab7cf434dc33f00d14dd94fe94558e7f",
+              "events": "aad2e96f47418bf942659fa5c7f623a19f3ddeefeb703f79f8861ee5161c6b4f"
+            },
+            {
+              "state": "a5375af1bbede20178cc534cfad45d7dd6fb629f16770ef05bf0df6e1db6d040",
+              "events": "5652b1de30b354ec8f2b6c62490b9c85002a6d7e367753deb245efd98408ad16"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        [
+          "前奏",
+          165
+        ],
+        [
+          "首次改令",
+          211
+        ],
+        [
+          "恢复高速",
+          251
+        ],
+        [
+          "再次冲击",
+          421
+        ],
+        [
+          "终局",
+          1806
+        ]
+      ]
+    },
+    {
+      "name": "line",
+      "id": 46,
+      "actual": [
+        {
+          "state": "bfcb2502c956c530592e9f33e9040404d7c077b93fae52f47f628cc74e2885cc",
+          "events": "c424dac002cc6e36c39d3f04d1bb1295961dd4656f304693b00696e3c44556e1"
+        },
+        {
+          "state": "8f9cdb089cd5d402f13d0c81b307336f14d1492b2c0c651af11eb15bf46faf77",
+          "events": "5a9db77cfcb2db4264c6bd7bab8c74900955623836e5a501d241b5994e565c90"
+        }
+      ],
+      "phases": [
+        {
+          "who": 46,
+          "tick": 225,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "84eae57b1d01695e4f231487b8f241968d16e2994af77f3cceef7a74d29dc042",
+              "events": "7e15e91967175d830bcaf78ea5d5779104880a5e83c6a7de4ab4d7b2f784740f"
+            },
+            {
+              "state": "6e221c1f12778127ac13f689435935a37eb73cc97263043d09ab6a8ff7d866b6",
+              "events": "7e15e91967175d830bcaf78ea5d5779104880a5e83c6a7de4ab4d7b2f784740f"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 270,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "97680227ef52ebd93652078542de297d057ace3fb570cb44184ed8206d03a358",
+              "events": "a317d6d7fbf06d4cb95bfdc9f2fec8983793b1525f515e297326f72fac632040"
+            },
+            {
+              "state": "80faca8a59a84e8cadce1c523455b42288fe734f1cc631fcadc56e362539f7a5",
+              "events": "a317d6d7fbf06d4cb95bfdc9f2fec8983793b1525f515e297326f72fac632040"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 225,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "84eae57b1d01695e4f231487b8f241968d16e2994af77f3cceef7a74d29dc042",
+              "events": "7e15e91967175d830bcaf78ea5d5779104880a5e83c6a7de4ab4d7b2f784740f"
+            },
+            {
+              "state": "6e221c1f12778127ac13f689435935a37eb73cc97263043d09ab6a8ff7d866b6",
+              "events": "7e15e91967175d830bcaf78ea5d5779104880a5e83c6a7de4ab4d7b2f784740f"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 271,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "94a7b920d6cf08c917921af6339a491953257dc1bd5a37f687c2e3fa61f7b2b6",
+              "events": "8fb598201b17f761af87b20109681e030719ee2b427b8078fe52b6867a04dcbc"
+            },
+            {
+              "state": "11348d7ca154b865e0541928450dbf96b8bcac855f42a135c8e8548b83ffaeb7",
+              "events": "8fb598201b17f761af87b20109681e030719ee2b427b8078fe52b6867a04dcbc"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 311,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "229c06a18189c14fe3349700b2f1484cad9b35121af9b1523a51d13f41ae5d0a",
+              "events": "e972963fe4ebe23044ec3262fed8927f80ae5f5c1649bedd6ec89eb7da5a93cd"
+            },
+            {
+              "state": "ebed91e6c46a54dc72be1396cee331969ff53d2507ebd3d934cc134fb9fffcf5",
+              "events": "7a78e9c9b7eeb4fe96117d62223f1b7e60ed25fb507af8497f76113cbc218853"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 590,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "d9e446d1eb48038baa8c651630e1db2e4a1e504aac371aadab9f35bcfc2865c5",
+              "events": "f0cb4a9fad068c1af33d40024ca1e8853a42e753af26fb3a9976c9c9889fab28"
+            },
+            {
+              "state": "f54c373e269ec2c2ca48fdaee4cb4f487f7093acd2b4a7a1e8c576f348a6c2e5",
+              "events": "1589312eecd9ec9a34fe094c6f0b3f303fef9a666450bb670f2d88c6125c75cf"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 622,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "f96cbdf8a9c9dcc12b265092e63f0a3b5a6a93928248ea71d4d2dfa25fc7ee8e",
+              "events": "84b145d08127b4425857bcdd2c90b5e67d933347a8f508158188ca259c0401a4"
+            },
+            {
+              "state": "bd8e045241988ad537b951981816fba7695463e554b004a011646bf7abd3940f",
+              "events": "a3d48f93c38a031871ad84e1a08f5b796dc7feb302c57fad520db2a06952fb11"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 1933,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "bfcb2502c956c530592e9f33e9040404d7c077b93fae52f47f628cc74e2885cc",
+              "events": "c424dac002cc6e36c39d3f04d1bb1295961dd4656f304693b00696e3c44556e1"
+            },
+            {
+              "state": "8f9cdb089cd5d402f13d0c81b307336f14d1492b2c0c651af11eb15bf46faf77",
+              "events": "5a9db77cfcb2db4264c6bd7bab8c74900955623836e5a501d241b5994e565c90"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 1908,
+          "pins": [
+            false,
+            false
+          ],
+          "hashes": [
+            {
+              "state": "4e3a2545e725522403d61f2553393527f77d2055062dcb33869607bfc3502723",
+              "events": "1d09899fd92a7ea3e737547d50d3f4f1e321d6d7061ab5c1c449efb6ff78198f"
+            },
+            {
+              "state": "8f9cdb089cd5d402f13d0c81b307336f14d1492b2c0c651af11eb15bf46faf77",
+              "events": "5a9db77cfcb2db4264c6bd7bab8c74900955623836e5a501d241b5994e565c90"
+            }
+          ]
+        },
+        {
+          "who": 46,
+          "tick": 561,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6ca030e9c40c6953aeabad80220662187aa079560ba0f56761a81d65a45eadc5",
+              "events": "429d9c4bed499f0b181871b2aa45d8c0f0a2f0e69ce17733b25ce8b72029a952"
+            },
+            {
+              "state": "f2097de1b7ed5f10f53aab948ba9c7f600b294ca29f4b2f6c42ad0f726a377cf",
+              "events": "5f7c3a60be6fafef4167b3d7e01ee3f96e1380237aa5864ba5357eba53497ac8"
+            }
+          ]
+        },
+        {
+          "who": 44,
+          "tick": 561,
+          "pins": [
+            true,
+            true
+          ],
+          "hashes": [
+            {
+              "state": "6ca030e9c40c6953aeabad80220662187aa079560ba0f56761a81d65a45eadc5",
+              "events": "429d9c4bed499f0b181871b2aa45d8c0f0a2f0e69ce17733b25ce8b72029a952"
+            },
+            {
+              "state": "f2097de1b7ed5f10f53aab948ba9c7f600b294ca29f4b2f6c42ad0f726a377cf",
+              "events": "5f7c3a60be6fafef4167b3d7e01ee3f96e1380237aa5864ba5357eba53497ac8"
+            }
+          ]
+        }
+      ],
+      "choices": [
+        [
+          "前奏",
+          225
+        ],
+        [
+          "首次改令",
+          271
+        ],
+        [
+          "恢复高速",
+          311
+        ],
+        [
+          "再次冲击",
+          590
+        ],
+        [
+          "失马",
+          622
+        ],
+        [
+          "终局",
+          1933
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "sizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          916,
+          665,
+          916,
+          665
+        ],
+        [
+          916,
+          665,
+          916,
+          665
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          648,
+          447,
+          648,
+          447
+        ],
+        [
+          648,
+          447,
+          648,
+          447
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          606,
+          399,
+          606,
+          399
+        ],
+        [
+          606,
+          399,
+          606,
+          399
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 1152,
+      "height": 648,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          545,
+          327,
+          545,
+          327
+        ],
+        [
+          545,
+          327,
+          545,
+          327
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          484,
+          447,
+          484,
+          447
+        ],
+        [
+          484,
+          447,
+          484,
+          447
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          397,
+          143,
+          397,
+          143
+        ],
+        [
+          397,
+          143,
+          397,
+          143
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          374,
+          210,
+          374,
+          210
+        ],
+        [
+          374,
+          210,
+          374,
+          210
+        ]
+      ],
+      "clipped": []
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "w": 0,
+      "h": 0,
+      "sizes": [
+        [
+          729,
+          475,
+          729,
+          475
+        ],
+        [
+          729,
+          475,
+          729,
+          475
+        ]
+      ],
+      "clipped": []
+    }
+  ],
+  "author": {
+    "name": "双翼·斜退",
+    "cost": 9058,
+    "budget": 65536,
+    "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b"
+  },
+  "launch": "36363015fbb7d00d0902367d65f21ae9895568e679a8184727379b28ef5e9d39"
+}

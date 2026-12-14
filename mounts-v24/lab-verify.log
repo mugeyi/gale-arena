@@ -1,0 +1,27 @@
+
+> gale-pass@24.0.0 mount-lab
+> node mount-lab.js --check
+
+contact [
+  {
+    gap: 1.2,
+    levelled: { tick: 33, distance: 12.4413, speed: 6.775 },
+    crest: 8.2,
+    first: { tick: 57, kind: 'checked', damage: 11, formed: 3, speed: 8.2 },
+    hp: 14,
+    fall: 67,
+    up: 97,
+    report: 'eb63c468f711149ffab916fc74436df78f144f65a12c1e1ea63433462177af42'
+  },
+  {
+    gap: 3.2,
+    levelled: { tick: 33, distance: 12.4413, speed: 6.775 },
+    crest: 8.2,
+    first: { tick: 57, kind: 'charge', damage: 58, formed: 0, speed: 8.2 },
+    hp: 77,
+    fall: 0,
+    up: 0,
+    report: '88a22b59f41b821496634b197c6a71c21c46e45df0c349133f326db0e88a0e02'
+  }
+]
+PASS 105 4608 paired encounters with opposite deployments

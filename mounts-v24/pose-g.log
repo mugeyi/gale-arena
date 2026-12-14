@@ -1,0 +1,13 @@
+<PROJECT>/body-ik.js:64
+  const from = new V(...start),
+                        ^
+
+TypeError: start is not iterable (cannot read property undefined)
+    at elbow (<PROJECT>/body-ik.js:64:16)
+    at <PROJECT>/art.js:1290:13
+    at <PROJECT>/mesh-probe.js:48:5
+    at sample (<PROJECT>/mount-audit.js:21:15)
+    at scan (<PROJECT>/mount-audit.js:91:11)
+    at <PROJECT>/mount-audit.js:125:11
+
+Node.js v26.14.0

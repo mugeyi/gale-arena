@@ -1,0 +1,40 @@
+
+> gale-pass@21.0.0 poses-film
+> node pose-film.js --before && node pose-film.js && node pose-compare.js
+
+http://127.0.0.1:50649
+v20 foot 36
+v20 horse 69
+v20 shield 32
+v20 tight 84
+v20 halt 117
+v20 second 75
+v20 third 118
+v20 wing 225
+v20 rank 444
+v20 line 444
+v20 advance 44
+v20 charge 75
+v20 open 46
+http://127.0.0.1:53015
+v21 foot 36
+v21 horse 69
+v21 shield 32
+v21 tight 84
+v21 halt 117
+v21 second 75
+v21 third 118
+v21 wing 225
+v21 rank 444
+v21 line 444
+v21 advance 44
+v21 charge 75
+v21 open 46
+{
+  width: 1920,
+  height: 800,
+  avg_frame_rate: '60/1',
+  duration: '78.000000',
+  nb_frames: '4680',
+  side_data_list: [ {} ]
+}

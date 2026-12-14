@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · 转向换排对照</title>
+    <link rel="stylesheet" href="turn.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>长风隘　 /　 阵型试验　 17</small>
+          <h1>转向换排 <span>90°</span></h1>
+        </div>
+        <nav>
+          <select id="scenario" aria-label="双方列数">
+            <option>换排受阻　赤 7 列 · 蓝 7 列</option>
+            <option>正常对照　赤 14 列 · 蓝 14 列</option>
+            <option>混合编队　赤 7 列 · 蓝 14 列</option>
+            <option>混合换边　赤 14 列 · 蓝 7 列</option>
+          </select>
+          <select id="team" aria-label="观测方">
+            <option>观察赤方</option>
+            <option>观察蓝方</option>
+          </select>
+        </nav>
+      </header>
+      <div class="order"><strong>两窗同令</strong><code id="order"></code></div>
+      <section aria-label="同步画面"></section>
+      <template>
+        <article>
+          <div class="stats">
+            <h2></h2>
+            <div>首个到位采样<b class="arrival"></b></div>
+            <div>累计受阻<b class="total"></b></div>
+          </div>
+          <div class="field">
+            <canvas></canvas><canvas class="overlay"></canvas><output class="now"></output>
+          </div>
+        </article>
+      </template>
+      <div class="bar">
+        <button id="play">从头播放</button>
+        <button id="back" aria-label="上一步">−1</button
+        ><button id="next" aria-label="下一步">+1</button>
+        <input type="range" id="time" min="0" max="200" value="200" aria-label="模拟步" />
+        <output id="clock"></output>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.25">¼ ×</option>
+          <option value="0.5">½ ×</option>
+          <option selected value="1">1 ×</option>
+        </select>
+      </div>
+      <footer>
+        <label
+          ><input type="checkbox" id="marks" checked />
+          <span>橙圈</span> 标受阻者，虚线连向未到的阵位</label
+        >
+        <div>拖动旋转 · 滚轮缩放　<button id="reset">复位镜头</button></div>
+      </footer>
+      <p>种子 17　·　每方 14 名刀盾兵与 1 名主帅　·　20 步/秒　·　未设置 wheel</p>
+      <p>
+        每 10 步采样一次，阵面转到 90° 且至少 11 人距各自阵位不足 1.2 米即到位。每名士兵受阻一步计 1
+        人步。
+      </p>
+    </main>
+    <script type="module" src="turn-view.js"></script>
+  </body>
+</html>

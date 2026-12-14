@@ -1,0 +1,12 @@
+{
+  "name": "驰援短接",
+  "rules": [
+    {"group":"lord","mode":"hold","at":[-31,0],"leash":3,"until":62},
+    {"group":"lance","mode":"attack","kitPolicy":"preferSidearm","if":["and",["<","me.proximity",1.2],["<","me.forward",3]]},
+    {"group":"lance","mode":"attack","kitPolicy":"preferPrimary","if":["and",["=", "me.kit",0],[">","me.lane",6]]},
+    {"group":"lance","mode":"attack","kitPolicy":"auto"},
+    {"group":"rider","mode":"kite","range":12},
+    {"group":"bow","mode":"hold","at":[-12,0],"until":40},
+    {"group":"*","mode":"attack"}
+  ]
+}

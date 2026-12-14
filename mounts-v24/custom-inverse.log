@@ -1,0 +1,12 @@
+
+> gale-pass@24.0.0 compare-test
+> node compare-tests.js
+
+PASS setup validation, no hidden inputs or arbitrary programs
+PASS standard 173 45 0 0 [ 730, 730 ]
+PASS infantry 173 44 233 233 [ 1144, 1386 ]
+PASS mounted 0 47 1 150 [ 626, 926 ]
+PASS bows 4294967295 47 148 148 [ 1588, 1155 ]
+PASS line 5147 44 241 244 [ 1601, 1411 ]
+PASS mixed 7901 40 1 158 [ 1213, 752 ]
+PASS all rosters, 1200 tracks, duplicate, two-way mirror checks, full terminal states and negative controls

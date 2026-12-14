@@ -1,0 +1,97 @@
+http://127.0.0.1:58376
+layout editor 1920 0 0 0 0 []
+layout editor 1366 0 0 0 0 []
+layout editor 1152 0 0 0 0 []
+layout editor 1024 0 0 0 0 []
+layout editor 844 0 0 0 0 []
+layout editor 768 0 0 0 0 []
+layout editor 667 0 0 0 0 []
+layout editor 375 0 0 0 0 []
+layout editor 360 0 0 0 0 []
+layout editor 390 0 0 0 0 []
+layout editor 1536 0 0 0 0 []
+case example-red 36 221 221 [
+  [ '开局', 0 ],
+  [ '首次命中', 210 ],
+  [ '换装分歧', 221 ],
+  [ '失马', 261 ],
+  [ '阵亡', 300 ],
+  [ '终局', 744 ]
+]
+layout custom 1920 0 0 0 0 []
+layout custom 1366 0 0 0 0 []
+layout custom 1152 0 0 0 0 []
+layout custom 1024 0 0 0 0 []
+layout custom 844 0 0 0 0 []
+layout custom 768 0 0 0 0 []
+layout custom 667 0 0 0 0 []
+layout custom 375 0 0 0 0 []
+layout custom 360 0 0 0 0 []
+layout custom 390 0 0 0 0 []
+layout custom 1536 0 0 0 0 []
+case example-blue 86 221 221 [
+  [ '开局', 0 ],
+  [ '首次命中', 210 ],
+  [ '换装分歧', 221 ],
+  [ '失马', 261 ],
+  [ '阵亡', 300 ],
+  [ '终局', 744 ]
+]
+case same-red 44 0 0 [
+  [ '开局', 0 ],
+  [ '首次命中', 145 ],
+  [ '失马', 269 ],
+  [ '阵亡', 355 ],
+  [ '终局', 1228 ]
+]
+case same-blue 94 0 0 [
+  [ '开局', 0 ],
+  [ '首次命中', 145 ],
+  [ '失马', 269 ],
+  [ '阵亡', 355 ],
+  [ '终局', 1228 ]
+]
+case imported-blue 89 1 152 [
+  [ '开局', 0 ],
+  [ '模式分歧', 1 ],
+  [ '换装分歧', 152 ],
+  [ '首次命中', 201 ],
+  [ '阵亡', 221 ],
+  [ '终局', 1271 ]
+]
+layout inverse 1920 0 0 0 0 []
+layout inverse 1366 0 0 0 0 []
+layout inverse 1152 0 0 0 0 []
+layout inverse 1024 0 0 0 0 []
+layout inverse 844 0 0 0 0 []
+layout inverse 768 0 0 0 0 []
+layout inverse 667 0 0 0 0 []
+layout inverse 375 0 0 0 0 []
+layout inverse 360 0 0 0 0 []
+layout inverse 390 0 0 0 0 []
+layout inverse 1536 0 0 0 0 []
+case imported-red 39 1 152 [
+  [ '开局', 0 ],
+  [ '模式分歧', 1 ],
+  [ '换装分歧', 152 ],
+  [ '首次命中', 201 ],
+  [ '阵亡', 221 ],
+  [ '终局', 1271 ]
+]
+case names-red 46 1 181 [
+  [ '开局', 0 ],
+  [ '模式分歧', 1 ],
+  [ '首次命中', 180 ],
+  [ '换装分歧', 181 ],
+  [ '阵亡', 186 ],
+  [ '终局', 1097 ]
+]
+case names-blue 96 1 181 [
+  [ '开局', 0 ],
+  [ '模式分歧', 1 ],
+  [ '首次命中', 180 ],
+  [ '换装分歧', 181 ],
+  [ '阵亡', 186 ],
+  [ '终局', 1097 ]
+]
+PASS 4 scenarios in both colors, 16 exports per type, 7 rejected files, 130 paired snapshots, 33 layouts, red + blue trials, reload and switch back

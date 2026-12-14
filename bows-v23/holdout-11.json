@@ -1,0 +1,5221 @@
+{
+  "spec": {
+    "format": "gale-cup/3",
+    "api": "gale-plan/4",
+    "rules": "gale-m4/2",
+    "entries": [
+      {
+        "name": "审势合阵",
+        "rules": [
+          {
+            "group": "*",
+            "mode": "attack",
+            "after": 90
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -36,
+              0
+            ],
+            "until": 10
+          },
+          {
+            "group": "pike",
+            "mode": "hold",
+            "at": [
+              -9.15,
+              0
+            ],
+            "leash": 2,
+            "gap": 1.16,
+            "until": 38,
+            "if": "m0"
+          },
+          {
+            "group": "guard",
+            "mode": "hold",
+            "at": [
+              -8,
+              0
+            ],
+            "leash": 1,
+            "gap": 1.16,
+            "until": 38,
+            "if": "m0"
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -18,
+              0
+            ],
+            "when": {
+              "danger": 15
+            }
+          },
+          {
+            "group": "pike",
+            "slice": [
+              0,
+              6
+            ],
+            "mode": "hold",
+            "anchor": "lord",
+            "at": [
+              2,
+              0
+            ],
+            "when": {
+              "danger": 20
+            },
+            "leash": 6
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -19,
+              1
+            ]
+          },
+          {
+            "group": "rider",
+            "mode": "kite",
+            "target": "lance",
+            "range": 12
+          },
+          {
+            "group": "bow",
+            "mode": "kite",
+            "range": 8,
+            "if": [
+              "or",
+              [
+                ">",
+                "me.foot",
+                0
+              ],
+              [
+                "<",
+                "danger",
+                14
+              ]
+            ]
+          },
+          {
+            "group": "bow",
+            "mode": "kite",
+            "range": 14
+          },
+          {
+            "group": "guard",
+            "mode": "hold",
+            "at": [
+              -8,
+              0
+            ],
+            "cols": 14,
+            "until": 30
+          },
+          {
+            "group": "pike",
+            "mode": "hold",
+            "at": [
+              -10,
+              0
+            ],
+            "cols": 12,
+            "until": 30
+          },
+          {
+            "group": "lance",
+            "mode": "attack",
+            "target": "rider",
+            "ignore": 3
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -14,
+              0
+            ],
+            "face": 0
+          },
+          {
+            "group": "bow",
+            "mode": "hold",
+            "at": [
+              -7,
+              0
+            ],
+            "cols": 10
+          },
+          {
+            "group": "*",
+            "mode": "attack"
+          }
+        ],
+        "program": [
+          [
+            "m1",
+            [
+              "-",
+              "m2",
+              "wall.x"
+            ]
+          ],
+          [
+            "m2",
+            "wall.x"
+          ],
+          [
+            "m3",
+            [
+              "and",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    ">",
+                    "wall.size",
+                    6
+                  ],
+                  [
+                    ">",
+                    "wall.width",
+                    6
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "<",
+                    "wall.x",
+                    32
+                  ],
+                  [
+                    ">",
+                    "wall.x",
+                    0
+                  ]
+                ]
+              ],
+              [
+                "and",
+                [
+                  "<",
+                  "wall.ahead",
+                  3
+                ],
+                [
+                  "and",
+                  [
+                    ">",
+                    "m1",
+                    0.45
+                  ],
+                  [
+                    "<",
+                    "m1",
+                    1.6
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "m4",
+            [
+              "if",
+              [
+                "and",
+                [
+                  ">",
+                  "time",
+                  4
+                ],
+                "m3"
+              ],
+              [
+                "min",
+                3,
+                [
+                  "+",
+                  "m4",
+                  1
+                ]
+              ],
+              0
+            ]
+          ],
+          [
+            "m5",
+            [
+              "if",
+              [
+                ">",
+                "wall.ahead",
+                4
+              ],
+              [
+                "min",
+                2,
+                [
+                  "+",
+                  "m5",
+                  1
+                ]
+              ],
+              0
+            ]
+          ],
+          [
+            "m6",
+            [
+              "or",
+              "m6",
+              [
+                "and",
+                [
+                  "<",
+                  "time",
+                  12
+                ],
+                [
+                  "and",
+                  "m0",
+                  [
+                    "=",
+                    "m5",
+                    2
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "m0",
+            [
+              "and",
+              [
+                "not",
+                "m6"
+              ],
+              [
+                "or",
+                "m0",
+                [
+                  "and",
+                  [
+                    "<",
+                    "time",
+                    12
+                  ],
+                  [
+                    "=",
+                    "m4",
+                    3
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      },
+      {
+        "name": "审势合阵·弓副",
+        "rules": [
+          {
+            "group": "*",
+            "mode": "attack",
+            "after": 90,
+            "kitByRole": {
+              "bow": "preferSidearm"
+            }
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -36,
+              0
+            ],
+            "until": 10
+          },
+          {
+            "group": "pike",
+            "mode": "hold",
+            "at": [
+              -9.15,
+              0
+            ],
+            "leash": 2,
+            "gap": 1.16,
+            "until": 38,
+            "if": "m0"
+          },
+          {
+            "group": "guard",
+            "mode": "hold",
+            "at": [
+              -8,
+              0
+            ],
+            "leash": 1,
+            "gap": 1.16,
+            "until": 38,
+            "if": "m0"
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -18,
+              0
+            ],
+            "when": {
+              "danger": 15
+            }
+          },
+          {
+            "group": "pike",
+            "slice": [
+              0,
+              6
+            ],
+            "mode": "hold",
+            "anchor": "lord",
+            "at": [
+              2,
+              0
+            ],
+            "when": {
+              "danger": 20
+            },
+            "leash": 6
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -19,
+              1
+            ]
+          },
+          {
+            "group": "rider",
+            "mode": "kite",
+            "target": "lance",
+            "range": 12
+          },
+          {
+            "group": "bow",
+            "mode": "kite",
+            "range": 8,
+            "if": [
+              "or",
+              [
+                ">",
+                "me.foot",
+                0
+              ],
+              [
+                "<",
+                "danger",
+                14
+              ]
+            ],
+            "kitPolicy": "preferSidearm"
+          },
+          {
+            "group": "bow",
+            "mode": "kite",
+            "range": 14,
+            "kitPolicy": "preferSidearm"
+          },
+          {
+            "group": "guard",
+            "mode": "hold",
+            "at": [
+              -8,
+              0
+            ],
+            "cols": 14,
+            "until": 30
+          },
+          {
+            "group": "pike",
+            "mode": "hold",
+            "at": [
+              -10,
+              0
+            ],
+            "cols": 12,
+            "until": 30
+          },
+          {
+            "group": "lance",
+            "mode": "attack",
+            "target": "rider",
+            "ignore": 3
+          },
+          {
+            "group": "lord",
+            "mode": "hold",
+            "at": [
+              -14,
+              0
+            ],
+            "face": 0
+          },
+          {
+            "group": "bow",
+            "mode": "hold",
+            "at": [
+              -7,
+              0
+            ],
+            "cols": 10,
+            "kitPolicy": "preferSidearm"
+          },
+          {
+            "group": "*",
+            "mode": "attack",
+            "kitByRole": {
+              "bow": "preferSidearm"
+            }
+          }
+        ],
+        "program": [
+          [
+            "m1",
+            [
+              "-",
+              "m2",
+              "wall.x"
+            ]
+          ],
+          [
+            "m2",
+            "wall.x"
+          ],
+          [
+            "m3",
+            [
+              "and",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    ">",
+                    "wall.size",
+                    6
+                  ],
+                  [
+                    ">",
+                    "wall.width",
+                    6
+                  ]
+                ],
+                [
+                  "and",
+                  [
+                    "<",
+                    "wall.x",
+                    32
+                  ],
+                  [
+                    ">",
+                    "wall.x",
+                    0
+                  ]
+                ]
+              ],
+              [
+                "and",
+                [
+                  "<",
+                  "wall.ahead",
+                  3
+                ],
+                [
+                  "and",
+                  [
+                    ">",
+                    "m1",
+                    0.45
+                  ],
+                  [
+                    "<",
+                    "m1",
+                    1.6
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "m4",
+            [
+              "if",
+              [
+                "and",
+                [
+                  ">",
+                  "time",
+                  4
+                ],
+                "m3"
+              ],
+              [
+                "min",
+                3,
+                [
+                  "+",
+                  "m4",
+                  1
+                ]
+              ],
+              0
+            ]
+          ],
+          [
+            "m5",
+            [
+              "if",
+              [
+                ">",
+                "wall.ahead",
+                4
+              ],
+              [
+                "min",
+                2,
+                [
+                  "+",
+                  "m5",
+                  1
+                ]
+              ],
+              0
+            ]
+          ],
+          [
+            "m6",
+            [
+              "or",
+              "m6",
+              [
+                "and",
+                [
+                  "<",
+                  "time",
+                  12
+                ],
+                [
+                  "and",
+                  "m0",
+                  [
+                    "=",
+                    "m5",
+                    2
+                  ]
+                ]
+              ]
+            ]
+          ],
+          [
+            "m0",
+            [
+              "and",
+              [
+                "not",
+                "m6"
+              ],
+              [
+                "or",
+                "m0",
+                [
+                  "and",
+                  [
+                    "<",
+                    "time",
+                    12
+                  ],
+                  [
+                    "=",
+                    "m4",
+                    3
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      }
+    ],
+    "seeds": [
+      727,
+      1387,
+      22003,
+      50923
+    ],
+    "fields": [
+      "standard",
+      "infantry",
+      "mounted",
+      "bows",
+      "line",
+      "mixed"
+    ],
+    "slopes": false
+  },
+  "players": [
+    {
+      "name": "审势合阵",
+      "cost": 9576,
+      "budget": 65536,
+      "id": "409c555d11a178f23c95bb348f77e27e5460ea29a8bef5f091d6083f0fa87fd6"
+    },
+    {
+      "name": "审势合阵·弓副",
+      "cost": 9576,
+      "budget": 65536,
+      "id": "f0f36c70406c0255b2f68bc2becd55873001d83777401484c1b622529c142783"
+    }
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "seed": 727,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1317,
+      "sides": [
+        {
+          "alive": 4,
+          "lord": 0,
+          "first": 836,
+          "damage": 3679,
+          "byRole": [
+            923,
+            658,
+            1011,
+            880,
+            154,
+            53
+          ],
+          "sources": [
+            51,
+            72,
+            28,
+            14,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 49,
+            "open": 15,
+            "sword": 7,
+            "lance": 4,
+            "lost": 0,
+            "hits": 10,
+            "damage": 131,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 2,
+              "damage": 22,
+              "resumed": 0,
+              "blocks": 2,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": {
+                "tick": 276,
+                "id": 46
+              },
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 7,
+          "shots": 114,
+          "hits": 91
+        },
+        {
+          "alive": 20,
+          "lord": 153,
+          "first": 487,
+          "damage": 4636,
+          "byRole": [
+            1253,
+            1071,
+            1033,
+            1079,
+            154,
+            46
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 42,
+            "open": 23,
+            "sword": 7,
+            "lance": 4,
+            "lost": 1,
+            "hits": 15,
+            "damage": 214,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 3,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 380,
+                "id": 79
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 452,
+                "id": 80
+              },
+              "firstShot": {
+                "tick": 497,
+                "id": 82
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 2,
+              "damage": 22,
+              "resumed": 0,
+              "blocks": 2,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": {
+                "tick": 276,
+                "id": 96
+              },
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 8,
+          "shots": 159,
+          "hits": 99
+        }
+      ],
+      "hashes": [
+        {
+          "state": "6ff17f2902aa4a47d6c58ac04dbd46b3f4b4d537b8dc5f7ee699c19c7ac3dca8",
+          "events": "cbaddb1add7005257c8ad617b985627c68ed2bb1f7608b90108734bb33a36c11"
+        },
+        {
+          "state": "58e9d3a259922ddcf5bbcf9e4ff8372cfa56abf28ba911af4692859ae4d637b8",
+          "events": "b79322bd0b0124b61952f20b044f5dcd9202c146a1a084e725d044f9a2e75830"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "seed": 1387,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1743,
+      "sides": [
+        {
+          "alive": 4,
+          "lord": 0,
+          "first": 472,
+          "damage": 4343,
+          "byRole": [
+            1085,
+            1095,
+            1044,
+            890,
+            132,
+            97
+          ],
+          "sources": [
+            0,
+            12,
+            141,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 36,
+            "open": 23,
+            "sword": 7,
+            "lance": 3,
+            "lost": 0,
+            "hits": 11,
+            "damage": 172,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 1,
+              "sword": 0,
+              "bow": 0,
+              "lost": 1,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 9,
+          "shots": 153,
+          "hits": 99
+        },
+        {
+          "alive": 9,
+          "lord": 129,
+          "first": 436,
+          "damage": 4657,
+          "byRole": [
+            1081,
+            1147,
+            1336,
+            901,
+            132,
+            60
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            36,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 33,
+            "open": 28,
+            "sword": 9,
+            "lance": 4,
+            "lost": 1,
+            "hits": 10,
+            "damage": 166,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 3,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 367,
+                "id": 78
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 480,
+                "id": 78
+              },
+              "firstShot": {
+                "tick": 553,
+                "id": 78
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 9,
+          "shots": 188,
+          "hits": 126
+        }
+      ],
+      "hashes": [
+        {
+          "state": "4a21bce60ddc87c768030f95c1ccaa2dffb4df5a3d297d40a68e24bb91abf8c9",
+          "events": "ec2165de30c77bc88059a4116dfe9ba71f9aad582330b2ec3e58647dc073768a"
+        },
+        {
+          "state": "b5294c461d0a37731b7ae10f8b2b67df075f572b94a0065ff5e64609a0f8a07f",
+          "events": "d88166d079dbde3ccc04f867ac6fa1fdbf33f9712624a8fbed4cdbd36dfbf644"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "seed": 22003,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 2001,
+      "sides": [
+        {
+          "alive": 8,
+          "lord": 102,
+          "first": 1843,
+          "damage": 4881,
+          "byRole": [
+            1022,
+            966,
+            1882,
+            783,
+            143,
+            85
+          ],
+          "sources": [
+            0,
+            7,
+            14,
+            0,
+            0,
+            42
+          ],
+          "kits": {
+            "blocks": 38,
+            "open": 25,
+            "sword": 8,
+            "lance": 2,
+            "lost": 1,
+            "hits": 11,
+            "damage": 182,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 7,
+          "shots": 225,
+          "hits": 161
+        },
+        {
+          "alive": 0,
+          "lord": 0,
+          "first": 431,
+          "damage": 4541,
+          "byRole": [
+            1044,
+            903,
+            1526,
+            835,
+            143,
+            90
+          ],
+          "sources": [
+            0,
+            0,
+            98,
+            15,
+            0,
+            52
+          ],
+          "kits": {
+            "blocks": 39,
+            "open": 23,
+            "sword": 6,
+            "lance": 2,
+            "lost": 1,
+            "hits": 9,
+            "damage": 153,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 5,
+              "sword": 3,
+              "bow": 3,
+              "lost": 2,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 393,
+                "id": 83
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 455,
+                "id": 83
+              },
+              "firstShot": {
+                "tick": 495,
+                "id": 82
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 7,
+          "shots": 195,
+          "hits": 148
+        }
+      ],
+      "hashes": [
+        {
+          "state": "6bd726c6fd0bee10699307613183fba9eac2b47d99e22b2a3871997e2924317d",
+          "events": "8753d734b1e150289bd2a4c8c3d3571ee5b504e508afbb48fae4b44d2c3dd091"
+        },
+        {
+          "state": "72cbe035aedaeb6fe5bde80c1fb75b077c8b13a37c6a557d1ddd93e5a1415565",
+          "events": "c0267d5cbc92577344d6666a3a7f2b10c77445a5320295bf38e2a8ae06f24eaa"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "seed": 50923,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1953,
+      "sides": [
+        {
+          "alive": 0,
+          "lord": 0,
+          "first": 1466,
+          "damage": 4485,
+          "byRole": [
+            1007,
+            940,
+            1487,
+            846,
+            143,
+            62
+          ],
+          "sources": [
+            0,
+            0,
+            123,
+            0,
+            0,
+            42
+          ],
+          "kits": {
+            "blocks": 38,
+            "open": 26,
+            "sword": 7,
+            "lance": 3,
+            "lost": 0,
+            "hits": 12,
+            "damage": 200,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 7,
+          "shots": 177,
+          "hits": 133
+        },
+        {
+          "alive": 6,
+          "lord": 165,
+          "first": null,
+          "damage": 4881,
+          "byRole": [
+            1005,
+            1021,
+            1769,
+            901,
+            143,
+            42
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 35,
+            "open": 29,
+            "sword": 8,
+            "lance": 4,
+            "lost": 0,
+            "hits": 12,
+            "damage": 203,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 5,
+              "sword": 5,
+              "bow": 1,
+              "lost": 0,
+              "hits": 5,
+              "damage": 67,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 377,
+                "id": 78
+              },
+              "firstCut": {
+                "tick": 1912,
+                "id": 80
+              },
+              "firstReturn": {
+                "tick": 451,
+                "id": 78
+              },
+              "firstShot": {
+                "tick": 466,
+                "id": 78
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 7,
+          "shots": 216,
+          "hits": 159
+        }
+      ],
+      "hashes": [
+        {
+          "state": "de47911b418fba57911e2e42a9651457f183444e70c06a89b39e57e6118e1e2c",
+          "events": "350c049e887e1cf68b9380150f437309073d60a145146c2648bdb7865f321fa7"
+        },
+        {
+          "state": "40891a3fa9b2b12fa9ce6352d381cd4843d37953ecb0c7fa1a1afc4d896262f8",
+          "events": "558b5e4dd9e699c556de39c0f8a7350996e20632245602099801b9be94c6307c"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "infantry",
+      "seed": 727,
+      "winner": -1,
+      "reason": "both",
+      "tick": 1941,
+      "sides": [
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1882,
+          "damage": 4497,
+          "byRole": [
+            1488,
+            747,
+            1913,
+            252,
+            55,
+            42
+          ],
+          "sources": [
+            0,
+            0,
+            123,
+            0,
+            0,
+            42
+          ],
+          "kits": {
+            "blocks": 17,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 3,
+            "damage": 24,
+            "first": {
+              "tick": 299,
+              "id": 46
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 202,
+          "hits": 144
+        },
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1882,
+          "damage": 4497,
+          "byRole": [
+            1488,
+            747,
+            1913,
+            252,
+            55,
+            42
+          ],
+          "sources": [
+            0,
+            0,
+            123,
+            0,
+            0,
+            42
+          ],
+          "kits": {
+            "blocks": 17,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 3,
+            "damage": 24,
+            "first": {
+              "tick": 299,
+              "id": 96
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 202,
+          "hits": 144
+        }
+      ],
+      "hashes": [
+        {
+          "state": "a47edb269d384de93a77f07c8b0989f41138f1799e1d7acb191d190add013b9b",
+          "events": "7271a7a728908f2ff066efe03f1a62dae0dec34572d9c75240d9c8f71fb31e85"
+        },
+        {
+          "state": "c6488e859cdd2ae9c0089e3b07ab325192480ca283ae18ad5da7cd2c75b60e5b",
+          "events": "7271a7a728908f2ff066efe03f1a62dae0dec34572d9c75240d9c8f71fb31e85"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "infantry",
+      "seed": 1387,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2021,
+      "sides": [
+        {
+          "alive": 3,
+          "lord": 0,
+          "first": 1890,
+          "damage": 4630,
+          "byRole": [
+            1192,
+            1055,
+            1989,
+            252,
+            44,
+            98
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 3,
+            "damage": 24,
+            "first": {
+              "tick": 299,
+              "id": 46
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 3,
+              "damage": 42,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1923,
+                "id": 34
+              },
+              "firstCut": {
+                "tick": 1936,
+                "id": 34
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 209,
+          "hits": 144
+        },
+        {
+          "alive": 4,
+          "lord": 11,
+          "first": 1890,
+          "damage": 4641,
+          "byRole": [
+            1192,
+            1055,
+            2000,
+            252,
+            44,
+            98
+          ],
+          "sources": [
+            0,
+            0,
+            154,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 3,
+            "damage": 24,
+            "first": {
+              "tick": 299,
+              "id": 96
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 6,
+              "damage": 84,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1916,
+                "id": 84
+              },
+              "firstCut": {
+                "tick": 1936,
+                "id": 84
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 207,
+          "hits": 142
+        }
+      ],
+      "hashes": [
+        {
+          "state": "6d7db53090c04d50992f7c6ddb96e30522dfb6d6bb81a9be6d40c7a2e5c84902",
+          "events": "618542b0620c55aa92f3acecd00fc19a042e5b093f88378718effdd607920e00"
+        },
+        {
+          "state": "b2e587551419a5b64b5234448c4f5e6f1646ff4e17ab942ae87f2c8e78408674",
+          "events": "366635305621a4de11c12fdc9ca021e2d9c158c1fccd4aa49ec554a832b92607"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "infantry",
+      "seed": 22003,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2009,
+      "sides": [
+        {
+          "alive": 4,
+          "lord": 0,
+          "first": 1909,
+          "damage": 4580,
+          "byRole": [
+            1330,
+            1041,
+            1786,
+            260,
+            55,
+            108
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 4,
+            "damage": 32,
+            "first": {
+              "tick": 299,
+              "id": 46
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 4,
+              "damage": 56,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1925,
+                "id": 35
+              },
+              "firstCut": {
+                "tick": 1933,
+                "id": 35
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 208,
+          "hits": 127
+        },
+        {
+          "alive": 5,
+          "lord": 25,
+          "first": 1909,
+          "damage": 4605,
+          "byRole": [
+            1330,
+            1041,
+            1811,
+            260,
+            55,
+            108
+          ],
+          "sources": [
+            0,
+            0,
+            140,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 4,
+            "damage": 32,
+            "first": {
+              "tick": 299,
+              "id": 96
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 8,
+              "damage": 109,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1918,
+                "id": 85
+              },
+              "firstCut": {
+                "tick": 1926,
+                "id": 85
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 206,
+          "hits": 125
+        }
+      ],
+      "hashes": [
+        {
+          "state": "b85f9dce17697793ce7dcdb7f2a067293bcb685844d41d122dd1739725758bed",
+          "events": "cf8db85ce6d3d3fbe2ecc22b51a5227e58bb4891d38dc6bd6a6b5662b0a58024"
+        },
+        {
+          "state": "5b9311fa5450c167c49608cfc771b13a141cd8e24c81949758dd2adaf55d2176",
+          "events": "89ef8310728a8d0cd05bf9fbc1f7af8b45813128c178954f8336dba4969f517f"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "infantry",
+      "seed": 50923,
+      "winner": -1,
+      "reason": "both",
+      "tick": 1980,
+      "sides": [
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1890,
+          "damage": 4434,
+          "byRole": [
+            1229,
+            1209,
+            1618,
+            260,
+            55,
+            63
+          ],
+          "sources": [
+            0,
+            0,
+            102,
+            0,
+            0,
+            63
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 4,
+            "damage": 32,
+            "first": {
+              "tick": 299,
+              "id": 46
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 204,
+          "hits": 126
+        },
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1890,
+          "damage": 4434,
+          "byRole": [
+            1229,
+            1209,
+            1618,
+            260,
+            55,
+            63
+          ],
+          "sources": [
+            0,
+            0,
+            102,
+            0,
+            0,
+            63
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 2,
+            "lance": 0,
+            "lost": 0,
+            "hits": 4,
+            "damage": 32,
+            "first": {
+              "tick": 299,
+              "id": 96
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 204,
+          "hits": 126
+        }
+      ],
+      "hashes": [
+        {
+          "state": "5ec5a81868ac6d8ec07ff59fd6d9c40553787bdfc24b334d4c794150acf30541",
+          "events": "4e97ac585112e7d0f9d1d80e1ad1e0440d365b39c94fcce77341ab65e3824c35"
+        },
+        {
+          "state": "edb0a1b9da080735d72ddf2ea7dfc04b7f59c701890c3e0c34a44e760ad2fd17",
+          "events": "4e97ac585112e7d0f9d1d80e1ad1e0440d365b39c94fcce77341ab65e3824c35"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "seed": 727,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1892,
+      "sides": [
+        {
+          "alive": 7,
+          "lord": 165,
+          "first": null,
+          "damage": 4989,
+          "byRole": [
+            1100,
+            555,
+            1663,
+            1236,
+            435,
+            0
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 50,
+            "open": 46,
+            "sword": 11,
+            "lance": 5,
+            "lost": 1,
+            "hits": 10,
+            "damage": 141,
+            "first": {
+              "tick": 168,
+              "id": 31
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 29,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 13,
+          "shots": 269,
+          "hits": 149
+        },
+        {
+          "alive": 1,
+          "lord": 0,
+          "first": 1577,
+          "damage": 4588,
+          "byRole": [
+            702,
+            481,
+            1636,
+            1238,
+            462,
+            69
+          ],
+          "sources": [
+            0,
+            26,
+            139,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 55,
+            "open": 43,
+            "sword": 12,
+            "lance": 5,
+            "lost": 0,
+            "hits": 11,
+            "damage": 154,
+            "first": {
+              "tick": 168,
+              "id": 81
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 2,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 2,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 469,
+                "id": 68
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 570,
+                "id": 70
+              },
+              "firstShot": {
+                "tick": 585,
+                "id": 70
+              }
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 29,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 13,
+          "shots": 225,
+          "hits": 150
+        }
+      ],
+      "hashes": [
+        {
+          "state": "60a0b0fc268554fe162c31231cc576f1bf1016d1ce267294455316c1046f43ad",
+          "events": "677a926fa468c2d8c40c1e9f0066faa953375306a9254bc4da5f3b9d01013bf1"
+        },
+        {
+          "state": "ed62e3509279eab05d6d7286eb3fc7d922763e2794ab1e1d3cbd7eec2ec31e42",
+          "events": "9efa93dd609ff51ffd7735cc027121e56b002f72ee89ec4f7c487f814abed38c"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "seed": 1387,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1471,
+      "sides": [
+        {
+          "alive": 9,
+          "lord": 0,
+          "first": 1109,
+          "damage": 4069,
+          "byRole": [
+            869,
+            346,
+            1278,
+            1117,
+            433,
+            26
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 58,
+            "open": 37,
+            "sword": 11,
+            "lance": 5,
+            "lost": 1,
+            "hits": 7,
+            "damage": 78,
+            "first": {
+              "tick": 168,
+              "id": 31
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 1,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 28,
+              "changing": 0,
+              "first": {
+                "tick": 458,
+                "id": 46
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 512,
+                "id": 46
+              },
+              "firstShot": {
+                "tick": 525,
+                "id": 46
+              }
+            }
+          },
+          "charges": 14,
+          "shots": 199,
+          "hits": 127
+        },
+        {
+          "alive": 15,
+          "lord": 165,
+          "first": null,
+          "damage": 4562,
+          "byRole": [
+            1112,
+            409,
+            1490,
+            1118,
+            433,
+            0
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 58,
+            "open": 37,
+            "sword": 11,
+            "lance": 5,
+            "lost": 1,
+            "hits": 7,
+            "damage": 78,
+            "first": {
+              "tick": 168,
+              "id": 81
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 1,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 489,
+                "id": 74
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 552,
+                "id": 74
+              },
+              "firstShot": {
+                "tick": 625,
+                "id": 74
+              }
+            },
+            "rider": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 1,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 28,
+              "changing": 0,
+              "first": {
+                "tick": 458,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 512,
+                "id": 96
+              },
+              "firstShot": {
+                "tick": 525,
+                "id": 96
+              }
+            }
+          },
+          "charges": 14,
+          "shots": 228,
+          "hits": 145
+        }
+      ],
+      "hashes": [
+        {
+          "state": "81adfa37f1dbd12b1ff0442cd17556f396a08ab8a1e72745c8d12fe1c9f7795d",
+          "events": "ebe90172bfee05942b8d1b92f1b6ec1f708266341273d392c0e2503acd7e196b"
+        },
+        {
+          "state": "0a82cf1dc152a1833ee222fae8a58e6bb3e4f7b1be1d4dbbbb5b72659b551242",
+          "events": "b9ad88a607bbf0bf7853bf29cba49a97b83db10f9b7db4c6c45184da5b4c9961"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "seed": 22003,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1486,
+      "sides": [
+        {
+          "alive": 10,
+          "lord": 127,
+          "first": 522,
+          "damage": 4745,
+          "byRole": [
+            1082,
+            822,
+            1063,
+            1320,
+            432,
+            26
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            14,
+            24,
+            0
+          ],
+          "kits": {
+            "blocks": 69,
+            "open": 32,
+            "sword": 11,
+            "lance": 5,
+            "lost": 2,
+            "hits": 14,
+            "damage": 197,
+            "first": {
+              "tick": 168,
+              "id": 31
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 28,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 14,
+          "shots": 178,
+          "hits": 118
+        },
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1435,
+          "damage": 4287,
+          "byRole": [
+            953,
+            479,
+            1005,
+            1264,
+            554,
+            32
+          ],
+          "sources": [
+            17,
+            64,
+            84,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 67,
+            "open": 33,
+            "sword": 11,
+            "lance": 5,
+            "lost": 1,
+            "hits": 13,
+            "damage": 180,
+            "first": {
+              "tick": 168,
+              "id": 81
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 2,
+              "bow": 2,
+              "lost": 1,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 2,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 539,
+                "id": 70
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 600,
+                "id": 70
+              },
+              "firstShot": {
+                "tick": 615,
+                "id": 70
+              }
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 29,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 14,
+          "shots": 192,
+          "hits": 138
+        }
+      ],
+      "hashes": [
+        {
+          "state": "bffdc731cc9f5376ba63c39a648970bdaba996bf109552f85ef7ab86a67e86eb",
+          "events": "8a6d3a084c5521b93f7eaf343ccf84f4a4cf60f54794334c22f81f93d89212ae"
+        },
+        {
+          "state": "5e3a5814cc0247990a9ba57a4085220347e74f7ee4b32c97dd1b7dd378d4f1dd",
+          "events": "b303b6d55b08610353245c1336df825b8527368aac47a1c48a31c11f50b3f32f"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "seed": 50923,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1308,
+      "sides": [
+        {
+          "alive": 17,
+          "lord": 141,
+          "first": 529,
+          "damage": 4587,
+          "byRole": [
+            1279,
+            902,
+            625,
+            1276,
+            452,
+            53
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            12,
+            0
+          ],
+          "kits": {
+            "blocks": 68,
+            "open": 30,
+            "sword": 12,
+            "lance": 5,
+            "lost": 1,
+            "hits": 15,
+            "damage": 191,
+            "first": {
+              "tick": 168,
+              "id": 31
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 26,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 16,
+          "shots": 171,
+          "hits": 85
+        },
+        {
+          "alive": 7,
+          "lord": 0,
+          "first": 529,
+          "damage": 3902,
+          "byRole": [
+            868,
+            533,
+            707,
+            1262,
+            426,
+            106
+          ],
+          "sources": [
+            31,
+            70,
+            28,
+            24,
+            12,
+            0
+          ],
+          "kits": {
+            "blocks": 64,
+            "open": 33,
+            "sword": 12,
+            "lance": 5,
+            "lost": 1,
+            "hits": 13,
+            "damage": 182,
+            "first": {
+              "tick": 168,
+              "id": 81
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 2,
+              "bow": 1,
+              "lost": 1,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 464,
+                "id": 68
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 615,
+                "id": 70
+              },
+              "firstShot": {
+                "tick": 703,
+                "id": 70
+              }
+            },
+            "rider": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 1,
+              "stowed": 27,
+              "changing": 1,
+              "first": {
+                "tick": 614,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 16,
+          "shots": 161,
+          "hits": 110
+        }
+      ],
+      "hashes": [
+        {
+          "state": "d76144ffd06ebdceb3cb187bdcb6f1147c8a51028c607569afc7c6514f95246e",
+          "events": "e89217ec88cff1272a2e8f1a2651fa607000aa1ca154c0671fac94c883210d31"
+        },
+        {
+          "state": "ae881f10a2a5a4f9b684897fc41885ecd21d2f09937d74a46bfccfc4d93152f8",
+          "events": "389826fadb7b2673461849b6d97a9545b2b0c6af6cda77f984871d6778e2cd24"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "bows",
+      "seed": 727,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1927,
+      "sides": [
+        {
+          "alive": 7,
+          "lord": 130,
+          "first": 462,
+          "damage": 4562,
+          "byRole": [
+            741,
+            549,
+            2177,
+            915,
+            132,
+            48
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            14,
+            0,
+            21
+          ],
+          "kits": {
+            "blocks": 35,
+            "open": 28,
+            "sword": 5,
+            "lance": 3,
+            "lost": 0,
+            "hits": 7,
+            "damage": 119,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 12,
+          "shots": 351,
+          "hits": 204
+        },
+        {
+          "alive": 2,
+          "lord": 0,
+          "first": 1860,
+          "damage": 4185,
+          "byRole": [
+            659,
+            560,
+            1892,
+            896,
+            132,
+            46
+          ],
+          "sources": [
+            0,
+            0,
+            140,
+            0,
+            0,
+            25
+          ],
+          "kits": {
+            "blocks": 40,
+            "open": 24,
+            "sword": 7,
+            "lance": 3,
+            "lost": 0,
+            "hits": 12,
+            "damage": 201,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 5,
+              "sword": 5,
+              "bow": 3,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 372,
+                "id": 73
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 461,
+                "id": 84
+              },
+              "firstShot": {
+                "tick": 476,
+                "id": 84
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 11,
+          "shots": 272,
+          "hits": 191
+        }
+      ],
+      "hashes": [
+        {
+          "state": "61ce3e26db52a0c64c560721802ec7f513b0b659a579d7a671393fe955512bf7",
+          "events": "5fffb399474ff88e2820ff83f5f04d0dbd72200a5167732d614e649477994efe"
+        },
+        {
+          "state": "f890c098cd78b9b366a1b60d421805774177ddbe1a031bcb96ec7952808466a7",
+          "events": "37c73c426f4171a0653ced3030e41631b8fb241289f3dbdb78bd245bf98351a3"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "bows",
+      "seed": 1387,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1958,
+      "sides": [
+        {
+          "alive": 3,
+          "lord": 0,
+          "first": 1876,
+          "damage": 4204,
+          "byRole": [
+            691,
+            450,
+            1904,
+            960,
+            132,
+            67
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 41,
+            "open": 22,
+            "sword": 8,
+            "lance": 3,
+            "lost": 0,
+            "hits": 10,
+            "damage": 165,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 0,
+              "lost": 0,
+              "hits": 1,
+              "damage": 16,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 463,
+                "id": 34
+              },
+              "firstCut": {
+                "tick": 480,
+                "id": 34
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 10,
+          "shots": 281,
+          "hits": 173
+        },
+        {
+          "alive": 8,
+          "lord": 153,
+          "first": 473,
+          "damage": 4540,
+          "byRole": [
+            664,
+            470,
+            2312,
+            935,
+            132,
+            27
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 38,
+            "open": 27,
+            "sword": 8,
+            "lance": 3,
+            "lost": 0,
+            "hits": 12,
+            "damage": 192,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 9,
+              "sword": 9,
+              "bow": 6,
+              "lost": 0,
+              "hits": 1,
+              "damage": 14,
+              "resumed": 6,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 377,
+                "id": 74
+              },
+              "firstCut": {
+                "tick": 1923,
+                "id": 70
+              },
+              "firstReturn": {
+                "tick": 430,
+                "id": 73
+              },
+              "firstShot": {
+                "tick": 445,
+                "id": 73
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 10,
+          "shots": 325,
+          "hits": 199
+        }
+      ],
+      "hashes": [
+        {
+          "state": "c4d6cae0d3269e1be477e30b2d4cb81ac7531bb99fabb476e2195c25af046c16",
+          "events": "86b0da1b800ae3bb8f421a41451951496d0761e5d92963423336d4e861a39ceb"
+        },
+        {
+          "state": "bb8d28e7792b1a2b1ca57ed5efa8572b2d631b5affbf4c0adc650047c0ba6a7e",
+          "events": "26f13bed28573da0551e066ac35fb79ff1097b1081d63bacbfca53f645536735"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "bows",
+      "seed": 22003,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1519,
+      "sides": [
+        {
+          "alive": 14,
+          "lord": 153,
+          "first": 465,
+          "damage": 4388,
+          "byRole": [
+            691,
+            514,
+            1926,
+            1084,
+            143,
+            30
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 37,
+            "open": 25,
+            "sword": 7,
+            "lance": 4,
+            "lost": 0,
+            "hits": 8,
+            "damage": 131,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 14,
+          "shots": 247,
+          "hits": 146
+        },
+        {
+          "alive": 6,
+          "lord": 0,
+          "first": 465,
+          "damage": 3779,
+          "byRole": [
+            558,
+            515,
+            1431,
+            1036,
+            143,
+            96
+          ],
+          "sources": [
+            0,
+            25,
+            128,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 36,
+            "open": 25,
+            "sword": 7,
+            "lance": 4,
+            "lost": 0,
+            "hits": 8,
+            "damage": 131,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 6,
+              "sword": 6,
+              "bow": 1,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 383,
+                "id": 74
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 483,
+                "id": 74
+              },
+              "firstShot": {
+                "tick": 556,
+                "id": 74
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 13,
+          "shots": 201,
+          "hits": 127
+        }
+      ],
+      "hashes": [
+        {
+          "state": "05d0dc6ce0ae74be97ce3f0f135c3da66156b08b4dee3f5c0850c9bf74bcbe1c",
+          "events": "1b4890a714f5f0dc5bae977638e4bb7c2dc09e580898f9b65aa15f4cbe7b32ad"
+        },
+        {
+          "state": "bbc85c85073e68cd688b558992f5115ef94e161bdc7d92b056010af601f84726",
+          "events": "832313b3b2946d939053455528d0b3043a07dba3c167bcabc6b0c9cb4afee215"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "bows",
+      "seed": 50923,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1917,
+      "sides": [
+        {
+          "alive": 6,
+          "lord": 165,
+          "first": null,
+          "damage": 4491,
+          "byRole": [
+            791,
+            461,
+            2196,
+            900,
+            143,
+            0
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 31,
+            "open": 28,
+            "sword": 6,
+            "lance": 3,
+            "lost": 0,
+            "hits": 7,
+            "damage": 114,
+            "first": {
+              "tick": 175,
+              "id": 37
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 2,
+              "damage": 28,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1896,
+                "id": 28
+              },
+              "firstCut": {
+                "tick": 1904,
+                "id": 28
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 44
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 10,
+          "shots": 298,
+          "hits": 166
+        },
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 437,
+          "damage": 4346,
+          "byRole": [
+            737,
+            576,
+            1777,
+            1010,
+            143,
+            103
+          ],
+          "sources": [
+            0,
+            0,
+            139,
+            26,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 30,
+            "open": 30,
+            "sword": 5,
+            "lance": 3,
+            "lost": 0,
+            "hits": 6,
+            "damage": 102,
+            "first": {
+              "tick": 175,
+              "id": 87
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 5,
+              "sword": 4,
+              "bow": 3,
+              "lost": 1,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 383,
+                "id": 74
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 486,
+                "id": 74
+              },
+              "firstShot": {
+                "tick": 514,
+                "id": 71
+              }
+            },
+            "rider": {
+              "draw": 4,
+              "sword": 4,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 4,
+              "stowed": 14,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 94
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 11,
+          "shots": 277,
+          "hits": 171
+        }
+      ],
+      "hashes": [
+        {
+          "state": "391d4b290b0a05017112783c32ca7ac99dd2422f13af63fb26d60737907e34dc",
+          "events": "fb1bf9fe96220027756ebdfa3e439fce025fd9e6c35fd874d6df649e3c73de00"
+        },
+        {
+          "state": "81d4ab8d38f3c93a73c527e78c27f353f10aa8142e0a705952974d3dbe23e797",
+          "events": "c7d5bc1acf139dfe53107d47dcbd532a192c579c75c0aaea102e3383f13b5b05"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "line",
+      "seed": 727,
+      "winner": -1,
+      "reason": "both",
+      "tick": 2069,
+      "sides": [
+        {
+          "alive": 3,
+          "lord": 0,
+          "first": 1913,
+          "damage": 4424,
+          "byRole": [
+            988,
+            588,
+            2457,
+            207,
+            55,
+            129
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 1,
+            "lance": 0,
+            "lost": 2,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 44
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 4,
+              "damage": 53,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1940,
+                "id": 26
+              },
+              "firstCut": {
+                "tick": 1961,
+                "id": 26
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 280,
+          "hits": 182
+        },
+        {
+          "alive": 3,
+          "lord": 0,
+          "first": 1913,
+          "damage": 4424,
+          "byRole": [
+            988,
+            588,
+            2457,
+            207,
+            55,
+            129
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 1,
+            "lance": 0,
+            "lost": 2,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 94
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 4,
+              "damage": 53,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1940,
+                "id": 76
+              },
+              "firstCut": {
+                "tick": 1961,
+                "id": 76
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 280,
+          "hits": 182
+        }
+      ],
+      "hashes": [
+        {
+          "state": "e048baa7b6509e7f292f217c40402e7d66f25b8ba364c8a709aaab139664f2a8",
+          "events": "7c0aef82489adfa7ef76a8311142e63c2623ad4579795454577ef2ee69f86bfe"
+        },
+        {
+          "state": "87d39348700fe7f2ecde8952a796badd30fe16361a49deba6fbf6af7f593d8d3",
+          "events": "e1df2939e9ee69dd4457339ab45ad438bcef4307ed5f9997daf223b668ba7053"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "line",
+      "seed": 1387,
+      "winner": -1,
+      "reason": "both",
+      "tick": 1989,
+      "sides": [
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1913,
+          "damage": 4333,
+          "byRole": [
+            1006,
+            588,
+            2421,
+            207,
+            44,
+            67
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 16,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 1,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 44
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 0,
+              "lost": 0,
+              "hits": 1,
+              "damage": 14,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1940,
+                "id": 26
+              },
+              "firstCut": {
+                "tick": 1961,
+                "id": 26
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 309,
+          "hits": 187
+        },
+        {
+          "alive": 5,
+          "lord": 0,
+          "first": 1913,
+          "damage": 4333,
+          "byRole": [
+            1006,
+            588,
+            2421,
+            207,
+            44,
+            67
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 16,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 1,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 94
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 3,
+              "damage": 42,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1921,
+                "id": 79
+              },
+              "firstCut": {
+                "tick": 1929,
+                "id": 79
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 307,
+          "hits": 185
+        }
+      ],
+      "hashes": [
+        {
+          "state": "70e2538408c84b221fe43060afedaf554c45877affef4530cc138ed1566adee8",
+          "events": "4f1165e986e1f488ed28aac422fcc83f032db37f1049574d7e719344929fb13b"
+        },
+        {
+          "state": "46198ca99a0bf338a819e0c34dd21f6a7e8e50fed1ca170e6232f72ca8d1c36e",
+          "events": "3ec0322b4903e0562cad39dc1fe3ebc5732615b6644e8388ef15dcb92cb5fb71"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "line",
+      "seed": 22003,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2129,
+      "sides": [
+        {
+          "alive": 1,
+          "lord": 0,
+          "first": 1890,
+          "damage": 4495,
+          "byRole": [
+            997,
+            569,
+            2502,
+            207,
+            55,
+            165
+          ],
+          "sources": [
+            0,
+            0,
+            165,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 17,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 1,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 44
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 5,
+              "damage": 70,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1935,
+                "id": 26
+              },
+              "firstCut": {
+                "tick": 1956,
+                "id": 26
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 284,
+          "hits": 181
+        },
+        {
+          "alive": 2,
+          "lord": 11,
+          "first": 1890,
+          "damage": 4506,
+          "byRole": [
+            997,
+            569,
+            2513,
+            207,
+            55,
+            165
+          ],
+          "sources": [
+            0,
+            0,
+            154,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 17,
+            "open": 10,
+            "sword": 2,
+            "lance": 0,
+            "lost": 1,
+            "hits": 1,
+            "damage": 8,
+            "first": {
+              "tick": 319,
+              "id": 94
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 0,
+              "lost": 0,
+              "hits": 6,
+              "damage": 81,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1935,
+                "id": 76
+              },
+              "firstCut": {
+                "tick": 1956,
+                "id": 76
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 284,
+          "hits": 181
+        }
+      ],
+      "hashes": [
+        {
+          "state": "345822df1d5457bb1c5bef7787128f9b105be701687edfe29491811755283f11",
+          "events": "6428768868f740bf75c3107b2822df2495e3a871d8de8602b46bdf8ef0e0608b"
+        },
+        {
+          "state": "3528814e44d5405edf72fe0ba621f164ffb5136815d409b6050968b2a5f7acea",
+          "events": "1855fe52ab910563ff3d8198f15a793fe7780a23b20570f46ce7f5a2d5d22445"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "line",
+      "seed": 50923,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2194,
+      "sides": [
+        {
+          "alive": 0,
+          "lord": 0,
+          "first": 1928,
+          "damage": 4510,
+          "byRole": [
+            999,
+            801,
+            2276,
+            199,
+            55,
+            180
+          ],
+          "sources": [
+            0,
+            0,
+            140,
+            0,
+            0,
+            25
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 1,
+            "lance": 0,
+            "lost": 2,
+            "hits": 0,
+            "damage": 0,
+            "first": {
+              "tick": 319,
+              "id": 44
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 2,
+              "damage": 28,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1927,
+                "id": 26
+              },
+              "firstCut": {
+                "tick": 1935,
+                "id": 26
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 270,
+          "hits": 184
+        },
+        {
+          "alive": 1,
+          "lord": 11,
+          "first": 1935,
+          "damage": 4521,
+          "byRole": [
+            999,
+            801,
+            2304,
+            199,
+            55,
+            163
+          ],
+          "sources": [
+            0,
+            0,
+            112,
+            0,
+            0,
+            42
+          ],
+          "kits": {
+            "blocks": 18,
+            "open": 9,
+            "sword": 1,
+            "lance": 0,
+            "lost": 2,
+            "hits": 0,
+            "damage": 0,
+            "first": {
+              "tick": 319,
+              "id": 94
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 4,
+              "damage": 56,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 1920,
+                "id": 76
+              },
+              "firstCut": {
+                "tick": 1928,
+                "id": 76
+              },
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 6,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 3,
+          "shots": 270,
+          "hits": 184
+        }
+      ],
+      "hashes": [
+        {
+          "state": "33ac19fcbac2d4cccb2ee9a91aefa29b2f0153251d1f20f447eddbd2b6d2af91",
+          "events": "c411be37c9f3269e27451190c5e1348370a6a24e310ed61d514e0cf4a735bac6"
+        },
+        {
+          "state": "74059b36e98cab990f63ff806cd1cd5f2b69ca722c5cf301eb5388495c898838",
+          "events": "22238ede9d4ed4524fc33d127c5dcaa6d73201d5da335f56447aa9721bcf703b"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mixed",
+      "seed": 727,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1577,
+      "sides": [
+        {
+          "alive": 13,
+          "lord": 165,
+          "first": null,
+          "damage": 4379,
+          "byRole": [
+            953,
+            1057,
+            1794,
+            464,
+            88,
+            23
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 25,
+            "open": 21,
+            "sword": 3,
+            "lance": 0,
+            "lost": 1,
+            "hits": 3,
+            "damage": 51,
+            "first": {
+              "tick": 175,
+              "id": 41
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 46
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 4,
+          "shots": 230,
+          "hits": 160
+        },
+        {
+          "alive": 7,
+          "lord": 0,
+          "first": 1510,
+          "damage": 4059,
+          "byRole": [
+            879,
+            780,
+            1788,
+            443,
+            88,
+            81
+          ],
+          "sources": [
+            0,
+            81,
+            84,
+            0,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 21,
+            "open": 23,
+            "sword": 3,
+            "lance": 0,
+            "lost": 1,
+            "hits": 3,
+            "damage": 51,
+            "first": {
+              "tick": 175,
+              "id": 91
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 1,
+              "sword": 1,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 358,
+                "id": 77
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 4,
+          "shots": 194,
+          "hits": 151
+        }
+      ],
+      "hashes": [
+        {
+          "state": "8a86b7c42e6d88eab94eabafb9c3b1e57aa51128b3b92fa484869e7a6e5c3fd3",
+          "events": "479c99acc3589d435417f366129f35df622be178fee2c6e7198beddca93342e7"
+        },
+        {
+          "state": "455666270fb49e40d4088f1caedfaed8a621e55d4dc0b068b97891bbc2490655",
+          "events": "df65f868262c0b35431c72a5655c6b717ea4badc585804e28886bdc78e1abde5"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mixed",
+      "seed": 1387,
+      "winner": 0,
+      "reason": "commander",
+      "tick": 2009,
+      "sides": [
+        {
+          "alive": 6,
+          "lord": 11,
+          "first": 1847,
+          "damage": 4672,
+          "byRole": [
+            1011,
+            839,
+            2096,
+            527,
+            88,
+            111
+          ],
+          "sources": [
+            0,
+            7,
+            84,
+            0,
+            0,
+            63
+          ],
+          "kits": {
+            "blocks": 22,
+            "open": 23,
+            "sword": 4,
+            "lance": 0,
+            "lost": 1,
+            "hits": 7,
+            "damage": 120,
+            "first": {
+              "tick": 175,
+              "id": 41
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 46
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 5,
+          "shots": 245,
+          "hits": 178
+        },
+        {
+          "alive": 2,
+          "lord": 0,
+          "first": 1915,
+          "damage": 4460,
+          "byRole": [
+            927,
+            919,
+            1860,
+            589,
+            88,
+            77
+          ],
+          "sources": [
+            0,
+            0,
+            102,
+            0,
+            0,
+            63
+          ],
+          "kits": {
+            "blocks": 22,
+            "open": 21,
+            "sword": 2,
+            "lance": 0,
+            "lost": 1,
+            "hits": 3,
+            "damage": 51,
+            "first": {
+              "tick": 175,
+              "id": 91
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 3,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 350,
+                "id": 78
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 412,
+                "id": 79
+              },
+              "firstShot": {
+                "tick": 432,
+                "id": 79
+              }
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 5,
+          "shots": 227,
+          "hits": 166
+        }
+      ],
+      "hashes": [
+        {
+          "state": "c684548b6fa52e6172859091ef3c2ca8cdee1294cd19d7034b1afd21d7ce0f6e",
+          "events": "833ac263fe48118249299552dc8564211fbdfb325c5ba5caad71d4529c28930e"
+        },
+        {
+          "state": "b78e141b563b7532f4a70e064d961368bed7099f4d99df7d5b55e90b286ad5ca",
+          "events": "b41770ab4061018db6d0c7cfbe2d4b77fa36372ef92d4cac7cadbe9597705a53"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mixed",
+      "seed": 22003,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1931,
+      "sides": [
+        {
+          "alive": 1,
+          "lord": 0,
+          "first": 1556,
+          "damage": 4399,
+          "byRole": [
+            930,
+            833,
+            1830,
+            585,
+            99,
+            122
+          ],
+          "sources": [
+            0,
+            13,
+            131,
+            0,
+            0,
+            21
+          ],
+          "kits": {
+            "blocks": 28,
+            "open": 17,
+            "sword": 4,
+            "lance": 1,
+            "lost": 1,
+            "hits": 6,
+            "damage": 97,
+            "first": {
+              "tick": 175,
+              "id": 41
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 46
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 5,
+          "shots": 245,
+          "hits": 161
+        },
+        {
+          "alive": 7,
+          "lord": 153,
+          "first": 467,
+          "damage": 4676,
+          "byRole": [
+            1086,
+            882,
+            1895,
+            647,
+            99,
+            67
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 31,
+            "open": 14,
+            "sword": 4,
+            "lance": 1,
+            "lost": 0,
+            "hits": 3,
+            "damage": 51,
+            "first": {
+              "tick": 175,
+              "id": 91
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 7,
+              "sword": 7,
+              "bow": 3,
+              "lost": 0,
+              "hits": 3,
+              "damage": 42,
+              "resumed": 3,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 351,
+                "id": 78
+              },
+              "firstCut": {
+                "tick": 1895,
+                "id": 83
+              },
+              "firstReturn": {
+                "tick": 429,
+                "id": 79
+              },
+              "firstShot": {
+                "tick": 444,
+                "id": 79
+              }
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 5,
+          "shots": 262,
+          "hits": 163
+        }
+      ],
+      "hashes": [
+        {
+          "state": "e8113ad67f855bfb63dd13eeb627b6a05067477d0738557a274a852846f855d6",
+          "events": "338ab70a28a3552670be0ad7be605d25b90502eafb99ca364780b90b4228c255"
+        },
+        {
+          "state": "0e155b4330d5c44b30b90923520556805102b38e6457eb9db9e7538440ca30e1",
+          "events": "021ffeaa946646a3c03f4797c14795b44e21904d48e6a088e9f771ea4ac14b39"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "field": "mixed",
+      "seed": 50923,
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1927,
+      "sides": [
+        {
+          "alive": 0,
+          "lord": 0,
+          "first": 1825,
+          "damage": 4274,
+          "byRole": [
+            964,
+            778,
+            1840,
+            510,
+            99,
+            83
+          ],
+          "sources": [
+            0,
+            0,
+            144,
+            0,
+            0,
+            21
+          ],
+          "kits": {
+            "blocks": 28,
+            "open": 18,
+            "sword": 4,
+            "lance": 0,
+            "lost": 1,
+            "hits": 5,
+            "damage": 80,
+            "first": {
+              "tick": 175,
+              "id": 41
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 0,
+              "sword": 0,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": null,
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 46
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 4,
+          "shots": 213,
+          "hits": 148
+        },
+        {
+          "alive": 9,
+          "lord": 153,
+          "first": 462,
+          "damage": 4701,
+          "byRole": [
+            858,
+            878,
+            2252,
+            566,
+            99,
+            48
+          ],
+          "sources": [
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          "kits": {
+            "blocks": 27,
+            "open": 20,
+            "sword": 3,
+            "lance": 0,
+            "lost": 1,
+            "hits": 4,
+            "damage": 68,
+            "first": {
+              "tick": 175,
+              "id": 91
+            }
+          },
+          "bows": {
+            "bow": {
+              "draw": 3,
+              "sword": 3,
+              "bow": 1,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 1,
+              "blocks": 0,
+              "open": 0,
+              "stowed": 0,
+              "changing": 0,
+              "first": {
+                "tick": 358,
+                "id": 77
+              },
+              "firstCut": null,
+              "firstReturn": {
+                "tick": 462,
+                "id": 82
+              },
+              "firstShot": {
+                "tick": 477,
+                "id": 82
+              }
+            },
+            "rider": {
+              "draw": 2,
+              "sword": 2,
+              "bow": 0,
+              "lost": 0,
+              "hits": 0,
+              "damage": 0,
+              "resumed": 0,
+              "blocks": 0,
+              "open": 2,
+              "stowed": 10,
+              "changing": 0,
+              "first": {
+                "tick": 235,
+                "id": 96
+              },
+              "firstCut": null,
+              "firstReturn": null,
+              "firstShot": null
+            }
+          },
+          "charges": 4,
+          "shots": 297,
+          "hits": 205
+        }
+      ],
+      "hashes": [
+        {
+          "state": "b0b5e5739418447968b8a08243fc5ba4c68615cc7d6c8c7416494c406427b7c6",
+          "events": "32ef31893bc33e3b7b20e41e23f266edace8c9c7c346e0592533e36eba38030c"
+        },
+        {
+          "state": "7fb7a8b8f676574c72550543708ed5dac02438a10fe95264a17843ff1a4a44d8",
+          "events": "8e95ee06f03bed388a71facc1fc49c13947be34b7e2d3621f2a89e6728ef75d2"
+        }
+      ]
+    }
+  ],
+  "table": [
+    {
+      "name": "审势合阵·弓副",
+      "cost": 9576,
+      "budget": 65536,
+      "id": "f0f36c70406c0255b2f68bc2becd55873001d83777401484c1b622529c142783",
+      "i": 1,
+      "win": 11,
+      "draw": 4,
+      "loss": 9,
+      "points": 37,
+      "damage": 106761,
+      "charges": 175,
+      "shots": 5579,
+      "hits": 3717,
+      "byRole": [
+        23615,
+        18222,
+        42746,
+        16564,
+        3789,
+        1825
+      ],
+      "sources": [
+        48,
+        266,
+        2057,
+        161,
+        12,
+        287
+      ],
+      "kits": {
+        "blocks": 778,
+        "open": 508,
+        "sword": 129,
+        "lance": 48,
+        "lost": 15,
+        "hits": 158,
+        "damage": 2313
+      },
+      "bows": {
+        "bow": {
+          "draw": 84,
+          "sword": 79,
+          "bow": 36,
+          "lost": 5,
+          "hits": 40,
+          "damage": 548,
+          "resumed": 36,
+          "blocks": 0,
+          "open": 0,
+          "stowed": 0,
+          "changing": 0
+        },
+        "rider": {
+          "draw": 42,
+          "sword": 42,
+          "bow": 1,
+          "lost": 0,
+          "hits": 2,
+          "damage": 22,
+          "resumed": 1,
+          "blocks": 2,
+          "open": 41,
+          "stowed": 313,
+          "changing": 1
+        }
+      },
+      "rank": 1
+    },
+    {
+      "name": "审势合阵",
+      "cost": 9576,
+      "budget": 65536,
+      "id": "409c555d11a178f23c95bb348f77e27e5460ea29a8bef5f091d6083f0fa87fd6",
+      "i": 0,
+      "win": 9,
+      "draw": 4,
+      "loss": 11,
+      "points": 31,
+      "damage": 107050,
+      "charges": 175,
+      "shots": 5562,
+      "hits": 3574,
+      "byRole": [
+        24368,
+        18363,
+        42778,
+        16137,
+        3666,
+        1738
+      ],
+      "sources": [
+        51,
+        111,
+        2185,
+        78,
+        36,
+        340
+      ],
+      "kits": {
+        "blocks": 793,
+        "open": 491,
+        "sword": 129,
+        "lance": 46,
+        "lost": 16,
+        "hits": 160,
+        "damage": 2305
+      },
+      "bows": {
+        "bow": {
+          "draw": 19,
+          "sword": 17,
+          "bow": 0,
+          "lost": 1,
+          "hits": 22,
+          "damage": 307,
+          "resumed": 0,
+          "blocks": 0,
+          "open": 0,
+          "stowed": 0,
+          "changing": 0
+        },
+        "rider": {
+          "draw": 41,
+          "sword": 41,
+          "bow": 1,
+          "lost": 0,
+          "hits": 2,
+          "damage": 22,
+          "resumed": 1,
+          "blocks": 2,
+          "open": 40,
+          "stowed": 311,
+          "changing": 0
+        }
+      },
+      "rank": 2
+    }
+  ]
+}

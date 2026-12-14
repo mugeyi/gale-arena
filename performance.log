@@ -1,0 +1,60 @@
+http://127.0.0.1:60577
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  edge: '159.0.4402.55',
+  headed: true
+}
+{
+  i: 0,
+  j: 1,
+  pause: false,
+  speed: 1,
+  quality: '精细',
+  events: 959,
+  eventsHash: 'd49939292ecd3a33bd01b93e144297b53f2a7f8a6f75d0d8e84aa679ebea7917',
+  stateHash: '515de04f124881e4969ffa73422cc60f20bf619402a880ec08285597c477d18d',
+  result: { winner: 1, reason: 'commander', tick: 1045 },
+  frames: 824,
+  avgMs: 6.072815533980583,
+  fps: 164.66826538768984,
+  p95: 7.100000001490116,
+  alive: [ 100, 97 ],
+  ms100: 6.05866336634401,
+  fps100: 165.05290681027418,
+  frames100: 404,
+  tracking: {
+    frames: 803,
+    avgMs: 6.53823163137675,
+    fps: 152.9465544171048,
+    p95: 7.5,
+    alive: [ 95, 83 ]
+  }
+}
+{
+  i: 0,
+  j: 1,
+  pause: false,
+  speed: 1,
+  quality: '流畅',
+  events: 959,
+  eventsHash: 'd49939292ecd3a33bd01b93e144297b53f2a7f8a6f75d0d8e84aa679ebea7917',
+  stateHash: '515de04f124881e4969ffa73422cc60f20bf619402a880ec08285597c477d18d',
+  result: { winner: 1, reason: 'commander', tick: 1045 },
+  frames: 823,
+  avgMs: 6.080072904016963,
+  fps: 164.4717120643937,
+  p95: 6.799999997019768,
+  alive: [ 100, 97 ],
+  ms100: 6.060396039618714,
+  fps100: 165.00571801952967,
+  frames100: 404,
+  tracking: {
+    frames: 864,
+    avgMs: 6.074537037043935,
+    fps: 164.6215989633067,
+    p95: 6.600000001490116,
+    alive: [ 95, 83 ]
+  }
+}

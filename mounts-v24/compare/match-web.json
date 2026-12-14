@@ -1,0 +1,556 @@
+{
+  "edge": "159.0.4402.55",
+  "scores": [
+    {
+      "name": "离鞍归列",
+      "cost": 1652,
+      "budget": 65536,
+      "id": "b8943fd49f25a89776d41119d4cc9372304cc5b6d9cd7a42e9419d1e23a558df"
+    },
+    {
+      "name": "双翼·斜退",
+      "cost": 9058,
+      "budget": 65536,
+      "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b"
+    }
+  ],
+  "sizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "dx": 0,
+      "dy": 0,
+      "kit": 135,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 260.265625
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dx": 0,
+      "dy": 0,
+      "kit": 135,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 104.265625
+    },
+    {
+      "width": 1152,
+      "height": 648,
+      "dx": 0,
+      "dy": 0,
+      "kit": 142,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 64.0625
+    },
+    {
+      "width": 1024,
+      "height": 640,
+      "dx": 0,
+      "dy": 0,
+      "kit": 142,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 60.0625
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dx": 0,
+      "dy": 188,
+      "kit": 137,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 20.8125
+    },
+    {
+      "width": 768,
+      "height": 540,
+      "dx": 0,
+      "dy": 44,
+      "kit": 122,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 23.8125
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "dx": 0,
+      "dy": 598,
+      "kit": 155,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 22.5
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "dx": 0,
+      "dy": 397,
+      "kit": 157,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 28.34375
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dx": 0,
+      "dy": 168,
+      "kit": 115,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 31.890625
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "dx": 0,
+      "dy": 0,
+      "kit": 135,
+      "clipped": [],
+      "overlap": 0,
+      "bottom": 152.265625
+    }
+  ],
+  "denials": [
+    {
+      "kind": "encoding",
+      "message": "无法读取 UTF-8 JSON 文件。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "syntax",
+      "message": "无法读取 UTF-8 JSON 文件。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "size",
+      "message": "策略文件超过 32 KB。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "private",
+      "message": "检查规则 1 或公共程序 · 不支持的表达式或观测字段。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "cost",
+      "message": "检查规则 1 或公共程序 · 策略超过每轮 65536 条表达式指令预算。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "extra",
+      "message": "策略仅接受 name、program、rules。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "name",
+      "message": "名称含控制字符。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "version",
+      "message": "战报版本不符。请重选文件或取消本次导入。"
+    },
+    {
+      "kind": "edited",
+      "message": "战报与本地复算不一致 · events。请重选文件或取消本次导入。"
+    }
+  ],
+  "matches": [
+    {
+      "swap": 0,
+      "state": "ee38cae614d4703d91ba4fa461f5c1ae01b4f918316122845d8381d04d72bb20",
+      "events": "e0855407a31e2cba24784b31c3df3e3c827813ff03383ec3bd9de40c9feba2e5",
+      "tick": 854,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 854
+      },
+      "count": 1162
+    },
+    {
+      "swap": 1,
+      "state": "da175f48dd6642a7fd9ec5b57ab333241ab8f18bd63868f235505b07d9359ca0",
+      "events": "12b28b9a1e6d770679d3a4f07913d2cddcc146fff665b9074676941751d66ae7",
+      "tick": 854,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 854
+      },
+      "count": 1162
+    }
+  ],
+  "archives": [
+    {
+      "n": "A",
+      "state": "5aa6dc2d1bf1de33290ffd5d636a55558d0927b42cab354e578b8f1ba650783f",
+      "events": "71398bacfab2a507b7d25e614d7f7ae206daebe17012e58db78d6c35c3e04aa9"
+    },
+    {
+      "n": "B",
+      "state": "7e7bb117be75cb942ce47cbd3318a17674497c37ae85f3ec99ed9bbee57c946c",
+      "events": "2caed4b3aca66c01d54df6c3786cf814582ba7614bfcb0fa36180a022977d541"
+    }
+  ],
+  "resultSizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 0,
+      "boundary": 52.609375,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 0,
+      "boundary": 10.359375,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 1152,
+      "height": 648,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 79,
+      "boundary": 10,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 1024,
+      "height": 640,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 87,
+      "boundary": 10,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 299,
+      "boundary": 5,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 768,
+      "height": 540,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 176,
+      "boundary": 38.71875,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 314,
+      "boundary": 19.71875,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 139,
+      "boundary": 51,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 0,
+      "boundary": 53.859375,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "hits": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "dx": 0,
+      "dy": 0,
+      "boundary": 17.859375,
+      "buttons": 0,
+      "phase": 0,
+      "covered": [],
+      "summaryReturns": 2
+    }
+  ],
+  "navigation": [
+    {
+      "width": 320,
+      "height": 780,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 360,
+      "height": 780,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 390,
+      "height": 780,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 629,
+      "height": 780,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 630,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 667,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 760,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 761,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 800,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 801,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 844,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 915,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 916,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 960,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1024,
+      "height": 450,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1030,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1031,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1100,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1101,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1152,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1250,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1251,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1440,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    },
+    {
+      "width": 1920,
+      "height": 768,
+      "reachable": true,
+      "overlap": false
+    }
+  ],
+  "narrow": [
+    {
+      "width": 375,
+      "height": 667,
+      "covered": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "covered": []
+    }
+  ],
+  "missing": [
+    {
+      "state": "36363015fbb7d00d0902367d65f21ae9895568e679a8184727379b28ef5e9d39",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "state": "36363015fbb7d00d0902367d65f21ae9895568e679a8184727379b28ef5e9d39",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "state": "36363015fbb7d00d0902367d65f21ae9895568e679a8184727379b28ef5e9d39",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "errors": []
+}

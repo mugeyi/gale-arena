@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import {
+  tournament,
+  prepare,
+  inspectPlan,
+  parsePlan,
+  standings,
+  mirror,
+  builtin,
+  replayMatch,
+} from './arena.js'
+import { init, finish, report } from './sim.js'
+import { restore } from './replay.js'
+const read = (f) => JSON.parse(readFileSync(f))
+const base = read('cup-demo.json')
+const p = read('trend.json')
+const before = JSON.stringify(p)
+const reject = (fields, re) => assert.rejects(prepare({ ...base, ...fields }), re)
+await reject({ seeds: [-1] }, /整数/)
+await reject({ seeds: [17, 17] }, /互异/)
+await reject({ fields: ['other'] }, /编制/)
+await reject({ entries: [0, 0] }, /重复策略/)
+await reject({ entries: [p, { ...p, name: '复制' }] }, /重复策略/)
+await reject({ entries: [p, { ...builtin[1], name: p.name }] }, /重名/)
+await reject({ entries: [0, { ...p, script: 'ignore' }] }, /仅接受/)
+await reject({ entries: [0, 99] }, /参赛项 2/)
+await reject({ rules: 'old' }, /版本/)
+await reject(
+  {
+    fields: ['standard', 'mixed', 'bows'],
+    entries: builtin,
+    seeds: Array.from({ length: 40 }, (_, i) => i),
+  },
+  /2048/,
+)
+assert.throws(() => parsePlan(new Uint8Array(32769)), /32 KB/)
+assert.throws(() => parsePlan(new Uint8Array([255])))
+const rule = { group: '*', mode: 'attack' }
+await assert.rejects(inspectPlan({ name: '越权', rules: [{ ...rule, score: 'it.cmd' }] }), /规则 1/)
+await assert.rejects(
+  inspectPlan({ name: '预算', rules: [{ ...rule, score: ['pace', 0, 0, 1, 0] }] }),
+  /预算/,
+)
+const changed = structuredClone(p)
+changed.rules[0] = { ...changed.rules[0], after: 89 }
+assert.notEqual((await inspectPlan(p)).id, (await inspectPlan(changed)).id)
+console.log('PASS versions, input checks, fingerprints, private observations and budgets')
+const cfg = { ...base, entries: [p, 0], seeds: [0, 4294967295], fields: ['standard'] }
+const { spec, jobs } = await prepare(cfg)
+assert.equal(jobs.length, 2)
+spec.entries[0].name = 'test'
+assert.equal(JSON.stringify(p), before)
+const a = finish(init(17)),
+  b = finish(init(17, builtin[1], builtin[0]))
+mirror(a, b)
+b.events[0][0]++
+assert.throws(() => mirror(a, b), /事件/)
+b.events[0][0]--
+b.units[0].x++
+assert.throws(() => mirror(a, b), /单位/)
+console.log('PASS isolated snapshots and detection of mirror divergence')
+const idle = (x) => ({ name: '守' + Math.abs(x), rules: [{ group: '*', mode: 'move', at: [x, 0] }] })
+const cup = await tournament({ ...cfg, seeds: [1], entries: [idle(-40), idle(-50)] })
+assert.equal(cup.rows[0].reason, 'timeout')
+assert.deepEqual(
+  cup.table.map((p) => [p.rank, p.draw, p.points]),
+  [
+    [1, 1, 1],
+    [1, 1, 1],
+  ],
+)
+assert.deepEqual(await tournament(cup), cup)
+cup.rows[0].hashes[0].state = 'forged'
+await assert.rejects(replayMatch(cup, 0), /复算/)
+await assert.rejects(tournament(cup), /不一致/)
+console.log('PASS timeout ties, repeatability and edited report rejection')
+const demo = read('cup-results.json')
+assert.equal(demo.rows.length, 36)
+assert.deepEqual(standings(demo.players, demo.rows), demo.table)
+for (const r of demo.table) assert.equal(r.win + r.draw + r.loss, 18)
+const index = demo.rows.findIndex((r) => r.reason === 'both')
+assert(index >= 0)
+for (const swap of [false, true]) {
+  const file = await replayMatch(demo, index, swap)
+  const { b } = restore(file)
+  assert.deepEqual(b.result, { winner: -1, tick: demo.rows[index].tick, reason: 'both' })
+  assert.deepEqual(report(b).events, file.events)
+}
+console.log('PASS paired scoring and both commander deaths in replay')

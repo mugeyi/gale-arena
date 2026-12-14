@@ -1,0 +1,5624 @@
+{
+  "seeds": [
+    101,
+    281,
+    751,
+    1549
+  ],
+  "fields": [
+    "standard",
+    "mixed"
+  ],
+  "strategies": [
+    0,
+    7,
+    11
+  ],
+  "probes": [
+    {
+      "k": 0,
+      "gap": 1.5,
+      "policy": "auto",
+      "time": 13.2,
+      "hp": 0,
+      "other": 54,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 0,
+      "gap": 1.5,
+      "policy": "preferPrimary",
+      "time": 13.2,
+      "hp": 0,
+      "other": 62,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 62,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 0,
+      "gap": 1.5,
+      "policy": "preferSidearm",
+      "time": 13.2,
+      "hp": 0,
+      "other": 54,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.2,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 0,
+      "gap": 2.2,
+      "policy": "auto",
+      "time": 13.6,
+      "hp": 0,
+      "other": 54,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 0,
+      "gap": 2.2,
+      "policy": "preferPrimary",
+      "time": 13.6,
+      "hp": 0,
+      "other": 54,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 43
+        }
+      ]
+    },
+    {
+      "k": 0,
+      "gap": 2.2,
+      "policy": "preferSidearm",
+      "time": 13.6,
+      "hp": 0,
+      "other": 54,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 13.6,
+          "rider": 0,
+          "other": 54,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 1.5,
+      "policy": "auto",
+      "time": 10.15,
+      "hp": 74,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 1.5,
+      "policy": "preferPrimary",
+      "time": 11.6,
+      "hp": 70,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 11.6,
+          "rider": 70,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 1.5,
+      "policy": "preferSidearm",
+      "time": 10.15,
+      "hp": 74,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 74,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 2.2,
+      "policy": "auto",
+      "time": 9.35,
+      "hp": 58,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 2.2,
+      "policy": "preferPrimary",
+      "time": 9.35,
+      "hp": 58,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 9.35,
+          "rider": 58,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 1,
+      "gap": 2.2,
+      "policy": "preferSidearm",
+      "time": 8.25,
+      "hp": 79,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 8.25,
+          "rider": 79,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 1.5,
+      "policy": "auto",
+      "time": 6.35,
+      "hp": 104,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 1.5,
+      "policy": "preferPrimary",
+      "time": 7.1,
+      "hp": 91,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 7.1,
+          "rider": 91,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 1.5,
+      "policy": "preferSidearm",
+      "time": 6.35,
+      "hp": 104,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 2.2,
+      "policy": "auto",
+      "time": 4.85,
+      "hp": 104,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 2.2,
+      "policy": "preferPrimary",
+      "time": 4.85,
+      "hp": 104,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 4.85,
+          "rider": 104,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "gap": 2.2,
+      "policy": "preferSidearm",
+      "time": 6.35,
+      "hp": 104,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 6.35,
+          "rider": 104,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 1.5,
+      "policy": "auto",
+      "time": 17.75,
+      "hp": 0,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 1.5,
+      "policy": "preferPrimary",
+      "time": 17.75,
+      "hp": 0,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 1.5,
+      "policy": "preferSidearm",
+      "time": 17.75,
+      "hp": 0,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 17.75,
+          "rider": 0,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 2.2,
+      "policy": "auto",
+      "time": 16.1,
+      "hp": 0,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 2.2,
+      "policy": "preferPrimary",
+      "time": 16.1,
+      "hp": 0,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 16.1,
+          "rider": 0,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "gap": 2.2,
+      "policy": "preferSidearm",
+      "time": 16.2,
+      "hp": 0,
+      "other": 1,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 16.2,
+          "rider": 0,
+          "other": 1,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 1.5,
+      "policy": "auto",
+      "time": 10.15,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 1.5,
+      "policy": "preferPrimary",
+      "time": 10.15,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 1.5,
+      "policy": "preferSidearm",
+      "time": 10.15,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 2.2,
+      "policy": "auto",
+      "time": 9.35,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 2.2,
+      "policy": "preferPrimary",
+      "time": 9.35,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1002,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1003,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1004,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1005,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1006,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1007,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1008,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1009,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1010,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1011,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1012,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1013,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1014,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1015,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        },
+        {
+          "seed": 1016,
+          "elapsed": 9.35,
+          "rider": 86,
+          "other": 0,
+          "equipped": null
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "gap": 2.2,
+      "policy": "preferSidearm",
+      "time": 10.15,
+      "hp": 86,
+      "other": 0,
+      "trials": [
+        {
+          "seed": 1001,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1002,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1003,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1004,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1005,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1006,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1007,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1008,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1009,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1010,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1011,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1012,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1013,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1014,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1015,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        },
+        {
+          "seed": 1016,
+          "elapsed": 10.15,
+          "rider": 86,
+          "other": 0,
+          "equipped": 36
+        }
+      ]
+    }
+  ],
+  "totals": [
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "win": 11,
+      "draw": 4,
+      "loss": 9,
+      "timeout": 0,
+      "both": 4,
+      "first": {
+        "dealt": 15300,
+        "ready": 125,
+        "cuts": 204,
+        "hitWithinFour": 107,
+        "charge": 113
+      },
+      "second": {
+        "dealt": 14287,
+        "ready": 77,
+        "cuts": 128,
+        "hitWithinFour": 68,
+        "charge": 94
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "win": 12,
+      "draw": 1,
+      "loss": 11,
+      "timeout": 0,
+      "both": 1,
+      "first": {
+        "dealt": 15111,
+        "ready": 129,
+        "cuts": 236,
+        "hitWithinFour": 111,
+        "charge": 119
+      },
+      "second": {
+        "dealt": 11532,
+        "ready": 185,
+        "cuts": 386,
+        "hitWithinFour": 124,
+        "charge": 98
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "win": 11,
+      "draw": 1,
+      "loss": 12,
+      "timeout": 0,
+      "both": 1,
+      "first": {
+        "dealt": 14237,
+        "ready": 78,
+        "cuts": 126,
+        "hitWithinFour": 69,
+        "charge": 94
+      },
+      "second": {
+        "dealt": 11520,
+        "ready": 184,
+        "cuts": 384,
+        "hitWithinFour": 126,
+        "charge": 104
+      }
+    }
+  ],
+  "rows": [
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1319
+      },
+      "first": {
+        "dealt": 841,
+        "ready": 6,
+        "cuts": 15,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 954,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1498
+      },
+      "first": {
+        "dealt": 489,
+        "ready": 3,
+        "cuts": 8,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 489,
+        "ready": 3,
+        "cuts": 8,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1318
+      },
+      "first": {
+        "dealt": 842,
+        "ready": 6,
+        "cuts": 14,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 912,
+        "ready": 6,
+        "cuts": 12,
+        "hitWithinFour": 6,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1319
+      },
+      "first": {
+        "dealt": 575,
+        "ready": 3,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 586,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 972
+      },
+      "first": {
+        "dealt": 768,
+        "ready": 6,
+        "cuts": 17,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 712,
+        "ready": 5,
+        "cuts": 9,
+        "hitWithinFour": 4,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1609
+      },
+      "first": {
+        "dealt": 540,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 543,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1261
+      },
+      "first": {
+        "dealt": 818,
+        "ready": 6,
+        "cuts": 16,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 796,
+        "ready": 5,
+        "cuts": 13,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 0,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1086
+      },
+      "first": {
+        "dealt": 520,
+        "ready": 4,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 523,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1883
+      },
+      "first": {
+        "dealt": 698,
+        "ready": 8,
+        "cuts": 12,
+        "hitWithinFour": 8,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 522,
+        "ready": 5,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1888
+      },
+      "first": {
+        "dealt": 329,
+        "ready": 5,
+        "cuts": 7,
+        "hitWithinFour": 5,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 355,
+        "ready": 3,
+        "cuts": 3,
+        "hitWithinFour": 2,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1830
+      },
+      "first": {
+        "dealt": 610,
+        "ready": 6,
+        "cuts": 10,
+        "hitWithinFour": 5,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 559,
+        "ready": 4,
+        "cuts": 3,
+        "hitWithinFour": 3,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1890
+      },
+      "first": {
+        "dealt": 460,
+        "ready": 5,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 462,
+        "ready": 4,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1830
+      },
+      "first": {
+        "dealt": 521,
+        "ready": 6,
+        "cuts": 5,
+        "hitWithinFour": 4,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 607,
+        "ready": 4,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1802
+      },
+      "first": {
+        "dealt": 400,
+        "ready": 5,
+        "cuts": 12,
+        "hitWithinFour": 5,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 581,
+        "ready": 4,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1827
+      },
+      "first": {
+        "dealt": 633,
+        "ready": 8,
+        "cuts": 8,
+        "hitWithinFour": 5,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 555,
+        "ready": 4,
+        "cuts": 6,
+        "hitWithinFour": 4,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 7,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1835
+      },
+      "first": {
+        "dealt": 501,
+        "ready": 4,
+        "cuts": 8,
+        "hitWithinFour": 4,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 445,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1929
+      },
+      "first": {
+        "dealt": 959,
+        "ready": 6,
+        "cuts": 10,
+        "hitWithinFour": 6,
+        "charge": 9
+      },
+      "second": {
+        "dealt": 726,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1979
+      },
+      "first": {
+        "dealt": 509,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 2,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 449,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1045
+      },
+      "first": {
+        "dealt": 944,
+        "ready": 7,
+        "cuts": 6,
+        "hitWithinFour": 5,
+        "charge": 11
+      },
+      "second": {
+        "dealt": 714,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 2,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 2051
+      },
+      "first": {
+        "dealt": 504,
+        "ready": 3,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 449,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1902
+      },
+      "first": {
+        "dealt": 840,
+        "ready": 9,
+        "cuts": 9,
+        "hitWithinFour": 7,
+        "charge": 9
+      },
+      "second": {
+        "dealt": 734,
+        "ready": 3,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1681
+      },
+      "first": {
+        "dealt": 488,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 2,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 440,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 1,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1990
+      },
+      "first": {
+        "dealt": 903,
+        "ready": 9,
+        "cuts": 11,
+        "hitWithinFour": 8,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 725,
+        "ready": 4,
+        "cuts": 7,
+        "hitWithinFour": 4,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferPrimary",
+      "i": 11,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 2016
+      },
+      "first": {
+        "dealt": 608,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 449,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1145
+      },
+      "first": {
+        "dealt": 794,
+        "ready": 7,
+        "cuts": 24,
+        "hitWithinFour": 6,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 514,
+        "ready": 7,
+        "cuts": 30,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1620
+      },
+      "first": {
+        "dealt": 475,
+        "ready": 3,
+        "cuts": 7,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 431,
+        "ready": 5,
+        "cuts": 21,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1147
+      },
+      "first": {
+        "dealt": 843,
+        "ready": 8,
+        "cuts": 22,
+        "hitWithinFour": 7,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 520,
+        "ready": 7,
+        "cuts": 30,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1369
+      },
+      "first": {
+        "dealt": 479,
+        "ready": 3,
+        "cuts": 7,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 330,
+        "ready": 5,
+        "cuts": 16,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1202
+      },
+      "first": {
+        "dealt": 841,
+        "ready": 7,
+        "cuts": 24,
+        "hitWithinFour": 6,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 635,
+        "ready": 7,
+        "cuts": 38,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1311
+      },
+      "first": {
+        "dealt": 468,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 429,
+        "ready": 5,
+        "cuts": 20,
+        "hitWithinFour": 4,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 977
+      },
+      "first": {
+        "dealt": 795,
+        "ready": 5,
+        "cuts": 19,
+        "hitWithinFour": 4,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 603,
+        "ready": 7,
+        "cuts": 35,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1311
+      },
+      "first": {
+        "dealt": 529,
+        "ready": 5,
+        "cuts": 12,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 356,
+        "ready": 5,
+        "cuts": 19,
+        "hitWithinFour": 4,
+        "charge": 2
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1882
+      },
+      "first": {
+        "dealt": 548,
+        "ready": 6,
+        "cuts": 10,
+        "hitWithinFour": 6,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 454,
+        "ready": 11,
+        "cuts": 13,
+        "hitWithinFour": 9,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1861
+      },
+      "first": {
+        "dealt": 372,
+        "ready": 5,
+        "cuts": 9,
+        "hitWithinFour": 5,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 380,
+        "ready": 9,
+        "cuts": 9,
+        "hitWithinFour": 7,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1825
+      },
+      "first": {
+        "dealt": 581,
+        "ready": 7,
+        "cuts": 10,
+        "hitWithinFour": 7,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 364,
+        "ready": 9,
+        "cuts": 11,
+        "hitWithinFour": 6,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1867
+      },
+      "first": {
+        "dealt": 488,
+        "ready": 7,
+        "cuts": 6,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 379,
+        "ready": 7,
+        "cuts": 15,
+        "hitWithinFour": 6,
+        "charge": 3
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1830
+      },
+      "first": {
+        "dealt": 545,
+        "ready": 4,
+        "cuts": 7,
+        "hitWithinFour": 4,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 533,
+        "ready": 12,
+        "cuts": 13,
+        "hitWithinFour": 8,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1886
+      },
+      "first": {
+        "dealt": 456,
+        "ready": 5,
+        "cuts": 9,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 446,
+        "ready": 6,
+        "cuts": 9,
+        "hitWithinFour": 5,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1829
+      },
+      "first": {
+        "dealt": 635,
+        "ready": 8,
+        "cuts": 6,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 376,
+        "ready": 8,
+        "cuts": 12,
+        "hitWithinFour": 5,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1890
+      },
+      "first": {
+        "dealt": 474,
+        "ready": 8,
+        "cuts": 4,
+        "hitWithinFour": 4,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 459,
+        "ready": 8,
+        "cuts": 16,
+        "hitWithinFour": 6,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1990
+      },
+      "first": {
+        "dealt": 975,
+        "ready": 6,
+        "cuts": 10,
+        "hitWithinFour": 6,
+        "charge": 10
+      },
+      "second": {
+        "dealt": 629,
+        "ready": 10,
+        "cuts": 12,
+        "hitWithinFour": 6,
+        "charge": 7
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1318
+      },
+      "first": {
+        "dealt": 472,
+        "ready": 3,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 519,
+        "ready": 7,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 7
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1313
+      },
+      "first": {
+        "dealt": 946,
+        "ready": 9,
+        "cuts": 11,
+        "hitWithinFour": 7,
+        "charge": 10
+      },
+      "second": {
+        "dealt": 713,
+        "ready": 10,
+        "cuts": 14,
+        "hitWithinFour": 7,
+        "charge": 8
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1497
+      },
+      "first": {
+        "dealt": 510,
+        "ready": 4,
+        "cuts": 6,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 443,
+        "ready": 5,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 5
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1911
+      },
+      "first": {
+        "dealt": 863,
+        "ready": 5,
+        "cuts": 6,
+        "hitWithinFour": 5,
+        "charge": 9
+      },
+      "second": {
+        "dealt": 626,
+        "ready": 10,
+        "cuts": 15,
+        "hitWithinFour": 6,
+        "charge": 6
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1666
+      },
+      "first": {
+        "dealt": 472,
+        "ready": 3,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 360,
+        "ready": 7,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 4
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1421
+      },
+      "first": {
+        "dealt": 957,
+        "ready": 6,
+        "cuts": 11,
+        "hitWithinFour": 6,
+        "charge": 10
+      },
+      "second": {
+        "dealt": 655,
+        "ready": 11,
+        "cuts": 16,
+        "hitWithinFour": 8,
+        "charge": 7
+      }
+    },
+    {
+      "a": "auto",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1924
+      },
+      "first": {
+        "dealt": 593,
+        "ready": 3,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 378,
+        "ready": 7,
+        "cuts": 7,
+        "hitWithinFour": 3,
+        "charge": 4
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1257
+      },
+      "first": {
+        "dealt": 941,
+        "ready": 5,
+        "cuts": 9,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 495,
+        "ready": 7,
+        "cuts": 30,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1620
+      },
+      "first": {
+        "dealt": 468,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 431,
+        "ready": 5,
+        "cuts": 21,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1202
+      },
+      "first": {
+        "dealt": 1012,
+        "ready": 5,
+        "cuts": 12,
+        "hitWithinFour": 5,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 549,
+        "ready": 7,
+        "cuts": 33,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1369
+      },
+      "first": {
+        "dealt": 481,
+        "ready": 3,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 330,
+        "ready": 5,
+        "cuts": 16,
+        "hitWithinFour": 3,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1145
+      },
+      "first": {
+        "dealt": 902,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 497,
+        "ready": 7,
+        "cuts": 30,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1311
+      },
+      "first": {
+        "dealt": 468,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 429,
+        "ready": 5,
+        "cuts": 20,
+        "hitWithinFour": 4,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1144
+      },
+      "first": {
+        "dealt": 758,
+        "ready": 3,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 604,
+        "ready": 7,
+        "cuts": 36,
+        "hitWithinFour": 5,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 0,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1311
+      },
+      "first": {
+        "dealt": 535,
+        "ready": 4,
+        "cuts": 10,
+        "hitWithinFour": 4,
+        "charge": 2
+      },
+      "second": {
+        "dealt": 356,
+        "ready": 5,
+        "cuts": 19,
+        "hitWithinFour": 4,
+        "charge": 2
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1879
+      },
+      "first": {
+        "dealt": 556,
+        "ready": 5,
+        "cuts": 5,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 429,
+        "ready": 11,
+        "cuts": 14,
+        "hitWithinFour": 8,
+        "charge": 5
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1827
+      },
+      "first": {
+        "dealt": 355,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 2,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 293,
+        "ready": 9,
+        "cuts": 8,
+        "hitWithinFour": 6,
+        "charge": 4
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1884
+      },
+      "first": {
+        "dealt": 488,
+        "ready": 4,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 540,
+        "ready": 7,
+        "cuts": 11,
+        "hitWithinFour": 6,
+        "charge": 7
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1836
+      },
+      "first": {
+        "dealt": 472,
+        "ready": 4,
+        "cuts": 4,
+        "hitWithinFour": 3,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 303,
+        "ready": 7,
+        "cuts": 9,
+        "hitWithinFour": 6,
+        "charge": 3
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1881
+      },
+      "first": {
+        "dealt": 599,
+        "ready": 5,
+        "cuts": 5,
+        "hitWithinFour": 4,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 574,
+        "ready": 11,
+        "cuts": 19,
+        "hitWithinFour": 9,
+        "charge": 5
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1859
+      },
+      "first": {
+        "dealt": 486,
+        "ready": 4,
+        "cuts": 5,
+        "hitWithinFour": 4,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 507,
+        "ready": 8,
+        "cuts": 12,
+        "hitWithinFour": 7,
+        "charge": 6
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1867
+      },
+      "first": {
+        "dealt": 497,
+        "ready": 5,
+        "cuts": 8,
+        "hitWithinFour": 5,
+        "charge": 5
+      },
+      "second": {
+        "dealt": 440,
+        "ready": 8,
+        "cuts": 16,
+        "hitWithinFour": 6,
+        "charge": 5
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 7,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1859
+      },
+      "first": {
+        "dealt": 560,
+        "ready": 5,
+        "cuts": 3,
+        "hitWithinFour": 3,
+        "charge": 7
+      },
+      "second": {
+        "dealt": 420,
+        "ready": 8,
+        "cuts": 11,
+        "hitWithinFour": 6,
+        "charge": 5
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 101,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1362
+      },
+      "first": {
+        "dealt": 726,
+        "ready": 2,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 629,
+        "ready": 10,
+        "cuts": 12,
+        "hitWithinFour": 6,
+        "charge": 7
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 101,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1537
+      },
+      "first": {
+        "dealt": 438,
+        "ready": 1,
+        "cuts": 3,
+        "hitWithinFour": 1,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 519,
+        "ready": 7,
+        "cuts": 5,
+        "hitWithinFour": 3,
+        "charge": 7
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 281,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1534
+      },
+      "first": {
+        "dealt": 724,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 2,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 713,
+        "ready": 10,
+        "cuts": 14,
+        "hitWithinFour": 7,
+        "charge": 8
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 281,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1800
+      },
+      "first": {
+        "dealt": 441,
+        "ready": 2,
+        "cuts": 3,
+        "hitWithinFour": 1,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 443,
+        "ready": 5,
+        "cuts": 4,
+        "hitWithinFour": 2,
+        "charge": 5
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 751,
+      "field": "standard",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1630
+      },
+      "first": {
+        "dealt": 729,
+        "ready": 3,
+        "cuts": 5,
+        "hitWithinFour": 2,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 626,
+        "ready": 10,
+        "cuts": 15,
+        "hitWithinFour": 6,
+        "charge": 6
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 751,
+      "field": "mixed",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1526
+      },
+      "first": {
+        "dealt": 438,
+        "ready": 1,
+        "cuts": 3,
+        "hitWithinFour": 1,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 360,
+        "ready": 7,
+        "cuts": 6,
+        "hitWithinFour": 3,
+        "charge": 4
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 1549,
+      "field": "standard",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1231
+      },
+      "first": {
+        "dealt": 725,
+        "ready": 4,
+        "cuts": 7,
+        "hitWithinFour": 4,
+        "charge": 6
+      },
+      "second": {
+        "dealt": 655,
+        "ready": 11,
+        "cuts": 16,
+        "hitWithinFour": 8,
+        "charge": 7
+      }
+    },
+    {
+      "a": "preferPrimary",
+      "b": "preferSidearm",
+      "i": 11,
+      "seed": 1549,
+      "field": "mixed",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1752
+      },
+      "first": {
+        "dealt": 438,
+        "ready": 1,
+        "cuts": 3,
+        "hitWithinFour": 1,
+        "charge": 4
+      },
+      "second": {
+        "dealt": 378,
+        "ready": 7,
+        "cuts": 7,
+        "hitWithinFour": 3,
+        "charge": 4
+      }
+    }
+  ]
+}

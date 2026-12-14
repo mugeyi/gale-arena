@@ -1,0 +1,272 @@
+{
+  "scene": {
+    "slug": "break",
+    "name": "脱离与提速",
+    "seed": 173,
+    "j": 4,
+    "field": "standard",
+    "slopes": false,
+    "id": 36
+  },
+  "hardware": {
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memory": 16176
+  },
+  "files": {
+    "art.js": "f9f2445c45184dcbd492f42d7cb37827d2ad4d58db9925b12fa379379cd3a669",
+    "world.js": "7eb8d3add45ed4cb66cc38b244775f57816eb63a00c2240d0f5f56f5a2328fd2",
+    "wheel.js": "b803e5727136a2ba2e0dccfef0dccd239b148cbc517ab20ed7d06a131b510631",
+    "wheel-chart.js": "094a222e7f70808e1696955838455b277048b8fcd650db18b2e8692965c74b70",
+    "wheel.css": "759dc90ddfcec455f779a88a90ee393555e18c5a4248ffee124b8f2f38b0553e"
+  },
+  "expected": [
+    {
+      "state": "6b661776d9ac3a2b49c9689648abb5489ec73eedc71599b0bac89f3e53f2e7c1",
+      "events": "a69b13144bdc3fbd94b6c994fe973c8f950490a91716542247fd8237dd1e8c38"
+    },
+    {
+      "state": "fc163726471639d17b22e9581c66005a511f53c4b8915220e3b13fcd55bcf682",
+      "events": "679e02a048ba5f335121de3a363970c80b3c2ced9da9ce773915451f6c58d0ec"
+    }
+  ],
+  "start": 162,
+  "firstLoss": 290,
+  "end": 462,
+  "alive": [
+    84,
+    86
+  ],
+  "rows": [
+    {
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1051,
+        "fps": 164.185,
+        "mean": 6.091,
+        "p95": 7.1,
+        "avgDraw": 3.538,
+        "focused": 1051
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2464,
+        "fps": 164.251,
+        "mean": 6.088,
+        "p95": 7,
+        "avgDraw": 4.071,
+        "focused": 2464
+      }
+    },
+    {
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1047,
+        "fps": 163.558,
+        "mean": 6.114,
+        "p95": 7.2,
+        "avgDraw": 4.396,
+        "focused": 1047
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2434,
+        "fps": 162.216,
+        "mean": 6.165,
+        "p95": 7.3,
+        "avgDraw": 4.901,
+        "focused": 2434
+      }
+    },
+    {
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1046,
+        "fps": 163.356,
+        "mean": 6.122,
+        "p95": 7.3,
+        "avgDraw": 4.63,
+        "focused": 1046
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2401,
+        "fps": 160.03,
+        "mean": 6.249,
+        "p95": 7.5,
+        "avgDraw": 5.118,
+        "focused": 2401
+      }
+    },
+    {
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 463,
+      "atStop": [
+        {
+          "state": "2d3f779a5330e37e5034724cb95af6969fa46f6732b645e5ff0a111a50eaa884",
+          "events": "96219ac50edd531ff6cf11e4c3bc4bf1965564eb5075a7544b6d60b4e24a0b41"
+        },
+        {
+          "state": "11ab9d04e87073f9b8a1f2e7ed84bc82f4522a79c60e6ce97233ff704d01de79",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1052,
+        "fps": 164.336,
+        "mean": 6.085,
+        "p95": 7.1,
+        "avgDraw": 3.74,
+        "focused": 1052
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2460,
+        "fps": 163.981,
+        "mean": 6.098,
+        "p95": 7,
+        "avgDraw": 4.272,
+        "focused": 2460
+      }
+    }
+  ],
+  "errors": []
+}

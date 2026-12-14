@@ -1,0 +1,163 @@
+{
+  "name": "离鞍归列",
+  "rules": [
+    {
+      "group": "lord",
+      "mobility": "unhorsed",
+      "mode": "hold",
+      "at": [
+        -17,
+        0
+      ],
+      "leash": 2
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -12,
+        0
+      ],
+      "leash": 4
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mobility": "unhorsed",
+      "mode": "attack",
+      "kitPolicy": "preferSidearm",
+      "if": [
+        "and",
+        [
+          "=",
+          "me.rising",
+          0
+        ],
+        [
+          "<",
+          "near",
+          2.35
+        ]
+      ]
+    },
+    {
+      "group": "rider",
+      "mobility": "unhorsed",
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        1,
+        -3
+      ],
+      "cols": 5,
+      "kitPolicy": "preferPrimary"
+    },
+    {
+      "group": "lance",
+      "mobility": "unhorsed",
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "cols": 6,
+      "leash": 5,
+      "priority": [
+        "-",
+        0,
+        "me.recover"
+      ],
+      "quota": 4
+    },
+    {
+      "group": "lance",
+      "mobility": "unhorsed",
+      "mode": "attack"
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mobility": "mounted",
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        0,
+        6
+      ],
+      "cols": 3,
+      "quota": 2,
+      "if": [
+        "and",
+        [
+          "<",
+          "me.horse",
+          24
+        ],
+        [
+          ">",
+          "near",
+          5
+        ]
+      ]
+    },
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        7,
+        24
+      ],
+      "cols": 4,
+      "shape": "wedge",
+      "until": 9
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "attack",
+      "target": "bow",
+      "ignore": 2.2
+    },
+    {
+      "group": "rider",
+      "mobility": "mounted",
+      "mode": "kite",
+      "range": 12,
+      "target": "guard"
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -6,
+        1
+      ],
+      "cols": 10
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        1,
+        0
+      ],
+      "cols": 12,
+      "until": 24
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

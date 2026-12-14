@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · 并队通行对照</title>
+    <link rel="stylesheet" href="turn.css" />
+    <style>
+      main {
+        padding: 18px 3vw;
+      }
+      h1 {
+        font-size: 27px;
+      }
+      .field {
+        height: clamp(315px, 45vh, 605px);
+      }
+      .stats {
+        padding: 9px 13px;
+        gap: 5%;
+      }
+      .stats b {
+        font-size: 16px;
+      }
+      #jumps {
+        margin: 10px 0;
+        gap: 6px;
+      }
+      #jumps button {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+      #jumps button.active {
+        border-color: #e6bc79;
+        color: #e6bc79;
+      }
+      #order {
+        font-size: 14px;
+        color: #c4cfce;
+      }
+      .order {
+        margin: 10px 0;
+      }
+      .now {
+        font-size: 13px;
+      }
+      .key {
+        color: #86f4e1;
+      }
+      .bar {
+        margin: 10px 0;
+      }
+      @media (max-width: 850px) {
+        .field {
+          height: clamp(210px, 31vh, 350px);
+        }
+        .stats {
+          gap: 3%;
+          padding: 5px;
+        }
+        .stats b {
+          font-size: 14px;
+        }
+        .now {
+          font-size: 11px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>长风隘　/　原 M4.2　·　步兵编制</small>
+          <h1>六人归队，前后排如何补位</h1>
+        </div>
+        <nav>
+          <select id="scenario" aria-label="战例">
+            <option>主战例　30251 · 坡速开</option>
+            <option>相似战例　8681 · 坡速开</option>
+            <option>正常对照　19319 · 坡速关</option>
+          </select>
+          <select id="team" aria-label="红蓝换边">
+            <option>依阵回射 · 赤方</option>
+            <option>依阵回射 · 蓝方</option>
+          </select>
+        </nav>
+      </header>
+      <div class="order"><strong>依阵回射 vs 审势合阵</strong><code id="order"></code></div>
+      <section aria-label="同步回放"></section>
+      <template>
+        <article>
+          <div class="stats">
+            <h2></h2>
+            <div>全员稳定到位<b class="arrival"></b></div>
+            <div>未到位<b class="missing"></b></div>
+            <div>枪兵受阻<b class="total"></b></div>
+          </div>
+          <div class="field">
+            <canvas></canvas><canvas class="overlay"></canvas><output class="now"></output>
+          </div>
+        </article>
+      </template>
+      <nav id="jumps" aria-label="关键时刻"></nav>
+      <div class="bar">
+        <button id="play">播放</button>
+        <button id="back" aria-label="后退一步">−1</button
+        ><button id="next" aria-label="前进一步">+1</button>
+        <input type="range" id="time" min="370" max="600" aria-label="模拟步" />
+        <output id="clock"></output>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.25">¼ ×</option>
+          <option value="0.5">½ ×</option>
+          <option value="1" selected>1 ×</option>
+          <option value="2">2 ×</option>
+        </select>
+      </div>
+      <footer>
+        <label
+          ><input type="checkbox" id="marks" checked /> <span>31 号</span> 与
+          <span class="key">23 号</span>　实线为走过的路径，虚线指向目标阵位</label
+        >
+        <div>
+          拖动旋转 · 滚轮缩放　<button id="closeup">近看两人</button>
+          <button id="reset">全阵复位</button>
+        </div>
+      </footer>
+      <p id="note"></p>
+      <p>
+        编号按队内序号显示。累计受阻仅计存活枪兵。稳定到位要求所有存活枪兵距各自阵位不足 1.2
+        米，并保持至第 600 步。
+      </p>
+    </main>
+    <script type="module" src="passage-view.js"></script>
+  </body>
+</html>

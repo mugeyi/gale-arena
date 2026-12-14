@@ -1,0 +1,138 @@
+{
+  "v21": {
+    "all": {
+      "n": 71684,
+      "actual": 0.7233,
+      "drive": 0.8256,
+      "wanted": 0.6845,
+      "forward": 0.4386,
+      "pushed": 0.6794,
+      "still": 0.5147,
+      "fast": 0.0088
+    },
+    "idle": {
+      "n": 63770,
+      "actual": 0.5587,
+      "drive": 0.4839,
+      "wanted": 0,
+      "forward": 0.283,
+      "pushed": 0.487,
+      "still": 0.5714,
+      "fast": 0.0017
+    },
+    "stopped": {
+      "n": 53174,
+      "actual": 0.2745,
+      "drive": 0.0001,
+      "wanted": 0,
+      "forward": 0.0001,
+      "pushed": 0.2744,
+      "still": 0.6767,
+      "fast": 0
+    },
+    "staying": {
+      "n": 54351,
+      "actual": 0.341,
+      "drive": 0.2152,
+      "wanted": 0.3881,
+      "forward": 0.075,
+      "pushed": 0.3986,
+      "still": 0.6234,
+      "fast": 0
+    }
+  },
+  "ride": {
+    "all": {
+      "n": 58043,
+      "actual": 0.6015,
+      "drive": 0.3563,
+      "wanted": 0.7716,
+      "forward": 0.323,
+      "pushed": 0.3478,
+      "still": 0.5931,
+      "fast": 0.0119
+    },
+    "idle": {
+      "n": 50873,
+      "actual": 0.4487,
+      "drive": 0.1874,
+      "wanted": 0,
+      "forward": 0.1732,
+      "pushed": 0.307,
+      "still": 0.6508,
+      "fast": 0.0043
+    },
+    "stopped": {
+      "n": 46870,
+      "actual": 0.2515,
+      "drive": 0.0004,
+      "wanted": 0.0144,
+      "forward": 0.0002,
+      "pushed": 0.2515,
+      "still": 0.7048,
+      "fast": 0
+    },
+    "staying": {
+      "n": 39829,
+      "actual": 0.2398,
+      "drive": 0.0403,
+      "wanted": 0.3817,
+      "forward": 0.0343,
+      "pushed": 0.2161,
+      "still": 0.717,
+      "fast": 0.0001
+    }
+  },
+  "complete": {
+    "all": {
+      "n": 70541,
+      "actual": 0.598,
+      "drive": 0.3703,
+      "wanted": 1.1933,
+      "forward": 0.3286,
+      "pushed": 0.3487,
+      "still": 0.5601,
+      "fast": 0.0095
+    },
+    "idle": {
+      "n": 54941,
+      "actual": 0.441,
+      "drive": 0.1706,
+      "wanted": 0,
+      "forward": 0.1555,
+      "pushed": 0.3169,
+      "still": 0.6426,
+      "fast": 0.0037
+    },
+    "stopped": {
+      "n": 50987,
+      "actual": 0.2661,
+      "drive": 0.0011,
+      "wanted": 0.0387,
+      "forward": 0.0004,
+      "pushed": 0.2662,
+      "still": 0.6917,
+      "fast": 0
+    },
+    "staying": {
+      "n": 50754,
+      "actual": 0.3098,
+      "drive": 0.1107,
+      "wanted": 0.9354,
+      "forward": 0.0934,
+      "pushed": 0.2443,
+      "still": 0.654,
+      "fast": 0
+    },
+    "sword": {
+      "n": 43067,
+      "actual": 0.3505,
+      "drive": 0.1825,
+      "wanted": 0.9659,
+      "forward": 0.1599,
+      "pushed": 0.2316,
+      "still": 0.6314,
+      "fast": 0.0002
+    }
+  }
+}

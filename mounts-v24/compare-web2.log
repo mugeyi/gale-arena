@@ -1,0 +1,109 @@
+http://127.0.0.1:56418
+layout editor 1920 0 0 0 0 []
+layout editor 1366 0 0 0 0 []
+layout editor 1152 0 0 0 0 []
+layout editor 1024 0 0 0 0 []
+layout editor 844 0 0 0 101 []
+layout editor 768 0 0 0 0 []
+layout editor 390 0 0 0 0 []
+layout editor 1536 0 0 0 0 []
+case example 36 221 221 [
+  [ '开局', 0 ],
+  [ '首次命中', 210 ],
+  [ '换装分歧', 221 ],
+  [ '失马', 261 ],
+  [ '阵亡', 300 ],
+  [ '终局', 744 ]
+]
+layout custom 1920 0 0 0 0 []
+layout custom 1366 0 0 0 0 []
+layout custom 1152 0 0 0 0 []
+layout custom 1024 0 0 0 0 []
+layout custom 844 0 0 0 0 []
+layout custom 768 0 0 0 0 []
+layout custom 390 0 0 0 0 []
+layout custom 1536 0 0 0 0 []
+case same 44 0 0 [
+  [ '开局', 0 ],
+  [ '首次命中', 145 ],
+  [ '失马', 269 ],
+  [ '阵亡', 355 ],
+  [ '终局', 1228 ]
+]
+case imported 39 1 152 [
+  [ '开局', 0 ],
+  [ '模式分歧', 1 ],
+  [ '换装分歧', 152 ],
+  [ '首次命中', 201 ],
+  [ '阵亡', 221 ],
+  [ '终局', 1271 ]
+]
+[
+  'edge://resources/js/edge-color-change-listener.js',
+  'edge://resources/js/edge-error-reporting.js',
+  'edge://resources/js/edge_color_change_listener_browser_proxy-EZAAQDOH.js',
+  'edge://resources/js/edge_color_change_listener.mojom-webui.js',
+  'edge://resources/js/load_time_data.js',
+  'edge://resources/mojo/mojo/public/js/bindings.js',
+  'edge://resources/mojo/mojo_browser_proxy.js',
+  'edge://resources/js/assert.js',
+  'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-webui.js',
+  'edge://resources/mojo/url/mojom/url.mojom-webui.js',
+  'edge://resources/mojo/mojo/public/mojom/base/big_buffer.mojom-webui.js',
+  'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-converters.js',
+  'edge://resources/mojo/mojo/public/mojom/base/string16_converter.js',
+  'edge://resources/mojo/url/mojom/url.mojom-converters.js',
+  'edge://resources/mojo/url/mojom/url_converter.js'
+] [ '#compare', '正在布置双侧镜头', '' ]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'edge://resources/js/edge-color-change-listener.js',
++   'edge://resources/js/edge-error-reporting.js',
++   'edge://resources/js/edge_color_change_listener_browser_proxy-EZAAQDOH.js',
++   'edge://resources/js/edge_color_change_listener.mojom-webui.js',
++   'edge://resources/js/load_time_data.js',
++   'edge://resources/mojo/mojo/public/js/bindings.js',
++   'edge://resources/mojo/mojo_browser_proxy.js',
++   'edge://resources/js/assert.js',
++   'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-webui.js',
++   'edge://resources/mojo/url/mojom/url.mojom-webui.js',
++   'edge://resources/mojo/mojo/public/mojom/base/big_buffer.mojom-webui.js',
++   'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-converters.js',
++   'edge://resources/mojo/mojo/public/mojom/base/string16_converter.js',
++   'edge://resources/mojo/url/mojom/url.mojom-converters.js',
++   'edge://resources/mojo/url/mojom/url_converter.js'
++ ]
+- []
+
+    at <PROJECT>/compare-browser.js:338:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'edge://resources/js/edge-color-change-listener.js',
+    'edge://resources/js/edge-error-reporting.js',
+    'edge://resources/js/edge_color_change_listener_browser_proxy-EZAAQDOH.js',
+    'edge://resources/js/edge_color_change_listener.mojom-webui.js',
+    'edge://resources/js/load_time_data.js',
+    'edge://resources/mojo/mojo/public/js/bindings.js',
+    'edge://resources/mojo/mojo_browser_proxy.js',
+    'edge://resources/js/assert.js',
+    'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-webui.js',
+    'edge://resources/mojo/url/mojom/url.mojom-webui.js',
+    'edge://resources/mojo/mojo/public/mojom/base/big_buffer.mojom-webui.js',
+    'edge://resources/mojo/mojo/public/mojom/base/string16.mojom-converters.js',
+    'edge://resources/mojo/mojo/public/mojom/base/string16_converter.js',
+    'edge://resources/mojo/url/mojom/url.mojom-converters.js',
+    'edge://resources/mojo/url/mojom/url_converter.js'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

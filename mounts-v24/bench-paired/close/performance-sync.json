@@ -1,0 +1,306 @@
+{
+  "hardware": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1.0000000298023224,
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memoryMiB": 16176,
+    "headed": true,
+    "syncPixel": true,
+    "avoidBackgroundThrottling": true
+  },
+  "matches": [
+    {
+      "method": "1x-high",
+      "quality": "精细",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 929
+      },
+      "units": 100,
+      "count": 1113,
+      "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+      "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tracked": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 89,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 37.028,
+        "fps": 27.007,
+        "p95": 47.8,
+        "p99": 63.9,
+        "low1": 15.649,
+        "drawMs": 29.591,
+        "calls": 177,
+        "triangles": 3569512,
+        "visible": 89,
+        "focused": 89,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 460,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 32.585,
+        "fps": 30.689,
+        "p95": 49.4,
+        "p99": 60.6,
+        "low1": 14.784,
+        "drawMs": 26.785,
+        "calls": 170,
+        "triangles": 3559917,
+        "visible": 460,
+        "focused": 460,
+        "over100": 0
+      },
+      "crowd": {
+        "from": 370,
+        "until": 475,
+        "frames": 163,
+        "alive": [
+          98,
+          87
+        ],
+        "leastAlive": 87,
+        "avgMs": 32.109,
+        "fps": 31.144,
+        "p95": 54.5,
+        "p99": 67.8,
+        "low1": 13.219,
+        "drawMs": 26.664,
+        "calls": 168,
+        "triangles": 3562091,
+        "visible": 163,
+        "focused": 163,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 286,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 21.5,
+        "fps": 46.512,
+        "p95": 28,
+        "p99": 29.7,
+        "low1": 32.538,
+        "drawMs": 19.392,
+        "calls": 143,
+        "triangles": 2937981,
+        "visible": 286,
+        "focused": 286,
+        "over100": 0
+      },
+      "exits": {
+        "from": 270,
+        "until": 350,
+        "frames": 99,
+        "alive": [
+          100,
+          98
+        ],
+        "leastAlive": 98,
+        "avgMs": 40.629,
+        "fps": 24.613,
+        "p95": 51.6,
+        "p99": 54.9,
+        "low1": 18.215,
+        "drawMs": 32.958,
+        "calls": 177,
+        "triangles": 3569319,
+        "visible": 99,
+        "focused": 99,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 1435,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 24.7,
+        "fps": 40.486,
+        "p95": 42.8,
+        "p99": 52.4,
+        "low1": 16.659,
+        "drawMs": 21.363,
+        "calls": 150,
+        "triangles": 3145254,
+        "visible": 1435,
+        "focused": 1435,
+        "over100": 0
+      }
+    },
+    {
+      "method": "1x-low",
+      "quality": "流畅",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 929
+      },
+      "units": 100,
+      "count": 1113,
+      "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+      "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tracked": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 132,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 25.002,
+        "fps": 39.996,
+        "p95": 45.8,
+        "p99": 56.6,
+        "low1": 16.964,
+        "drawMs": 20.161,
+        "calls": 91,
+        "triangles": 2628534,
+        "visible": 132,
+        "focused": 132,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 714,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 21.018,
+        "fps": 47.579,
+        "p95": 32.9,
+        "p99": 45.8,
+        "low1": 19.685,
+        "drawMs": 17.454,
+        "calls": 91,
+        "triangles": 2640994,
+        "visible": 714,
+        "focused": 714,
+        "over100": 0
+      },
+      "crowd": {
+        "from": 370,
+        "until": 475,
+        "frames": 275,
+        "alive": [
+          98,
+          87
+        ],
+        "leastAlive": 87,
+        "avgMs": 19.113,
+        "fps": 52.32,
+        "p95": 27.1,
+        "p99": 29.7,
+        "low1": 31.915,
+        "drawMs": 15.882,
+        "calls": 91,
+        "triangles": 2664260,
+        "visible": 275,
+        "focused": 275,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 352,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 17.477,
+        "fps": 57.217,
+        "p95": 22.1,
+        "p99": 24.6,
+        "low1": 37.771,
+        "drawMs": 15.788,
+        "calls": 90,
+        "triangles": 2238823,
+        "visible": 352,
+        "focused": 352,
+        "over100": 0
+      },
+      "exits": {
+        "from": 270,
+        "until": 350,
+        "frames": 165,
+        "alive": [
+          100,
+          98
+        ],
+        "leastAlive": 98,
+        "avgMs": 24.25,
+        "fps": 41.237,
+        "p95": 34,
+        "p99": 38.3,
+        "low1": 25.284,
+        "drawMs": 20.145,
+        "calls": 90,
+        "triangles": 2618753,
+        "visible": 165,
+        "focused": 165,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 1881,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 18.84,
+        "fps": 53.08,
+        "p95": 27.9,
+        "p99": 35.7,
+        "low1": 23.227,
+        "drawMs": 16.414,
+        "calls": 89,
+        "triangles": 2406076,
+        "visible": 1881,
+        "focused": 1881,
+        "over100": 0
+      }
+    }
+  ],
+  "errors": []
+}

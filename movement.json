@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "routing": false,
+      "role": "pike",
+      "blocker": false,
+      "arrived": null,
+      "clear": null,
+      "shift": 0,
+      "gap": null,
+      "windTicks": 28
+    },
+    {
+      "routing": true,
+      "role": "pike",
+      "blocker": false,
+      "arrived": 5.75,
+      "clear": null,
+      "shift": 0,
+      "gap": null,
+      "windTicks": 0
+    },
+    {
+      "routing": false,
+      "role": "pike",
+      "blocker": true,
+      "arrived": null,
+      "clear": null,
+      "shift": 0.197,
+      "gap": 0,
+      "windTicks": 28
+    },
+    {
+      "routing": true,
+      "role": "pike",
+      "blocker": true,
+      "arrived": 5.9,
+      "clear": null,
+      "shift": 0,
+      "gap": 0.135,
+      "windTicks": 0
+    },
+    {
+      "routing": false,
+      "role": "lance",
+      "blocker": false,
+      "arrived": 3.75,
+      "clear": 3,
+      "shift": 0,
+      "gap": null,
+      "windTicks": 0
+    },
+    {
+      "routing": true,
+      "role": "lance",
+      "blocker": false,
+      "arrived": 3.75,
+      "clear": 3,
+      "shift": 0,
+      "gap": null,
+      "windTicks": 0
+    },
+    {
+      "routing": false,
+      "role": "lance",
+      "blocker": true,
+      "arrived": 3.85,
+      "clear": 3.1,
+      "shift": 0.257,
+      "gap": 0,
+      "windTicks": 0
+    },
+    {
+      "routing": true,
+      "role": "lance",
+      "blocker": true,
+      "arrived": 3.8,
+      "clear": 3.05,
+      "shift": 0,
+      "gap": 0.217,
+      "windTicks": 0
+    }
+  ],
+  "results": [
+    {
+      "routing": false,
+      "cohesion": 0.836,
+      "blocked": 0,
+      "groups": 4985,
+      "formed": 0.233,
+      "leftOriginal": 0,
+      "escaped": 0,
+      "count": 9
+    },
+    {
+      "routing": true,
+      "cohesion": 0.865,
+      "blocked": 0,
+      "groups": 5158,
+      "formed": 0.243,
+      "leftOriginal": 1,
+      "escaped": 0,
+      "count": 10
+    }
+  ]
+}

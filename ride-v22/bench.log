@@ -1,0 +1,164 @@
+
+> gale-pass@22.0.0 ride-bench
+> node ride-browser.js --performance --natural && node ride-browser.js --performance
+
+http://127.0.0.1:61224
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  dpr: 1.0000000298023224,
+  edge: '159.0.4402.55',
+  windows: '10.0.26300',
+  cpu: '12th Gen Intel(R) Core(TM) i9-12900H',
+  memoryMiB: 16176,
+  headed: true,
+  syncPixel: false,
+  avoidBackgroundThrottling: true
+}
+live [ 70, 579, 'visible', true, '接近中 · 60 m' ]
+1x-high { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+100 engaged {
+  from: 220,
+  until: 275,
+  frames: 453,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 6.06,
+  fps: 165.003,
+  p95: 8.3,
+  p99: 10.5,
+  low1: 86.655,
+  drawMs: 3.282,
+  visible: 453,
+  focused: 453,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 2475,
+  alive: [ 100, 80 ],
+  leastAlive: 80,
+  avgMs: 6.06,
+  fps: 165.008,
+  p95: 7.8,
+  p99: 9.3,
+  low1: 95.42,
+  drawMs: 3.09,
+  visible: 2475,
+  focused: 2475,
+  over100: 0
+}
+live [ 70, 583, 'visible', true, '接近中 · 60 m' ]
+1x-low { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+100 engaged {
+  from: 220,
+  until: 275,
+  frames: 453,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 6.062,
+  fps: 164.973,
+  p95: 7.8,
+  p99: 9,
+  low1: 103.306,
+  drawMs: 2.828,
+  visible: 453,
+  focused: 453,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 2473,
+  alive: [ 100, 80 ],
+  leastAlive: 80,
+  avgMs: 6.066,
+  fps: 164.857,
+  p95: 7.7,
+  p99: 8.9,
+  low1: 102.669,
+  drawMs: 2.935,
+  visible: 2473,
+  focused: 2473,
+  over100: 0
+}
+http://127.0.0.1:61066
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  dpr: 1.0000000298023224,
+  edge: '159.0.4402.55',
+  windows: '10.0.26300',
+  cpu: '12th Gen Intel(R) Core(TM) i9-12900H',
+  memoryMiB: 16176,
+  headed: true,
+  syncPixel: true,
+  avoidBackgroundThrottling: true
+}
+live [ 71, 281, 'visible', true, '接近中 · 60 m' ]
+1x-high { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+100 engaged {
+  from: 220,
+  until: 275,
+  frames: 408,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 6.736,
+  fps: 148.466,
+  p95: 8.6,
+  p99: 9.8,
+  low1: 95.42,
+  drawMs: 6.2,
+  visible: 408,
+  focused: 408,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 2328,
+  alive: [ 100, 80 ],
+  leastAlive: 80,
+  avgMs: 6.445,
+  fps: 155.162,
+  p95: 8,
+  p99: 9.3,
+  low1: 101.437,
+  drawMs: 5.968,
+  visible: 2328,
+  focused: 2328,
+  over100: 0
+}
+live [ 70, 550, 'visible', true, '接近中 · 60 m' ]
+1x-low { winner: 1, reason: 'commander', tick: 976 } 958 eb1ab5acddc1
+100 engaged {
+  from: 220,
+  until: 275,
+  frames: 418,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 6.57,
+  fps: 152.216,
+  p95: 8.5,
+  p99: 10,
+  low1: 96.154,
+  drawMs: 5.911,
+  visible: 418,
+  focused: 418,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 2393,
+  alive: [ 100, 80 ],
+  leastAlive: 80,
+  avgMs: 6.27,
+  fps: 159.49,
+  p95: 8.1,
+  p99: 9.1,
+  low1: 101.394,
+  drawMs: 5.609,
+  visible: 2393,
+  focused: 2393,
+  over100: 0
+}

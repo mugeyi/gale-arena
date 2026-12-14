@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · 横队绕行</title>
+    <link rel="stylesheet" href="turn.css" />
+    <style>
+      main {
+        padding: clamp(12px, 2vw, 26px);
+      }
+      h1 {
+        font-size: 30px;
+      }
+      nav,
+      .anchors {
+        gap: 6px;
+      }
+      nav button,
+      nav select,
+      .anchors button {
+        padding: 5px 10px;
+        font-size: 14px;
+      }
+      button[aria-pressed='true'] {
+        background: #ebc78e;
+        color: #132021;
+        border-color: #ebc78e;
+      }
+      .anchors {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      .stats {
+        gap: 16px;
+        padding: 9px 14px;
+      }
+      .field {
+        height: clamp(280px, 46vh, 620px);
+      }
+      #note {
+        margin: 6px 0 10px;
+        color: #e4dac8;
+      }
+      .readout {
+        padding: 8px 14px;
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: #bfceca;
+      }
+      .readout b {
+        display: inline;
+        font-size: 14px;
+      }
+      .bar {
+        margin-top: 10px;
+      }
+      article + article .now {
+        color: #a0e3cd;
+      }
+      @media (max-width: 850px) {
+        .field {
+          height: 27vh;
+          min-height: 175px;
+        }
+        .stats {
+          padding: 5px 8px;
+          gap: 9px;
+        }
+        .readout {
+          font-size: 12px;
+          padding: 4px 6px;
+          gap: 4px;
+        }
+        h2 {
+          font-size: 15px;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>长风隘　/　跨组通行　·　种子 17</small>
+          <h1>横队绕行 <span>3 + 1</span></h1>
+        </div>
+        <nav aria-label="观测镜头">
+          <select id="team" aria-label="观测方">
+            <option>赤方</option>
+            <option>蓝方</option>
+          </select>
+          <button data-view="all" aria-pressed="true">全程</button
+          ><button data-view="wall">守位队</button><button data-view="follow">跟随枪兵</button>
+        </nav>
+      </header>
+      <div class="anchors">
+        <button data-t="1">1 · 接令</button><button data-t="12">12 · 首次挤压</button>
+        <button data-t="40">40 · 原地往复</button><button data-t="45">45 · 退出狭缝</button>
+        <button data-t="74">74 · 侧移</button><button data-t="94">94 · 绕过横队</button>
+        <button data-t="150">150 · 到位</button><button data-t="600">600 · 复查</button>
+        <button data-t="2399">2399 · 窗口末</button>
+      </div>
+      <p id="note">正在复算两条轨迹…</p>
+      <section aria-label="三维同步对照"></section>
+      <template
+        ><article>
+          <div class="stats">
+            <h2></h2>
+            <div>枪兵距目标<b class="gap"></b></div>
+            <div>全员稳定到位<b class="stable"></b></div>
+          </div>
+          <div class="field">
+            <canvas></canvas><canvas class="overlay"></canvas><output class="now"></output>
+          </div>
+          <div class="readout">
+            <div>枪兵路程 <b></b></div>
+            <div>净位移 <b></b></div>
+            <div>受阻 · 枪兵 / 守队 <b></b></div>
+            <div>中卫偏离 <b></b></div>
+          </div></article
+      ></template>
+      <div class="bar">
+        <button id="play" disabled>播放</button><button id="back" aria-label="上一步">−1</button
+        ><button id="next" aria-label="下一步">+1</button>
+        <input type="range" id="time" min="0" max="2399" value="74" aria-label="模拟步" /><output
+          id="clock"
+        ></output>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.25">¼ ×</option>
+          <option value="0.5">½ ×</option>
+          <option value="1" selected>1 ×</option>
+          <option value="2">2 ×</option>
+          <option value="8">8 ×</option>
+          <option value="32">32 ×</option>
+        </select>
+      </div>
+      <footer>
+        <label
+          ><input type="checkbox" id="marks" checked />
+          实线为枪兵轨迹，虚线指向原目标，橙圈标记当步受阻者</label
+        >
+        <div>拖动旋转 · 滚轮缩放　<button id="reset">复位镜头</button></div>
+      </footer>
+      <p>
+        0、1、2 号刀盾守位，3 号枪兵前往 (−31, 0)。两窗同令，均以 20 步/秒运行，受阻按存活人步累计。
+      </p>
+      <p>到位按每人距阵位小于 1.2 米且持续至第 2399 步计。净位移取起点至当前位置的直线距离。</p>
+    </main>
+    <script type="module" src="bypass-view.js"></script>
+  </body>
+</html>

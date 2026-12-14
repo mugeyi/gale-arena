@@ -1,0 +1,3479 @@
+{
+  "label": "with",
+  "key": "pair",
+  "ms": 12184.307,
+  "modules": [
+    [
+      "other",
+      22.38
+    ],
+    [
+      "sim.js",
+      20.87
+    ],
+    [
+      "art.js",
+      11.33
+    ],
+    [
+      "three.core.js",
+      11.2
+    ],
+    [
+      "three.module.js",
+      7.64
+    ],
+    [
+      "view-motion.js",
+      6.22
+    ],
+    [
+      "world.js",
+      3.99
+    ],
+    [
+      "bow-pose.js",
+      2.37
+    ],
+    [
+      "contact-pose.js",
+      1.69
+    ],
+    [
+      "cavalry.js",
+      1.48
+    ],
+    [
+      "terrain.js",
+      1.31
+    ],
+    [
+      "wheel.js",
+      1.26
+    ],
+    [
+      "riding-pose.js",
+      1.09
+    ],
+    [
+      "body-ik.js",
+      1.07
+    ],
+    [
+      "wheel-chart.js",
+      0.9
+    ],
+    [
+      "pose-contact.js",
+      0.78
+    ],
+    [
+      "motion.js",
+      0.75
+    ],
+    [
+      "orders.js",
+      0.75
+    ],
+    [
+      "conditions.js",
+      0.61
+    ],
+    [
+      "stride.js",
+      0.46
+    ],
+    [
+      "dismount-motion.js",
+      0.45
+    ],
+    [
+      "footwork.js",
+      0.44
+    ],
+    [
+      "mount-camera.js",
+      0.35
+    ],
+    [
+      "program.js",
+      0.29
+    ],
+    [
+      "prop-grounding.js",
+      0.18
+    ],
+    [
+      "mounts.js",
+      0.06
+    ],
+    [
+      "bow-mesh.js",
+      0.03
+    ],
+    [
+      "rig.js",
+      0.03
+    ],
+    [
+      "OrbitControls.js",
+      0.01
+    ],
+    [
+      "vesture.js",
+      0.01
+    ],
+    [
+      "archer-camera.js",
+      0
+    ]
+  ],
+  "self": [
+    [
+      "separate sim.js:603",
+      12.83
+    ],
+    [
+      "(program) other:0",
+      11.52
+    ],
+    [
+      "? art.js:815",
+      8.54
+    ],
+    [
+      "move sim.js:349",
+      3.82
+    ],
+    [
+      "bufferSubData other:0",
+      3.62
+    ],
+    [
+      "draw world.js:643",
+      3.51
+    ],
+    [
+      "clearance view-motion.js:62",
+      2.48
+    ],
+    [
+      "step sim.js:663",
+      2.46
+    ],
+    [
+      "motionSample view-motion.js:154",
+      2.39
+    ],
+    [
+      "setFromEuler three.core.js:4169",
+      1.95
+    ],
+    [
+      "toArray three.core.js:5958",
+      1.95
+    ],
+    [
+      "ground terrain.js:1",
+      1.31
+    ],
+    [
+      "bindBuffer other:0",
+      1.27
+    ],
+    [
+      "contactPose contact-pose.js:50",
+      1.2
+    ],
+    [
+      "part art.js:637",
+      1.07
+    ],
+    [
+      "bindVertexArray other:0",
+      1
+    ],
+    [
+      "enemyGap cavalry.js:94",
+      0.97
+    ],
+    [
+      "local art.js:516",
+      0.97
+    ],
+    [
+      "bowPose bow-pose.js:159",
+      0.95
+    ],
+    [
+      "(garbage collector) other:0",
+      0.94
+    ],
+    [
+      "multiplyMatrices three.core.js:10564",
+      0.92
+    ],
+    [
+      "setProgram three.module.js:18220",
+      0.9
+    ],
+    [
+      "draw wheel-chart.js:26",
+      0.86
+    ],
+    [
+      "swing bow-pose.js:9",
+      0.84
+    ],
+    [
+      "requestAnimationFrame other:0",
+      0.81
+    ],
+    [
+      "getParameters three.module.js:7132",
+      0.7
+    ],
+    [
+      "stepView view-motion.js:111",
+      0.63
+    ],
+    [
+      "SphereGeometry three.core.js:37206",
+      0.58
+    ],
+    [
+      "update three.module.js:242",
+      0.55
+    ],
+    [
+      "upperBody body-ik.js:6",
+      0.5
+    ],
+    [
+      "drawElementsInstanced other:0",
+      0.5
+    ],
+    [
+      "wrap sim.js:51",
+      0.49
+    ],
+    [
+      "? world.js:416",
+      0.48
+    ],
+    [
+      "render wheel.js:169",
+      0.43
+    ],
+    [
+      "lane conditions.js:18",
+      0.42
+    ],
+    [
+      "plantFeet footwork.js:34",
+      0.41
+    ],
+    [
+      "ease motion.js:3",
+      0.39
+    ],
+    [
+      "fromArray three.core.js:11276",
+      0.37
+    ],
+    [
+      "fitGrips body-ik.js:36",
+      0.37
+    ],
+    [
+      "present wheel.js:221",
+      0.35
+    ],
+    [
+      "cavalryPose riding-pose.js:77",
+      0.35
+    ],
+    [
+      "(idle) other:0",
+      0.35
+    ],
+    [
+      "fillText other:0",
+      0.34
+    ],
+    [
+      "? sim.js:154",
+      0.32
+    ],
+    [
+      "departure dismount-motion.js:26",
+      0.32
+    ],
+    [
+      "highGuard contact-pose.js:8",
+      0.32
+    ],
+    [
+      "resolveOverlaps pose-contact.js:339",
+      0.31
+    ],
+    [
+      "frameSpeed view-motion.js:86",
+      0.31
+    ],
+    [
+      "add art.js:59",
+      0.31
+    ],
+    [
+      "solveLeg stride.js:34",
+      0.3
+    ],
+    [
+      "getProgram three.module.js:18033",
+      0.29
+    ],
+    [
+      "Vector3 three.core.js:4823",
+      0.28
+    ],
+    [
+      "uniformMatrix4fv other:0",
+      0.27
+    ],
+    [
+      "toArray three.core.js:11296",
+      0.27
+    ],
+    [
+      "sabre riding-pose.js:31",
+      0.27
+    ],
+    [
+      "value program.js:147",
+      0.26
+    ],
+    [
+      "projectObject three.module.js:17696",
+      0.26
+    ],
+    [
+      "uniform3f other:0",
+      0.25
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect three.module.js:17023",
+      0.24
+    ],
+    [
+      "text wheel.js:14",
+      0.24
+    ],
+    [
+      "getProgramCacheKey three.module.js:7489",
+      0.24
+    ],
+    [
+      "decide orders.js:506",
+      0.23
+    ],
+    [
+      "update three.module.js:4360",
+      0.23
+    ],
+    [
+      "? orders.js:628",
+      0.23
+    ],
+    [
+      "setFromRotationMatrix three.core.js:11517",
+      0.23
+    ],
+    [
+      "clone three.core.js:17582",
+      0.23
+    ],
+    [
+      "needsUpdate three.module.js:1759",
+      0.22
+    ],
+    [
+      "clone three.core.js:10165",
+      0.21
+    ],
+    [
+      "drawElements other:0",
+      0.2
+    ],
+    [
+      "Matrix4 three.core.js:10081",
+      0.2
+    ],
+    [
+      "slerp three.core.js:4577",
+      0.19
+    ],
+    [
+      "updateMatrixWorld three.core.js:13071",
+      0.19
+    ],
+    [
+      "show wheel.js:101",
+      0.18
+    ],
+    [
+      "setFromRotationMatrix three.core.js:4267",
+      0.18
+    ],
+    [
+      "setMaterial three.module.js:10205",
+      0.18
+    ],
+    [
+      "arraysEqual three.module.js:4846",
+      0.18
+    ],
+    [
+      "gesture motion.js:12",
+      0.17
+    ],
+    [
+      "distance orders.js:481",
+      0.17
+    ],
+    [
+      "drawHorse art.js:692",
+      0.17
+    ],
+    [
+      "setFromUnitVectors three.core.js:4331",
+      0.17
+    ],
+    [
+      "compose three.core.js:11024",
+      0.16
+    ],
+    [
+      "updateLoadout cavalry.js:179",
+      0.16
+    ],
+    [
+      "applyQuaternion three.core.js:5243",
+      0.16
+    ],
+    [
+      "lineTo other:0",
+      0.16
+    ],
+    [
+      "setValueM4 three.module.js:5066",
+      0.15
+    ],
+    [
+      "makeRotationFromEuler three.core.js:10340",
+      0.15
+    ],
+    [
+      "drawPosition riding-pose.js:23",
+      0.15
+    ],
+    [
+      "bowGuards pose-contact.js:14",
+      0.15
+    ],
+    [
+      "flatten three.module.js:4811",
+      0.15
+    ],
+    [
+      "set three.core.js:4856",
+      0.15
+    ],
+    [
+      "? mount-camera.js:144",
+      0.15
+    ],
+    [
+      "orders sim.js:213",
+      0.15
+    ],
+    [
+      "elbow body-ik.js:63",
+      0.14
+    ],
+    [
+      "setup three.module.js:1623",
+      0.14
+    ],
+    [
+      "useProgram other:0",
+      0.14
+    ],
+    [
+      "impacts motion.js:31",
+      0.14
+    ],
+    [
+      "getBindingState three.module.js:1680",
+      0.14
+    ],
+    [
+      "? bow-pose.js:11",
+      0.13
+    ],
+    [
+      "setValue three.module.js:5925",
+      0.13
+    ],
+    [
+      "hoofPath stride.js:10",
+      0.13
+    ],
+    [
+      "fixed sim.js:147",
+      0.13
+    ],
+    [
+      "nearby mount-camera.js:19",
+      0.13
+    ],
+    [
+      "distance sim.js:52",
+      0.12
+    ],
+    [
+      "stroke other:0",
+      0.12
+    ],
+    [
+      "renderInstances three.module.js:4087",
+      0.12
+    ],
+    [
+      "bindTexture three.module.js:10370",
+      0.12
+    ],
+    [
+      "outsideCamera art.js:807",
+      0.12
+    ],
+    [
+      "sort three.module.js:8004",
+      0.12
+    ],
+    [
+      "copyArray three.module.js:4860",
+      0.12
+    ],
+    [
+      "socket riding-pose.js:5",
+      0.12
+    ],
+    [
+      "detour sim.js:318",
+      0.12
+    ],
+    [
+      "view sim.js:151",
+      0.11
+    ],
+    [
+      "followThrough view-motion.js:146",
+      0.11
+    ],
+    [
+      "refreshUniformsCommon three.module.js:14907",
+      0.11
+    ],
+    [
+      "upload three.module.js:5941",
+      0.11
+    ],
+    [
+      "Float32BufferAttribute three.core.js:17991",
+      0.11
+    ],
+    [
+      "get three.module.js:3905",
+      0.11
+    ],
+    [
+      "saddleAim view-motion.js:10",
+      0.11
+    ],
+    [
+      "propFloor prop-grounding.js:29",
+      0.11
+    ],
+    [
+      "towards sim.js:292",
+      0.11
+    ],
+    [
+      "renderObject three.module.js:9365",
+      0.11
+    ],
+    [
+      "setColorAt three.core.js:25833",
+      0.11
+    ],
+    [
+      "renderFraction view-motion.js:58",
+      0.1
+    ],
+    [
+      "setValueV3f three.module.js:4941",
+      0.1
+    ],
+    [
+      "formed conditions.js:5",
+      0.1
+    ],
+    [
+      "normalize three.core.js:5564",
+      0.1
+    ],
+    [
+      "front pose-contact.js:222",
+      0.1
+    ],
+    [
+      "overhead bow-pose.js:36",
+      0.09
+    ],
+    [
+      "hasEventListener three.core.js:2223",
+      0.09
+    ],
+    [
+      "getProgramCacheKeyBooleans three.module.js:7587",
+      0.09
+    ],
+    [
+      "measureRide cavalry.js:76",
+      0.09
+    ],
+    [
+      "setFromProjectionMatrix three.core.js:26022",
+      0.09
+    ],
+    [
+      "setFromAxisAngle three.core.js:4246",
+      0.09
+    ],
+    [
+      "activeTexture other:0",
+      0.09
+    ],
+    [
+      "generateTorso three.core.js:30807",
+      0.09
+    ],
+    [
+      "_onChangeCallback three.core.js:4763",
+      0.09
+    ],
+    [
+      "socket bow-pose.js:7",
+      0.08
+    ],
+    [
+      "multiply three.core.js:10538",
+      0.08
+    ],
+    [
+      "clear other:0",
+      0.08
+    ],
+    [
+      "socket contact-pose.js:47",
+      0.08
+    ],
+    [
+      "releasedHorse dismount-motion.js:116",
+      0.08
+    ],
+    [
+      "enable other:0",
+      0.08
+    ],
+    [
+      "clamp sim.js:48",
+      0.08
+    ],
+    [
+      "length three.core.js:5541",
+      0.07
+    ],
+    [
+      "convert three.core.js:6700",
+      0.07
+    ],
+    [
+      "updateBuffer three.module.js:141",
+      0.07
+    ],
+    [
+      "setFunc three.module.js:9586",
+      0.07
+    ],
+    [
+      "frontFace other:0",
+      0.07
+    ],
+    [
+      "disable three.module.js:9923",
+      0.07
+    ],
+    [
+      "get three.module.js:7796",
+      0.07
+    ],
+    [
+      "setValue three.module.js:5790",
+      0.07
+    ],
+    [
+      "markUniformsLightsNeedsUpdate three.module.js:18686",
+      0.07
+    ],
+    [
+      "applyMatrix4 three.core.js:5222",
+      0.07
+    ],
+    [
+      "clone three.core.js:4136",
+      0.07
+    ],
+    [
+      "querySelector other:0",
+      0.06
+    ],
+    [
+      "recover mounts.js:89",
+      0.06
+    ],
+    [
+      "renderObject three.module.js:17991",
+      0.06
+    ],
+    [
+      "refreshMaterialUniforms three.module.js:14811",
+      0.06
+    ],
+    [
+      "getNormalMatrix three.core.js:6384",
+      0.06
+    ],
+    [
+      "? sim.js:724",
+      0.06
+    ],
+    [
+      "shieldSurface pose-contact.js:66",
+      0.06
+    ],
+    [
+      "actionFeedback contact-pose.js:35",
+      0.06
+    ],
+    [
+      "disable other:0",
+      0.06
+    ],
+    [
+      "renderObjects three.module.js:17964",
+      0.06
+    ],
+    [
+      "poleRest riding-pose.js:12",
+      0.06
+    ],
+    [
+      "setValueV1f three.module.js:4900",
+      0.06
+    ],
+    [
+      "enter orders.js:528",
+      0.06
+    ],
+    [
+      "place art.js:1178",
+      0.05
+    ],
+    [
+      "nearestPenalty conditions.js:51",
+      0.05
+    ],
+    [
+      "update three.module.js:3920",
+      0.05
+    ],
+    [
+      "applyMatrix4 three.core.js:8504",
+      0.05
+    ],
+    [
+      "? bow-pose.js:172",
+      0.05
+    ],
+    [
+      "multiplyScalar three.core.js:5131",
+      0.05
+    ],
+    [
+      "getDepthMaterial three.module.js:9276",
+      0.05
+    ],
+    [
+      "fillRect other:0",
+      0.05
+    ],
+    [
+      "WebGLRenderer.render three.module.js:17464",
+      0.05
+    ],
+    [
+      "multiplyQuaternions three.core.js:4554",
+      0.05
+    ],
+    [
+      "buildPlane three.core.js:30241",
+      0.05
+    ],
+    [
+      "bindVertexArrayObject three.module.js:1668",
+      0.05
+    ],
+    [
+      "limit body-ik.js:55",
+      0.05
+    ],
+    [
+      "BufferGeometry three.core.js:18455",
+      0.05
+    ],
+    [
+      "setBlending three.module.js:10060",
+      0.05
+    ],
+    [
+      "alignSilhouette pose-contact.js:289",
+      0.05
+    ],
+    [
+      "Euler three.core.js:11363",
+      0.05
+    ],
+    [
+      "next other:25",
+      0.05
+    ],
+    [
+      "blend riding-pose.js:6",
+      0.05
+    ],
+    [
+      "gripPoint bow-pose.js:18",
+      0.05
+    ],
+    [
+      "? riding-pose.js:7",
+      0.05
+    ],
+    [
+      "renderScene three.module.js:17814",
+      0.05
+    ],
+    [
+      "bindFramebuffer other:0",
+      0.04
+    ],
+    [
+      "lerp three.core.js:5592",
+      0.04
+    ],
+    [
+      "painterSortStable three.module.js:7839",
+      0.04
+    ],
+    [
+      "setValueM4Array three.module.js:5503",
+      0.04
+    ],
+    [
+      "smoothstep three.core.js:2459",
+      0.04
+    ],
+    [
+      "WebGLRenderer.setRenderTarget three.module.js:18783",
+      0.04
+    ],
+    [
+      "sub three.core.js:5066",
+      0.04
+    ],
+    [
+      "bowGates cavalry.js:123",
+      0.04
+    ],
+    [
+      "distanceToPoint three.core.js:20922",
+      0.04
+    ],
+    [
+      "? sim.js:231",
+      0.04
+    ],
+    [
+      "restSlot art.js:1152",
+      0.04
+    ],
+    [
+      "add three.core.js:5000",
+      0.04
+    ],
+    [
+      "mountedStroke bow-pose.js:81",
+      0.04
+    ],
+    [
+      "update three.module.js:4141",
+      0.04
+    ],
+    [
+      "enable three.module.js:9912",
+      0.04
+    ],
+    [
+      "BufferAttribute three.core.js:16949",
+      0.04
+    ],
+    [
+      "Quaternion three.core.js:3897",
+      0.04
+    ],
+    [
+      "toArray three.core.js:14977",
+      0.04
+    ],
+    [
+      "push three.module.js:7960",
+      0.04
+    ],
+    [
+      "archer cavalry.js:14",
+      0.04
+    ],
+    [
+      "link footwork.js:11",
+      0.04
+    ],
+    [
+      "setValueV2f three.module.js:4914",
+      0.04
+    ],
+    [
+      "? riding-pose.js:8",
+      0.04
+    ],
+    [
+      "axes prop-grounding.js:20",
+      0.04
+    ],
+    [
+      "clamp three.core.js:2335",
+      0.03
+    ],
+    [
+      "uniform1f other:0",
+      0.03
+    ],
+    [
+      "WebGLShadowMap.render three.module.js:8937",
+      0.03
+    ],
+    [
+      "profile cavalry.js:31",
+      0.03
+    ],
+    [
+      "wave bow-pose.js:33",
+      0.03
+    ],
+    [
+      "bowContact pose-contact.js:170",
+      0.03
+    ],
+    [
+      "depthMask other:0",
+      0.03
+    ],
+    [
+      "onQuaternionChange three.core.js:12036",
+      0.03
+    ],
+    [
+      "isMounted cavalry.js:16",
+      0.03
+    ],
+    [
+      "getProgramCacheKeyParameters three.module.js:7529",
+      0.03
+    ],
+    [
+      "setup three.module.js:8307",
+      0.03
+    ],
+    [
+      "setUvTransform three.core.js:6426",
+      0.03
+    ],
+    [
+      "viewAngle view-motion.js:9",
+      0.03
+    ],
+    [
+      "parallax mount-camera.js:83",
+      0.03
+    ],
+    [
+      "scissor other:0",
+      0.03
+    ],
+    [
+      "execute program.js:178",
+      0.03
+    ],
+    [
+      "lerp three.core.js:2408",
+      0.03
+    ],
+    [
+      "customProgramCacheKey three.core.js:21679",
+      0.03
+    ],
+    [
+      "setTexture2D three.module.js:11432",
+      0.03
+    ],
+    [
+      "get three.module.js:8176",
+      0.03
+    ],
+    [
+      "bindTexture other:0",
+      0.03
+    ],
+    [
+      "useProgram three.module.js:10017",
+      0.03
+    ],
+    [
+      "riderAim view-motion.js:37",
+      0.03
+    ],
+    [
+      "render three.module.js:4079",
+      0.03
+    ],
+    [
+      "copy three.core.js:10177",
+      0.03
+    ],
+    [
+      "mix bow-pose.js:8",
+      0.03
+    ],
+    [
+      "drawBuffers three.module.js:9964",
+      0.03
+    ],
+    [
+      "shell pose-contact.js:123",
+      0.03
+    ],
+    [
+      "? orders.js:527",
+      0.03
+    ],
+    [
+      "actual conditions.js:4",
+      0.03
+    ],
+    [
+      "updateMatrix three.core.js:13039",
+      0.03
+    ],
+    [
+      "bufferData other:0",
+      0.03
+    ],
+    [
+      "point mount-camera.js:40",
+      0.03
+    ],
+    [
+      "setValueM3 three.module.js:5039",
+      0.03
+    ],
+    [
+      "determinantAffine three.core.js:10663",
+      0.03
+    ],
+    [
+      "addScaledVector three.core.js:5050",
+      0.03
+    ],
+    [
+      "unit stride.js:2",
+      0.03
+    ],
+    [
+      "armJoint rig.js:145",
+      0.03
+    ],
+    [
+      "dot three.core.js:5517",
+      0.03
+    ],
+    [
+      "makeTranslation three.core.js:10835",
+      0.03
+    ],
+    [
+      "setValueV1i three.module.js:5095",
+      0.02
+    ],
+    [
+      "intersectsFrustum three.core.js:24299",
+      0.02
+    ],
+    [
+      "maxPace cavalry.js:20",
+      0.02
+    ],
+    [
+      "addGroup three.core.js:18737",
+      0.02
+    ],
+    [
+      "scale three.core.js:10796",
+      0.02
+    ],
+    [
+      "turnBow bow-pose.js:118",
+      0.02
+    ],
+    [
+      "changing cavalry.js:33",
+      0.02
+    ],
+    [
+      "outside pose-contact.js:91",
+      0.02
+    ],
+    [
+      "torso art.js:174",
+      0.02
+    ],
+    [
+      "mix contact-pose.js:4",
+      0.02
+    ],
+    [
+      "setAttribute other:0",
+      0.02
+    ],
+    [
+      "setValueT1Array three.module.js:5570",
+      0.02
+    ],
+    [
+      "handOnShaft motion.js:61",
+      0.02
+    ],
+    [
+      "uniformMatrix3fv other:0",
+      0.02
+    ],
+    [
+      "copy three.core.js:8331",
+      0.02
+    ],
+    [
+      "seqWithValue three.module.js:5959",
+      0.02
+    ],
+    [
+      "conjugate three.core.js:4439",
+      0.02
+    ],
+    [
+      "fill other:0",
+      0.02
+    ],
+    [
+      "updateWorldMatrix three.core.js:13120",
+      0.02
+    ],
+    [
+      "get alphaTest three.core.js:21624",
+      0.02
+    ],
+    [
+      "normal dismount-motion.js:14",
+      0.02
+    ],
+    [
+      "carryBow cavalry.js:131",
+      0.02
+    ],
+    [
+      "setLineDash other:0",
+      0.02
+    ],
+    [
+      "init three.module.js:8747",
+      0.02
+    ],
+    [
+      "invert three.core.js:10737",
+      0.02
+    ],
+    [
+      "shieldFloor prop-grounding.js:62",
+      0.02
+    ],
+    [
+      "tipOfBow bow-mesh.js:3",
+      0.02
+    ],
+    [
+      "rotation pose-contact.js:9",
+      0.02
+    ],
+    [
+      "y wheel-chart.js:14",
+      0.02
+    ],
+    [
+      "setValueT1 three.module.js:5309",
+      0.02
+    ],
+    [
+      "allocTexUnits three.module.js:4872",
+      0.02
+    ],
+    [
+      "pitch mount-camera.js:63",
+      0.02
+    ],
+    [
+      "reserveHands cavalry.js:174",
+      0.02
+    ],
+    [
+      "clearRect other:0",
+      0.02
+    ],
+    [
+      "setupView three.module.js:8637",
+      0.02
+    ],
+    [
+      "setPolygonOffset three.module.js:10311",
+      0.02
+    ],
+    [
+      "test three.core.js:11876",
+      0.02
+    ],
+    [
+      "decompose three.core.js:11073",
+      0.02
+    ],
+    [
+      "? bow-pose.js:15",
+      0.02
+    ],
+    [
+      "mix riding-pose.js:4",
+      0.02
+    ],
+    [
+      "clearTicks cavalry.js:126",
+      0.02
+    ],
+    [
+      "get three.module.js:8820",
+      0.02
+    ],
+    [
+      "generateCap three.core.js:30909",
+      0.02
+    ],
+    [
+      "sweepVariant motion.js:8",
+      0.02
+    ],
+    [
+      "? sim.js:153",
+      0.02
+    ],
+    [
+      "$ wheel.js:13",
+      0.02
+    ],
+    [
+      "applyEuler three.core.js:5164",
+      0.02
+    ],
+    [
+      "getUniformList three.module.js:18184",
+      0.02
+    ],
+    [
+      "Uint16BufferAttribute three.core.js:17754",
+      0.02
+    ],
+    [
+      "getNextRenderItem three.module.js:7920",
+      0.02
+    ],
+    [
+      "? other:1",
+      0.02
+    ],
+    [
+      "set needsUpdate three.core.js:17082",
+      0.02
+    ],
+    [
+      "groundHands dismount-motion.js:85",
+      0.02
+    ],
+    [
+      "transformDirection three.core.js:5297",
+      0.02
+    ],
+    [
+      "LinearToSRGB three.core.js:6848",
+      0.01
+    ],
+    [
+      "clone three.core.js:4972",
+      0.01
+    ],
+    [
+      "setupLights three.module.js:8777",
+      0.01
+    ],
+    [
+      "settleDraw bow-pose.js:135",
+      0.01
+    ],
+    [
+      "set alphaTest three.core.js:21630",
+      0.01
+    ],
+    [
+      "getX three.core.js:17348",
+      0.01
+    ],
+    [
+      "setFromMatrixPosition three.core.js:5828",
+      0.01
+    ],
+    [
+      "? wheel-chart.js:47",
+      0.01
+    ],
+    [
+      "setTest three.module.js:9561",
+      0.01
+    ],
+    [
+      "restoreHands pose-contact.js:160",
+      0.01
+    ],
+    [
+      "? art.js:1229",
+      0.01
+    ],
+    [
+      "bowMesh bow-mesh.js:6",
+      0.01
+    ],
+    [
+      "restHeight prop-grounding.js:26",
+      0.01
+    ],
+    [
+      "? wheel.js:144",
+      0.01
+    ],
+    [
+      "getRGB three.core.js:14690",
+      0.01
+    ],
+    [
+      "dispatchEvent three.core.js:2266",
+      0.01
+    ],
+    [
+      "? orders.js:487",
+      0.01
+    ],
+    [
+      "setMode three.module.js:2281",
+      0.01
+    ],
+    [
+      "setIndex three.core.js:18632",
+      0.01
+    ],
+    [
+      "setClear three.module.js:9486",
+      0.01
+    ],
+    [
+      "bladeAtRest bow-pose.js:32",
+      0.01
+    ],
+    [
+      "update OrbitControls.js:695",
+      0.01
+    ],
+    [
+      "saddleYaw view-motion.js:54",
+      0.01
+    ],
+    [
+      "reaction motion.js:58",
+      0.01
+    ],
+    [
+      "predicate other:3",
+      0.01
+    ],
+    [
+      "angle wheel.js:80",
+      0.01
+    ],
+    [
+      "copy three.core.js:6168",
+      0.01
+    ],
+    [
+      "? sim.js:666",
+      0.01
+    ],
+    [
+      "feedback orders.js:486",
+      0.01
+    ],
+    [
+      "createBuffer other:0",
+      0.01
+    ],
+    [
+      "setMatrixAt three.core.js:25854",
+      0.01
+    ],
+    [
+      "openShoulder sim.js:302",
+      0.01
+    ],
+    [
+      "dot conditions.js:3",
+      0.01
+    ],
+    [
+      "clearColor other:0",
+      0.01
+    ],
+    [
+      "setFromQuaternion three.core.js:11656",
+      0.01
+    ],
+    [
+      "vertexAttribDivisor other:0",
+      0.01
+    ],
+    [
+      "redraw wheel.js:37",
+      0.01
+    ],
+    [
+      "mountedPhase stride.js:8",
+      0.01
+    ],
+    [
+      "shoulder body-ik.js:15",
+      0.01
+    ],
+    [
+      "fromBufferAttribute three.core.js:5975",
+      0.01
+    ],
+    [
+      "setFromSphericalCoords three.core.js:5779",
+      0.01
+    ],
+    [
+      "copy three.core.js:4984",
+      0.01
+    ],
+    [
+      "copy three.core.js:19751",
+      0.01
+    ],
+    [
+      "Object3D three.core.js:11954",
+      0.01
+    ],
+    [
+      "x wheel-chart.js:13",
+      0.01
+    ],
+    [
+      "pushShadow three.module.js:8771",
+      0.01
+    ],
+    [
+      "render three.module.js:1357",
+      0.01
+    ],
+    [
+      "WebGLRenderer.clear three.module.js:16790",
+      0.01
+    ],
+    [
+      "build art.js:162",
+      0.01
+    ],
+    [
+      "refreshTransformUniform three.module.js:14782",
+      0.01
+    ],
+    [
+      "multiplyScalar three.core.js:8487",
+      0.01
+    ],
+    [
+      "releaseMotion view-motion.js:91",
+      0.01
+    ],
+    [
+      "plume vesture.js:97",
+      0.01
+    ],
+    [
+      "line art.js:89",
+      0.01
+    ],
+    [
+      "enableVertexAttribArray other:0",
+      0.01
+    ],
+    [
+      "copy three.core.js:31019",
+      0.01
+    ],
+    [
+      "seconds wheel.js:18",
+      0.01
+    ],
+    [
+      "occupiedUntil cavalry.js:127",
+      0.01
+    ],
+    [
+      "getPMREM three.module.js:3636",
+      0.01
+    ],
+    [
+      "world dismount-motion.js:8",
+      0.01
+    ],
+    [
+      "setComponents three.core.js:20822",
+      0.01
+    ],
+    [
+      "updateCommonMaterialProperties three.module.js:18197",
+      0.01
+    ],
+    [
+      "onUploadCallback three.core.js:17072",
+      0.01
+    ],
+    [
+      "? orders.js:482",
+      0.01
+    ],
+    [
+      "multiplyScalar three.core.js:14830",
+      0.01
+    ],
+    [
+      "mean orders.js:482",
+      0.01
+    ],
+    [
+      "render three.module.js:2287",
+      0.01
+    ],
+    [
+      "generateUUID three.core.js:2309",
+      0.01
+    ],
+    [
+      "transpose three.core.js:6364",
+      0.01
+    ],
+    [
+      "setPosition three.core.js:10708",
+      0.01
+    ],
+    [
+      "lookAt three.core.js:12586",
+      0.01
+    ],
+    [
+      "setTextureCube three.module.js:11501",
+      0.01
+    ],
+    [
+      "copy three.core.js:14534",
+      0.01
+    ],
+    [
+      "allocateTextureUnit three.module.js:11390",
+      0.01
+    ],
+    [
+      "scissor three.module.js:10595",
+      0.01
+    ],
+    [
+      "refreshFogUniforms three.module.js:14794",
+      0.01
+    ],
+    [
+      "computeVertexNormals three.core.js:19399",
+      0.01
+    ],
+    [
+      "subVectors three.core.js:5099",
+      0
+    ],
+    [
+      "mixSeat art.js:38",
+      0
+    ],
+    [
+      "? art.js:110",
+      0
+    ],
+    [
+      "blade cavalry.js:28",
+      0
+    ],
+    [
+      "focusHeight archer-camera.js:9",
+      0
+    ]
+  ],
+  "total": [
+    [
+      "(root) other:0",
+      100
+    ],
+    [
+      "present wheel.js:221",
+      87.03
+    ],
+    [
+      "render wheel.js:169",
+      85.84
+    ],
+    [
+      "draw world.js:643",
+      58.68
+    ],
+    [
+      "? art.js:815",
+      36.09
+    ],
+    [
+      "stepView view-motion.js:111",
+      24.56
+    ],
+    [
+      "step sim.js:663",
+      23.63
+    ],
+    [
+      "WebGLRenderer.render three.module.js:17464",
+      16.7
+    ],
+    [
+      "separate sim.js:603",
+      12.83
+    ],
+    [
+      "(program) other:0",
+      11.52
+    ],
+    [
+      "WebGLRenderer.renderBufferDirect three.module.js:17023",
+      8.53
+    ],
+    [
+      "renderScene three.module.js:17814",
+      7.11
+    ],
+    [
+      "renderObjects three.module.js:17964",
+      7
+    ],
+    [
+      "renderObject three.module.js:17991",
+      6.93
+    ],
+    [
+      "projectObject three.module.js:17696",
+      6.21
+    ],
+    [
+      "update three.module.js:4360",
+      5.86
+    ],
+    [
+      "update three.module.js:242",
+      5.56
+    ],
+    [
+      "motionSample view-motion.js:154",
+      4.99
+    ],
+    [
+      "setProgram three.module.js:18220",
+      4.97
+    ],
+    [
+      "updateBuffer three.module.js:141",
+      4.97
+    ],
+    [
+      "part art.js:637",
+      4.6
+    ],
+    [
+      "move sim.js:349",
+      4.3
+    ],
+    [
+      "bufferSubData other:0",
+      3.62
+    ],
+    [
+      "upperBody body-ik.js:6",
+      3.03
+    ],
+    [
+      "bowPose bow-pose.js:159",
+      2.82
+    ],
+    [
+      "WebGLShadowMap.render three.module.js:8937",
+      2.77
+    ],
+    [
+      "local art.js:516",
+      2.53
+    ],
+    [
+      "clearance view-motion.js:62",
+      2.48
+    ],
+    [
+      "orders sim.js:213",
+      2.41
+    ],
+    [
+      "drawHorse art.js:692",
+      2.25
+    ],
+    [
+      "renderObject three.module.js:9365",
+      2.19
+    ],
+    [
+      "contactPose contact-pose.js:50",
+      2.17
+    ],
+    [
+      "setFromEuler three.core.js:4169",
+      1.95
+    ],
+    [
+      "toArray three.core.js:5958",
+      1.95
+    ],
+    [
+      "setup three.module.js:1623",
+      1.72
+    ],
+    [
+      "draw wheel-chart.js:26",
+      1.62
+    ],
+    [
+      "add art.js:59",
+      1.53
+    ],
+    [
+      "getProgram three.module.js:18033",
+      1.38
+    ],
+    [
+      "ground terrain.js:1",
+      1.31
+    ],
+    [
+      "bindBuffer other:0",
+      1.27
+    ],
+    [
+      "clone three.core.js:19739",
+      1.2
+    ],
+    [
+      "? world.js:416",
+      1.18
+    ],
+    [
+      "view sim.js:151",
+      1.16
+    ],
+    [
+      "observe sim.js:149",
+      1.16
+    ],
+    [
+      "upload three.module.js:5941",
+      1.11
+    ],
+    [
+      "updateLoadout cavalry.js:179",
+      1.06
+    ],
+    [
+      "bindVertexArrayObject three.module.js:1668",
+      1.05
+    ],
+    [
+      "plantFeet footwork.js:34",
+      1.04
+    ],
+    [
+      "oval art.js:72",
+      1.04
+    ],
+    [
+      "decide orders.js:506",
+      1.01
+    ],
+    [
+      "bindVertexArray other:0",
+      1
+    ],
+    [
+      "swing bow-pose.js:9",
+      1
+    ],
+    [
+      "? sim.js:154",
+      0.99
+    ],
+    [
+      "enemyGap cavalry.js:94",
+      0.97
+    ],
+    [
+      "(garbage collector) other:0",
+      0.94
+    ],
+    [
+      "multiplyMatrices three.core.js:10564",
+      0.92
+    ],
+    [
+      "setValue three.module.js:5925",
+      0.9
+    ],
+    [
+      "? art.js:1229",
+      0.84
+    ],
+    [
+      "torso art.js:174",
+      0.83
+    ],
+    [
+      "cavalryPose riding-pose.js:77",
+      0.82
+    ],
+    [
+      "requestAnimationFrame other:0",
+      0.81
+    ],
+    [
+      "fitGrips body-ik.js:36",
+      0.77
+    ],
+    [
+      "resolveOverlaps pose-contact.js:339",
+      0.73
+    ],
+    [
+      "getParameters three.module.js:7132",
+      0.73
+    ],
+    [
+      "SphereGeometry three.core.js:37206",
+      0.68
+    ],
+    [
+      "clone three.core.js:10165",
+      0.64
+    ],
+    [
+      "renderInstances three.module.js:4087",
+      0.64
+    ],
+    [
+      "update three.module.js:3920",
+      0.62
+    ],
+    [
+      "elbow body-ik.js:63",
+      0.59
+    ],
+    [
+      "setValueM4 three.module.js:5066",
+      0.56
+    ],
+    [
+      "setMaterial three.module.js:10205",
+      0.55
+    ],
+    [
+      "? orders.js:628",
+      0.5
+    ],
+    [
+      "drawElementsInstanced other:0",
+      0.5
+    ],
+    [
+      "wrap sim.js:51",
+      0.49
+    ],
+    [
+      "place art.js:1178",
+      0.46
+    ],
+    [
+      "multiply three.core.js:10538",
+      0.42
+    ],
+    [
+      "lane conditions.js:18",
+      0.42
+    ],
+    [
+      "horse art.js:337",
+      0.41
+    ],
+    [
+      "? art.js:713",
+      0.41
+    ],
+    [
+      "ease motion.js:3",
+      0.39
+    ],
+    [
+      "departure dismount-motion.js:26",
+      0.38
+    ],
+    [
+      "? mount-camera.js:144",
+      0.38
+    ],
+    [
+      "fromArray three.core.js:11276",
+      0.37
+    ],
+    [
+      "getProgramCacheKey three.module.js:7489",
+      0.36
+    ],
+    [
+      "setFromUnitVectors three.core.js:4331",
+      0.36
+    ],
+    [
+      "setValueV3f three.module.js:4941",
+      0.35
+    ],
+    [
+      "(idle) other:0",
+      0.35
+    ],
+    [
+      "show wheel.js:101",
+      0.35
+    ],
+    [
+      "fillText other:0",
+      0.34
+    ],
+    [
+      "sabre riding-pose.js:31",
+      0.33
+    ],
+    [
+      "setValue three.module.js:5790",
+      0.32
+    ],
+    [
+      "highGuard contact-pose.js:8",
+      0.32
+    ],
+    [
+      "setValueM4Array three.module.js:5503",
+      0.32
+    ],
+    [
+      "frameSpeed view-motion.js:86",
+      0.31
+    ],
+    [
+      "line art.js:89",
+      0.31
+    ],
+    [
+      "solveLeg stride.js:34",
+      0.3
+    ],
+    [
+      "refreshMaterialUniforms three.module.js:14811",
+      0.3
+    ],
+    [
+      "Vector3 three.core.js:4823",
+      0.28
+    ],
+    [
+      "uniformMatrix4fv other:0",
+      0.27
+    ],
+    [
+      "copy three.core.js:19751",
+      0.27
+    ],
+    [
+      "toArray three.core.js:11296",
+      0.27
+    ],
+    [
+      "clone three.core.js:17582",
+      0.26
+    ],
+    [
+      "shieldSurface pose-contact.js:66",
+      0.26
+    ],
+    [
+      "value program.js:147",
+      0.26
+    ],
+    [
+      "setFromRotationMatrix three.core.js:11517",
+      0.26
+    ],
+    [
+      "setMatrixAt three.core.js:25854",
+      0.25
+    ],
+    [
+      "propFloor prop-grounding.js:29",
+      0.25
+    ],
+    [
+      "uniform3f other:0",
+      0.25
+    ],
+    [
+      "applyEuler three.core.js:5164",
+      0.25
+    ],
+    [
+      "text wheel.js:14",
+      0.24
+    ],
+    [
+      "bindTexture three.module.js:10370",
+      0.24
+    ],
+    [
+      "setFromRotationMatrix three.core.js:4267",
+      0.23
+    ],
+    [
+      "render three.module.js:4079",
+      0.23
+    ],
+    [
+      "onQuaternionChange three.core.js:12036",
+      0.22
+    ],
+    [
+      "shoulder body-ik.js:15",
+      0.22
+    ],
+    [
+      "updateMatrices three.core.js:46961",
+      0.22
+    ],
+    [
+      "mountedStroke bow-pose.js:81",
+      0.22
+    ],
+    [
+      "needsUpdate three.module.js:1759",
+      0.22
+    ],
+    [
+      "restSlot art.js:1152",
+      0.22
+    ],
+    [
+      "refreshUniformsCommon three.module.js:14907",
+      0.22
+    ],
+    [
+      "WebGLRenderer.setRenderTarget three.module.js:18783",
+      0.21
+    ],
+    [
+      "setTexture2D three.module.js:11432",
+      0.21
+    ],
+    [
+      "updateMatrixWorld three.core.js:13071",
+      0.21
+    ],
+    [
+      "drawElements other:0",
+      0.2
+    ],
+    [
+      "gripPoint bow-pose.js:18",
+      0.2
+    ],
+    [
+      "Matrix4 three.core.js:10081",
+      0.2
+    ],
+    [
+      "slerp three.core.js:4577",
+      0.19
+    ],
+    [
+      "riderAim view-motion.js:37",
+      0.18
+    ],
+    [
+      "nearby mount-camera.js:19",
+      0.18
+    ],
+    [
+      "arraysEqual three.module.js:4846",
+      0.18
+    ],
+    [
+      "gesture motion.js:12",
+      0.17
+    ],
+    [
+      "useProgram three.module.js:10017",
+      0.17
+    ],
+    [
+      "distance orders.js:481",
+      0.17
+    ],
+    [
+      "CylinderGeometry three.core.js:30746",
+      0.17
+    ],
+    [
+      "copy three.core.js:37330",
+      0.17
+    ],
+    [
+      "bowGuards pose-contact.js:14",
+      0.16
+    ],
+    [
+      "compose three.core.js:11024",
+      0.16
+    ],
+    [
+      "rotation pose-contact.js:9",
+      0.16
+    ],
+    [
+      "flatten three.module.js:4811",
+      0.16
+    ],
+    [
+      "applyQuaternion three.core.js:5243",
+      0.16
+    ],
+    [
+      "hoofPath stride.js:10",
+      0.16
+    ],
+    [
+      "lineTo other:0",
+      0.16
+    ],
+    [
+      "sort three.module.js:8004",
+      0.15
+    ],
+    [
+      "makeRotationFromEuler three.core.js:10340",
+      0.15
+    ],
+    [
+      "setValueT1Array three.module.js:5570",
+      0.15
+    ],
+    [
+      "drawPosition riding-pose.js:23",
+      0.15
+    ],
+    [
+      "? bow-pose.js:11",
+      0.15
+    ],
+    [
+      "set three.core.js:4856",
+      0.15
+    ],
+    [
+      "impacts motion.js:31",
+      0.15
+    ],
+    [
+      "setColorAt three.core.js:25833",
+      0.15
+    ],
+    [
+      "front pose-contact.js:222",
+      0.14
+    ],
+    [
+      "lookAt three.core.js:12586",
+      0.14
+    ],
+    [
+      "saddleAim view-motion.js:10",
+      0.14
+    ],
+    [
+      "useProgram other:0",
+      0.14
+    ],
+    [
+      "getBindingState three.module.js:1680",
+      0.14
+    ],
+    [
+      "normalize three.core.js:5564",
+      0.13
+    ],
+    [
+      "rings art.js:106",
+      0.13
+    ],
+    [
+      "disable three.module.js:9923",
+      0.13
+    ],
+    [
+      "blend riding-pose.js:6",
+      0.13
+    ],
+    [
+      "fixed sim.js:147",
+      0.13
+    ],
+    [
+      "outside pose-contact.js:91",
+      0.13
+    ],
+    [
+      "setValueT1 three.module.js:5309",
+      0.13
+    ],
+    [
+      "formed conditions.js:5",
+      0.12
+    ],
+    [
+      "detour sim.js:318",
+      0.12
+    ],
+    [
+      "distance sim.js:52",
+      0.12
+    ],
+    [
+      "updateMatrixWorld three.core.js:47233",
+      0.12
+    ],
+    [
+      "stroke other:0",
+      0.12
+    ],
+    [
+      "enable three.module.js:9912",
+      0.12
+    ],
+    [
+      "outsideCamera art.js:807",
+      0.12
+    ],
+    [
+      "copyArray three.module.js:4860",
+      0.12
+    ],
+    [
+      "overhead bow-pose.js:36",
+      0.12
+    ],
+    [
+      "socket riding-pose.js:5",
+      0.12
+    ],
+    [
+      "setBlending three.module.js:10060",
+      0.11
+    ],
+    [
+      "followThrough view-motion.js:146",
+      0.11
+    ],
+    [
+      "Float32BufferAttribute three.core.js:17991",
+      0.11
+    ],
+    [
+      "get three.module.js:3905",
+      0.11
+    ],
+    [
+      "execute program.js:178",
+      0.11
+    ],
+    [
+      "riderShield vesture.js:206",
+      0.11
+    ],
+    [
+      "? art.js:1191",
+      0.11
+    ],
+    [
+      "towards sim.js:292",
+      0.11
+    ],
+    [
+      "releasedHorse dismount-motion.js:116",
+      0.11
+    ],
+    [
+      "renderFraction view-motion.js:58",
+      0.1
+    ],
+    [
+      "getRGB three.core.js:14690",
+      0.1
+    ],
+    [
+      "refreshFogUniforms three.module.js:14794",
+      0.1
+    ],
+    [
+      "setFromProjectionMatrix three.core.js:26022",
+      0.1
+    ],
+    [
+      "gear art.js:475",
+      0.09
+    ],
+    [
+      "? art.js:1412",
+      0.09
+    ],
+    [
+      "hasEventListener three.core.js:2223",
+      0.09
+    ],
+    [
+      "getProgramCacheKeyBooleans three.module.js:7587",
+      0.09
+    ],
+    [
+      "setValueV1f three.module.js:4900",
+      0.09
+    ],
+    [
+      "measureRide cavalry.js:76",
+      0.09
+    ],
+    [
+      "alignSilhouette pose-contact.js:289",
+      0.09
+    ],
+    [
+      "setFromAxisAngle three.core.js:4246",
+      0.09
+    ],
+    [
+      "setValueM3 three.module.js:5039",
+      0.09
+    ],
+    [
+      "WebGLRenderer.clear three.module.js:16790",
+      0.09
+    ],
+    [
+      "activeTexture other:0",
+      0.09
+    ],
+    [
+      "convert three.core.js:6700",
+      0.09
+    ],
+    [
+      "generateTorso three.core.js:30807",
+      0.09
+    ],
+    [
+      "_onChangeCallback three.core.js:4763",
+      0.09
+    ],
+    [
+      "socket bow-pose.js:7",
+      0.08
+    ],
+    [
+      "link footwork.js:11",
+      0.08
+    ],
+    [
+      "cube art.js:86",
+      0.08
+    ],
+    [
+      "$ wheel.js:13",
+      0.08
+    ],
+    [
+      "clear other:0",
+      0.08
+    ],
+    [
+      "socket contact-pose.js:47",
+      0.08
+    ],
+    [
+      "enable other:0",
+      0.08
+    ],
+    [
+      "clamp sim.js:48",
+      0.08
+    ],
+    [
+      "render three.module.js:1357",
+      0.08
+    ],
+    [
+      "setupLights three.module.js:8777",
+      0.08
+    ],
+    [
+      "updateWorldMatrix three.core.js:47253",
+      0.08
+    ],
+    [
+      "shieldFace vesture.js:115",
+      0.08
+    ],
+    [
+      "intersectsFrustum three.core.js:24299",
+      0.08
+    ],
+    [
+      "copy three.core.js:31019",
+      0.07
+    ],
+    [
+      "length three.core.js:5541",
+      0.07
+    ],
+    [
+      "setFunc three.module.js:9586",
+      0.07
+    ],
+    [
+      "frontFace other:0",
+      0.07
+    ],
+    [
+      "setFlipSided three.module.js:10245",
+      0.07
+    ],
+    [
+      "update OrbitControls.js:695",
+      0.07
+    ],
+    [
+      "limit body-ik.js:55",
+      0.07
+    ],
+    [
+      "get three.module.js:7796",
+      0.07
+    ],
+    [
+      "next other:25",
+      0.07
+    ],
+    [
+      "decompose three.core.js:11073",
+      0.07
+    ],
+    [
+      "markUniformsLightsNeedsUpdate three.module.js:18686",
+      0.07
+    ],
+    [
+      "getDepthMaterial three.module.js:9276",
+      0.07
+    ],
+    [
+      "applyMatrix4 three.core.js:5222",
+      0.07
+    ],
+    [
+      "clone three.core.js:4136",
+      0.07
+    ],
+    [
+      "querySelector other:0",
+      0.06
+    ],
+    [
+      "bowContact pose-contact.js:170",
+      0.06
+    ],
+    [
+      "recover mounts.js:89",
+      0.06
+    ],
+    [
+      "? orders.js:527",
+      0.06
+    ],
+    [
+      "carryBow cavalry.js:131",
+      0.06
+    ],
+    [
+      "bowMesh bow-mesh.js:6",
+      0.06
+    ],
+    [
+      "? art.js:1180",
+      0.06
+    ],
+    [
+      "getNormalMatrix three.core.js:6384",
+      0.06
+    ],
+    [
+      "swordHanger bow-mesh.js:68",
+      0.06
+    ],
+    [
+      "? art.js:1187",
+      0.06
+    ],
+    [
+      "? sim.js:724",
+      0.06
+    ],
+    [
+      "actionFeedback contact-pose.js:35",
+      0.06
+    ],
+    [
+      "disable other:0",
+      0.06
+    ],
+    [
+      "poleRest riding-pose.js:12",
+      0.06
+    ],
+    [
+      "enter orders.js:528",
+      0.06
+    ],
+    [
+      "releaseMotion view-motion.js:91",
+      0.06
+    ],
+    [
+      "push three.module.js:7960",
+      0.05
+    ],
+    [
+      "nearestPenalty conditions.js:51",
+      0.05
+    ],
+    [
+      "applyMatrix4 three.core.js:8504",
+      0.05
+    ],
+    [
+      "updateWorldMatrix three.core.js:13120",
+      0.05
+    ],
+    [
+      "? bow-pose.js:172",
+      0.05
+    ],
+    [
+      "multiplyScalar three.core.js:5131",
+      0.05
+    ],
+    [
+      "shieldFloor prop-grounding.js:62",
+      0.05
+    ],
+    [
+      "intersectsObject three.core.js:26073",
+      0.05
+    ],
+    [
+      "fillRect other:0",
+      0.05
+    ],
+    [
+      "multiplyQuaternions three.core.js:4554",
+      0.05
+    ],
+    [
+      "buildPlane three.core.js:30241",
+      0.05
+    ],
+    [
+      "BoxGeometry three.core.js:30183",
+      0.05
+    ],
+    [
+      "setPolygonOffset three.module.js:10311",
+      0.05
+    ],
+    [
+      "_updateMatrix three.core.js:46983",
+      0.05
+    ],
+    [
+      "BufferGeometry three.core.js:18455",
+      0.05
+    ],
+    [
+      "Euler three.core.js:11363",
+      0.05
+    ],
+    [
+      "? riding-pose.js:7",
+      0.05
+    ],
+    [
+      "groundHands dismount-motion.js:85",
+      0.05
+    ],
+    [
+      "? art.js:780",
+      0.04
+    ],
+    [
+      "bindFramebuffer other:0",
+      0.04
+    ],
+    [
+      "bindFramebuffer three.module.js:9934",
+      0.04
+    ],
+    [
+      "lerp three.core.js:5592",
+      0.04
+    ],
+    [
+      "painterSortStable three.module.js:7839",
+      0.04
+    ],
+    [
+      "scissor three.module.js:10595",
+      0.04
+    ],
+    [
+      "smoothstep three.core.js:2459",
+      0.04
+    ],
+    [
+      "applyRight pose-contact.js:80",
+      0.04
+    ],
+    [
+      "multiply three.core.js:4529",
+      0.04
+    ],
+    [
+      "createBuffer three.module.js:66",
+      0.04
+    ],
+    [
+      "wave bow-pose.js:33",
+      0.04
+    ],
+    [
+      "sub three.core.js:5066",
+      0.04
+    ],
+    [
+      "bowGates cavalry.js:123",
+      0.04
+    ],
+    [
+      "distanceToPoint three.core.js:20922",
+      0.04
+    ],
+    [
+      "intersectsSphere three.core.js:26124",
+      0.04
+    ],
+    [
+      "? sim.js:231",
+      0.04
+    ],
+    [
+      "add three.core.js:5000",
+      0.04
+    ],
+    [
+      "generateCap three.core.js:30909",
+      0.04
+    ],
+    [
+      "update three.module.js:4141",
+      0.04
+    ],
+    [
+      "BufferAttribute three.core.js:16949",
+      0.04
+    ],
+    [
+      "Quaternion three.core.js:3897",
+      0.04
+    ],
+    [
+      "toArray three.core.js:14977",
+      0.04
+    ],
+    [
+      "setupLightsView three.module.js:8785",
+      0.04
+    ],
+    [
+      "refreshTransformUniform three.module.js:14782",
+      0.04
+    ],
+    [
+      "setTextureCube three.module.js:11501",
+      0.04
+    ],
+    [
+      "setValueT6 three.module.js:5353",
+      0.04
+    ],
+    [
+      "feedback orders.js:486",
+      0.04
+    ],
+    [
+      "archer cavalry.js:14",
+      0.04
+    ],
+    [
+      "getUniformList three.module.js:18184",
+      0.04
+    ],
+    [
+      "setValueV2f three.module.js:4914",
+      0.04
+    ],
+    [
+      "setFromQuaternion three.core.js:11656",
+      0.04
+    ],
+    [
+      "? riding-pose.js:8",
+      0.04
+    ],
+    [
+      "axes prop-grounding.js:20",
+      0.04
+    ],
+    [
+      "divideScalar three.core.js:5335",
+      0.04
+    ],
+    [
+      "settleDraw bow-pose.js:135",
+      0.03
+    ],
+    [
+      "clamp three.core.js:2335",
+      0.03
+    ],
+    [
+      "uniform1f other:0",
+      0.03
+    ],
+    [
+      "profile cavalry.js:31",
+      0.03
+    ],
+    [
+      "depthMask other:0",
+      0.03
+    ],
+    [
+      "setMask three.module.js:9575",
+      0.03
+    ],
+    [
+      "isMounted cavalry.js:16",
+      0.03
+    ],
+    [
+      "getProgramCacheKeyParameters three.module.js:7529",
+      0.03
+    ],
+    [
+      "setup three.module.js:8307",
+      0.03
+    ],
+    [
+      "setUvTransform three.core.js:6426",
+      0.03
+    ],
+    [
+      "viewAngle view-motion.js:9",
+      0.03
+    ],
+    [
+      "parallax mount-camera.js:83",
+      0.03
+    ],
+    [
+      "scissor other:0",
+      0.03
+    ],
+    [
+      "InstancedMesh three.core.js:25552",
+      0.03
+    ],
+    [
+      "lerp three.core.js:2408",
+      0.03
+    ],
+    [
+      "customProgramCacheKey three.core.js:21679",
+      0.03
+    ],
+    [
+      "get three.module.js:8176",
+      0.03
+    ],
+    [
+      "bindTexture other:0",
+      0.03
+    ],
+    [
+      "copy three.core.js:10177",
+      0.03
+    ],
+    [
+      "mix bow-pose.js:8",
+      0.03
+    ],
+    [
+      "drawBuffers three.module.js:9964",
+      0.03
+    ],
+    [
+      "shell pose-contact.js:123",
+      0.03
+    ],
+    [
+      "reserveHands cavalry.js:174",
+      0.03
+    ],
+    [
+      "computeVertexNormals three.core.js:19399",
+      0.03
+    ],
+    [
+      "actual conditions.js:4",
+      0.03
+    ],
+    [
+      "updateMatrix three.core.js:13039",
+      0.03
+    ],
+    [
+      "bufferData other:0",
+      0.03
+    ],
+    [
+      "point mount-camera.js:40",
+      0.03
+    ],
+    [
+      "determinantAffine three.core.js:10663",
+      0.03
+    ],
+    [
+      "addScaledVector three.core.js:5050",
+      0.03
+    ],
+    [
+      "unit stride.js:2",
+      0.03
+    ],
+    [
+      "armJoint rig.js:145",
+      0.03
+    ],
+    [
+      "build art.js:162",
+      0.03
+    ],
+    [
+      "plume vesture.js:97",
+      0.03
+    ],
+    [
+      "dot three.core.js:5517",
+      0.03
+    ],
+    [
+      "makeTranslation three.core.js:10835",
+      0.03
+    ],
+    [
+      "setValueV1i three.module.js:5095",
+      0.02
+    ],
+    [
+      "predicate other:3",
+      0.02
+    ],
+    [
+      "maxPace cavalry.js:20",
+      0.02
+    ],
+    [
+      "addGroup three.core.js:18737",
+      0.02
+    ],
+    [
+      "scale three.core.js:10796",
+      0.02
+    ],
+    [
+      "turnBow bow-pose.js:118",
+      0.02
+    ],
+    [
+      "changing cavalry.js:33",
+      0.02
+    ],
+    [
+      "allocTexUnits three.module.js:4872",
+      0.02
+    ],
+    [
+      "updateMatrix three.core.js:7674",
+      0.02
+    ],
+    [
+      "mix contact-pose.js:4",
+      0.02
+    ],
+    [
+      "setAttribute other:0",
+      0.02
+    ],
+    [
+      "transformDirection three.core.js:5297",
+      0.02
+    ],
+    [
+      "? orders.js:482",
+      0.02
+    ],
+    [
+      "handOnShaft motion.js:61",
+      0.02
+    ],
+    [
+      "uniformMatrix3fv other:0",
+      0.02
+    ],
+    [
+      "copy three.core.js:8331",
+      0.02
+    ],
+    [
+      "seqWithValue three.module.js:5959",
+      0.02
+    ],
+    [
+      "conjugate three.core.js:4439",
+      0.02
+    ],
+    [
+      "fill other:0",
+      0.02
+    ],
+    [
+      "setTest three.module.js:9561",
+      0.02
+    ],
+    [
+      "Uint16BufferAttribute three.core.js:17754",
+      0.02
+    ],
+    [
+      "greatBlade bow-mesh.js:35",
+      0.02
+    ],
+    [
+      "? art.js:1183",
+      0.02
+    ],
+    [
+      "get alphaTest three.core.js:21624",
+      0.02
+    ],
+    [
+      "normal dismount-motion.js:14",
+      0.02
+    ],
+    [
+      "setLineDash other:0",
+      0.02
+    ],
+    [
+      "init three.module.js:8747",
+      0.02
+    ],
+    [
+      "invert three.core.js:10737",
+      0.02
+    ],
+    [
+      "tipOfBow bow-mesh.js:3",
+      0.02
+    ],
+    [
+      "setClear three.module.js:9486",
+      0.02
+    ],
+    [
+      "y wheel-chart.js:14",
+      0.02
+    ],
+    [
+      "pitch mount-camera.js:63",
+      0.02
+    ],
+    [
+      "makeRotationFromQuaternion three.core.js:10470",
+      0.02
+    ],
+    [
+      "clearRect other:0",
+      0.02
+    ],
+    [
+      "setupView three.module.js:8637",
+      0.02
+    ],
+    [
+      "copy three.core.js:30345",
+      0.02
+    ],
+    [
+      "test three.core.js:11876",
+      0.02
+    ],
+    [
+      "? bow-pose.js:15",
+      0.02
+    ],
+    [
+      "mix riding-pose.js:4",
+      0.02
+    ],
+    [
+      "clearTicks cavalry.js:126",
+      0.02
+    ],
+    [
+      "get three.module.js:8820",
+      0.02
+    ],
+    [
+      "sweepVariant motion.js:8",
+      0.02
+    ],
+    [
+      "sweepHeight pose-contact.js:330",
+      0.02
+    ],
+    [
+      "? sim.js:153",
+      0.02
+    ],
+    [
+      "loftShield art.js:126",
+      0.02
+    ],
+    [
+      "enableAttributeAndDivisor three.module.js:1869",
+      0.02
+    ],
+    [
+      "setupVertexAttributes three.module.js:1925",
+      0.02
+    ],
+    [
+      "getNextRenderItem three.module.js:7920",
+      0.02
+    ],
+    [
+      "? other:1",
+      0.02
+    ],
+    [
+      "set needsUpdate three.core.js:17082",
+      0.02
+    ],
+    [
+      "LinearToSRGB three.core.js:6848",
+      0.01
+    ],
+    [
+      "workingToColorSpace three.core.js:6735",
+      0.01
+    ],
+    [
+      "clone three.core.js:4972",
+      0.01
+    ],
+    [
+      "set alphaTest three.core.js:21630",
+      0.01
+    ],
+    [
+      "getX three.core.js:17348",
+      0.01
+    ],
+    [
+      "Object3D three.core.js:11954",
+      0.01
+    ],
+    [
+      "Mesh three.core.js:24112",
+      0.01
+    ],
+    [
+      "setFromMatrixPosition three.core.js:5828",
+      0.01
+    ],
+    [
+      "? wheel-chart.js:47",
+      0.01
+    ],
+    [
+      "restoreHands pose-contact.js:160",
+      0.01
+    ],
+    [
+      "restHeight prop-grounding.js:26",
+      0.01
+    ],
+    [
+      "? wheel.js:144",
+      0.01
+    ],
+    [
+      "dispatchEvent three.core.js:2266",
+      0.01
+    ],
+    [
+      "? orders.js:487",
+      0.01
+    ],
+    [
+      "? orders.js:526",
+      0.01
+    ],
+    [
+      "setMode three.module.js:2281",
+      0.01
+    ],
+    [
+      "setIndex three.core.js:18632",
+      0.01
+    ],
+    [
+      "bladeAtRest bow-pose.js:32",
+      0.01
+    ],
+    [
+      "saddleYaw view-motion.js:54",
+      0.01
+    ],
+    [
+      "reaction motion.js:58",
+      0.01
+    ],
+    [
+      "angle wheel.js:80",
+      0.01
+    ],
+    [
+      "copy three.core.js:6168",
+      0.01
+    ],
+    [
+      "? sim.js:666",
+      0.01
+    ],
+    [
+      "applyMatrix4 three.core.js:18778",
+      0.01
+    ],
+    [
+      "createBuffer other:0",
+      0.01
+    ],
+    [
+      "ConeGeometry three.core.js:31071",
+      0.01
+    ],
+    [
+      "openShoulder sim.js:302",
+      0.01
+    ],
+    [
+      "dot conditions.js:3",
+      0.01
+    ],
+    [
+      "clearColor other:0",
+      0.01
+    ],
+    [
+      "? art.js:739",
+      0.01
+    ],
+    [
+      "vertexAttribDivisor other:0",
+      0.01
+    ],
+    [
+      "redraw wheel.js:37",
+      0.01
+    ],
+    [
+      "mountedPhase stride.js:8",
+      0.01
+    ],
+    [
+      "fromBufferAttribute three.core.js:5975",
+      0.01
+    ],
+    [
+      "setFromSphericalCoords three.core.js:5779",
+      0.01
+    ],
+    [
+      "setFromSpherical three.core.js:5765",
+      0.01
+    ],
+    [
+      "copy three.core.js:4984",
+      0.01
+    ],
+    [
+      "copy three.core.js:18102",
+      0.01
+    ],
+    [
+      "x wheel-chart.js:13",
+      0.01
+    ],
+    [
+      "pushShadow three.module.js:8771",
+      0.01
+    ],
+    [
+      "multiplyScalar three.core.js:8487",
+      0.01
+    ],
+    [
+      "enableVertexAttribArray other:0",
+      0.01
+    ],
+    [
+      "seconds wheel.js:18",
+      0.01
+    ],
+    [
+      "occupiedUntil cavalry.js:127",
+      0.01
+    ],
+    [
+      "getPMREM three.module.js:3636",
+      0.01
+    ],
+    [
+      "get three.module.js:3577",
+      0.01
+    ],
+    [
+      "world dismount-motion.js:8",
+      0.01
+    ],
+    [
+      "setComponents three.core.js:20822",
+      0.01
+    ],
+    [
+      "invert three.core.js:4426",
+      0.01
+    ],
+    [
+      "updateCommonMaterialProperties three.module.js:18197",
+      0.01
+    ],
+    [
+      "onUploadCallback three.core.js:17072",
+      0.01
+    ],
+    [
+      "multiplyScalar three.core.js:14830",
+      0.01
+    ],
+    [
+      "mean orders.js:482",
+      0.01
+    ],
+    [
+      "? orders.js:493",
+      0.01
+    ],
+    [
+      "render three.module.js:2287",
+      0.01
+    ],
+    [
+      "generateUUID three.core.js:2309",
+      0.01
+    ],
+    [
+      "transpose three.core.js:6364",
+      0.01
+    ],
+    [
+      "setPosition three.core.js:10708",
+      0.01
+    ],
+    [
+      "angleTo three.core.js:5705",
+      0.01
+    ],
+    [
+      "setClear three.module.js:1550",
+      0.01
+    ],
+    [
+      "copy three.core.js:14534",
+      0.01
+    ],
+    [
+      "allocateTextureUnit three.module.js:11390",
+      0.01
+    ],
+    [
+      "subVectors three.core.js:5099",
+      0
+    ],
+    [
+      "mixSeat art.js:38",
+      0
+    ],
+    [
+      "? art.js:110",
+      0
+    ],
+    [
+      "blade cavalry.js:28",
+      0
+    ],
+    [
+      "focusHeight archer-camera.js:9",
+      0
+    ]
+  ]
+}

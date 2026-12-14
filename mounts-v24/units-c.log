@@ -1,0 +1,13 @@
+PASS rosters count people only, dynamic mirrored binding, unchanged infantry and separate horse records
+PASS the same mounted silhouette routes one contact, invariant under team flip and local rotation
+PASS simultaneous contact routing and commander precedence, both orientations, timeout boundary and inert terminal state
+PASS unseating preserves identity, wounds and cooldown. No guard or attack during recovery, no second loss
+PASS recovery can be interrupted by damage. A downed commander still loses that step
+PASS loss interrupts both directions of each mounted swap, with no free shield or reset of the previous recovery
+PASS released shot keeps its origin, power, flight and landing after loss or death. Movement can still evade it
+PASS fully healthy staged encounters naturally rejoin with lance, sword, short bow or captain; rider dies first in the loose-horse clip
+PASS one shared quota, independent march speeds, trailing ranks and rule feedback survive mounted/foot splits
+PASS own mount telemetry, public posture, privacy, frozen API and ability filters
+PASS hundred-person replay, seeks during separation, repeated starts, reordered teams and tamper checks
+PASS v9 evidence reruns on the current simulator with the old rules and no new observation fields
+PASS paired tournaments, horse totals, v10 replays, v9 paired rows and old API isolation

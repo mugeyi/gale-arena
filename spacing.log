@@ -1,0 +1,73 @@
+{
+  v3: {
+    front: 16.8,
+    nearestBowTarget: 20.9,
+    bowsInRange: 20,
+    charges: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object]
+    ],
+    firstFire: 0.75,
+    firstBow: 0.75,
+    bowAdvance: 0.024997900000000683,
+    bowDisplacement: 0.024999966047377635,
+    melee: 3.15,
+    infantry: 3.3
+  },
+  samePlansNewRules: {
+    front: 80,
+    nearestBowTarget: 85.4,
+    bowsInRange: 0,
+    charges: [ [Object], [Object], [Object], [Object] ],
+    firstFire: 8.15,
+    melee: 9.5,
+    firstBow: 10.3,
+    bowAdvance: 20.475781300000005,
+    bowDisplacement: 20.476040791284756,
+    infantry: 15.25
+  },
+  v4: {
+    front: 80,
+    nearestBowTarget: 85.4,
+    bowsInRange: 0,
+    charges: [ [Object], [Object], [Object] ],
+    firstFire: 9.8,
+    melee: 10.65,
+    firstBow: 11.35,
+    bowAdvance: 22.822580700000007,
+    bowDisplacement: 22.822789536886642,
+    infantry: 15.3
+  },
+  v5: {
+    front: 80,
+    nearestBowTarget: 85.4,
+    bowsInRange: 0,
+    charges: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object]
+    ],
+    firstFire: 10.75,
+    melee: 11.95,
+    firstBow: 12.85,
+    bowAdvance: 29.222615900000005,
+    bowDisplacement: 29.22276537809768,
+    infantry: 15.5
+  },
+  v6: {
+    front: 80,
+    nearestBowTarget: 85.4,
+    bowsInRange: 0,
+    charges: [ [Object], [Object], [Object], [Object] ],
+    firstFire: 11.1,
+    firstBow: 11.7,
+    bowAdvance: 22.524178700000007,
+    bowDisplacement: 22.52426914080388,
+    melee: 12.15,
+    infantry: 18.7
+  }
+}

@@ -1,0 +1,128 @@
+
+> gale-pass@24.0.0 mount-check
+> node mount-tracks.js --check && node mount-check.js && node wheel-check.js && node compare-check.js && node mount-outcomes.js
+
+0 line 2.35 undefined undefined undefined undefined undefined
+0 turn 2.206 0.75 2.242 0.25 undefined undefined
+1 line 2.6 undefined undefined undefined undefined undefined
+1 turn 2.45 1 2.487 0.25 undefined undefined
+2 line 2.6 undefined undefined undefined undefined undefined
+2 turn 2.45 1 2.487 0.25 undefined undefined
+3 line 8.2 undefined undefined undefined 5.9 undefined
+3 turn 6.115 4.6 6.591 0.8 undefined undefined
+3 engage 8.2 undefined undefined undefined undefined 120
+4 line 7.45 undefined undefined undefined 6.3 undefined
+4 turn 5.732 4.25 6.159 0.75 undefined undefined
+PASS Node vs Edge 159.0.4402.55 1728 matches; complete reports and ordered event streams
+PASS 864 full matched comparisons and 1056 equipment comparisons [ 72, 13, 59 ] [ 142, 48, 98 ]
+PASS mirrored short encounters, speed on eleven courses and 288 complete rounds
+PASS full browser games, red/blue swap, replay v10 and archived and current chapters
+PASS poses, 22 follow-camera tests, 78 movie stills with 98 simulation states
+PASS eight full 1080p matches and 48 time windows against raw frames
+PASS public cups (156 pairs), 13 browser event jumps and standalone kit
+PASS M4.3 release evidence
+PASS 24 training, 192 original, 48 additional. Unique scenarios 192
+{
+  "n": 192,
+  "flips": 34,
+  "gain": 9,
+  "loss": 25,
+  "base": {
+    "wdl": [
+      150,
+      0,
+      42
+    ],
+    "causes": {
+      "commander": 192
+    },
+    "duration": 58.257,
+    "people": 1152,
+    "first": 0,
+    "clear": 345,
+    "fast": 272,
+    "qualified": 199,
+    "second": 119,
+    "fall": 700,
+    "died": 1080,
+    "riding": 50,
+    "charges": 641,
+    "damage": 78310,
+    "meanSpeed": 3.634,
+    "crowdPercent": 20.672,
+    "movingPercent": 0,
+    "initial": {
+      "n": 263,
+      "clear": 64,
+      "fast": 58,
+      "charge": 32,
+      "lost": 106,
+      "dead": 153,
+      "censored": 0
+    }
+  },
+  "slant": {
+    "wdl": [
+      134,
+      0,
+      58
+    ],
+    "causes": {
+      "commander": 192
+    },
+    "duration": 63.214,
+    "people": 1152,
+    "first": 1128,
+    "clear": 974,
+    "fast": 949,
+    "qualified": 516,
+    "second": 273,
+    "fall": 512,
+    "died": 960,
+    "riding": 160,
+    "charges": 1111,
+    "damage": 77229,
+    "meanSpeed": 4.419,
+    "crowdPercent": 12.404,
+    "movingPercent": 23.529,
+    "initial": {
+      "n": 263,
+      "clear": 205,
+      "fast": 177,
+      "charge": 59,
+      "lost": 48,
+      "dead": 106,
+      "censored": 0
+    }
+  }
+}
+PASS public strategy, sample replays and 58 paired browser observations
+PASS example [ [ 730, 744 ], [ 730, 744 ] ]
+PASS same [ [ 1228, 1228 ], [ 1228, 1228 ] ]
+PASS imported [ [ 1271, 879 ], [ 1271, 879 ] ]
+PASS names [ [ 1097, 960 ], [ 1097, 960 ] ]
+PASS 130 browser snapshot pairs, 16 terminal states and streams, 2 exported strategies, 2 full reversed games, 2 imported reports and 3 unavailable sessions
+PASS 33 comparison layouts, 10 draft and 10 result layouts, 12 army panels and playback summaries
+PASS 25 navigation widths, return to summary, and local launch through swapped B
+bow {
+  matrix: [ [ 13, 0, 6 ], [ 21, 18, 6 ], [ 17, 1, 14 ] ],
+  unchanged: 45,
+  changed: 51,
+  primaryWinsOnly: 6,
+  sidearmWinsOnly: 17
+} slope reversals 0
+lance {
+  matrix: [ [ 25, 0, 29 ], [ 2, 0, 7 ], [ 10, 1, 22 ] ],
+  unchanged: 47,
+  changed: 49,
+  primaryWinsOnly: 29,
+  sidearmWinsOnly: 10
+} slope reversals 3
+rider {
+  matrix: [ [ 16, 0, 11 ], [ 17, 12, 12 ], [ 13, 0, 15 ] ],
+  unchanged: 43,
+  changed: 53,
+  primaryWinsOnly: 11,
+  sidearmWinsOnly: 13
+} slope reversals 1
+PASS all 288 matched inputs, 576 equipment changes, 4 bookmarked inputs and full mirror results

@@ -1,0 +1,147 @@
+PASS single commander death on tick 6, both sides, subsequent steps inert
+PASS same-tick draw, last-tick precedence, timeout even with unequal HP
+PASS front vs flank vs rear, collision separation
+PASS delayed flight, moving away avoids impact
+PASS reach, facing and turn rate gate attacks
+PASS mounted acceleration, charge with run-up only
+PASS input validation and command budget
+铁壁推进 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -6 ],
+  [ 'hold', -38, -5 ],
+  [ 'hold', -40, 7 ],
+  [ 'hold', -37, -11 ],
+  [ 'hold', -46, 0 ]
+]
+双翼奔袭 [
+  [ 'attack', -31, -8 ],
+  [ 'attack', -32, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'move', -23, 18 ],
+  [ 'move', -24, -26 ],
+  [ 'hold', -37, 0 ]
+]
+诱敌回射 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+游阵应变 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'attack', -22, -16 ],
+  [ 'hold', -37, 0 ]
+]
+纵深反击 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+机动补位 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+择机增援 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+侧翼重整 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+步骑轮换 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+依阵回射 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+盾枪合阵 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+审势合阵 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+PASS distinct formations and commander commands after 4s
+PASS repeat full state + events, exact mirror, different seed
+PASS replay checkpoints, isolated seeks and resume
+PASS metered program, no enemy command access, separate memory
+PASS adaptive regroup, feedback and target scoring
+PASS debrief damage conservation, deadlines and mirrored losses
+PASS v2 built-in plan archives reconstruct old tick and events
+PASS elbow geometry stays symmetric and finite
+PASS wide field deployment, single-role extremes, no initial range or overlap
+PASS field limits apply to orders and collision movement on both sides
+PASS blocked forward motion and turning reset actual charge distance
+PASS opening movement precedes firing and confirmed charges record their runs
+PASS ironwall uses ordinary commands and follows a displaced shield line
+PASS wing release, recall and regroup with separate thresholds
+PASS five-second escort persists after threat leaves and then disbands
+PASS review marks use the first snapshot containing the changed command
+PASS same charge eligibility: direction, contact speed, lost momentum
+node:internal/modules/esm/module_job:702
+    return this.module.evaluateSync();
+                       ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'cut' !== 'charge'
+
+    at <PROJECT>/tests.js:399:10
+    at test (<PROJECT>/tests.js:9:3)
+    at <PROJECT>/tests.js:387:1
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'cut',
+  expected: 'charge',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

@@ -1,0 +1,13 @@
+{
+  "name": "近卫斜阵",
+  "rules": [
+    {"group":"lord","mode":"move","at":[-21,4],"when":{"danger":7}},
+    {"group":"lord","mode":"hold","at":[-13,0]},
+    {"group":"pike","slice":[0,6],"mode":"hold","anchor":"lord","at":[2,0],"cols":6,"leash":4},
+    {"group":"guard","mode":"hold","at":[-2,0],"face":15,"cols":7,"until":15},
+    {"group":["bow","rider"],"mode":"kite","range":13},
+    {"group":"lance","mode":"move","at":[6,-13],"cols":5,"shape":"wedge","until":6},
+    {"group":"lance","mode":"attack","target":"bow","ignore":2},
+    {"group":"*","mode":"attack"}
+  ]
+}

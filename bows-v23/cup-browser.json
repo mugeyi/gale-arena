@@ -1,0 +1,93 @@
+{
+  "edge": "159.0.4402.55",
+  "fresh": "5e86233230caf9d74b1f0bce149443af2863ea8e4d7816cbdb4eb8521db0984e",
+  "holdout": "64e954494e39929bf438a81cac2b439df50d98084d1f10c163fc2e5d003674dd",
+  "runs": [
+    {
+      "name": "cup-0",
+      "role": "bow",
+      "who": 0,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 0,
+      "index": 0,
+      "id": 26,
+      "tick": 416,
+      "note": "HP 49 · 速度 0.0 m/s · 自动 · 大剑 · 对方格挡 −16 · 近战 1.69 m · 净距 0.30 m · 落后盾线 8.4 m · 7 m 内友 14 / 敌 2 · 最近步兵 1.6 m",
+      "intermediate": "186d90055b698e0768f7dfe518e0cf1b9ceef743655135374f5a53caebaeb8d7",
+      "packet": {
+        "state": "dee9d3c83c38d132efbf28fe949b0518eb4a81261cf77cb4d5ab31cc986bc50c",
+        "events": "ba475ef98d32465896d21d24359fee6afb8d8db8a654afc1a87ae972f2bf9fb2"
+      }
+    },
+    {
+      "name": "cup-1",
+      "role": "rider",
+      "who": 0,
+      "enemy": 1,
+      "field": "mounted",
+      "swap": 0,
+      "index": 2,
+      "id": 42,
+      "tick": 288,
+      "note": "HP 72 · 速度 0.2 m/s · 自动 · 剑盾 · 对方格挡 −12 · 小盾就位 · 近战 1.75 m · 净距 0.30 m · 落后盾线 9.8 m · 7 m 内友 10 / 敌 4 · 最近步兵 7.2 m",
+      "intermediate": "b7242b6fcdf751c659ab36752549e92f9baa8910f752fd52ff23040a41f08277",
+      "packet": {
+        "state": "a24a71d8a673a854b6557a04c3ab631606e6c5d4857eb418ed274cf167907429",
+        "events": "52db1bd4222e990feade7d73cecf9625c2fa356b7e8af83356d7a34ba99a4a98"
+      }
+    },
+    {
+      "name": "cup-2",
+      "role": "bow",
+      "who": 2,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 1,
+      "index": 8,
+      "id": 26,
+      "tick": 418,
+      "note": "HP 27 · 速度 0.5 m/s · 大剑优先 · 大剑 · 对方格挡 −16 · 近战 1.69 m · 净距 0.29 m · 落后盾线 4.9 m · 7 m 内友 20 / 敌 13 · 最近步兵 3.7 m",
+      "intermediate": "7ffde143939bb4cad854fe27b782f9027d686b0996968e3c2abaed940eef6c8f",
+      "packet": {
+        "state": "408dbf4a2285398e880dff4ee8b157e80a5a5486be7882a9cdb0d8894bba697a",
+        "events": "52d9250202d8612b8ce53ab4adab9763a23e39f405859a4729b64599f3b6cb83"
+      }
+    },
+    {
+      "name": "cup-3",
+      "role": "rider",
+      "who": 1,
+      "enemy": 0,
+      "field": "standard",
+      "swap": 1,
+      "index": 0,
+      "id": 43,
+      "tick": 553,
+      "note": "HP 50 · 速度 0.0 m/s · 自动 · 剑盾 · 对方格挡 −12 · 小盾就位 · 近战 1.75 m · 净距 0.30 m · 落后盾线 4.7 m · 7 m 内友 10 / 敌 7 · 最近步兵 4.6 m",
+      "intermediate": "bc702a678bad5dd1d6eb901cfb9a2860f8e88cdb3ee3b417345a90086e73df6c",
+      "packet": {
+        "state": "21f9d90e70881ed7eceb8a633bfb275edfe4019690a6a54afc47eac38012ceb4",
+        "events": "b92c6bcbca6ec543cf88da57d6c664bef72a7ca3a831fc3af32dcb17ea7e036d"
+      }
+    },
+    {
+      "name": "cup-4",
+      "role": "bow",
+      "who": 1,
+      "enemy": 0,
+      "field": "mounted",
+      "swap": 1,
+      "index": 8,
+      "id": 20,
+      "tick": 546,
+      "note": "HP 26 · 速度 0.2 m/s · 大剑优先 · 大剑 · 对方格挡 −16 · 近战 1.69 m · 净距 0.30 m · 落后盾线 5.7 m · 7 m 内友 22 / 敌 13 · 最近步兵 2.9 m",
+      "intermediate": "7ae703b8cbfccde22a7938504d451a5e69fbeb3bbf12b2b67c30ed09b7f2284b",
+      "packet": {
+        "state": "8c613a47c323dce9a358e2bbd18421c86b949befbea4a6f3cdd6d55f4522608f",
+        "events": "c7c4bae50f6b04f317c9273f8e137126b5dce5d6ec12b45e4192776be80f7f69"
+      }
+    }
+  ],
+  "errors": []
+}

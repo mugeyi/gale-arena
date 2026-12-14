@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · AI 指挥对战</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cup.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="riding.css" />
+  </head>
+  <body>
+    <div id="ridehud" hidden aria-label="角色实际速度与动作">
+      <b>0.00</b><small>m/s</small><span></span><em hidden></em><i></i>
+    </div>
+    <canvas></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 56 56">
+          <path d="M28 2 52 23 28 54 4 23Z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M3 35 22 12 29 23 35 16 54 38 35 26 31 29 37 40 21 23Z M14 34 22 28 30 44Z" />
+        </svg>
+        <div>长风隘<small>GALE PASS</small></div>
+        <button id="arena">策略联赛</button>
+      </div>
+      <div id="score">
+        <span class="red">赤旌 <b id="r"></b></span>
+        <div id="clock">00:00</div>
+        <span class="blue"><b id="b"></b> 苍羽</span>
+      </div>
+      <nav>
+        <button id="sound" aria-pressed="false" title="战场音效 (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 8h5l6-5v18l-6-5H2z" />
+            <path
+              class="waves"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M16 8q4 4 0 8m3-11q7 7 0 14"
+            />
+            <path class="muted" stroke="currentColor" stroke-width="2" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="inspect">战术回放</button><button id="quality"></button
+        ><button id="help" title="操作说明"></button><button id="full" title="全屏"></button>
+      </nav>
+    </header>
+    <div id="phase"></div>
+    <aside class="red"></aside>
+    <aside class="blue"></aside>
+    <section id="result" hidden></section>
+    <div id="review" hidden>
+      <canvas id="routes"></canvas>
+      <div class="orders red">
+        赤旌 · 编组 / 完整度
+        <div id="groups0"></div>
+      </div>
+      <div class="orders blue">
+        苍羽 · 编组 / 完整度
+        <div id="groups1"></div>
+      </div>
+      <div id="timeline">
+        <div class="detail">
+          <select id="member" hidden></select>
+          <div id="note"></div>
+        </div>
+        <svg id="curve" viewBox="0 0 1000 65" preserveAspectRatio="none"></svg>
+        <input type="range" id="scrub" min="0" max="0" value="0" aria-label="回放时间" />
+        <div class="bar">
+          <button id="back">◀ 帧</button><button id="next">帧 ▶</button><span id="stamp"></span
+          ><select id="jumps"></select
+          ><button id="latest">最新</button><button id="save">导出战报</button>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <div id="cameras">
+        <button id="lens" title="切换随行、追拍、俯拍 (V)">随行</button><button id="home">全景</button
+        ><button id="director" title="自动选择交战焦点 (C)">
+          <svg viewBox="0 0 24 24"><path d="M2 5h13v14H2zM16 10l6-4v12l-6-4z" /></svg
+          ><span>自动镜头</span>
+        </button>
+      </div>
+      <div id="deck">
+        <button id="reset" title="按原种子重新布阵"></button><button id="play"></button>
+        <div id="rates"></div>
+      </div>
+      <button id="settings">对战配置</button>
+    </footer>
+    <dialog id="panel"></dialog>
+    <dialog id="cup" aria-label="策略联赛">
+      <section class="cup-head">
+        <h2>策略联赛</h2>
+        <small>本地循环赛　/　双方同编制　/　每组换边两场</small>
+        <button id="exitCup">返回战场</button>
+      </section>
+      <section class="cup-body">
+        <fieldset id="setup">
+          <section class="line"><strong>参赛策略</strong><button id="addPlans">导入策略</button></section>
+          <input type="file" multiple hidden id="planFiles" accept=".json" />
+          <section id="entrants"></section>
+          <strong>对战编制</strong>
+          <section id="fields"></section>
+          <label>种子序列<input id="seeds" value="1201,1202" aria-label="种子序列" /></label>
+          <label>坡地行军<input type="checkbox" id="slopeCup" /></label>
+          <section class="line">
+            <span id="estimate"></span><button class="primary" id="startCup">开始联赛</button>
+          </section>
+          <input type="file" hidden id="cupFile" accept=".json" />
+          <section class="line">
+            <button id="loadCup">导入并复算</button><button id="saveCup" disabled>导出赛事</button>
+          </section>
+        </fieldset>
+        <section class="records">
+          <section class="line">
+            <output id="notice" role="status"></output><button id="stopCup" hidden>停止</button>
+          </section>
+          <progress id="progress" hidden></progress>
+          <section id="emptyCup">
+            <small>GALE PASS　/　LOCAL LEAGUE</small>
+            <h2>同一战场，交换阵营</h2>
+            <p>勾选内置策略，或一次导入多份策略 JSON。<br />每对策略在所有编制和种子下相遇。</p>
+            <p>胜 3 分，平 1 分，负 0 分。同分并列。<br />换边核对通过后，每组只计分一次。</p>
+            <p>完成后可查看交手记录、兵种贡献、失马步战和主帅受击，<br />再任选一场进入三维战术回放。</p>
+          </section>
+          <section id="scores" hidden>
+            <section id="context"></section>
+            <section class="line">
+              <strong>积分榜</strong
+              ><select id="fieldFilter" aria-label="统计编制"></select>
+            </section>
+            <section id="ranks"></section>
+            <details>
+              <summary>交手矩阵　·　行对列，胜 / 平 / 负</summary>
+              <section id="matrix"></section>
+            </details>
+            <section class="line">
+              <strong>战术分析</strong
+              ><select id="who" aria-label="分析策略"></select
+              ><select id="against" aria-label="分析对手"></select>
+            </section>
+            <section id="metrics"></section>
+            <section class="line">
+              <strong>交手记录</strong
+              ><select id="outcome" aria-label="赛果筛选">
+                <option value="all">全部赛果</option>
+                <option value="win">胜局</option>
+                <option value="draw">平局</option>
+                <option value="loss">败局</option>
+              </select>
+            </section>
+            <section id="matches"></section>
+          </section>
+        </section>
+      </section>
+    </dialog>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

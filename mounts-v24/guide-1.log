@@ -1,0 +1,40 @@
+http://127.0.0.1:65155
+91 76
+39 211
+26 355
+43 246
+86 141
+38 742
+43 706
+99 868
+1366 768 {
+  scroll: 0,
+  horizontal: 0,
+  exit: { x: 860, y: 46.078125, r: 972, b: 80.078125 },
+  link: { x: 786, y: 282.265625, r: 972, b: 349.265625 }
+}
+1366 768 0
+1280 720 {
+  scroll: 26,
+  horizontal: 0,
+  exit: { x: 817, y: 35, r: 929, b: 69 },
+  link: { x: 743, y: 271.1875, r: 929, b: 338.1875 }
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+26 !== 0
+
+    at <PROJECT>/mount-guide.js:101:48 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 26,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

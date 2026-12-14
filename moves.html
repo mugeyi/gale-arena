@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>交锋近看 · 长风隘</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="moves.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="riding.css" />
+  </head>
+  <body class="stage">
+    <div id="ridehud" hidden aria-label="角色实际速度与动作">
+      <b>0.00</b><small>m/s</small><span></span><i></i>
+    </div>
+    <canvas aria-label="交锋动作三维视图"></canvas>
+    <header>
+      <a class="back" href="./" title="打开主战场">
+        <svg viewBox="0 0 32 32">
+          <path d="M4 5h24v16l-12 8-12-8z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="m5 20 8-12 4 6 3-4 7 10-8-6-2 3-4-5z" />
+        </svg>
+        <span>长风隘</span></a
+      >
+      <span class="label">交锋近看</span>
+      <div id="roles" class="choice" role="group" aria-label="选择兵种"></div>
+      <div class="tools">
+        <button id="quality" aria-pressed="true">精细</button><a href="./">返回战场 ↗</a>
+      </div>
+    </header>
+    <nav id="modes" aria-label="选择交锋片段"></nav>
+    <div id="readout">
+      <span id="versus"></span><i></i><span id="event"></span><span id="distance" hidden></span>
+    </div>
+    <aside id="lifebars" aria-label="人物和坐骑的独立生命">
+      <span>骑手 <strong id="seatHP"></strong></span>
+      <span>坐骑 <strong id="horseHP"></strong></span>
+    </aside>
+    <main>
+      <div class="top">
+        <b id="chapter"></b><span id="timing"></span>
+        <div id="angles" class="choice" role="group" aria-label="镜头视角">
+          <button data-angle="0">侧面</button><button data-angle="1">斜侧</button
+          ><button data-angle="2">俯看</button><button data-angle="3" hidden>盾侧</button>
+        </div>
+      </div>
+      <div class="track">
+        <div></div>
+        <b title="接触时刻"></b><i id="cueMark" hidden></i>
+        <input id="scrub" type="range" min="0" max="270" step="1" value="0" aria-label="片段进度" />
+      </div>
+      <div class="bar">
+        <div class="choice" id="rates" role="group" aria-label="播放速度">
+          <button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button
+          ><button data-rate="1">1×</button>
+        </div>
+        <div class="transport">
+          <button id="prev" title="上一个采样帧（←）" aria-label="上一帧">
+            <svg viewBox="0 0 24 24"><path d="M4 5h2v14H4z M19 5 8 12l11 7z" /></svg>
+          </button>
+          <button id="toggle" title="空格键暂停或继续">
+            <svg viewBox="0 0 24 24"><path id="mark" /></svg>
+          </button>
+          <button id="next" title="下一个采样帧（→）" aria-label="下一帧">
+            <svg viewBox="0 0 24 24"><path d="M18 5h2v14h-2z M5 5l11 7-11 7z" /></svg>
+          </button>
+        </div>
+        <div class="jump">
+          <button id="cue" hidden></button
+          ><button id="impact"><span>定位</span><span id="target">接触</span></button
+          ><button id="restart" title="重播片段（R）">重播</button>
+        </div>
+      </div>
+    </main>
+    <div class="hint">拖动旋转　·　滚轮缩放　·　空格暂停　·　← → 逐帧　·　H 隐藏界面</div>
+    <script type="module" src="./moves.js"></script>
+  </body>
+</html>

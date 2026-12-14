@@ -1,0 +1,652 @@
+{
+  "format": "gale-cup/4",
+  "api": "gale-plan/5",
+  "rules": "gale-m4/3",
+  "entries": [
+    {
+      "name": "双翼奔袭",
+      "program": [
+        [
+          "m0",
+          [
+            "if",
+            [
+              "<",
+              "danger",
+              12
+            ],
+            [
+              "+",
+              "time",
+              4
+            ],
+            "m0"
+          ]
+        ]
+      ],
+      "rules": [
+        {
+          "group": "*",
+          "mode": "attack",
+          "after": 90
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -36,
+            0
+          ],
+          "until": 10
+        },
+        {
+          "group": "lance",
+          "mode": "move",
+          "at": [
+            6,
+            26
+          ],
+          "cols": 4,
+          "shape": "wedge",
+          "until": 8.5
+        },
+        {
+          "group": "rider",
+          "mode": "move",
+          "at": [
+            6,
+            -26
+          ],
+          "cols": 3,
+          "until": 9
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "nearest",
+          "if": [
+            ">",
+            "foes",
+            32
+          ]
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "lord",
+          "ignore": 1.6
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -12,
+            -4
+          ]
+        },
+        {
+          "group": "pike",
+          "slice": [
+            0,
+            6
+          ],
+          "mode": "hold",
+          "anchor": "lord",
+          "at": [
+            1.7,
+            0
+          ],
+          "leash": 5,
+          "if": [
+            "<",
+            "time",
+            "m0"
+          ]
+        },
+        {
+          "group": "guard",
+          "mode": "attack",
+          "target": "bow",
+          "ignore": 3
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -14,
+            0
+          ],
+          "face": 0
+        },
+        {
+          "group": "bow",
+          "mode": "hold",
+          "at": [
+            -7,
+            0
+          ],
+          "cols": 10
+        },
+        {
+          "group": "*",
+          "mode": "attack"
+        }
+      ]
+    },
+    {
+      "name": "双翼·换装偏好",
+      "program": [
+        [
+          "m0",
+          [
+            "if",
+            [
+              "<",
+              "danger",
+              12
+            ],
+            [
+              "+",
+              "time",
+              4
+            ],
+            "m0"
+          ]
+        ]
+      ],
+      "rules": [
+        {
+          "group": "*",
+          "mode": "attack",
+          "after": 90,
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -36,
+            0
+          ],
+          "until": 10
+        },
+        {
+          "group": "lance",
+          "mode": "move",
+          "at": [
+            6,
+            26
+          ],
+          "cols": 4,
+          "shape": "wedge",
+          "until": 8.5,
+          "kitPolicy": "preferPrimary"
+        },
+        {
+          "group": "rider",
+          "mode": "move",
+          "at": [
+            6,
+            -26
+          ],
+          "cols": 3,
+          "until": 9
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "nearest",
+          "if": [
+            ">",
+            "foes",
+            32
+          ],
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "lord",
+          "ignore": 1.6,
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -12,
+            -4
+          ]
+        },
+        {
+          "group": "pike",
+          "slice": [
+            0,
+            6
+          ],
+          "mode": "hold",
+          "anchor": "lord",
+          "at": [
+            1.7,
+            0
+          ],
+          "leash": 5,
+          "if": [
+            "<",
+            "time",
+            "m0"
+          ]
+        },
+        {
+          "group": "guard",
+          "mode": "attack",
+          "target": "bow",
+          "ignore": 3
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -14,
+            0
+          ],
+          "face": 0
+        },
+        {
+          "group": "bow",
+          "mode": "hold",
+          "at": [
+            -7,
+            0
+          ],
+          "cols": 10,
+          "kitPolicy": "preferSidearm"
+        },
+        {
+          "group": "*",
+          "mode": "attack",
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "双翼·步行接敌",
+      "program": [
+        [
+          "m0",
+          [
+            "if",
+            [
+              "<",
+              "danger",
+              12
+            ],
+            [
+              "+",
+              "time",
+              4
+            ],
+            "m0"
+          ]
+        ]
+      ],
+      "rules": [
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mobility": "unhorsed",
+          "target": "nearest",
+          "at": [
+            3,
+            0
+          ],
+          "anchor": "lord",
+          "leash": 5,
+          "cols": 6,
+          "mode": "attack",
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": "*",
+          "mode": "attack",
+          "after": 90,
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -36,
+            0
+          ],
+          "until": 10
+        },
+        {
+          "group": "lance",
+          "mode": "move",
+          "at": [
+            6,
+            26
+          ],
+          "cols": 4,
+          "shape": "wedge",
+          "until": 8.5,
+          "kitPolicy": "preferPrimary"
+        },
+        {
+          "group": "rider",
+          "mode": "move",
+          "at": [
+            6,
+            -26
+          ],
+          "cols": 3,
+          "until": 9
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "nearest",
+          "if": [
+            ">",
+            "foes",
+            32
+          ],
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "lord",
+          "ignore": 1.6,
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -12,
+            -4
+          ]
+        },
+        {
+          "group": "pike",
+          "slice": [
+            0,
+            6
+          ],
+          "mode": "hold",
+          "anchor": "lord",
+          "at": [
+            1.7,
+            0
+          ],
+          "leash": 5,
+          "if": [
+            "<",
+            "time",
+            "m0"
+          ]
+        },
+        {
+          "group": "guard",
+          "mode": "attack",
+          "target": "bow",
+          "ignore": 3
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -14,
+            0
+          ],
+          "face": 0
+        },
+        {
+          "group": "bow",
+          "mode": "hold",
+          "at": [
+            -7,
+            0
+          ],
+          "cols": 10,
+          "kitPolicy": "preferSidearm"
+        },
+        {
+          "group": "*",
+          "mode": "attack",
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "双翼·步行护卫",
+      "program": [
+        [
+          "m0",
+          [
+            "if",
+            [
+              "<",
+              "danger",
+              12
+            ],
+            [
+              "+",
+              "time",
+              4
+            ],
+            "m0"
+          ]
+        ]
+      ],
+      "rules": [
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mobility": "unhorsed",
+          "target": "nearest",
+          "at": [
+            3,
+            0
+          ],
+          "anchor": "lord",
+          "leash": 5,
+          "cols": 6,
+          "mode": "hold",
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": "*",
+          "mode": "attack",
+          "after": 90,
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -36,
+            0
+          ],
+          "until": 10
+        },
+        {
+          "group": "lance",
+          "mode": "move",
+          "at": [
+            6,
+            26
+          ],
+          "cols": 4,
+          "shape": "wedge",
+          "until": 8.5,
+          "kitPolicy": "preferPrimary"
+        },
+        {
+          "group": "rider",
+          "mode": "move",
+          "at": [
+            6,
+            -26
+          ],
+          "cols": 3,
+          "until": 9
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "nearest",
+          "if": [
+            ">",
+            "foes",
+            32
+          ],
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": [
+            "lance",
+            "rider"
+          ],
+          "mode": "attack",
+          "target": "lord",
+          "ignore": 1.6,
+          "kitByRole": {
+            "lance": "preferPrimary"
+          }
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -12,
+            -4
+          ]
+        },
+        {
+          "group": "pike",
+          "slice": [
+            0,
+            6
+          ],
+          "mode": "hold",
+          "anchor": "lord",
+          "at": [
+            1.7,
+            0
+          ],
+          "leash": 5,
+          "if": [
+            "<",
+            "time",
+            "m0"
+          ]
+        },
+        {
+          "group": "guard",
+          "mode": "attack",
+          "target": "bow",
+          "ignore": 3
+        },
+        {
+          "group": "lord",
+          "mode": "hold",
+          "at": [
+            -14,
+            0
+          ],
+          "face": 0
+        },
+        {
+          "group": "bow",
+          "mode": "hold",
+          "at": [
+            -7,
+            0
+          ],
+          "cols": 10,
+          "kitPolicy": "preferSidearm"
+        },
+        {
+          "group": "*",
+          "mode": "attack",
+          "kitByRole": {
+            "lance": "preferPrimary",
+            "bow": "preferSidearm"
+          }
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    5147,
+    19121,
+    45013,
+    54011
+  ],
+  "fields": [
+    "standard",
+    "infantry",
+    "mounted",
+    "bows",
+    "line",
+    "mixed"
+  ],
+  "slopes": true
+}

@@ -1,0 +1,30 @@
+http://127.0.0.1:55629
+layout 1920 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":260.265625}
+layout 1366 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":104.265625}
+layout 1152 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":64.0625}
+layout 1024 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":60.0625}
+layout 844 {"dx":0,"dy":188,"kit":137,"clipped":[],"overlap":0,"bottom":20.8125}
+layout 768 {"dx":0,"dy":44,"kit":122,"clipped":[],"overlap":0,"bottom":23.8125}
+layout 667 {"dx":0,"dy":598,"kit":155,"clipped":[],"overlap":0,"bottom":22.5}
+layout 375 {"dx":0,"dy":397,"kit":157,"clipped":[],"overlap":0,"bottom":28.34375}
+layout 390 {"dx":0,"dy":168,"kit":115,"clipped":[],"overlap":0,"bottom":31.890625}
+layout 1536 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":152.265625}
+[] [ '', '已选 v10 战报。复算时会核对模拟状态与事件。', 0 ]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(await p.locator('#draft').isDisabled())
+
+    at <PROJECT>/match-browser.js:189:7 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

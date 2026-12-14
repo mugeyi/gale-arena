@@ -1,0 +1,576 @@
+{
+  "fps": 120,
+  "constant": [
+    {
+      "speed": 0.6,
+      "before": {
+        "stanceSpeed": {
+          "samples": 1406,
+          "mean": 0.48048,
+          "p95": 0.59835,
+          "max": 0.63387
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.005,
+          "p95": 0.007,
+          "max": 0.00704
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.01181,
+          "p95": 0.04176,
+          "max": 0.04406
+        },
+        "contacts": 3
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 1343,
+          "mean": 0.01111,
+          "p95": 0.0018,
+          "max": 0.68997
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.00525,
+          "p95": 0.01446,
+          "max": 0.0146
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.02456,
+          "p95": 0.08643,
+          "max": 0.09198
+        },
+        "contacts": 17
+      }
+    },
+    {
+      "speed": 1,
+      "before": {
+        "stanceSpeed": {
+          "samples": 1366,
+          "mean": 0.65844,
+          "p95": 0.64808,
+          "max": 1.05615
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.00832,
+          "p95": 0.0138,
+          "max": 0.01388
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.01973,
+          "p95": 0.06891,
+          "max": 0.07356
+        },
+        "contacts": 6
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 1316,
+          "mean": 0.00715,
+          "p95": 0.00302,
+          "max": 0.67208
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.0088,
+          "p95": 0.02381,
+          "max": 0.02404
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.0414,
+          "p95": 0.14481,
+          "max": 0.15377
+        },
+        "contacts": 19
+      }
+    },
+    {
+      "speed": 2.2,
+      "before": {
+        "stanceSpeed": {
+          "samples": 1078,
+          "mean": 0.51062,
+          "p95": 0.49205,
+          "max": 2.3225
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.01844,
+          "p95": 0.03558,
+          "max": 0.03578
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.0549,
+          "p95": 0.15647,
+          "max": 0.16265
+        },
+        "contacts": 13
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 1051,
+          "mean": 0.01331,
+          "p95": 0.00578,
+          "max": 1.15257
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.01883,
+          "p95": 0.0405,
+          "max": 0.04081
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.06409,
+          "p95": 0.18482,
+          "max": 0.1926
+        },
+        "contacts": 25
+      }
+    },
+    {
+      "speed": 4.8,
+      "before": {
+        "stanceSpeed": {
+          "samples": 772,
+          "mean": 0.40229,
+          "p95": 0.40406,
+          "max": 1.60295
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.04092,
+          "p95": 0.06844,
+          "max": 0.0692
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.10927,
+          "p95": 0.28674,
+          "max": 0.29615
+        },
+        "contacts": 29
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 782,
+          "mean": 0.03184,
+          "p95": 0.02297,
+          "max": 1.53019
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.04104,
+          "p95": 0.07096,
+          "max": 0.07181
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.1089,
+          "p95": 0.28649,
+          "max": 0.29613
+        },
+        "contacts": 35
+      }
+    },
+    {
+      "speed": 6.35,
+      "before": {
+        "stanceSpeed": {
+          "samples": 647,
+          "mean": 0.53576,
+          "p95": 0.53795,
+          "max": 2.05821
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.05439,
+          "p95": 0.08307,
+          "max": 0.08419
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.13619,
+          "p95": 0.33897,
+          "max": 0.34877
+        },
+        "contacts": 38
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 637,
+          "mean": 0.03016,
+          "p95": 0.03216,
+          "max": 1.66815
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.05475,
+          "p95": 0.08571,
+          "max": 0.08688
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.13625,
+          "p95": 0.33935,
+          "max": 0.34891
+        },
+        "contacts": 41
+      }
+    },
+    {
+      "speed": 8.2,
+      "before": {
+        "stanceSpeed": {
+          "samples": 632,
+          "mean": 0.68951,
+          "p95": 0.69139,
+          "max": 2.28885
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.07034,
+          "p95": 0.10735,
+          "max": 0.10889
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.13605,
+          "p95": 0.33908,
+          "max": 0.34886
+        },
+        "contacts": 49
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 632,
+          "mean": 0.03893,
+          "p95": 0.04125,
+          "max": 1.84487
+        },
+        "delta": {
+          "samples": 2400,
+          "mean": 0.07035,
+          "p95": 0.11057,
+          "max": 0.11217
+        },
+        "lift": {
+          "samples": 2404,
+          "mean": 0.136,
+          "p95": 0.33915,
+          "max": 0.34858
+        },
+        "contacts": 49
+      }
+    }
+  ],
+  "live": [
+    {
+      "name": "charge",
+      "before": {
+        "stanceSpeed": {
+          "samples": 958,
+          "mean": 0.94651,
+          "p95": 1.86627,
+          "max": 20.36569
+        },
+        "delta": {
+          "samples": 2688,
+          "mean": 0.05351,
+          "p95": 0.10684,
+          "max": 0.16971
+        },
+        "lift": {
+          "samples": 2692,
+          "mean": 0.10578,
+          "p95": 0.32768,
+          "max": 0.34876
+        },
+        "contacts": 44
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 944,
+          "mean": 0.41423,
+          "p95": 2.15092,
+          "max": 15.87246
+        },
+        "delta": {
+          "samples": 2688,
+          "mean": 0.05292,
+          "p95": 0.10997,
+          "max": 0.16893
+        },
+        "lift": {
+          "samples": 2692,
+          "mean": 0.10757,
+          "p95": 0.32789,
+          "max": 0.34869
+        },
+        "contacts": 47
+      }
+    },
+    {
+      "name": "wheel",
+      "before": {
+        "stanceSpeed": {
+          "samples": 972,
+          "mean": 0.85731,
+          "p95": 1.86368,
+          "max": 3.53759
+        },
+        "delta": {
+          "samples": 3000,
+          "mean": 0.05475,
+          "p95": 0.10618,
+          "max": 0.10875
+        },
+        "lift": {
+          "samples": 3004,
+          "mean": 0.11471,
+          "p95": 0.32906,
+          "max": 0.34898
+        },
+        "contacts": 48
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 938,
+          "mean": 0.45549,
+          "p95": 2.17337,
+          "max": 3.72756
+        },
+        "delta": {
+          "samples": 3000,
+          "mean": 0.05526,
+          "p95": 0.10944,
+          "max": 0.11206
+        },
+        "lift": {
+          "samples": 3004,
+          "mean": 0.11727,
+          "p95": 0.32883,
+          "max": 0.34891
+        },
+        "contacts": 52
+      }
+    },
+    {
+      "name": "horse",
+      "before": {
+        "stanceSpeed": {
+          "samples": 771,
+          "mean": 0.8438,
+          "p95": 2.04119,
+          "max": 20.00781
+        },
+        "delta": {
+          "samples": 1752,
+          "mean": 0.04154,
+          "p95": 0.10509,
+          "max": 0.19935
+        },
+        "lift": {
+          "samples": 1756,
+          "mean": 0.08529,
+          "p95": 0.30766,
+          "max": 0.34886
+        },
+        "contacts": 24
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 724,
+          "mean": 0.56508,
+          "p95": 2.22913,
+          "max": 13.39685
+        },
+        "delta": {
+          "samples": 1752,
+          "mean": 0.04218,
+          "p95": 0.1084,
+          "max": 0.20435
+        },
+        "lift": {
+          "samples": 1756,
+          "mean": 0.08846,
+          "p95": 0.30762,
+          "max": 0.34885
+        },
+        "contacts": 28
+      }
+    },
+    {
+      "name": "halt",
+      "before": {
+        "stanceSpeed": {
+          "samples": 1971,
+          "mean": 0.33007,
+          "p95": 1.649,
+          "max": 20.00781
+        },
+        "delta": {
+          "samples": 2952,
+          "mean": 0.02465,
+          "p95": 0.10137,
+          "max": 0.19935
+        },
+        "lift": {
+          "samples": 2956,
+          "mean": 0.05067,
+          "p95": 0.24922,
+          "max": 0.34886
+        },
+        "contacts": 24
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 1924,
+          "mean": 0.21264,
+          "p95": 1.27442,
+          "max": 13.39685
+        },
+        "delta": {
+          "samples": 2952,
+          "mean": 0.02503,
+          "p95": 0.10499,
+          "max": 0.20435
+        },
+        "lift": {
+          "samples": 2956,
+          "mean": 0.05255,
+          "p95": 0.25892,
+          "max": 0.34885
+        },
+        "contacts": 28
+      }
+    },
+    {
+      "name": "return",
+      "before": {
+        "stanceSpeed": {
+          "samples": 2046,
+          "mean": 0.54468,
+          "p95": 1.87073,
+          "max": 16.99934
+        },
+        "delta": {
+          "samples": 3864,
+          "mean": 0.03468,
+          "p95": 0.1044,
+          "max": 0.18907
+        },
+        "lift": {
+          "samples": 3868,
+          "mean": 0.07259,
+          "p95": 0.29836,
+          "max": 0.34856
+        },
+        "contacts": 39
+      },
+      "after": {
+        "stanceSpeed": {
+          "samples": 1996,
+          "mean": 0.34696,
+          "p95": 1.66357,
+          "max": 20.70729
+        },
+        "delta": {
+          "samples": 3864,
+          "mean": 0.03479,
+          "p95": 0.10677,
+          "max": 0.17256
+        },
+        "lift": {
+          "samples": 3868,
+          "mean": 0.07533,
+          "p95": 0.29445,
+          "max": 0.3486
+        },
+        "contacts": 47
+      }
+    }
+  ],
+  "replay": [
+    {
+      "name": "charge",
+      "t": 11.57
+    },
+    {
+      "name": "charge",
+      "t": 28.57
+    },
+    {
+      "name": "charge",
+      "t": 60.57
+    },
+    {
+      "name": "charge",
+      "t": 72.57
+    },
+    {
+      "name": "charge",
+      "t": 88.57
+    },
+    {
+      "name": "charge",
+      "t": 112.57
+    },
+    {
+      "name": "wheel",
+      "t": 11.57
+    },
+    {
+      "name": "wheel",
+      "t": 28.57
+    },
+    {
+      "name": "wheel",
+      "t": 60.57
+    },
+    {
+      "name": "wheel",
+      "t": 72.57
+    },
+    {
+      "name": "wheel",
+      "t": 88.57
+    },
+    {
+      "name": "wheel",
+      "t": 112.57
+    },
+    {
+      "name": "return",
+      "t": 11.57
+    },
+    {
+      "name": "return",
+      "t": 28.57
+    },
+    {
+      "name": "return",
+      "t": 60.57
+    },
+    {
+      "name": "return",
+      "t": 72.57
+    },
+    {
+      "name": "return",
+      "t": 88.57
+    },
+    {
+      "name": "return",
+      "t": 112.57
+    }
+  ]
+}

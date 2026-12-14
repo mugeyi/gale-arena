@@ -1,0 +1,154 @@
+{
+  "name": "固定合阵",
+  "rules": [
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -9.15,
+        0
+      ],
+      "leash": 2,
+      "gap": 1.16,
+      "until": 38
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "gap": 1.16,
+      "leash": 1,
+      "until": 38
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -18,
+        0
+      ],
+      "when": {
+        "danger": 15
+      }
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        6
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "when": {
+        "danger": 20
+      },
+      "leash": 6
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -19,
+        1
+      ]
+    },
+    {
+      "group": "rider",
+      "mode": "kite",
+      "target": "lance",
+      "range": 12
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 8,
+      "if": [
+        "or",
+        [
+          ">",
+          "me.foot",
+          0
+        ],
+        [
+          "<",
+          "danger",
+          14
+        ]
+      ]
+    },
+    {
+      "group": "bow",
+      "mode": "kite",
+      "range": 14
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "cols": 14,
+      "until": 30
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -10,
+        0
+      ],
+      "cols": 12,
+      "until": 30
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "target": "rider",
+      "ignore": 3
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -14,
+        0
+      ],
+      "face": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -7,
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

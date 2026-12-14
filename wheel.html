@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>长风隘 · 骑兵指令对照</title>
+    <link rel="stylesheet" href="wheel.css" />
+    <link rel="stylesheet" href="compare.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/node_modules/three/build/three.module.js",
+          "three/addons/": "/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a href="./" class="brand" title="返回长风隘">
+        <svg viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M28 2 52 23 28 54 4 23Z" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M3 35 22 12 29 23 35 16 54 38 35 26 31 29 22 19 9 37Z M14 34 22 28 30 44Z" />
+        </svg>
+        <span>长风隘</span>
+      </a>
+      <h1>骑兵指令对照</h1>
+      <div id="tools">
+        <button id="help" aria-haspopup="dialog">怎么看</button>
+        <button id="quality" aria-pressed="false">画质 · 流畅</button>
+        <button id="exportA" hidden>下载 A</button>
+        <button id="export">下载策略</button>
+        <a id="try" href="./" class="gold" target="_blank" rel="noopener">开局试用 ↗</a>
+      </div>
+    </header>
+    <main>
+      <div class="conditions">
+        <select id="example" aria-label="实战对照"></select>
+        <select id="person" aria-label="选择赤旌枪骑兵"></select>
+        <button id="edit" aria-haspopup="dialog">自选对照</button>
+        <button id="flip" hidden title="保持种子、编制和策略，红蓝互换后复算两场">换边</button>
+        <span id="field" role="status"></span>
+        <div class="actions" role="group" aria-label="同步视角">
+          <button id="follow" aria-pressed="true" title="重新跟拍两侧的成员 (V)">随行</button>
+          <button id="above" aria-pressed="false">俯看</button>
+          <button id="wide" aria-pressed="false" title="双侧全景 (F)">全景</button>
+        </div>
+      </div>
+      <div id="pair">
+        <article data-pane="0"></article>
+        <article data-pane="1"></article>
+      </div>
+      <section id="telemetry" aria-label="两场对局的骑手实速">
+        <div class="legend">
+          <span>实速 <small>米/秒</small></span>
+          <span class="left">A　双翼奔袭</span><span class="right">B　双翼·斜退</span>
+          <span class="band">斜退指令生效</span>
+          <span id="hint">◆ 冲击　·　拖动曲线定位，左右键逐步</span>
+        </div>
+        <div id="plot">
+          <canvas id="chart" aria-hidden="true"></canvas>
+          <input id="seek" aria-label="同步时间轴" type="range" min="0" max="1" value="0" step="1" />
+          <output id="tip" hidden></output>
+        </div>
+      </section>
+      <div id="bar">
+        <div class="actions playback">
+          <button id="prev" title="上一步 (←)" aria-label="上一步">‹</button>
+          <button id="play" title="空格播放或暂停">播放</button>
+          <button id="next" title="下一步 (→)" aria-label="下一步">›</button>
+        </div>
+        <output id="clock">0.00 s</output>
+        <select id="speed" aria-label="播放速度">
+          <option value=".25">0.25×</option>
+          <option value=".5" selected>0.5×</option>
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+        <div id="moments" role="group" aria-label="关键时刻"></div>
+        <select id="events" aria-label="个人事件"></select>
+      </div>
+    </main>
+    <div id="loading" role="status">
+      <div>
+        <b>长风隘</b>
+        <p>正在准备两场百人对战</p>
+        <progress max="100" value="0"></progress>
+      </div>
+    </div>
+    <dialog id="setup" aria-labelledby="setup-title">
+      <form id="comparison">
+        <div class="setup-title">
+          <div>
+            <h2 id="setup-title">自选指令对照</h2>
+            <p>同一方试用 A、B 两份策略。两场各 50 对 50，对手、编制和种子不变。</p>
+          </div>
+          <button type="button" class="close" aria-label="关闭">×</button>
+        </div>
+        <div class="conditions-grid">
+          <label
+            >种子<input name="seed" required type="number" min="0" max="4294967295" step="1"
+          /></label>
+          <label>双方编制<select name="roster"></select></label>
+          <label
+            >地形<select name="slopes">
+              <option value="0">标准行军</option>
+              <option value="1">坡地行军</option>
+            </select></label
+          >
+        </div>
+        <div class="versus">
+          <section data-side="0"></section>
+          <section data-side="1"></section>
+        </div>
+        <section data-side="2"></section>
+        <p class="local">
+          只接受不超过 32 KB 的策略 JSON。配置保存在当前标签页。生成后可跟拍待测方任一成员。
+        </p>
+        <div id="status" role="status"></div>
+        <div class="setup-actions">
+          <button type="button" id="copy">把 A 复制到 B</button>
+          <select id="resetSetup" aria-label="载入对照示例">
+            <option value="" disabled selected>载入示例</option>
+            <option value="default">还原初始示例</option>
+          </select>
+          <button type="submit" class="gold">生成对照</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="info">
+      <div id="customHelp" hidden>
+        <h2>看同一名成员如何行动</h2>
+        <p id="context"></p>
+        <p>
+          两场使用相同的对手、编制和种子。用「修改配置」调整同一阵营的两套策略。复制 A 到 B
+          后只改一项偏好，就能单独检验它的影响。
+        </p>
+        <p>
+          点击「换边」后，A 和 B
+          一起换到另一阵营，固定对手也换边。两场都从开局重算，回到对应成员和时刻。核对范围包括胜负、结束时刻、终局人马、按步归组的事件和全队实速、指令模式与换装轨迹。
+        </p>
+        <p id="swapStatus" hidden></p>
+        <p>
+          「修改配置 → 载入示例」可调出种子 9817 的四组实战。A 优先主装，B
+          优先副装，固定对手自动判断。试着只切换枪骑示例的行军规则，比较两边主帅的结局。示例经过挑选，每种偏好另有
+          96 组换边数据，详见本地 WHEEL.md。
+        </p>
+        <p>
+          系统优先推荐最早出现实际换装差异的成员，再看指令差异、首次命中和名册编号。可在上方改选任意一人。色块标出指令模式、手中装备或换装过程的差异，忽略目标编号、坐标和朝向。仅有偏好不同不会着色。令号从
+          1 开始，对应各自的策略规则。两边都存活且比赛都还在进行时才比较。
+        </p>
+        <p>
+          曲线记录实际位移。起身中、阵亡后或本侧终局后不补零。菱形表示命中，包含受格挡和对坐骑的命中。上方可分别下载两份实际参赛策略，下方可导出各自的战报。每场只说明这一组条件下发生的事。
+        </p>
+      </div>
+      <div id="exampleHelp">
+        <h2>同一名骑手，两份指令</h2>
+        <p>
+          左侧是「双翼奔袭」。右侧只给仍在马上的枪骑兵增加短暂斜退指令。双方编制、对手、种子和地图一致。每一侧独立跑完整场。
+        </p>
+        <p>
+          上一轮接敌后，枪骑兵与近敌相距不足 3 米、前进不足 1.8
+          米/秒、没有未完成的起手且冷却大于半秒时，可以向后方同侧移动。需主帅周围 10 米无敌人，对手至少剩
+          18 人。最近敌人相距 13 米以上、主帅 8 米内有敌人或满 4 秒时结束。
+        </p>
+        <p>
+          上方选人，下方用同一时刻看两边。画面里的箭头跟随选中骑手。曲线上的菱形标出冲击，色块是右侧斜退指令的执行时间。实速取实际位移，起身期间和阵亡后不画曲线。阵亡后镜头退回全景。先结束的一侧停在终局。
+        </p>
+      </div>
+      <p>
+        空格播放或暂停，方向键每次 0.05 秒，按住 Shift 每次 1 秒。鼠标可分别转动、缩放与平移，按 V
+        恢复双侧跟拍。F 同时看全景。
+      </p>
+      <p id="exampleNote">
+        这里选了有代表性的片段。全队会连锁改变目标和行动，胜负不能归功于这一个人。可下载策略，或开局试用后自己换对手和编制。
+      </p>
+      <form method="dialog"><button autofocus class="gold">继续对照</button></form>
+    </dialog>
+    <template id="side">
+      <div class="scene">
+        <canvas class="view"></canvas>
+        <div class="heading">
+          <strong></strong>
+          <h2></h2>
+          <span class="count"></span>
+        </div>
+        <div class="tag"></div>
+        <div class="pin" aria-hidden="true" hidden></div>
+        <div class="readout">
+          <div class="velocity"><b></b> m/s</div>
+          <div class="state"></div>
+        </div>
+        <div class="end" hidden></div>
+      </div>
+      <div class="record">
+        <span class="arm"></span><span class="event"></span
+        ><button class="save" title="导出这场完整的 v10 战报">导出战报</button>
+      </div>
+    </template>
+    <script type="module" src="wheel.js"></script>
+  </body>
+</html>

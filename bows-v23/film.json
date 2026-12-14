@@ -1,0 +1,613 @@
+{
+  "edge": "159.0.4402.55",
+  "video": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "r_frame_rate": "60/1",
+    "duration": "39.100000",
+    "nb_frames": "2346",
+    "side_data_list": [
+      {}
+    ]
+  },
+  "checksum": "c33783912a6452d167f7e11e37031746b6e2d2108901d0ab9e828200923fe579",
+  "record": [
+    {
+      "title": "受压时收弓",
+      "caption": "刀盾兵逼近，步弓手换双手大剑，弓骑兵换剑盾。",
+      "from": 0,
+      "to": 60,
+      "rate": 0.5,
+      "arc": [
+        -0.43,
+        0.18
+      ],
+      "shift": 0.32,
+      "elev": 0.162,
+      "markers": [
+        14,
+        36,
+        49,
+        59
+      ],
+      "frames": 360,
+      "first": 0,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 0,
+          "hashes": [
+            "0ad53a5d1190a74c995dcd9332b6b18187fee0bd79ef0138fc8b64f26205bd1b",
+            "957bd30cc1080e6c8f675dc47b2879bec7d5fc74ffe7269210a70ab0a6bbf678"
+          ],
+          "file": "film/1-0.jpg",
+          "image": "6af10363593ddc10df48bb111b1a88cb15c3e4a293e1c5888f439b02a03815aa"
+        },
+        {
+          "frame": 84,
+          "tick": 14,
+          "hashes": [
+            "7778b20474c41282f709b237f9fd6ada6cc4220925efe9bce6523caff03d9b04",
+            "ad8dbe6347f58895a1523594da00e6b4bcbf3ae266ede9e53b09e9fbe0ee3f2b"
+          ],
+          "file": "film/1-1.jpg",
+          "image": "22bf5c87df30e9b5a4095a594d85df41e4d3cb3c374cf6b43ac6ff0fe354e091"
+        },
+        {
+          "frame": 216,
+          "tick": 36,
+          "hashes": [
+            "8c4865e304f0ae90c6e2f3197f58b2f267cabe29c95f3436289b3a96e2242956",
+            "b34b8c24c61f46c9bf109e006c56aab5e0f5a4bacfe7e5c007d990d5b9464a38"
+          ],
+          "file": "film/1-2.jpg",
+          "image": "7b5a06c9d484b7c5bc43e86b7abe54c8b6833bae478c807267e250471c6a588e"
+        },
+        {
+          "frame": 294,
+          "tick": 49,
+          "hashes": [
+            "078fd5255c51586240896ffaa1a39a57a4a532e36b0274b1c0e5a5a1788460d9",
+            "9c0384fcbf40a7164ecf88d666e8e6b1ce54cbea78ca3c1e0e967add82679b33"
+          ],
+          "file": "film/1-3.jpg",
+          "image": "8f3807f1a96454277695437d532a0628a961b628367520a60c022562860ecd96"
+        },
+        {
+          "frame": 354,
+          "tick": 59,
+          "hashes": [
+            "8fb5101137255f0bc601e523f263ee83665ccd1032c0e35af305a20b12c0ed56",
+            "97bfd690e1ad472d14aa307b5afa5a83e58a299e6558b6125c0f5de43e02e5a5"
+          ],
+          "file": "film/1-4.jpg",
+          "image": "42b401b16622d8d60877768cd5d7989519cc3eb88723eb167b685d8cb3604e1a"
+        },
+        {
+          "frame": 359,
+          "tick": 59.833333333333336,
+          "hashes": [
+            "fd022f49a13a127967e7e2d230241710ac9d6bf8021fdb0a4e708aad72ecde2a",
+            "fd3ba2410039cb48a26da37c919a6567d5f2c1500bdb801a4f86afe1d7486c87"
+          ],
+          "file": "film/1-5.jpg",
+          "image": "ca38807f14e60d038181d9718f4f9118d64d0a8195d7decb6a53a7a1be5af028"
+        }
+      ]
+    },
+    {
+      "title": "第一次还击",
+      "caption": "先握稳再还击。交接完成前不能发动新攻击。",
+      "from": 60,
+      "to": 80,
+      "rate": 0.25,
+      "arc": [
+        0.18,
+        -0.2
+      ],
+      "shift": 0.54,
+      "elev": 0.156,
+      "markers": [
+        61,
+        65,
+        66,
+        69
+      ],
+      "frames": 240,
+      "first": 360,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 60,
+          "hashes": [
+            "fd022f49a13a127967e7e2d230241710ac9d6bf8021fdb0a4e708aad72ecde2a",
+            "fd3ba2410039cb48a26da37c919a6567d5f2c1500bdb801a4f86afe1d7486c87"
+          ],
+          "file": "film/2-0.jpg",
+          "image": "d4160a40656318fb0f3c1b3f925a04341a309680202ce42887fe2b2cc1f393b1"
+        },
+        {
+          "frame": 12,
+          "tick": 61,
+          "hashes": [
+            "9b96434c1e7f36960664c607bfd61fcbd0313b2a28b42362baa0bcd429a7a50f",
+            "a2070b64530c08ce1daf6987b3de33f25332ccb22cc4dbfa060cbc94ab194382"
+          ],
+          "file": "film/2-1.jpg",
+          "image": "cc32bf937e4bf09d0e96df17081547ffd406e28f3e37b1bd2833ffc022550991"
+        },
+        {
+          "frame": 60,
+          "tick": 65,
+          "hashes": [
+            "aee32c02759ed19b94070c62512683ffdb0b6bc0b3e0f02642a49fff09b6ebcb",
+            "2b700690a490657121588dd7911b83b711b0907aeae30447c636f13d8931befb"
+          ],
+          "file": "film/2-2.jpg",
+          "image": "cbae469804ecbaa35d66730f8f4b9398d8513a412009b970e4a34bf3f59f2c10"
+        },
+        {
+          "frame": 72,
+          "tick": 66,
+          "hashes": [
+            "1ff947999a43631cc2dd9f8a7879b4a5a4830e9cbaf0881344472a5a6f70b325",
+            "7e44796e37621da54c767f5ccbac5540d2a9cad41e0d8cea580ffd14ee3800f7"
+          ],
+          "file": "film/2-3.jpg",
+          "image": "e4b70b038934157581f8185978cc4ecf0d73d2fc5e3c83a697eca1eb8b4e1382"
+        },
+        {
+          "frame": 108,
+          "tick": 69,
+          "hashes": [
+            "3f51deed959bd850d975d9db559163f585b66160698322750701ea50acf04a08",
+            "39feb9786e38f998967030b18c1d201ccd8d22421a4235b732bf7b63d0521075"
+          ],
+          "file": "film/2-4.jpg",
+          "image": "19bc03397775344323ee82fe9ecc21ebe25856fc91162f67b4fe78f578bbfbbb"
+        },
+        {
+          "frame": 239,
+          "tick": 79.91666666666667,
+          "hashes": [
+            "ce3867afbb680ebe10dc1328e7c718969dccf080ed6d70c2973fc49b688f614f",
+            "0adce0ca3756dd95dc4c70a184d300e9a265ff074cba607f87c2fb180d477f33"
+          ],
+          "file": "film/2-5.jpg",
+          "image": "63fc8628472b8d96e781f5492a707e0aaada904e0b7338bea7765d5e3c3e8512"
+        }
+      ]
+    },
+    {
+      "title": "从持盾侧看第二击",
+      "caption": "弓骑取盾后获得正面防护，步弓手双手持剑，仍然没有盾。",
+      "from": 94,
+      "to": 116,
+      "rate": 0.25,
+      "arc": [
+        -0.48,
+        -0.02
+      ],
+      "shift": 0.52,
+      "elev": 0.177,
+      "axis": 2,
+      "markers": [
+        98,
+        104,
+        106,
+        110
+      ],
+      "frames": 264,
+      "first": 600,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 94,
+          "hashes": [
+            "cf9afc947124e3ae28885334904dc96efecb4bf3a8665218c05bd1fc28ac783e",
+            "9c006d94c00a4c97753ec273ad16f97eb9b1b98af7f7dec58bae5d616950f31d"
+          ],
+          "file": "film/3-0.jpg",
+          "image": "acc0ed81bf1533c9e9e6ba7e1395d1bc3deae1dd23529767a6fe818ee7f50a87"
+        },
+        {
+          "frame": 48,
+          "tick": 98,
+          "hashes": [
+            "53e6745e01582215b42b1bd99d7f52256c0d7cb95395d268e8e5a7240b62f3c4",
+            "b4598bc5d14bb53af4da96bdd11acb7142e524fb272bf66cb88bd70cc873234e"
+          ],
+          "file": "film/3-1.jpg",
+          "image": "b83b9e57b7e69108880da8651a912321fb06f17fa48b2b8fba362e820354fc99"
+        },
+        {
+          "frame": 120,
+          "tick": 104,
+          "hashes": [
+            "2aac25480abe798816e506d3629602bd5dbfded2fb61a01f17b937a8dad2a0d2",
+            "d8f2fc6bba36cecb38b153d6eeefb4fd8b2a11c6f90ba38ef17ffc555819c4de"
+          ],
+          "file": "film/3-2.jpg",
+          "image": "d0f023368df705b88128e9e6e8ce7085c6fff53886308672a8c76f263193b2f9"
+        },
+        {
+          "frame": 144,
+          "tick": 106,
+          "hashes": [
+            "05fb1928679d035734a2c228dec9bd3411ab3057860f6c32d64d75feb6745a81",
+            "a8e32d40c6c0abb9677bda62c2c262be02bbd34bcf0e013618e100995d147e2d"
+          ],
+          "file": "film/3-3.jpg",
+          "image": "31a7a4bcd35fab21cde4f7baf0e58f5cc3f8b565f23ef6131dab671eaecea746"
+        },
+        {
+          "frame": 192,
+          "tick": 110,
+          "hashes": [
+            "269402989853b8a739eb83f4a481baa17753e11ec22b1131ff783aa9c06f1132",
+            "adff1217bbaca281955e6c20f043b655f7917da17a4a01c7e1231eba87f74552"
+          ],
+          "file": "film/3-4.jpg",
+          "image": "0eb4974a85896b1146ee2bb077b18edb48e211983694653075b0ee752c390591"
+        },
+        {
+          "frame": 263,
+          "tick": 115.91666666666667,
+          "hashes": [
+            "e6b29544397fb1e2a95b74ac4175509b9d0d714d69ab16d751080f13b190a85a",
+            "6f571e82faf01c83d8bf907f2623a8dc0ce7779dd084d8e114e5801f725d57e8"
+          ],
+          "file": "film/3-5.jpg",
+          "image": "f77179814bd37d02fc0b539bac0a0455133a21de21c189ea69590c5c81b8e62b"
+        }
+      ]
+    },
+    {
+      "title": "重新拉开距离",
+      "caption": "来敌退开，持续净空后收剑回弓。下一箭仍需重新起手。",
+      "from": 142,
+      "to": 204,
+      "rate": 0.5,
+      "arc": [
+        0.44,
+        -0.23
+      ],
+      "shift": 0.31,
+      "elev": 0.139,
+      "axis": 3,
+      "markers": [
+        156,
+        168,
+        177,
+        186,
+        192
+      ],
+      "frames": 372,
+      "first": 864,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 142,
+          "hashes": [
+            "5ec1ac477a2f37f99db8390a24c7b2911e5978f3f6e08e5407047aa626c6cffa",
+            "a4dbc1ce727c85eb8de1a64fb4985fb3915f8d441b4fb4e6bd0776dbf8f3784e"
+          ],
+          "file": "film/4-0.jpg",
+          "image": "7f40f25731328d1a172e5729c01970e63c0626caa358e8c86cfb95c49d289c3d"
+        },
+        {
+          "frame": 84,
+          "tick": 156,
+          "hashes": [
+            "e8439b3692b57b3d724430eea72a2cb38e9228f8f661afd552b03fcb400aa31f",
+            "b805e0bc3d56e89856b10ee0fa4c9f29925dc972114eccf71f2fcbf6957eb6e6"
+          ],
+          "file": "film/4-1.jpg",
+          "image": "c5f87c2cba8cc7b9dfe109cfba92d290c4c584ba241b5b2cb2929130f8e578ff"
+        },
+        {
+          "frame": 156,
+          "tick": 168,
+          "hashes": [
+            "d919bd2f2ab48055acbf853dcfdffe59f266ab5dae9e664531f7c1a2d9bb3075",
+            "d66154a6ee886d8a1b93b4e14320f3f810bf1ff0e724a4038e5959963655dc98"
+          ],
+          "file": "film/4-2.jpg",
+          "image": "23a8094724e285ce5101b5eed4470a8d4f33394c70f0db3a4c350b917df61484"
+        },
+        {
+          "frame": 210,
+          "tick": 177,
+          "hashes": [
+            "b4d8ce2256db5905612b170334d14e3b89661bd03564334b822ba319b60eeff3",
+            "ca76b93a90a98c843b44e55c5a834a61707296e6b12dcc142e3df90ede411c85"
+          ],
+          "file": "film/4-3.jpg",
+          "image": "fa836c91b24f9a0bfc5817d8e0d3d238413f55ca7a55b099770eeeb789b20137"
+        },
+        {
+          "frame": 264,
+          "tick": 186,
+          "hashes": [
+            "585631349ea0e88bb2d60f8a5e96c51185240922468e870a4eedfdaf87cc9f4c",
+            "7aa005f192a9b4a0d632b4f42accc2bab563ce51a3cd9c0ae2c3c3e3cf76df3a"
+          ],
+          "file": "film/4-4.jpg",
+          "image": "545eed26f211f214346f2183184a9972b26db80c4fe01ac883abdddf0f74c9b8"
+        },
+        {
+          "frame": 300,
+          "tick": 192,
+          "hashes": [
+            "f0ae2e18350795fb41559db0515a27d57568b2bc78060c6a798096df4a6a0a5e",
+            "ad099a6d96bb235da3107538efc1bbb27215f00208cfa2924bccf2d4007427a9"
+          ],
+          "file": "film/4-5.jpg",
+          "image": "5855b037269dc9c20dd53db3012d955faa4fd4d8ca77c94eb35e2a41aa5f0630"
+        },
+        {
+          "frame": 371,
+          "tick": 203.83333333333334,
+          "hashes": [
+            "eff98a902a86af4ee827a5f7b203b5d22e2a33ca2bb29ad35e3942e30dfa09bf",
+            "fb386243067eef094c5ebf12f677224eb664d1602d447779782372911d406ed5"
+          ],
+          "file": "film/4-6.jpg",
+          "image": "d695c18d12078c66230f818c38134cf78d6f8565fe37db7372b66ec0597700ac"
+        }
+      ]
+    },
+    {
+      "title": "转身骑射",
+      "caption": "骑兵偏重编制　·　弓骑兵转向时，躯干和双臂共同追随瞄向。",
+      "from": 211,
+      "to": 242,
+      "rate": 0.25,
+      "id": 45,
+      "wheel": true,
+      "mark": 231,
+      "markers": [
+        219,
+        222,
+        228,
+        231,
+        237
+      ],
+      "frames": 372,
+      "first": 1236,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 211,
+          "hashes": [
+            "ad1cf5fe8ec4cb28ea06c4063dc531ee8ff0666f0bd96cde545a5a08238a9caa"
+          ],
+          "file": "film/5-0.jpg",
+          "image": "2dca468c07d266cf002faf17f290080ce7291ae4714ab04047e3ecf625927b1a"
+        },
+        {
+          "frame": 96,
+          "tick": 219,
+          "hashes": [
+            "d709934bcf1b23945778f5aa6d9e10bda8635fb37918c7568b82346f2f7db77c"
+          ],
+          "file": "film/5-1.jpg",
+          "image": "75fea63a12ce61fbc35335ecdf40b9e2f4b44379e1de90faa6d2ae4c50784976"
+        },
+        {
+          "frame": 132,
+          "tick": 222,
+          "hashes": [
+            "b31832191fcbeea40f466a136f4ba6716394bd3d88199747f869d0c6bd4e024c"
+          ],
+          "file": "film/5-2.jpg",
+          "image": "36368ed2453d0a5294ba89f1e54c00762fded3c318e6296bbe72462d5f76c5b1"
+        },
+        {
+          "frame": 204,
+          "tick": 228,
+          "hashes": [
+            "2b6980cd630a32025b93ec16842f7e2d4990f81bb634da0fa06ef0115587135a"
+          ],
+          "file": "film/5-3.jpg",
+          "image": "e39fb5d1a971d7eed6e6d0b6dba01fe5436fe63e27d9ebbb3e6019701526f982"
+        },
+        {
+          "frame": 240,
+          "tick": 231,
+          "hashes": [
+            "1a7fecd6a3a060b503a682b858440109bd064450173a9e7f67a67e7944abeac7"
+          ],
+          "file": "film/5-4.jpg",
+          "image": "aa2463f04572b9d0e260f3dc34d8915f41bfa7e39b8788d317ce57ec28742aaa"
+        },
+        {
+          "frame": 312,
+          "tick": 237,
+          "hashes": [
+            "3db46a6670831fa578a2fd5f06e603a45fe7dd401705a6dbf54b4d56df333af4"
+          ],
+          "file": "film/5-5.jpg",
+          "image": "65b18c13d1e61ecccb0ab03ffcdf21e51c49312813090cfd2528b317b4503143"
+        },
+        {
+          "frame": 371,
+          "tick": 241.91666666666666,
+          "hashes": [
+            "e846511e338e59dde407049c5315d5713a8ab4a1b50630b5217dcc060d1a0cec"
+          ],
+          "file": "film/5-6.jpg",
+          "image": "549517837835aa3d8b9d010e499f6d6cc1d2c2af30e286113f69d6f13318c54b"
+        }
+      ]
+    },
+    {
+      "title": "弓骑兵陷入混战",
+      "caption": "均衡编制　·　14.90 秒换好剑盾，15.15 秒首次格挡，15.70 秒还击。",
+      "from": 266,
+      "to": 330,
+      "rate": 0.5,
+      "id": 43,
+      "mark": 314,
+      "markers": [
+        276,
+        288,
+        298,
+        303,
+        314
+      ],
+      "frames": 384,
+      "first": 1608,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 266,
+          "hashes": [
+            "bde2d4b52000ed80daff85420572b5b8677df5e9f2711336889cb18c561808e5"
+          ],
+          "file": "film/6-0.jpg",
+          "image": "204990b229867e93e72072fcfd37028ce4fe6206826cc4b1ae239ae686c1e1ad"
+        },
+        {
+          "frame": 60,
+          "tick": 276,
+          "hashes": [
+            "b6df6bdd504367f3f40ca490f512b9d5aadbacd66ad49f89af19904917bba8c9"
+          ],
+          "file": "film/6-1.jpg",
+          "image": "b2c57ba33cd14dd4e4d38773663850c79966af75a016a8c08c54a98cb0308bb9"
+        },
+        {
+          "frame": 132,
+          "tick": 288,
+          "hashes": [
+            "ab66edcdb7af9381bff3bbcb107b640afe289a48b2b493158b2b4fd6af2aa217"
+          ],
+          "file": "film/6-2.jpg",
+          "image": "9e97a54bcf4cb435cd75507504351fd9655e3061c54613876c0768ccd888d420"
+        },
+        {
+          "frame": 192,
+          "tick": 298,
+          "hashes": [
+            "87c1f088d087385ba5b55fe2c1b490f178b81139e38eeae5ac08b870de818353"
+          ],
+          "file": "film/6-3.jpg",
+          "image": "c9f538fba0e71b199ceb9f922c5f3af8d59ab40e64df3b9816cc592a36954dc5"
+        },
+        {
+          "frame": 222,
+          "tick": 303,
+          "hashes": [
+            "f5569752b55c46c8760a385db5d3a9cf2ff209fdde1532711fe358b4fc826442"
+          ],
+          "file": "film/6-4.jpg",
+          "image": "9d0c7f2568a928bc5a4d3dcf7db5d4d20d124015e043279dd1d9d3f041cbb64d"
+        },
+        {
+          "frame": 288,
+          "tick": 314,
+          "hashes": [
+            "57327c01aec3f053e3e6a9db1b4544609278c5ba5db6f433edd85599633b7012"
+          ],
+          "file": "film/6-5.jpg",
+          "image": "8705c19079f855bbbf0e6d706951ec22d726471fefb64499257c137324fa3c9e"
+        },
+        {
+          "frame": 383,
+          "tick": 329.8333333333333,
+          "hashes": [
+            "e2abef5c8f77ce1b16366dbe7dd379df65feaa87e98fc2a70b040ecf44910722"
+          ],
+          "file": "film/6-6.jpg",
+          "image": "165c059ae2952c1a2dda59ee86ff20a23387b8fcab02d6c55e20feaf6019602d"
+        }
+      ]
+    },
+    {
+      "title": "弓手守阵",
+      "caption": "同一场战斗　·　19.25 秒开始换剑，20.80 秒的还击被对方小盾挡住。",
+      "from": 376,
+      "to": 435,
+      "rate": 0.5,
+      "id": 26,
+      "mark": 416,
+      "markers": [
+        385,
+        394,
+        404,
+        412,
+        416
+      ],
+      "frames": 354,
+      "first": 1992,
+      "evidence": [
+        {
+          "frame": 0,
+          "tick": 376,
+          "hashes": [
+            "d274f1c03fab7cde02932fcbb928966836fceeeb75e0aca1e2ca595cff34ca69"
+          ],
+          "file": "film/7-0.jpg",
+          "image": "2078e0c8fe0fc4f4cd7c2c201e87300bbf36fbc7bf30ff5d3f4ba3fd05953c6f"
+        },
+        {
+          "frame": 54,
+          "tick": 385,
+          "hashes": [
+            "301b98b76e3b9b6013aeeed7c35b3108b723a938421d52b07b150fea1fe46ce5"
+          ],
+          "file": "film/7-1.jpg",
+          "image": "381ecceff8802b0b7b1c9a35a0b84cbbcc445aacdce572fa7a2a391b608c8a65"
+        },
+        {
+          "frame": 108,
+          "tick": 394,
+          "hashes": [
+            "752a481ac9d7a2eea28cee68a43d86a80fe1d547f112a33d446048842495056d"
+          ],
+          "file": "film/7-2.jpg",
+          "image": "1bc4d57090c24aaca5da329db2e3cc3c6a02e743d692a601b1d58f814807f597"
+        },
+        {
+          "frame": 168,
+          "tick": 404,
+          "hashes": [
+            "e1b0b9e090c8054d30a308fe9fcb639b374358dd1c5aa58f58f7ae582fbebf02"
+          ],
+          "file": "film/7-3.jpg",
+          "image": "c59247ab23126055df5b7c66487c283cc119a1d90bdd931691163ae31566645b"
+        },
+        {
+          "frame": 216,
+          "tick": 412,
+          "hashes": [
+            "b06af6a5cf54fe69394e895dc1d2dc50dcec108fce1395bce5cf0ab0f154a557"
+          ],
+          "file": "film/7-4.jpg",
+          "image": "30796568f6d09b2783428cef7c99e11e3b76dd3ccf67f0005455930b8e077b0b"
+        },
+        {
+          "frame": 240,
+          "tick": 416,
+          "hashes": [
+            "186d90055b698e0768f7dfe518e0cf1b9ceef743655135374f5a53caebaeb8d7"
+          ],
+          "file": "film/7-5.jpg",
+          "image": "77ce8cdaeceb987c1bf2d85c15017f7305cae55dcda98464a26a509cf11a35b6"
+        },
+        {
+          "frame": 353,
+          "tick": 434.8333333333333,
+          "hashes": [
+            "b78b497da6b6ac00cbefb9ab5e8f8861fbeb788f65a33e7033ab18cdebf92244"
+          ],
+          "file": "film/7-6.jpg",
+          "image": "f4c9da31e9e38e7d422d6b112ae6c28963726f96f22825347a34873be366cb86"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

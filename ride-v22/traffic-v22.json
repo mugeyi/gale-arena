@@ -1,0 +1,387 @@
+{
+  "records": {
+    "move": {
+      "steps": 24530,
+      "speed": 5.313,
+      "slow": 288,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 7200,
+      "waiting": 80
+    },
+    "open": {
+      "steps": 51266,
+      "speed": 6.281,
+      "slow": 192,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 25929,
+      "waiting": 0
+    },
+    "attack": {
+      "steps": 74015,
+      "speed": 5.686,
+      "slow": 1136,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 45755,
+      "waiting": 2092
+    },
+    "approach": {
+      "steps": 36243,
+      "speed": 5.434,
+      "slow": 405,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 27152,
+      "waiting": 726
+    },
+    "close": {
+      "steps": 104809,
+      "speed": 0.778,
+      "slow": 72723,
+      "stalled": 0,
+      "queued": 0,
+      "behind": 66366,
+      "waiting": 76732
+    }
+  },
+  "rows": [
+    {
+      "seed": 17,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 532,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 973
+      }
+    },
+    {
+      "seed": 17,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1196,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1241
+      }
+    },
+    {
+      "seed": 17,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1531,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1004
+      }
+    },
+    {
+      "seed": 17,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 3228,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 926
+      }
+    },
+    {
+      "seed": 17,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1215,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1188
+      }
+    },
+    {
+      "seed": 17,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1435,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1501
+      }
+    },
+    {
+      "seed": 53,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 525,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 914
+      }
+    },
+    {
+      "seed": 53,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1218,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 915
+      }
+    },
+    {
+      "seed": 53,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1542,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1085
+      }
+    },
+    {
+      "seed": 53,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 3116,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1345
+      }
+    },
+    {
+      "seed": 53,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1179,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1168
+      }
+    },
+    {
+      "seed": 53,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1287,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1288
+      }
+    },
+    {
+      "seed": 901,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 539,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1032
+      }
+    },
+    {
+      "seed": 901,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1275,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 839
+      }
+    },
+    {
+      "seed": 901,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1547,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1039
+      }
+    },
+    {
+      "seed": 901,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 3366,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 807
+      }
+    },
+    {
+      "seed": 901,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1155,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1324
+      }
+    },
+    {
+      "seed": 901,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1287,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1720
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 0,
+      "j": 1,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 553,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1001
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 0,
+      "j": 1,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1086,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 990
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 1,
+      "j": 9,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1566,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 872
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 1,
+      "j": 9,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 3177,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1002
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 8,
+      "j": 11,
+      "field": "standard",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1255,
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1199
+      }
+    },
+    {
+      "seed": 2027,
+      "i": 8,
+      "j": 11,
+      "field": "mounted",
+      "stuck": 0,
+      "longest": 0,
+      "approach": 1433,
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 1839
+      }
+    }
+  ]
+}

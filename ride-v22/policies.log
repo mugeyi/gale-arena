@@ -1,0 +1,67 @@
+┌─────────┬───┬─────┬─────────────────┬──────┬─────┬───────┐
+│ (index) │ k │ gap │ policy          │ time │ hp  │ other │
+├─────────┼───┼─────┼─────────────────┼──────┼─────┼───────┤
+│ 0       │ 2 │ 1.5 │ 'auto'          │ 6.35 │ 104 │ 0     │
+│ 1       │ 2 │ 1.5 │ 'preferPrimary' │ 7.1  │ 91  │ 0     │
+│ 2       │ 2 │ 1.5 │ 'preferSidearm' │ 6.35 │ 104 │ 0     │
+│ 3       │ 2 │ 2.2 │ 'auto'          │ 4.85 │ 104 │ 0     │
+│ 4       │ 2 │ 2.2 │ 'preferPrimary' │ 4.85 │ 104 │ 0     │
+│ 5       │ 2 │ 2.2 │ 'preferSidearm' │ 6.35 │ 104 │ 0     │
+└─────────┴───┴─────┴─────────────────┴──────┴─────┴───────┘
+{
+  a: 'auto',
+  b: 'preferPrimary',
+  win: 11,
+  draw: 4,
+  loss: 9,
+  timeout: 0,
+  both: 4,
+  first: {
+    dealt: 15300,
+    ready: 125,
+    cuts: 204,
+    hitWithinFour: 107,
+    charge: 113
+  },
+  second: { dealt: 14287, ready: 77, cuts: 128, hitWithinFour: 68, charge: 94 }
+}
+{
+  a: 'auto',
+  b: 'preferSidearm',
+  win: 12,
+  draw: 1,
+  loss: 11,
+  timeout: 0,
+  both: 1,
+  first: {
+    dealt: 15111,
+    ready: 129,
+    cuts: 236,
+    hitWithinFour: 111,
+    charge: 119
+  },
+  second: {
+    dealt: 11532,
+    ready: 185,
+    cuts: 386,
+    hitWithinFour: 124,
+    charge: 98
+  }
+}
+{
+  a: 'preferPrimary',
+  b: 'preferSidearm',
+  win: 11,
+  draw: 1,
+  loss: 12,
+  timeout: 0,
+  both: 1,
+  first: { dealt: 14237, ready: 78, cuts: 126, hitWithinFour: 69, charge: 94 },
+  second: {
+    dealt: 11520,
+    ready: 184,
+    cuts: 384,
+    hitWithinFour: 126,
+    charge: 104
+  }
+}

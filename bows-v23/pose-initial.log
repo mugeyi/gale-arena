@@ -1,0 +1,70 @@
+2 1189
+upperError 0 @26.666667
+lowerError 0.00018 @172.666667
+joint 0 @95.166667
+bowGrip 0 @0
+quality 0 @0
+bladeLean 0.995971 @45.5
+advancebow 0.028625 @165.666667
+degreesbow 2.180312 @37
+advancesword 0.040808 @156.5
+degreessword 12.755403 @104
+advanceleft 0.063855 @104
+degreesleft 12.755403 @104
+advanceright 0.052034 @1.5
+degreesright 12.755403 @104
+advanceelbow 0.060268 @41.666667
+advanceelbowR 0.134587 @175.5
+bladeGrip 0 @43
+offGrip 0 @52.333333
+penetration 0.32097 @104.833333
+[
+  {
+    t: 66,
+    gap: 0.002911,
+    depth: 0.03288,
+    tip: [ -3.553736, 0.772687, 0.588531 ]
+  },
+  {
+    t: 106,
+    gap: 0.000978,
+    depth: 0.021741,
+    tip: [ -3.550163, 0.764932, 0.579826 ]
+  }
+] { sword: { low: 0.226619, high: 2.390745 } }
+4 1225
+upperError 0 @185.166667
+lowerError 0.000469 @180.5
+joint 0 @126.666667
+bowGrip 0 @0
+quality 0 @0
+bladeLean 0.999989 @66.833333
+advancebow 0.018297 @175.833333
+degreesbow 1.77607 @36.833333
+advancesword 0.085041 @63.833333
+degreessword 10.537263 @64.333333
+advanceshield 0.02623 @52.833333
+degreesshield 3.785139 @54.5
+advanceleft 0.04726 @167.333333
+degreesleft 12.700611 @168
+advanceright 0.085041 @63.833333
+degreesright 10.537263 @64.333333
+advanceelbow 0.050095 @167.166667
+advanceelbowR 0.165929 @182.833333
+bladeGrip 0 @45
+shieldGrip 0 @50
+penetration 0.004112 @102.833333
+[
+  {
+    t: 65,
+    gap: 0.120846,
+    depth: 0,
+    tip: [ -3.969814, 1.175829, 0.254997 ]
+  },
+  {
+    t: 104,
+    gap: 0.112427,
+    depth: 0,
+    tip: [ -3.971953, 1.162544, 0.249476 ]
+  }
+] { sword: { low: 0.972229, high: 3.08994 } }

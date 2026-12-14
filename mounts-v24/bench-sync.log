@@ -1,0 +1,88 @@
+http://127.0.0.1:50657
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  dpr: 1.0000000298023224,
+  edge: '159.0.4402.55',
+  windows: '10.0.26300',
+  cpu: '12th Gen Intel(R) Core(TM) i9-12900H',
+  memoryMiB: 16176,
+  headed: true,
+  syncPixel: true,
+  avoidBackgroundThrottling: true
+}
+live [ 71, 497, 'visible', true, '接近中 · 60 m' ]
+1x-high { winner: 1, reason: 'commander', tick: 929 } 1113 08a6df11bd7c
+100 engaged {
+  from: 220,
+  until: 286,
+  frames: 433,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 7.609,
+  fps: 131.419,
+  p95: 10,
+  p99: 11.8,
+  low1: 81.699,
+  drawMs: 6.981,
+  calls: 94,
+  triangles: 3636586,
+  visible: 433,
+  focused: 433,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 1999,
+  alive: [ 100, 81 ],
+  leastAlive: 81,
+  avgMs: 7.503,
+  fps: 133.284,
+  p95: 9.4,
+  p99: 10.6,
+  low1: 88.067,
+  drawMs: 6.947,
+  calls: 93,
+  triangles: 3590057,
+  visible: 1999,
+  focused: 1999,
+  over100: 0
+}
+live [ 70, 566, 'visible', true, '接近中 · 60 m' ]
+1x-low { winner: 1, reason: 'commander', tick: 929 } 1113 08a6df11bd7c
+100 engaged {
+  from: 220,
+  until: 286,
+  frames: 517,
+  alive: [ 100, 100 ],
+  leastAlive: 100,
+  avgMs: 6.378,
+  fps: 156.79,
+  p95: 8.2,
+  p99: 9.1,
+  low1: 103.627,
+  drawMs: 5.884,
+  calls: 91,
+  triangles: 3317572,
+  visible: 517,
+  focused: 517,
+  over100: 0
+} combat {
+  from: 220,
+  until: 520,
+  frames: 2293,
+  alive: [ 100, 81 ],
+  leastAlive: 81,
+  avgMs: 6.542,
+  fps: 152.861,
+  p95: 8.2,
+  p99: 9.3,
+  low1: 101.77,
+  drawMs: 6.067,
+  calls: 91,
+  triangles: 3272115,
+  visible: 2293,
+  focused: 2293,
+  over100: 0
+}

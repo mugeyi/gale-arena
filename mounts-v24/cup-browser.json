@@ -1,0 +1,144 @@
+{
+  "edge": "159.0.4402.55",
+  "fresh": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843",
+  "holdout": "5e86233230caf9d74b1f0bce149443af2863ea8e4d7816cbdb4eb8521db0984e",
+  "runs": [
+    {
+      "name": "cup-0",
+      "role": "firstFall",
+      "who": 0,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 0,
+      "index": 0,
+      "id": 45,
+      "tick": 643,
+      "note": "HP 63 / 80 · 坐骑倒地 · 起身 1.50 s · 马受击 25 · 速度 0.0 m/s · 暂停攻击和格挡 · 保留骑弓 · 7 m 内友 11 / 敌 12 · 最近步兵 6.3 m",
+      "intermediate": "619ffc8e8906fe12608a16ca82c7171dfb7113ad2553aeb4b28afa7eebe620f1",
+      "packet": {
+        "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+        "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47"
+      }
+    },
+    {
+      "name": "cup-1",
+      "role": "firstAction",
+      "who": 1,
+      "enemy": 0,
+      "field": "standard",
+      "swap": 1,
+      "index": 0,
+      "id": 36,
+      "tick": 315,
+      "note": "HP 25 / 110 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 自动 · 步行 · 剑盾 · 等待净空 · 步战距离 1.76 m · 最近敌军 1.1 m · 领先盾线 19.0 m · 7 m 内友 5 / 敌 17 · 最近步兵 19.2 m",
+      "intermediate": "c900874a98900fc89bb77028fce1c3b488338830951868e8b2b53feb62705f0b",
+      "packet": {
+        "state": "3d9ec2f6931c0dcafefd73bbb33a78a0995917877a1e2cc80ed556ab2cb3f5ed",
+        "events": "7869ebb64be8b59bb04258af8a0a51dc7733a68d1998a884da24ab46c540e2fd"
+      }
+    },
+    {
+      "name": "cup-2",
+      "role": "captain",
+      "who": 2,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 1,
+      "index": 8,
+      "id": 49,
+      "tick": 816,
+      "note": "HP 84 / 146 · 坐骑倒地 · 起身 1.50 s · 马受击 18 · 速度 0.0 m/s · 暂停攻击和格挡 · 保留主帅装备 · 落后盾线 10.9 m · 7 m 内友 7 / 敌 4 · 最近步兵 5.6 m",
+      "intermediate": "f19d797ede3bdd0a719e25ac57bb22dcc713473c5679325352c29d6afaa093f7",
+      "packet": {
+        "state": "930b4b91551987f4dd681189786f9c67e14ec91109899397ea5acc1b84472c34",
+        "events": "48f4307de52b0193529c7464782d8a092af61e02bec11fce2ce61fb4ba711c1e"
+      }
+    },
+    {
+      "name": "cup-3",
+      "role": "row",
+      "who": 2,
+      "enemy": 0,
+      "field": "mounted",
+      "swap": 1,
+      "index": 6,
+      "id": 29,
+      "tick": 234,
+      "note": "HP 88 / 110 · 坐骑倒地 · 起身 1.90 s · 马受击 17 · 速度 0.0 m/s · 暂停攻击和格挡 · 保留长枪 · 最近敌军 2.4 m · 领先盾线 32.1 m · 7 m 内友 8 / 敌 11 · 最近步兵 32.6 m",
+      "intermediate": "fcadad71d773fa438b76dd82788cc8025b85a8e1f59bb55d4a031f644a878143",
+      "packet": {
+        "state": "dd96540039104d2040662e51abe5b82db2044472915bcc699efd2483184681e8",
+        "events": "e6864df7dd608231eaa9068bb6777e030de54653088e6e0b841df49503aac350"
+      }
+    },
+    {
+      "name": "cup-4",
+      "role": "bow",
+      "who": 0,
+      "enemy": 1,
+      "field": "standard",
+      "swap": 0,
+      "index": 0,
+      "id": 34,
+      "tick": 658,
+      "note": "HP 42 · 速度 0.0 m/s · 自动 · 大剑 · 对方格挡 −9 · 近战 1.69 m · 净距 0.35 m · 7 m 内友 11 / 敌 13 · 最近步兵 2.7 m",
+      "intermediate": "3b378846b2ddf77cf00b025797847411703ac34e889fd50f5b8bd83d3d37a24f",
+      "packet": {
+        "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+        "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47"
+      }
+    },
+    {
+      "name": "cup-5",
+      "role": "rider",
+      "who": 0,
+      "enemy": 1,
+      "field": "mounted",
+      "swap": 0,
+      "index": 2,
+      "id": 39,
+      "tick": 281,
+      "note": "HP 20 / 80 · 坐骑 27 / 66 · 骑乘 · 速度 0.2 m/s · 自动 · 剑盾 · 近战命中 −14 · 小盾就位 · 近战 1.75 m · 净距 0.30 m · 落后盾线 8.3 m · 7 m 内友 12 / 敌 7 · 最近步兵 6.3 m",
+      "intermediate": "14e4ff8bf953a5fe65cf394ee671173a7b749aa51375026c0bce41ab287b7cbf",
+      "packet": {
+        "state": "8fc5c0f1f6a5e02e83083e7fec4695cbbe370555534d7d127e389f67c8962981",
+        "events": "dfc145b6370caf07c6a3c9e15bcde82ddbe6346a134da9c2e49fb8d5fce8f478"
+      }
+    },
+    {
+      "name": "cup-6",
+      "role": "rider",
+      "who": 1,
+      "enemy": 0,
+      "field": "standard",
+      "swap": 1,
+      "index": 0,
+      "id": 45,
+      "tick": 318,
+      "note": "HP 74 · 速度 0.0 m/s · 自动 · 剑盾 · 对方格挡 −12 · 小盾就位 · 近战 1.75 m · 净距 0.30 m · 领先盾线 12.0 m · 7 m 内友 5 / 敌 7 · 最近步兵 16.9 m",
+      "intermediate": "48ca0fb68096d247251eb4f315645e9f58c8545b706f1ff4f12aac82ad2a8468",
+      "packet": {
+        "state": "eba6ff32f4fecc46a837016d2c44559219ea3c5939d46213d31e97556623cbb7",
+        "events": "5ac9ab95074e9d497cbc6896b6f02b2c67d7e145b6343c8d12f0fa5a16da113a"
+      }
+    },
+    {
+      "name": "cup-7",
+      "role": "firstAction",
+      "who": 0,
+      "enemy": 2,
+      "field": "mounted",
+      "swap": 0,
+      "index": 6,
+      "id": 39,
+      "tick": 509,
+      "note": "HP 24 / 80 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 自动 · 剑盾 · 击中坐骑 16 · 小盾就位 · 近战 1.75 m · 净距 0.31 m · 7 m 内友 6 / 敌 3 · 最近步兵 9.8 m",
+      "intermediate": "d7726b879e591f22a8f73421ccc219cbd1a99c6d1e4412fd861fe74d0a54c2c1",
+      "packet": {
+        "state": "2abad8104a1a4f5f18a94ea5855064e4b5cf2d3a0ccf441600165edd21dfd676",
+        "events": "1a7cc4640a6ee36f1b65425ad8a587f8e4a6befa03dc76765cd3f51684261881"
+      }
+    }
+  ],
+  "errors": []
+}

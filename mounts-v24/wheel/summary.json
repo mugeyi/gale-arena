@@ -1,0 +1,1361 @@
+{
+  "policies": {
+    "base": {
+      "name": "双翼奔袭",
+      "cost": 1058,
+      "budget": 65536,
+      "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91"
+    },
+    "rear": {
+      "name": "双翼·后撤",
+      "cost": 9058,
+      "budget": 65536,
+      "id": "affc07287b100ae4dca7843c920e1c0cfe389f87540699f697a3fa3a6de82ccf"
+    },
+    "outer": {
+      "name": "双翼·外移",
+      "cost": 9058,
+      "budget": 65536,
+      "id": "bad80d4e1cd33ce4e0b912263ada3276e28db4eb8b1665710b7b14ac1dbd8e24"
+    },
+    "slant": {
+      "name": "双翼·斜退",
+      "cost": 9058,
+      "budget": 65536,
+      "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b"
+    }
+  },
+  "screen": {
+    "base": {
+      "wdl": [
+        22,
+        0,
+        2
+      ],
+      "causes": {
+        "commander": 24
+      },
+      "duration": 51.34,
+      "people": 216,
+      "first": 0,
+      "clear": 76,
+      "fast": 70,
+      "qualified": 44,
+      "second": 21,
+      "fall": 118,
+      "died": 195,
+      "riding": 15,
+      "charges": 121,
+      "damage": 14441,
+      "meanSpeed": 3.69,
+      "crowdPercent": 25.058,
+      "movingPercent": 0,
+      "initial": {
+        "n": 34,
+        "clear": 14,
+        "fast": 14,
+        "charge": 5,
+        "lost": 17,
+        "dead": 20,
+        "censored": 0
+      }
+    },
+    "rear": {
+      "wdl": [
+        18,
+        0,
+        6
+      ],
+      "causes": {
+        "commander": 24
+      },
+      "duration": 61.581,
+      "people": 216,
+      "first": 210,
+      "clear": 183,
+      "fast": 180,
+      "qualified": 77,
+      "second": 30,
+      "fall": 89,
+      "died": 185,
+      "riding": 25,
+      "charges": 169,
+      "damage": 14042,
+      "meanSpeed": 4.306,
+      "crowdPercent": 16.652,
+      "movingPercent": 22.152,
+      "initial": {
+        "n": 34,
+        "clear": 19,
+        "fast": 19,
+        "charge": 8,
+        "lost": 6,
+        "dead": 20,
+        "censored": 0
+      }
+    },
+    "outer": {
+      "wdl": [
+        21,
+        0,
+        3
+      ],
+      "causes": {
+        "commander": 24
+      },
+      "duration": 50.956,
+      "people": 216,
+      "first": 212,
+      "clear": 184,
+      "fast": 169,
+      "qualified": 85,
+      "second": 40,
+      "fall": 68,
+      "died": 164,
+      "riding": 44,
+      "charges": 184,
+      "damage": 14790,
+      "meanSpeed": 4.217,
+      "crowdPercent": 14.841,
+      "movingPercent": 24.15,
+      "initial": {
+        "n": 34,
+        "clear": 19,
+        "fast": 14,
+        "charge": 5,
+        "lost": 5,
+        "dead": 20,
+        "censored": 0
+      }
+    },
+    "slant": {
+      "wdl": [
+        22,
+        0,
+        2
+      ],
+      "causes": {
+        "commander": 24
+      },
+      "duration": 60.529,
+      "people": 216,
+      "first": 207,
+      "clear": 176,
+      "fast": 170,
+      "qualified": 88,
+      "second": 46,
+      "fall": 82,
+      "died": 169,
+      "riding": 40,
+      "charges": 198,
+      "damage": 13576,
+      "meanSpeed": 4.346,
+      "crowdPercent": 14.985,
+      "movingPercent": 22.011,
+      "initial": {
+        "n": 34,
+        "clear": 21,
+        "fast": 17,
+        "charge": 4,
+        "lost": 8,
+        "dead": 18,
+        "censored": 0
+      }
+    }
+  },
+  "original": {
+    "n": 192,
+    "flips": 34,
+    "gain": 12,
+    "loss": 22,
+    "base": {
+      "wdl": [
+        137,
+        0,
+        55
+      ],
+      "causes": {
+        "commander": 192
+      },
+      "duration": 61.534,
+      "people": 1152,
+      "first": 0,
+      "clear": 602,
+      "fast": 540,
+      "qualified": 398,
+      "second": 238,
+      "fall": 620,
+      "died": 1035,
+      "riding": 84,
+      "charges": 971,
+      "damage": 96439,
+      "meanSpeed": 3.89,
+      "crowdPercent": 17.731,
+      "movingPercent": 0,
+      "initial": {
+        "n": 263,
+        "clear": 127,
+        "fast": 116,
+        "charge": 64,
+        "lost": 77,
+        "dead": 113,
+        "censored": 0
+      }
+    },
+    "slant": {
+      "wdl": [
+        127,
+        0,
+        65
+      ],
+      "causes": {
+        "commander": 192
+      },
+      "duration": 66.79,
+      "people": 1152,
+      "first": 1110,
+      "clear": 1020,
+      "fast": 999,
+      "qualified": 632,
+      "second": 415,
+      "fall": 450,
+      "died": 951,
+      "riding": 175,
+      "charges": 1419,
+      "damage": 96249,
+      "meanSpeed": 4.496,
+      "crowdPercent": 11.579,
+      "movingPercent": 19.867,
+      "initial": {
+        "n": 263,
+        "clear": 217,
+        "fast": 185,
+        "charge": 54,
+        "lost": 35,
+        "dead": 80,
+        "censored": 0
+      }
+    }
+  },
+  "deduplicated": {
+    "n": 144,
+    "flips": 23,
+    "gain": 7,
+    "loss": 16,
+    "base": {
+      "wdl": [
+        107,
+        0,
+        37
+      ],
+      "causes": {
+        "commander": 144
+      },
+      "duration": 59.927,
+      "people": 864,
+      "first": 0,
+      "clear": 324,
+      "fast": 271,
+      "qualified": 199,
+      "second": 119,
+      "fall": 477,
+      "died": 801,
+      "riding": 44,
+      "charges": 577,
+      "damage": 63905,
+      "meanSpeed": 3.736,
+      "crowdPercent": 19.448,
+      "movingPercent": 0,
+      "initial": {
+        "n": 199,
+        "clear": 64,
+        "fast": 58,
+        "charge": 32,
+        "lost": 71,
+        "dead": 109,
+        "censored": 0
+      }
+    },
+    "slant": {
+      "wdl": [
+        98,
+        0,
+        46
+      ],
+      "causes": {
+        "commander": 144
+      },
+      "duration": 65.035,
+      "people": 864,
+      "first": 840,
+      "clear": 739,
+      "fast": 719,
+      "qualified": 413,
+      "second": 245,
+      "fall": 352,
+      "died": 728,
+      "riding": 113,
+      "charges": 924,
+      "damage": 63514,
+      "meanSpeed": 4.448,
+      "crowdPercent": 12.025,
+      "movingPercent": 22.07,
+      "initial": {
+        "n": 199,
+        "clear": 153,
+        "fast": 129,
+        "charge": 38,
+        "lost": 34,
+        "dead": 80,
+        "censored": 0
+      }
+    }
+  },
+  "extra": {
+    "n": 48,
+    "flips": 11,
+    "gain": 2,
+    "loss": 9,
+    "base": {
+      "wdl": [
+        43,
+        0,
+        5
+      ],
+      "causes": {
+        "commander": 48
+      },
+      "duration": 53.247,
+      "people": 288,
+      "first": 0,
+      "clear": 21,
+      "fast": 1,
+      "qualified": 0,
+      "second": 0,
+      "fall": 223,
+      "died": 279,
+      "riding": 6,
+      "charges": 64,
+      "damage": 14405,
+      "meanSpeed": 3.233,
+      "crowdPercent": 25.447,
+      "movingPercent": 0,
+      "initial": {
+        "n": 64,
+        "clear": 0,
+        "fast": 0,
+        "charge": 0,
+        "lost": 35,
+        "dead": 44,
+        "censored": 0
+      }
+    },
+    "slant": {
+      "wdl": [
+        36,
+        0,
+        12
+      ],
+      "causes": {
+        "commander": 48
+      },
+      "duration": 57.752,
+      "people": 288,
+      "first": 288,
+      "clear": 235,
+      "fast": 230,
+      "qualified": 103,
+      "second": 28,
+      "fall": 160,
+      "died": 232,
+      "riding": 47,
+      "charges": 187,
+      "damage": 13715,
+      "meanSpeed": 4.313,
+      "crowdPercent": 13.803,
+      "movingPercent": 28.918,
+      "initial": {
+        "n": 64,
+        "clear": 52,
+        "fast": 48,
+        "charge": 21,
+        "lost": 14,
+        "dead": 26,
+        "censored": 0
+      }
+    }
+  },
+  "distinct": {
+    "n": 192,
+    "flips": 34,
+    "gain": 9,
+    "loss": 25,
+    "base": {
+      "wdl": [
+        150,
+        0,
+        42
+      ],
+      "causes": {
+        "commander": 192
+      },
+      "duration": 58.257,
+      "people": 1152,
+      "first": 0,
+      "clear": 345,
+      "fast": 272,
+      "qualified": 199,
+      "second": 119,
+      "fall": 700,
+      "died": 1080,
+      "riding": 50,
+      "charges": 641,
+      "damage": 78310,
+      "meanSpeed": 3.634,
+      "crowdPercent": 20.672,
+      "movingPercent": 0,
+      "initial": {
+        "n": 263,
+        "clear": 64,
+        "fast": 58,
+        "charge": 32,
+        "lost": 106,
+        "dead": 153,
+        "censored": 0
+      }
+    },
+    "slant": {
+      "wdl": [
+        134,
+        0,
+        58
+      ],
+      "causes": {
+        "commander": 192
+      },
+      "duration": 63.214,
+      "people": 1152,
+      "first": 1128,
+      "clear": 974,
+      "fast": 949,
+      "qualified": 516,
+      "second": 273,
+      "fall": 512,
+      "died": 960,
+      "riding": 160,
+      "charges": 1111,
+      "damage": 77229,
+      "meanSpeed": 4.419,
+      "crowdPercent": 12.404,
+      "movingPercent": 23.529,
+      "initial": {
+        "n": 263,
+        "clear": 205,
+        "fast": 177,
+        "charge": 59,
+        "lost": 48,
+        "dead": 106,
+        "censored": 0
+      }
+    }
+  },
+  "opponents": {
+    "铁壁推进": {
+      "n": 48,
+      "flips": 6,
+      "gain": 1,
+      "loss": 5,
+      "base": {
+        "wdl": [
+          47,
+          0,
+          1
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 58.197,
+        "people": 288,
+        "first": 0,
+        "clear": 28,
+        "fast": 1,
+        "qualified": 0,
+        "second": 0,
+        "fall": 107,
+        "died": 287,
+        "riding": 1,
+        "charges": 119,
+        "damage": 16441,
+        "meanSpeed": 3.395,
+        "crowdPercent": 22.778,
+        "movingPercent": 0,
+        "initial": {
+          "n": 71,
+          "clear": 1,
+          "fast": 0,
+          "charge": 0,
+          "lost": 30,
+          "dead": 61,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          43,
+          0,
+          5
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 70.193,
+        "people": 288,
+        "first": 282,
+        "clear": 223,
+        "fast": 210,
+        "qualified": 96,
+        "second": 48,
+        "fall": 95,
+        "died": 271,
+        "riding": 9,
+        "charges": 242,
+        "damage": 17303,
+        "meanSpeed": 4.392,
+        "crowdPercent": 12.549,
+        "movingPercent": 27.104,
+        "initial": {
+          "n": 71,
+          "clear": 37,
+          "fast": 25,
+          "charge": 1,
+          "lost": 19,
+          "dead": 54,
+          "censored": 0
+        }
+      }
+    },
+    "纵深反击": {
+      "n": 48,
+      "flips": 6,
+      "gain": 1,
+      "loss": 5,
+      "base": {
+        "wdl": [
+          30,
+          0,
+          18
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 55.229,
+        "people": 288,
+        "first": 0,
+        "clear": 18,
+        "fast": 1,
+        "qualified": 0,
+        "second": 0,
+        "fall": 227,
+        "died": 280,
+        "riding": 3,
+        "charges": 64,
+        "damage": 14930,
+        "meanSpeed": 3.219,
+        "crowdPercent": 25.757,
+        "movingPercent": 0,
+        "initial": {
+          "n": 64,
+          "clear": 0,
+          "fast": 0,
+          "charge": 0,
+          "lost": 35,
+          "dead": 44,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          26,
+          0,
+          22
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 52.856,
+        "people": 288,
+        "first": 288,
+        "clear": 235,
+        "fast": 229,
+        "qualified": 98,
+        "second": 27,
+        "fall": 159,
+        "died": 234,
+        "riding": 42,
+        "charges": 187,
+        "damage": 13476,
+        "meanSpeed": 4.264,
+        "crowdPercent": 13.738,
+        "movingPercent": 27.654,
+        "initial": {
+          "n": 64,
+          "clear": 52,
+          "fast": 48,
+          "charge": 21,
+          "lost": 14,
+          "dead": 26,
+          "censored": 0
+        }
+      }
+    },
+    "依阵回射": {
+      "n": 48,
+      "flips": 11,
+      "gain": 5,
+      "loss": 6,
+      "base": {
+        "wdl": [
+          30,
+          0,
+          18
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 66.354,
+        "people": 288,
+        "first": 0,
+        "clear": 278,
+        "fast": 269,
+        "qualified": 199,
+        "second": 119,
+        "fall": 143,
+        "died": 234,
+        "riding": 40,
+        "charges": 394,
+        "damage": 32534,
+        "meanSpeed": 4.215,
+        "crowdPercent": 14.093,
+        "movingPercent": 0,
+        "initial": {
+          "n": 64,
+          "clear": 63,
+          "fast": 58,
+          "charge": 32,
+          "lost": 6,
+          "dead": 4,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          29,
+          0,
+          19
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 72.055,
+        "people": 288,
+        "first": 270,
+        "clear": 281,
+        "fast": 280,
+        "qualified": 219,
+        "second": 170,
+        "fall": 98,
+        "died": 223,
+        "riding": 62,
+        "charges": 495,
+        "damage": 32735,
+        "meanSpeed": 4.612,
+        "crowdPercent": 10.495,
+        "movingPercent": 14.513,
+        "initial": {
+          "n": 64,
+          "clear": 64,
+          "fast": 56,
+          "charge": 16,
+          "lost": 1,
+          "dead": 0,
+          "censored": 0
+        }
+      }
+    },
+    "侧翼重整": {
+      "n": 48,
+      "flips": 11,
+      "gain": 2,
+      "loss": 9,
+      "base": {
+        "wdl": [
+          43,
+          0,
+          5
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 53.247,
+        "people": 288,
+        "first": 0,
+        "clear": 21,
+        "fast": 1,
+        "qualified": 0,
+        "second": 0,
+        "fall": 223,
+        "died": 279,
+        "riding": 6,
+        "charges": 64,
+        "damage": 14405,
+        "meanSpeed": 3.233,
+        "crowdPercent": 25.447,
+        "movingPercent": 0,
+        "initial": {
+          "n": 64,
+          "clear": 0,
+          "fast": 0,
+          "charge": 0,
+          "lost": 35,
+          "dead": 44,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          36,
+          0,
+          12
+        ],
+        "causes": {
+          "commander": 48
+        },
+        "duration": 57.752,
+        "people": 288,
+        "first": 288,
+        "clear": 235,
+        "fast": 230,
+        "qualified": 103,
+        "second": 28,
+        "fall": 160,
+        "died": 232,
+        "riding": 47,
+        "charges": 187,
+        "damage": 13715,
+        "meanSpeed": 4.313,
+        "crowdPercent": 13.803,
+        "movingPercent": 28.918,
+        "initial": {
+          "n": 64,
+          "clear": 52,
+          "fast": 48,
+          "charge": 21,
+          "lost": 14,
+          "dead": 26,
+          "censored": 0
+        }
+      }
+    }
+  },
+  "formations": {
+    "standard": {
+      "n": 32,
+      "flips": 3,
+      "gain": 0,
+      "loss": 3,
+      "base": {
+        "wdl": [
+          32,
+          0,
+          0
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 44.328,
+        "people": 224,
+        "first": 0,
+        "clear": 56,
+        "fast": 54,
+        "qualified": 32,
+        "second": 8,
+        "fall": 135,
+        "died": 218,
+        "riding": 6,
+        "charges": 84,
+        "damage": 12544,
+        "meanSpeed": 3.765,
+        "crowdPercent": 25.382,
+        "movingPercent": 0,
+        "initial": {
+          "n": 36,
+          "clear": 12,
+          "fast": 11,
+          "charge": 4,
+          "lost": 14,
+          "dead": 24,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          29,
+          0,
+          3
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 53.623,
+        "people": 224,
+        "first": 223,
+        "clear": 184,
+        "fast": 180,
+        "qualified": 65,
+        "second": 35,
+        "fall": 101,
+        "died": 175,
+        "riding": 39,
+        "charges": 143,
+        "damage": 13404,
+        "meanSpeed": 4.362,
+        "crowdPercent": 14.513,
+        "movingPercent": 24.405,
+        "initial": {
+          "n": 36,
+          "clear": 28,
+          "fast": 24,
+          "charge": 8,
+          "lost": 12,
+          "dead": 20,
+          "censored": 0
+        }
+      }
+    },
+    "infantry": {
+      "n": 32,
+      "flips": 9,
+      "gain": 0,
+      "loss": 9,
+      "base": {
+        "wdl": [
+          26,
+          0,
+          6
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 61.13,
+        "people": 96,
+        "first": 0,
+        "clear": 48,
+        "fast": 24,
+        "qualified": 20,
+        "second": 16,
+        "fall": 48,
+        "died": 96,
+        "riding": 0,
+        "charges": 75,
+        "damage": 9063,
+        "meanSpeed": 3.447,
+        "crowdPercent": 6.342,
+        "movingPercent": 0,
+        "initial": {
+          "n": 40,
+          "clear": 8,
+          "fast": 8,
+          "charge": 6,
+          "lost": 10,
+          "dead": 8,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          17,
+          0,
+          15
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 68.795,
+        "people": 96,
+        "first": 96,
+        "clear": 94,
+        "fast": 94,
+        "qualified": 84,
+        "second": 42,
+        "fall": 42,
+        "died": 95,
+        "riding": 1,
+        "charges": 163,
+        "damage": 8053,
+        "meanSpeed": 4.679,
+        "crowdPercent": 6.372,
+        "movingPercent": 23.739,
+        "initial": {
+          "n": 40,
+          "clear": 38,
+          "fast": 38,
+          "charge": 20,
+          "lost": 4,
+          "dead": 8,
+          "censored": 0
+        }
+      }
+    },
+    "mounted": {
+      "n": 32,
+      "flips": 3,
+      "gain": 1,
+      "loss": 2,
+      "base": {
+        "wdl": [
+          30,
+          0,
+          2
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 48.995,
+        "people": 352,
+        "first": 0,
+        "clear": 95,
+        "fast": 85,
+        "qualified": 56,
+        "second": 32,
+        "fall": 195,
+        "died": 299,
+        "riding": 36,
+        "charges": 196,
+        "damage": 24909,
+        "meanSpeed": 3.39,
+        "crowdPercent": 27.687,
+        "movingPercent": 0,
+        "initial": {
+          "n": 51,
+          "clear": 16,
+          "fast": 16,
+          "charge": 5,
+          "lost": 25,
+          "dead": 35,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          29,
+          0,
+          3
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 50.853,
+        "people": 352,
+        "first": 339,
+        "clear": 272,
+        "fast": 255,
+        "qualified": 121,
+        "second": 52,
+        "fall": 100,
+        "died": 244,
+        "riding": 97,
+        "charges": 279,
+        "damage": 20354,
+        "meanSpeed": 4.195,
+        "crowdPercent": 16.661,
+        "movingPercent": 22.462,
+        "initial": {
+          "n": 51,
+          "clear": 23,
+          "fast": 18,
+          "charge": 5,
+          "lost": 6,
+          "dead": 33,
+          "censored": 0
+        }
+      }
+    },
+    "bows": {
+      "n": 32,
+      "flips": 7,
+      "gain": 0,
+      "loss": 7,
+      "base": {
+        "wdl": [
+          18,
+          0,
+          14
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 67.672,
+        "people": 224,
+        "first": 0,
+        "clear": 74,
+        "fast": 48,
+        "qualified": 32,
+        "second": 16,
+        "fall": 162,
+        "died": 224,
+        "riding": 0,
+        "charges": 106,
+        "damage": 14780,
+        "meanSpeed": 3.647,
+        "crowdPercent": 21.483,
+        "movingPercent": 0,
+        "initial": {
+          "n": 48,
+          "clear": 13,
+          "fast": 8,
+          "charge": 3,
+          "lost": 20,
+          "dead": 34,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          11,
+          0,
+          21
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 69.939,
+        "people": 224,
+        "first": 220,
+        "clear": 198,
+        "fast": 196,
+        "qualified": 99,
+        "second": 59,
+        "fall": 133,
+        "died": 224,
+        "riding": 0,
+        "charges": 217,
+        "damage": 17000,
+        "meanSpeed": 4.458,
+        "crowdPercent": 11.796,
+        "movingPercent": 23.88,
+        "initial": {
+          "n": 48,
+          "clear": 45,
+          "fast": 35,
+          "charge": 2,
+          "lost": 6,
+          "dead": 17,
+          "censored": 0
+        }
+      }
+    },
+    "line": {
+      "n": 32,
+      "flips": 7,
+      "gain": 4,
+      "loss": 3,
+      "base": {
+        "wdl": [
+          20,
+          0,
+          12
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 78.145,
+        "people": 96,
+        "first": 0,
+        "clear": 32,
+        "fast": 21,
+        "qualified": 19,
+        "second": 17,
+        "fall": 52,
+        "died": 96,
+        "riding": 0,
+        "charges": 69,
+        "damage": 6606,
+        "meanSpeed": 3.796,
+        "crowdPercent": 1.837,
+        "movingPercent": 0,
+        "initial": {
+          "n": 40,
+          "clear": 7,
+          "fast": 7,
+          "charge": 6,
+          "lost": 11,
+          "dead": 16,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          21,
+          0,
+          11
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 82.359,
+        "people": 96,
+        "first": 90,
+        "clear": 86,
+        "fast": 85,
+        "qualified": 83,
+        "second": 49,
+        "fall": 46,
+        "died": 95,
+        "riding": 1,
+        "charges": 170,
+        "damage": 8160,
+        "meanSpeed": 4.699,
+        "crowdPercent": 4.914,
+        "movingPercent": 23.894,
+        "initial": {
+          "n": 40,
+          "clear": 33,
+          "fast": 33,
+          "charge": 24,
+          "lost": 6,
+          "dead": 8,
+          "censored": 0
+        }
+      }
+    },
+    "mixed": {
+      "n": 32,
+      "flips": 5,
+      "gain": 4,
+      "loss": 1,
+      "base": {
+        "wdl": [
+          24,
+          0,
+          8
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 49.27,
+        "people": 160,
+        "first": 0,
+        "clear": 40,
+        "fast": 40,
+        "qualified": 40,
+        "second": 30,
+        "fall": 108,
+        "died": 147,
+        "riding": 8,
+        "charges": 111,
+        "damage": 10408,
+        "meanSpeed": 4.061,
+        "crowdPercent": 16.522,
+        "movingPercent": 0,
+        "initial": {
+          "n": 48,
+          "clear": 8,
+          "fast": 8,
+          "charge": 8,
+          "lost": 26,
+          "dead": 36,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          27,
+          0,
+          5
+        ],
+        "causes": {
+          "commander": 32
+        },
+        "duration": 53.714,
+        "people": 160,
+        "first": 160,
+        "clear": 140,
+        "fast": 139,
+        "qualified": 64,
+        "second": 36,
+        "fall": 90,
+        "died": 127,
+        "riding": 22,
+        "charges": 139,
+        "damage": 10258,
+        "meanSpeed": 4.595,
+        "crowdPercent": 9.651,
+        "movingPercent": 23.877,
+        "initial": {
+          "n": 48,
+          "clear": 38,
+          "fast": 29,
+          "charge": 0,
+          "lost": 14,
+          "dead": 20,
+          "censored": 0
+        }
+      }
+    }
+  },
+  "slopes": {
+    "false": {
+      "n": 96,
+      "flips": 16,
+      "gain": 7,
+      "loss": 9,
+      "base": {
+        "wdl": [
+          73,
+          0,
+          23
+        ],
+        "causes": {
+          "commander": 96
+        },
+        "duration": 58.516,
+        "people": 576,
+        "first": 0,
+        "clear": 169,
+        "fast": 133,
+        "qualified": 105,
+        "second": 61,
+        "fall": 364,
+        "died": 555,
+        "riding": 11,
+        "charges": 313,
+        "damage": 38953,
+        "meanSpeed": 3.646,
+        "crowdPercent": 20.649,
+        "movingPercent": 0,
+        "initial": {
+          "n": 119,
+          "clear": 33,
+          "fast": 27,
+          "charge": 11,
+          "lost": 51,
+          "dead": 73,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          71,
+          0,
+          25
+        ],
+        "causes": {
+          "commander": 96
+        },
+        "duration": 66.026,
+        "people": 576,
+        "first": 555,
+        "clear": 479,
+        "fast": 458,
+        "qualified": 269,
+        "second": 125,
+        "fall": 248,
+        "died": 498,
+        "riding": 63,
+        "charges": 530,
+        "damage": 37330,
+        "meanSpeed": 4.462,
+        "crowdPercent": 12.995,
+        "movingPercent": 22.922,
+        "initial": {
+          "n": 119,
+          "clear": 95,
+          "fast": 77,
+          "charge": 14,
+          "lost": 15,
+          "dead": 51,
+          "censored": 0
+        }
+      }
+    },
+    "true": {
+      "n": 96,
+      "flips": 18,
+      "gain": 2,
+      "loss": 16,
+      "base": {
+        "wdl": [
+          77,
+          0,
+          19
+        ],
+        "causes": {
+          "commander": 96
+        },
+        "duration": 57.997,
+        "people": 576,
+        "first": 0,
+        "clear": 176,
+        "fast": 139,
+        "qualified": 94,
+        "second": 58,
+        "fall": 336,
+        "died": 525,
+        "riding": 39,
+        "charges": 328,
+        "damage": 39357,
+        "meanSpeed": 3.622,
+        "crowdPercent": 20.694,
+        "movingPercent": 0,
+        "initial": {
+          "n": 144,
+          "clear": 31,
+          "fast": 31,
+          "charge": 21,
+          "lost": 55,
+          "dead": 80,
+          "censored": 0
+        }
+      },
+      "slant": {
+        "wdl": [
+          63,
+          0,
+          33
+        ],
+        "causes": {
+          "commander": 96
+        },
+        "duration": 60.403,
+        "people": 576,
+        "first": 573,
+        "clear": 495,
+        "fast": 491,
+        "qualified": 247,
+        "second": 148,
+        "fall": 264,
+        "died": 462,
+        "riding": 97,
+        "charges": 581,
+        "damage": 39899,
+        "meanSpeed": 4.377,
+        "crowdPercent": 11.834,
+        "movingPercent": 24.114,
+        "initial": {
+          "n": 144,
+          "clear": 110,
+          "fast": 100,
+          "charge": 45,
+          "lost": 33,
+          "dead": 55,
+          "censored": 0
+        }
+      }
+    }
+  },
+  "web": {
+    "snapshots": 58,
+    "edge": "159.0.4402.55",
+    "examples": 5
+  }
+}

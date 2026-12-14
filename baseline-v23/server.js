@@ -1,0 +1,33 @@
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import { extname } from 'node:path'
+export function serve(port = 5173) {
+  return createServer(async (req, res) => {
+    let url = req.url.split('?')[0].slice(1) || 'index.html'
+    try {
+      if (
+        !/^(?:baseline-v18\/|m3-)(?:guard|valley|captain|run|impact|fall|pike|ranks|wide|late|end)\.jpg$/.test(
+          url,
+        ) &&
+        !/^(?:[\w-]+\.(html|js|css)|node_modules\/three\/(build|examples\/jsm\/controls)\/[\w.]+\.js)$/.test(
+          url,
+        )
+      )
+        throw Error()
+      let data = await readFile(new URL(url, import.meta.url))
+      res.writeHead(200, {
+        'Content-Type': url.endsWith('.jpg')
+          ? 'image/jpeg'
+          : { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css' }[extname(url)] +
+            ';charset=utf-8',
+      })
+      res.end(data)
+    } catch {
+      res.writeHead(404)
+      res.end()
+    }
+  }).listen(port, '127.0.0.1', function () {
+    console.log('http://127.0.0.1:' + this.address().port)
+  })
+}
+if (import.meta.main) serve(Number(process.argv[2] || 5173))

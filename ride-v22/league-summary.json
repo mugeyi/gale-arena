@@ -1,0 +1,2474 @@
+{
+  "before": {
+    "version": 21,
+    "runs": 1728,
+    "unique": 792,
+    "outcomes": {
+      "commander": 778,
+      "both": 14,
+      "timeout": 0
+    },
+    "self": {
+      "commander": 0,
+      "both": 144,
+      "timeout": 0
+    },
+    "terminal": {
+      "pike": 175,
+      "guard": 109,
+      "mixed": 57,
+      "bow": 296,
+      "lance": 21,
+      "rider": 38,
+      "commander": 82
+    },
+    "contributors": {
+      "pike": 206,
+      "guard": 128,
+      "lance": 28,
+      "bow": 333,
+      "rider": 49,
+      "commander": 93
+    },
+    "actions": {
+      "charges": 6681,
+      "draws": 0,
+      "returns": 0,
+      "cuts": 0
+    },
+    "avgTime": 72.594,
+    "table": [
+      {
+        "i": 0,
+        "name": "铁壁推进",
+        "win": 99,
+        "draw": 0,
+        "loss": 33,
+        "points": 297,
+        "charges": 454,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "pike": 14,
+          "guard": 4,
+          "rider": 1,
+          "bow": 13,
+          "mixed": 1
+        }
+      },
+      {
+        "i": 1,
+        "name": "双翼奔袭",
+        "win": 109,
+        "draw": 0,
+        "loss": 23,
+        "points": 327,
+        "charges": 570,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "guard": 3,
+          "mixed": 2,
+          "pike": 9,
+          "bow": 7,
+          "commander": 2
+        }
+      },
+      {
+        "i": 2,
+        "name": "诱敌回射",
+        "win": 20,
+        "draw": 0,
+        "loss": 112,
+        "points": 60,
+        "charges": 755,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "mixed": 11,
+          "bow": 24,
+          "lance": 4,
+          "rider": 6,
+          "pike": 38,
+          "guard": 29
+        }
+      },
+      {
+        "i": 3,
+        "name": "游阵应变",
+        "win": 33,
+        "draw": 0,
+        "loss": 99,
+        "points": 99,
+        "charges": 798,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "lance": 3,
+          "bow": 42,
+          "pike": 34,
+          "mixed": 4,
+          "guard": 8,
+          "commander": 8
+        }
+      },
+      {
+        "i": 4,
+        "name": "纵深反击",
+        "win": 82,
+        "draw": 1,
+        "loss": 49,
+        "points": 247,
+        "charges": 331,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "rider": 10,
+          "mixed": 3,
+          "pike": 3,
+          "commander": 12,
+          "bow": 21
+        }
+      },
+      {
+        "i": 5,
+        "name": "机动补位",
+        "win": 102,
+        "draw": 1,
+        "loss": 29,
+        "points": 307,
+        "charges": 337,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "rider": 5,
+          "bow": 12,
+          "guard": 3,
+          "commander": 6,
+          "mixed": 1,
+          "pike": 2
+        }
+      },
+      {
+        "i": 6,
+        "name": "择机增援",
+        "win": 95,
+        "draw": 0,
+        "loss": 37,
+        "points": 285,
+        "charges": 341,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "pike": 7,
+          "mixed": 2,
+          "bow": 15,
+          "rider": 3,
+          "commander": 8,
+          "guard": 2
+        }
+      },
+      {
+        "i": 7,
+        "name": "侧翼重整",
+        "win": 51,
+        "draw": 1,
+        "loss": 80,
+        "points": 154,
+        "charges": 470,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "pike": 10,
+          "bow": 33,
+          "guard": 11,
+          "mixed": 7,
+          "commander": 17,
+          "rider": 2
+        }
+      },
+      {
+        "i": 8,
+        "name": "步骑轮换",
+        "win": 70,
+        "draw": 1,
+        "loss": 61,
+        "points": 211,
+        "charges": 378,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "mixed": 3,
+          "guard": 5,
+          "pike": 8,
+          "bow": 29,
+          "rider": 1,
+          "commander": 15
+        }
+      },
+      {
+        "i": 9,
+        "name": "依阵回射",
+        "win": 39,
+        "draw": 12,
+        "loss": 81,
+        "points": 129,
+        "charges": 746,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "mixed": 8,
+          "bow": 35,
+          "pike": 17,
+          "guard": 15,
+          "rider": 3,
+          "commander": 2,
+          "lance": 1
+        }
+      },
+      {
+        "i": 10,
+        "name": "盾枪合阵",
+        "win": 29,
+        "draw": 0,
+        "loss": 103,
+        "points": 87,
+        "charges": 751,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "bow": 35,
+          "lance": 12,
+          "mixed": 11,
+          "guard": 14,
+          "commander": 9,
+          "pike": 18,
+          "rider": 4
+        }
+      },
+      {
+        "i": 11,
+        "name": "审势合阵",
+        "win": 49,
+        "draw": 12,
+        "loss": 71,
+        "points": 159,
+        "charges": 750,
+        "draws": 0,
+        "returns": 0,
+        "cuts": 0,
+        "terminal": {
+          "commander": 3,
+          "bow": 30,
+          "pike": 15,
+          "guard": 15,
+          "mixed": 4,
+          "rider": 3,
+          "lance": 1
+        }
+      }
+    ]
+  },
+  "after": {
+    "version": 22,
+    "runs": 1728,
+    "unique": 792,
+    "outcomes": {
+      "commander": 778,
+      "both": 14,
+      "timeout": 0
+    },
+    "self": {
+      "commander": 0,
+      "both": 144,
+      "timeout": 0
+    },
+    "terminal": {
+      "pike": 172,
+      "mixed": 54,
+      "guard": 185,
+      "bow": 278,
+      "lance": 14,
+      "commander": 57,
+      "rider": 18
+    },
+    "contributors": {
+      "pike": 210,
+      "guard": 216,
+      "bow": 307,
+      "lance": 14,
+      "commander": 64,
+      "rider": 22
+    },
+    "actions": {
+      "charges": 7289,
+      "draws": 12471,
+      "returns": 4433,
+      "cuts": 30715
+    },
+    "avgTime": 66.63,
+    "table": [
+      {
+        "i": 0,
+        "name": "铁壁推进",
+        "win": 96,
+        "draw": 0,
+        "loss": 36,
+        "points": 288,
+        "charges": 473,
+        "draws": 970,
+        "returns": 433,
+        "cuts": 2975,
+        "terminal": {
+          "pike": 16,
+          "mixed": 5,
+          "guard": 4,
+          "commander": 1,
+          "bow": 10
+        }
+      },
+      {
+        "i": 1,
+        "name": "双翼奔袭",
+        "win": 130,
+        "draw": 0,
+        "loss": 2,
+        "points": 390,
+        "charges": 479,
+        "draws": 877,
+        "returns": 51,
+        "cuts": 2144,
+        "terminal": {
+          "bow": 1,
+          "pike": 1
+        }
+      },
+      {
+        "i": 2,
+        "name": "诱敌回射",
+        "win": 27,
+        "draw": 0,
+        "loss": 105,
+        "points": 81,
+        "charges": 592,
+        "draws": 1118,
+        "returns": 359,
+        "cuts": 3277,
+        "terminal": {
+          "pike": 32,
+          "guard": 36,
+          "bow": 18,
+          "mixed": 15,
+          "rider": 2,
+          "commander": 2
+        }
+      },
+      {
+        "i": 3,
+        "name": "游阵应变",
+        "win": 24,
+        "draw": 0,
+        "loss": 108,
+        "points": 72,
+        "charges": 718,
+        "draws": 1288,
+        "returns": 572,
+        "cuts": 3003,
+        "terminal": {
+          "lance": 3,
+          "bow": 56,
+          "pike": 38,
+          "guard": 9,
+          "commander": 1,
+          "mixed": 1
+        }
+      },
+      {
+        "i": 4,
+        "name": "纵深反击",
+        "win": 81,
+        "draw": 0,
+        "loss": 51,
+        "points": 243,
+        "charges": 578,
+        "draws": 916,
+        "returns": 325,
+        "cuts": 2023,
+        "terminal": {
+          "pike": 4,
+          "bow": 21,
+          "guard": 13,
+          "mixed": 4,
+          "commander": 7,
+          "rider": 2
+        }
+      },
+      {
+        "i": 5,
+        "name": "机动补位",
+        "win": 90,
+        "draw": 1,
+        "loss": 41,
+        "points": 271,
+        "charges": 587,
+        "draws": 923,
+        "returns": 347,
+        "cuts": 1953,
+        "terminal": {
+          "pike": 4,
+          "rider": 4,
+          "bow": 10,
+          "guard": 14,
+          "commander": 9
+        }
+      },
+      {
+        "i": 6,
+        "name": "择机增援",
+        "win": 93,
+        "draw": 2,
+        "loss": 37,
+        "points": 281,
+        "charges": 589,
+        "draws": 931,
+        "returns": 332,
+        "cuts": 1991,
+        "terminal": {
+          "pike": 5,
+          "mixed": 3,
+          "bow": 11,
+          "guard": 12,
+          "commander": 6
+        }
+      },
+      {
+        "i": 7,
+        "name": "侧翼重整",
+        "win": 57,
+        "draw": 0,
+        "loss": 75,
+        "points": 171,
+        "charges": 809,
+        "draws": 1010,
+        "returns": 536,
+        "cuts": 1711,
+        "terminal": {
+          "pike": 10,
+          "bow": 31,
+          "guard": 16,
+          "mixed": 3,
+          "commander": 11,
+          "rider": 4
+        }
+      },
+      {
+        "i": 8,
+        "name": "步骑轮换",
+        "win": 86,
+        "draw": 1,
+        "loss": 45,
+        "points": 259,
+        "charges": 592,
+        "draws": 989,
+        "returns": 344,
+        "cuts": 1902,
+        "terminal": {
+          "pike": 7,
+          "bow": 10,
+          "rider": 3,
+          "guard": 13,
+          "commander": 11,
+          "mixed": 1
+        }
+      },
+      {
+        "i": 9,
+        "name": "依阵回射",
+        "win": 31,
+        "draw": 12,
+        "loss": 89,
+        "points": 105,
+        "charges": 624,
+        "draws": 1145,
+        "returns": 377,
+        "cuts": 3237,
+        "terminal": {
+          "guard": 24,
+          "lance": 4,
+          "pike": 16,
+          "bow": 35,
+          "mixed": 6,
+          "commander": 3,
+          "rider": 1
+        }
+      },
+      {
+        "i": 10,
+        "name": "盾枪合阵",
+        "win": 21,
+        "draw": 0,
+        "loss": 111,
+        "points": 63,
+        "charges": 624,
+        "draws": 1154,
+        "returns": 379,
+        "cuts": 3252,
+        "terminal": {
+          "mixed": 10,
+          "pike": 26,
+          "lance": 4,
+          "guard": 25,
+          "bow": 42,
+          "commander": 3,
+          "rider": 1
+        }
+      },
+      {
+        "i": 11,
+        "name": "审势合阵",
+        "win": 42,
+        "draw": 12,
+        "loss": 78,
+        "points": 138,
+        "charges": 624,
+        "draws": 1150,
+        "returns": 378,
+        "cuts": 3247,
+        "terminal": {
+          "bow": 33,
+          "mixed": 6,
+          "pike": 13,
+          "lance": 3,
+          "guard": 19,
+          "commander": 3,
+          "rider": 1
+        }
+      }
+    ]
+  },
+  "changed": 142,
+  "flipped": 138,
+  "pairs": [
+    {
+      "i": 2,
+      "j": 3,
+      "from": [
+        4,
+        0,
+        8
+      ],
+      "to": [
+        11,
+        0,
+        1
+      ],
+      "flipped": 9,
+      "changed": 9
+    },
+    {
+      "i": 1,
+      "j": 4,
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 7,
+      "changed": 7
+    },
+    {
+      "i": 1,
+      "j": 5,
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 7,
+      "changed": 7
+    },
+    {
+      "i": 3,
+      "j": 7,
+      "from": [
+        9,
+        0,
+        3
+      ],
+      "to": [
+        8,
+        0,
+        4
+      ],
+      "flipped": 7,
+      "changed": 7
+    },
+    {
+      "i": 2,
+      "j": 10,
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        0,
+        2
+      ],
+      "flipped": 6,
+      "changed": 6
+    },
+    {
+      "i": 4,
+      "j": 5,
+      "from": [
+        1,
+        0,
+        11
+      ],
+      "to": [
+        5,
+        0,
+        7
+      ],
+      "flipped": 6,
+      "changed": 6
+    },
+    {
+      "i": 5,
+      "j": 8,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        6,
+        0,
+        6
+      ],
+      "flipped": 6,
+      "changed": 6
+    },
+    {
+      "i": 3,
+      "j": 10,
+      "from": [
+        4,
+        0,
+        8
+      ],
+      "to": [
+        5,
+        0,
+        7
+      ],
+      "flipped": 5,
+      "changed": 5
+    },
+    {
+      "i": 4,
+      "j": 8,
+      "from": [
+        3,
+        1,
+        8
+      ],
+      "to": [
+        4,
+        0,
+        8
+      ],
+      "flipped": 4,
+      "changed": 5
+    },
+    {
+      "i": 6,
+      "j": 8,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        7,
+        1,
+        4
+      ],
+      "flipped": 4,
+      "changed": 5
+    },
+    {
+      "i": 6,
+      "j": 9,
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 5,
+      "changed": 5
+    },
+    {
+      "i": 6,
+      "j": 11,
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 5,
+      "changed": 5
+    },
+    {
+      "i": 8,
+      "j": 9,
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 5,
+      "changed": 5
+    },
+    {
+      "i": 8,
+      "j": 11,
+      "from": [
+        7,
+        0,
+        5
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 5,
+      "changed": 5
+    },
+    {
+      "i": 2,
+      "j": 9,
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        3,
+        0,
+        9
+      ],
+      "flipped": 4,
+      "changed": 4
+    },
+    {
+      "i": 2,
+      "j": 11,
+      "from": [
+        5,
+        0,
+        7
+      ],
+      "to": [
+        3,
+        0,
+        9
+      ],
+      "flipped": 4,
+      "changed": 4
+    },
+    {
+      "i": 3,
+      "j": 9,
+      "from": [
+        4,
+        0,
+        8
+      ],
+      "to": [
+        2,
+        0,
+        10
+      ],
+      "flipped": 4,
+      "changed": 4
+    },
+    {
+      "i": 3,
+      "j": 11,
+      "from": [
+        4,
+        0,
+        8
+      ],
+      "to": [
+        2,
+        0,
+        10
+      ],
+      "flipped": 4,
+      "changed": 4
+    },
+    {
+      "i": 5,
+      "j": 6,
+      "from": [
+        3,
+        0,
+        9
+      ],
+      "to": [
+        6,
+        1,
+        5
+      ],
+      "flipped": 3,
+      "changed": 4
+    },
+    {
+      "i": 0,
+      "j": 11,
+      "from": [
+        2,
+        0,
+        10
+      ],
+      "to": [
+        1,
+        0,
+        11
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 1,
+      "j": 6,
+      "from": [
+        9,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 1,
+      "j": 8,
+      "from": [
+        9,
+        0,
+        3
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 3,
+      "j": 8,
+      "from": [
+        1,
+        0,
+        11
+      ],
+      "to": [
+        4,
+        0,
+        8
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 4,
+      "j": 6,
+      "from": [
+        2,
+        0,
+        10
+      ],
+      "to": [
+        3,
+        0,
+        9
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 4,
+      "j": 7,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        8,
+        0,
+        4
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 7,
+      "j": 8,
+      "from": [
+        3,
+        0,
+        9
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 3,
+      "changed": 3
+    },
+    {
+      "i": 0,
+      "j": 10,
+      "from": [
+        2,
+        0,
+        10
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 2,
+      "changed": 2
+    },
+    {
+      "i": 5,
+      "j": 7,
+      "from": [
+        11,
+        1,
+        0
+      ],
+      "to": [
+        11,
+        0,
+        1
+      ],
+      "flipped": 1,
+      "changed": 2
+    },
+    {
+      "i": 7,
+      "j": 9,
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 2,
+      "changed": 2
+    },
+    {
+      "i": 7,
+      "j": 11,
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 2,
+      "changed": 2
+    },
+    {
+      "i": 9,
+      "j": 10,
+      "from": [
+        10,
+        0,
+        2
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 2,
+      "changed": 2
+    },
+    {
+      "i": 10,
+      "j": 11,
+      "from": [
+        2,
+        0,
+        10
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 2,
+      "changed": 2
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "from": [
+        9,
+        0,
+        3
+      ],
+      "to": [
+        10,
+        0,
+        2
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 4,
+      "j": 9,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 4,
+      "j": 10,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 4,
+      "j": 11,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 5,
+      "j": 9,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 5,
+      "j": 11,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 1,
+      "changed": 1
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 4,
+      "from": [
+        11,
+        0,
+        1
+      ],
+      "to": [
+        11,
+        0,
+        1
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 5,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 6,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 7,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 8,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 0,
+      "j": 9,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 1,
+      "j": 7,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 1,
+      "j": 9,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 1,
+      "j": 10,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 1,
+      "j": 11,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 2,
+      "j": 4,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 2,
+      "j": 5,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 2,
+      "j": 6,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 2,
+      "j": 7,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 2,
+      "j": 8,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 3,
+      "j": 4,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 3,
+      "j": 5,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 3,
+      "j": 6,
+      "from": [
+        0,
+        0,
+        12
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 5,
+      "j": 10,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 6,
+      "j": 7,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 6,
+      "j": 10,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 7,
+      "j": 10,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 8,
+      "j": 10,
+      "from": [
+        12,
+        0,
+        0
+      ],
+      "to": [
+        12,
+        0,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    },
+    {
+      "i": 9,
+      "j": 11,
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        0,
+        12,
+        0
+      ],
+      "flipped": 0,
+      "changed": 0
+    }
+  ],
+  "different": [
+    {
+      "id": "0/10/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "0/10/10",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "0/11/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "0/11/10",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "0/11/12",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/3/10",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/1",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/4/12",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/7",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/5/12",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/6/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/6/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/6/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/8/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/8/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "1/8/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/1",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/6",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/3/7",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/3/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/9/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/9/5",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/9/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/9/9",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/10/1",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/10/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/10/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/10/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/10/9",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/10/10",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/11/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "2/11/5",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/11/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "2/11/9",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/7/1",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/7/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/7/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/7/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/7/9",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/7/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/7/12",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/8/4",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/8/7",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/8/10",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/9/3",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/9/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/9/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/9/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/10/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/10/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/10/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/10/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/10/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/11/3",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/11/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "3/11/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "3/11/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/5/1",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/5/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/5/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/5/7",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/5/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/5/12",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/6/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/6/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/6/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/7/4",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/7/9",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/7/12",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/8/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/8/3",
+      "from": -1,
+      "to": 0,
+      "flipped": false
+    },
+    {
+      "id": "4/8/4",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/8/5",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "4/8/12",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/9/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/10/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "4/11/2",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "5/6/1",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "5/6/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "5/6/4",
+      "from": 1,
+      "to": -1,
+      "flipped": false
+    },
+    {
+      "id": "5/6/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "5/7/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/7/11",
+      "from": -1,
+      "to": 0,
+      "flipped": false
+    },
+    {
+      "id": "5/8/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/8/4",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/8/5",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/8/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/8/8",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/8/9",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "5/9/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "5/11/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/8/1",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "6/8/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "6/8/4",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "6/8/6",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "6/8/7",
+      "from": 1,
+      "to": -1,
+      "flipped": false
+    },
+    {
+      "id": "6/9/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/9/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/9/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/9/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/9/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/11/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/11/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/11/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/11/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "6/11/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "7/8/2",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "7/8/7",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "7/8/11",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "7/9/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "7/9/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "7/11/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "7/11/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/9/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/9/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/9/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/9/9",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/9/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/11/5",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/11/6",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/11/8",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/11/9",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "8/11/11",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "9/10/3",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "9/10/10",
+      "from": 1,
+      "to": 0,
+      "flipped": true
+    },
+    {
+      "id": "10/11/3",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    },
+    {
+      "id": "10/11/10",
+      "from": 0,
+      "to": 1,
+      "flipped": true
+    }
+  ]
+}

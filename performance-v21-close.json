@@ -1,0 +1,50 @@
+{
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "quality": "精细",
+  "edge": "159.0.4402.55",
+  "headed": true,
+  "riders": {
+    "start": 120,
+    "end": 220,
+    "frames": 810,
+    "alive": [
+      100,
+      100
+    ],
+    "avgMs": 6.17358024691542,
+    "fps": 161.98056233247183,
+    "low1": 100.6711409412753,
+    "maxTriangles": 3102876,
+    "p95": 7.399999998509884,
+    "maxMs": 11.100000001490116,
+    "drawMs": 5.549876543281623,
+    "maxDrawMs": 10.600000001490116,
+    "visibleFrames": 810,
+    "focusedFrames": 810,
+    "intervalsOver100ms": 0
+  },
+  "crowd": {
+    "start": 410,
+    "end": 510,
+    "frames": 709,
+    "alive": [
+      93,
+      87
+    ],
+    "avgMs": 7.054301833568406,
+    "fps": 141.75747275817255,
+    "low1": 111.73184354984039,
+    "maxTriangles": 3747524,
+    "p95": 8,
+    "maxMs": 9.200000002980232,
+    "drawMs": 6.6950634695768185,
+    "maxDrawMs": 8.200000002980232,
+    "visibleFrames": 709,
+    "focusedFrames": 709,
+    "intervalsOver100ms": 0
+  },
+  "events": 985,
+  "tick": 1204
+}

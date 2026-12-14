@@ -1,0 +1,359 @@
+{
+  "seed": 17,
+  "hz": 20,
+  "end": 200,
+  "baseline": "turn-before.json",
+  "browser": "Edge 159.0.4402.55",
+  "checks": {
+    "v24UnitsAndGroupsEveryStep": true,
+    "sameSlotSetsEveryStep": true,
+    "mirrorPositionsAndJamEveryStep": true,
+    "oldAndNewReportRestore": true,
+    "webAndNodeReportsEqual": true,
+    "orderedEvents": []
+  },
+  "after": [
+    {
+      "config": [
+        7,
+        7
+      ],
+      "rules": 63,
+      "hz": 20,
+      "seed": 17,
+      "data": [
+        {
+          "cols": 7,
+          "settled": 51,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "cols": 7,
+          "settled": 51,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "state": "861e9e2881c76c8d7c964ad6ec5aa6c72a55255c90a06bf85d741b597255d75d",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        14
+      ],
+      "rules": 63,
+      "hz": 20,
+      "seed": 17,
+      "data": [
+        {
+          "cols": 14,
+          "settled": 81,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "cols": 14,
+          "settled": 81,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "state": "5dee37f27cbf3e4644730cdd90ca0a20d58efef5a0cb5df3a766ae50fafd58f6",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        7,
+        14
+      ],
+      "rules": 63,
+      "hz": 20,
+      "seed": 17,
+      "data": [
+        {
+          "cols": 7,
+          "settled": 51,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "cols": 14,
+          "settled": 81,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "state": "70ae6db5ea5f6751601b646666443cf0fb0cd0481e79c461cbb0e91f6fed797b",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        7
+      ],
+      "rules": 63,
+      "hz": 20,
+      "seed": 17,
+      "data": [
+        {
+          "cols": 14,
+          "settled": 81,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "cols": 7,
+          "settled": 51,
+          "jam": 0,
+          "arrived": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "state": "8cd69b7a1cb3b3c56787285db6fb92a72aad539cabfca03a165bd5dfba626690",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "web": [
+    {
+      "config": [
+        7,
+        7
+      ],
+      "before": true,
+      "state": "c47bdc5347406c0f8c9fc0cffce2a5062f0db92d3b18a3e4ad00cbaeca48f51e",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        7,
+        7
+      ],
+      "before": false,
+      "state": "861e9e2881c76c8d7c964ad6ec5aa6c72a55255c90a06bf85d741b597255d75d",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        14
+      ],
+      "before": true,
+      "state": "5dee37f27cbf3e4644730cdd90ca0a20d58efef5a0cb5df3a766ae50fafd58f6",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        14
+      ],
+      "before": false,
+      "state": "5dee37f27cbf3e4644730cdd90ca0a20d58efef5a0cb5df3a766ae50fafd58f6",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        7,
+        14
+      ],
+      "before": true,
+      "state": "bf26d0f78ee6fb361804a8b039560597f19de88fc771a4cc50e7a2c64bc99d24",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        7,
+        14
+      ],
+      "before": false,
+      "state": "70ae6db5ea5f6751601b646666443cf0fb0cd0481e79c461cbb0e91f6fed797b",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        7
+      ],
+      "before": true,
+      "state": "a90dbed61e105d6a24967100dd4b55977cb6f679f2fa286e5e1a7484d22bf056",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "config": [
+        14,
+        7
+      ],
+      "before": false,
+      "state": "8cd69b7a1cb3b3c56787285db6fb92a72aad539cabfca03a165bd5dfba626690",
+      "events": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ]
+}

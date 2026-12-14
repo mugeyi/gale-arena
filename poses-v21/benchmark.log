@@ -1,0 +1,155 @@
+
+> gale-pass@21.0.0 poses-bench
+> node browser.js --performance --headed --v21 && node m3-close.js --v21
+
+http://127.0.0.1:54029
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  edge: '159.0.4402.55',
+  headed: true
+}
+director click [ true, 347, 'director' ] []
+{
+  i: 0,
+  j: 1,
+  pause: false,
+  speed: 1,
+  quality: '精细',
+  events: 922,
+  eventsHash: '7dd4bd3dd7ee52c48d8319f47c1ea545f7999b7f1d0fb4508b9ba4da8c630344',
+  stateHash: 'c0e99b072d0f73cfdf10ab6d35f17cce98442b61a49576a1d2d4a1b298bb2c89',
+  result: { winner: 1, reason: 'commander', tick: 961 },
+  frames: 808,
+  low1: 106.00706714897264,
+  firstEvent: 222,
+  avgMs: 6.187128712865754,
+  fps: 161.62586013776655,
+  p95: 7.299999997019768,
+  alive: [ 100, 97 ],
+  visibleFrames: 808,
+  focusedFrames: 808,
+  drawMs: 5.648514851457485,
+  intervalsOver100ms: 0,
+  ms100: 6.232569974550915,
+  fps100: 160.4474565200617,
+  frames100: 393,
+  low100: 100.50251257033972,
+  tracking: {
+    frames: 800,
+    visibleFrames: 800,
+    focusedFrames: 800,
+    drawMs: 6.220875000003725,
+    intervalsOver100ms: 0,
+    low1: 81.30081301551714,
+    avgMs: 6.5548749999981375,
+    fps: 152.55821049223428,
+    p95: 8.100000001490116,
+    alive: [ 96, 84 ]
+  }
+}
+director click [ true, 344, 'director' ] []
+{
+  i: 0,
+  j: 1,
+  pause: false,
+  speed: 1,
+  quality: '流畅',
+  events: 922,
+  eventsHash: '7dd4bd3dd7ee52c48d8319f47c1ea545f7999b7f1d0fb4508b9ba4da8c630344',
+  stateHash: 'c0e99b072d0f73cfdf10ab6d35f17cce98442b61a49576a1d2d4a1b298bb2c89',
+  result: { winner: 1, reason: 'commander', tick: 961 },
+  frames: 823,
+  low1: 111.38613861796976,
+  firstEvent: 222,
+  avgMs: 6.075455650062564,
+  fps: 164.59670806578964,
+  p95: 6.800000004470348,
+  alive: [ 100, 97 ],
+  visibleFrames: 823,
+  focusedFrames: 823,
+  drawMs: 5.228189550466917,
+  intervalsOver100ms: 0,
+  ms100: 6.076178660057023,
+  fps100: 164.5771225546247,
+  frames100: 403,
+  low100: 123.76237621936433,
+  tracking: {
+    frames: 859,
+    visibleFrames: 859,
+    focusedFrames: 859,
+    drawMs: 5.262281723086298,
+    intervalsOver100ms: 0,
+    low1: 87.29388943278673,
+    avgMs: 6.110128055880664,
+    fps: 163.6626910032687,
+    p95: 6.800000004470348,
+    alive: [ 96, 84 ]
+  }
+}
+http://127.0.0.1:54092
+234 [
+  234,
+  5.5999999940395355,
+  100,
+  3056592,
+  5.299999997019768,
+  'visible',
+  true
+]
+320 [ 320, 6.600000001490116, 96, 2697848, 5, 'visible', true ]
+530 [ 530, 7.300000004470348, 84, 3684220, 7, 'visible', true ]
+1204 [
+  1204,
+  1040.3999999985099,
+  17,
+  1840244,
+  13.099999994039536,
+  'visible',
+  true
+]
+{
+  gpu: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)',
+  width: 1920,
+  height: 1080,
+  quality: '精细',
+  edge: '159.0.4402.55',
+  headed: true,
+  riders: {
+    start: 120,
+    end: 220,
+    frames: 810,
+    alive: [ 100, 100 ],
+    avgMs: 6.17358024691542,
+    fps: 161.98056233247183,
+    low1: 100.6711409412753,
+    maxTriangles: 3102876,
+    p95: 7.399999998509884,
+    maxMs: 11.100000001490116,
+    drawMs: 5.549876543281623,
+    maxDrawMs: 10.600000001490116,
+    visibleFrames: 810,
+    focusedFrames: 810,
+    intervalsOver100ms: 0
+  },
+  crowd: {
+    start: 410,
+    end: 510,
+    frames: 709,
+    alive: [ 93, 87 ],
+    avgMs: 7.054301833568406,
+    fps: 141.75747275817255,
+    low1: 111.73184354984039,
+    maxTriangles: 3747524,
+    p95: 8,
+    maxMs: 9.200000002980232,
+    drawMs: 6.6950634695768185,
+    maxDrawMs: 8.200000002980232,
+    visibleFrames: 709,
+    focusedFrames: 709,
+    intervalsOver100ms: 0
+  },
+  events: 985,
+  tick: 1204
+}

@@ -1,0 +1,286 @@
+{
+  "rows": [
+    {
+      "name": "charge",
+      "tick": 98,
+      "frames": 673,
+      "first": {
+        "t": 30.33333,
+        "gap": 33.353
+      },
+      "firstFast": 38.16667,
+      "arc": 2.40212,
+      "arcSamples": 318,
+      "bind": 0,
+      "left": 0,
+      "quality": 0,
+      "topAngle": 2.0679,
+      "loc": 112,
+      "topSword": 0.3194,
+      "worstSword": 91.16667,
+      "topWrist": 0.07678,
+      "worstChange": 56,
+      "topElbow": 0.07746,
+      "topLocal": 0.01995,
+      "cross": 0,
+      "nearContact": null,
+      "flatGap": null,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "name": "wheel",
+      "tick": 71,
+      "frames": 751,
+      "first": {
+        "t": 30.83333,
+        "gap": 85.108
+      },
+      "firstFast": 38.16667,
+      "firstLow": 77.83333,
+      "firstReturn": 98,
+      "arc": 2.37902,
+      "arcSamples": 390,
+      "bind": 0,
+      "left": 0,
+      "quality": 0,
+      "topAngle": 1.69678,
+      "loc": 77.16667,
+      "topSword": 0.89175,
+      "worstSword": 79.16667,
+      "topWrist": 0.07681,
+      "worstChange": 48,
+      "topElbow": 0.07763,
+      "topLocal": 0.02412,
+      "cross": 0,
+      "nearContact": null,
+      "flatGap": null,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "name": "horse",
+      "tick": 58,
+      "frames": 439,
+      "first": {
+        "t": 29.5,
+        "gap": 17.12025
+      },
+      "firstFast": 38.16667,
+      "arc": 1.97469,
+      "arcSamples": 96,
+      "bind": 0,
+      "left": 0,
+      "quality": 0,
+      "topAngle": 4.64345,
+      "loc": 73,
+      "topSword": 0.31715,
+      "worstSword": 51.66667,
+      "topWrist": 0.07868,
+      "worstChange": 56.83333,
+      "topElbow": 0.07756,
+      "topLocal": 0.01904,
+      "cross": 0,
+      "nearContact": 0.05381,
+      "flatGap": 0.05381,
+      "before": 1.57331,
+      "after": 0.17396
+    },
+    {
+      "name": "halt",
+      "tick": 107,
+      "frames": 739,
+      "first": {
+        "t": 29.5,
+        "gap": 17.12025
+      },
+      "firstFast": 38.16667,
+      "arc": 1.97469,
+      "arcSamples": 96,
+      "bind": 0,
+      "left": 0,
+      "quality": 0,
+      "topAngle": 4.87213,
+      "loc": 73.83333,
+      "topSword": 8.05515,
+      "worstSword": 85.66667,
+      "topWrist": 0.07868,
+      "worstChange": 56.83333,
+      "topElbow": 0.07756,
+      "topLocal": 0.04767,
+      "cross": 0,
+      "nearContact": 0.00226,
+      "flatGap": 0.11569,
+      "before": 1.13991,
+      "after": 0.72432
+    },
+    {
+      "name": "return",
+      "tick": 149,
+      "frames": 967,
+      "first": {
+        "t": 29.83333,
+        "gap": 15.37525
+      },
+      "firstFast": 38.16667,
+      "arc": 7.27421,
+      "arcSamples": 144,
+      "bind": 0,
+      "left": 0,
+      "quality": 0,
+      "topAngle": 4.8431,
+      "loc": 77.83333,
+      "topSword": 9.51951,
+      "worstSword": 109,
+      "topWrist": 0.08011,
+      "worstChange": 144.16667,
+      "topElbow": 0.07908,
+      "topLocal": 0.04652,
+      "cross": 0,
+      "nearContact": null,
+      "flatGap": null,
+      "before": 0,
+      "after": 0
+    }
+  ],
+  "comparison": [
+    {
+      "version": "v21",
+      "firstFlat": {
+        "tick": 110,
+        "height": 6.22502,
+        "gap": 4.7425,
+        "speed": 6.35
+      },
+      "contact": {
+        "tick": 120,
+        "height": -18.92959,
+        "gap": 1.5675,
+        "speed": 6.35
+      },
+      "fastFrames": 64,
+      "flat": 0,
+      "mean": 52.00244,
+      "speed": 6.34922,
+      "poses": [
+        {
+          "tick": 10,
+          "height": 50.2169,
+          "gap": 40.49375,
+          "speed": 1.75
+        },
+        {
+          "tick": 25,
+          "height": 49.67342,
+          "gap": 36.18125,
+          "speed": 4.375
+        },
+        {
+          "tick": 35,
+          "height": 51.24949,
+          "gap": 32.2125,
+          "speed": 6.125
+        },
+        {
+          "tick": 45,
+          "height": 53.50423,
+          "gap": 27.74,
+          "speed": 6.35
+        },
+        {
+          "tick": 55,
+          "height": 53.85234,
+          "gap": 23.265,
+          "speed": 6.35
+        },
+        {
+          "tick": 65,
+          "height": 51.72026,
+          "gap": 19.03,
+          "speed": 6.35
+        },
+        {
+          "tick": 75,
+          "height": 48.32045,
+          "gap": 15.855,
+          "speed": 6.35
+        },
+        {
+          "tick": 85,
+          "height": 46.26354,
+          "gap": 12.68,
+          "speed": 6.35
+        }
+      ]
+    },
+    {
+      "version": "v22",
+      "firstFlat": {
+        "tick": 31,
+        "height": 6.19977,
+        "gap": 33.353,
+        "speed": 6.345
+      },
+      "contact": {
+        "tick": 98,
+        "height": -3.66178,
+        "gap": 2.838,
+        "speed": 8.2
+      },
+      "fastFrames": 55,
+      "flat": 55,
+      "mean": 3.04878,
+      "speed": 8.03718,
+      "poses": [
+        {
+          "tick": 10,
+          "height": 50.22317,
+          "gap": 40.48775,
+          "speed": 1.83
+        },
+        {
+          "tick": 25,
+          "height": 41.57311,
+          "gap": 35.87525,
+          "speed": 5.055
+        },
+        {
+          "tick": 35,
+          "height": 2.87281,
+          "gap": 31.4565,
+          "speed": 7.205
+        },
+        {
+          "tick": 45,
+          "height": 4.31695,
+          "gap": 26.148,
+          "speed": 8.2
+        },
+        {
+          "tick": 55,
+          "height": 2.0879,
+          "gap": 20.748,
+          "speed": 8.2
+        },
+        {
+          "tick": 65,
+          "height": -4.11492,
+          "gap": 16.368,
+          "speed": 8.2
+        },
+        {
+          "tick": 75,
+          "height": -4.27366,
+          "gap": 12.268,
+          "speed": 8.2
+        },
+        {
+          "tick": 85,
+          "height": -1.3322,
+          "gap": 8.168,
+          "speed": 8.2
+        }
+      ]
+    }
+  ]
+}

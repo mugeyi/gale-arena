@@ -1,0 +1,180 @@
+{
+  "hardware": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1.0000000298023224,
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memoryMiB": 16176,
+    "headed": true,
+    "syncPixel": false,
+    "avoidBackgroundThrottling": true
+  },
+  "matches": [
+    {
+      "method": "1x-high",
+      "quality": "精细",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 973
+      },
+      "units": 100,
+      "count": 966,
+      "events": "36f302c2a386d6dcac50c269d2f11a5727ff8b40ed63ea144225eba2a4afc824",
+      "state": "25813288f7ae838ff0d303ff3a1e6af8af191d5bcc693d08d3caa0a82576c339",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tracked": null,
+      "hundred": {
+        "from": 220,
+        "until": 275,
+        "frames": 452,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 6.074,
+        "fps": 164.645,
+        "p95": 8.2,
+        "p99": 9.8,
+        "low1": 89.928,
+        "drawMs": 2.334,
+        "calls": 85,
+        "triangles": 3411740,
+        "visible": 452,
+        "focused": 452,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 2460,
+        "alive": [
+          100,
+          79
+        ],
+        "leastAlive": 79,
+        "avgMs": 6.097,
+        "fps": 164.003,
+        "p95": 8.1,
+        "p99": 9.4,
+        "low1": 79.139,
+        "drawMs": 2.19,
+        "calls": 85,
+        "triangles": 3376917,
+        "visible": 2460,
+        "focused": 2460,
+        "over100": 0
+      },
+      "crowd": {
+        "from": 370,
+        "until": 475,
+        "frames": 863,
+        "alive": [
+          97,
+          86
+        ],
+        "leastAlive": 86,
+        "avgMs": 6.083,
+        "fps": 164.403,
+        "p95": 8,
+        "p99": 9.2,
+        "low1": 93.071,
+        "drawMs": 2.22,
+        "calls": 85,
+        "triangles": 3365334,
+        "visible": 863,
+        "focused": 863,
+        "over100": 0
+      }
+    },
+    {
+      "method": "1x-low",
+      "quality": "流畅",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 973
+      },
+      "units": 100,
+      "count": 966,
+      "events": "36f302c2a386d6dcac50c269d2f11a5727ff8b40ed63ea144225eba2a4afc824",
+      "state": "25813288f7ae838ff0d303ff3a1e6af8af191d5bcc693d08d3caa0a82576c339",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "tracked": null,
+      "hundred": {
+        "from": 220,
+        "until": 275,
+        "frames": 453,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 6.06,
+        "fps": 165.009,
+        "p95": 7.7,
+        "p99": 8.5,
+        "low1": 113.895,
+        "drawMs": 2.119,
+        "calls": 82,
+        "triangles": 3092711,
+        "visible": 453,
+        "focused": 453,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 2475,
+        "alive": [
+          100,
+          79
+        ],
+        "leastAlive": 79,
+        "avgMs": 6.061,
+        "fps": 165.002,
+        "p95": 7.5,
+        "p99": 8.3,
+        "low1": 113.843,
+        "drawMs": 2.159,
+        "calls": 82,
+        "triangles": 3058164,
+        "visible": 2475,
+        "focused": 2475,
+        "over100": 0
+      },
+      "crowd": {
+        "from": 370,
+        "until": 475,
+        "frames": 866,
+        "alive": [
+          97,
+          86
+        ],
+        "leastAlive": 86,
+        "avgMs": 6.06,
+        "fps": 165.028,
+        "p95": 7.4,
+        "p99": 8.2,
+        "low1": 118.734,
+        "drawMs": 2.198,
+        "calls": 82,
+        "triangles": 3046684,
+        "visible": 866,
+        "focused": 866,
+        "over100": 0
+      }
+    }
+  ],
+  "errors": []
+}

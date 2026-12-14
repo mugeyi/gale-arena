@@ -1,0 +1,22 @@
+bow {
+  matrix: [ [ 13, 0, 6 ], [ 21, 18, 6 ], [ 17, 1, 14 ] ],
+  unchanged: 45,
+  changed: 51,
+  primaryWinsOnly: 6,
+  sidearmWinsOnly: 17
+} slope reversals 0
+lance {
+  matrix: [ [ 25, 0, 29 ], [ 2, 0, 7 ], [ 10, 1, 22 ] ],
+  unchanged: 47,
+  changed: 49,
+  primaryWinsOnly: 29,
+  sidearmWinsOnly: 10
+} slope reversals 3
+rider {
+  matrix: [ [ 16, 0, 11 ], [ 17, 12, 12 ], [ 13, 0, 15 ] ],
+  unchanged: 43,
+  changed: 53,
+  primaryWinsOnly: 11,
+  sidearmWinsOnly: 13
+} slope reversals 1
+PASS all 288 matched inputs, 576 equipment changes, 4 bookmarked inputs and full mirror results

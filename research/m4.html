@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长风隘 · 何时换装｜M4 对局研究</title>
+<style>
+:root{color-scheme:light;--ink:#182f30;--text:#243f40;--muted:#506462;--paper:#f8f5ec;--line:#cfcfc0;--red:#aa4029;--teal:#186758;--pale:#dbe5db;--yellow:#c69440;--serif:"Songti SC","STSong","SimSun",serif;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,92%);margin:auto}
+header,footer,.row,.tools,.legend,.flex,.pill{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:19px 0;border-bottom:1px solid var(--ink);font-size:14px}
+header b{display:flex;gap:12px;align-items:center;font:700 22px var(--serif);letter-spacing:.1em}
+.logo{width:36px;height:36px;background:var(--red);color:white;display:grid;place-items:center;letter-spacing:0;font-size:22px}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 clamp(26px,3.1vw,34px)/1.4 var(--serif);letter-spacing:.015em;color:var(--ink)}
+h1{font-size:clamp(36px,5.2vw,60px);line-height:1.3;margin:12px 0}
+.eyebrow,small,.note,.legend{font-size:13px;color:var(--muted)}
+.eyebrow,.ix{color:var(--red);font-weight:700;letter-spacing:.11em}
+.ix{font:600 17px var(--mono);display:inline-block;margin-right:13px}
+.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:42px;align-items:center;padding:34px 0 31px}
+.hero p{font-size:16px;max-width:39em}
+.hero aside{border-left:1px solid var(--line);padding-left:32px}
+.hero strong{display:block;font:600 34px/1.1 var(--mono);color:var(--ink)}
+.hero .flex{margin-bottom:12px;gap:28px}
+section{border-top:1px solid var(--line);padding:28px 0}
+h2+p{margin-top:6px}
+button,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #bdc6bb;background:transparent;padding:7px 13px;cursor:pointer;border-radius:3px;line-height:1.5}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+button:hover{background:#e8e9dc}
+.pill{gap:0;flex-wrap:nowrap}
+.pill button{border-radius:0;white-space:nowrap}
+.pill button:first-child{border-radius:3px 0 0 3px}
+.pill button:last-child{border-radius:0 3px 3px 0}
+.pill button+button{margin-left:-1px}
+.pill [aria-pressed=true]{color:#fff;background:var(--ink);border-color:var(--ink);z-index:1}
+.bars{margin:20px 0 12px}
+.bar{display:grid;grid-template-columns:70px 1fr 72px 130px;gap:12px;align-items:center;margin-top:10px}
+.bar strong{font:700 20px var(--mono);text-align:right}
+.bar small{font:14px var(--mono);text-align:right}
+.track{background:#e5e7da;height:22px;position:relative}
+.track i{display:block;height:100%;background:var(--teal)}
+.track i:first-child{background:repeating-linear-gradient(110deg,#226958,#226958 6px,#287260 6px,#287260 8px)}
+.info{padding:14px 18px;background:#eeede2;border-left:3px solid #b48947;margin-top:16px;font-size:14px}
+.info b{color:var(--ink)}
+.note{margin-top:12px}
+.dark{background:var(--ink);padding:24px 28px;color:#f9f6eb;border-radius:4px;margin:18px 0 0}
+.dark .legend,.dark small{color:#cfdbd4}
+.dark button{color:white;border-color:#78928a}
+.dark button:hover,.dark button[aria-pressed=true]{background:#e6bc78;color:var(--ink);border-color:#e6bc78}
+.dark .row>strong{font:700 26px var(--mono);color:#f5d090}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;display:inline-block;border-radius:1px}
+.timing{display:grid;grid-template-columns:110px minmax(0,1fr);margin:20px 0 8px;align-items:center;row-gap:10px}
+.timelabels,.timechart{display:grid;gap:12px;font-size:14px}
+.timelabels span,.strip{height:25px;line-height:25px}
+.timechart{position:relative}
+.strip{position:relative;background:#3d5554;overflow:hidden}
+.strip i{position:absolute;top:0;height:100%;background:#e4b66e}
+i.z0{background:#ee8673}
+i.z1{background:#a6a885}
+i.z2{background:#74b8a7}
+i.idle{background:#3d5554}
+i.on{background:#e4b66e}
+.markers{position:relative;height:25px}
+.markers button{position:absolute;top:0;transform:translateX(-50%);border:0;padding:0;height:25px;width:22px;z-index:2;color:#fff;font-size:14px}
+.markers button:hover,.markers button[aria-pressed=true]{color:#e4b66e;background:transparent}
+#cursor{position:absolute;top:24px;bottom:-8px;border-left:2px solid #fff;pointer-events:none;z-index:3;box-shadow:1px 0 0 #0004}
+#cursor::before{content:'';border:5px solid transparent;border-top-color:white;position:absolute;left:-6px;top:0}
+input[type=range]{width:100%;margin:4px 0 0;accent-color:#e4b66e;cursor:ew-resize}
+.scale{display:flex;justify-content:space-between;font:13px var(--mono);color:#d7ded9}
+.snap{border-top:1px solid #59706e;padding-top:16px;margin-top:16px}
+.snap p{margin:8px 0}
+.snap b{color:#efd298}
+#events{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+#events button{font:14px/1.3 var(--mono);padding:5px 9px}
+.observation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px;margin:18px 0}
+.observation h3{font-size:16px}
+.big{display:block;font:600 clamp(26px,4vw,42px)/1.35 var(--mono);color:var(--red);margin-top:6px}
+.observation div+div .big{color:var(--teal)}
+footer{border-bottom:0;border-top:1px solid var(--ink);padding-bottom:36px}
+details{margin-top:14px;color:var(--text);font-size:14px}summary{color:var(--teal);cursor:pointer;font-weight:600}details p{margin-top:10px}
+table{width:100%;text-align:right;border-collapse:collapse;margin:10px 0}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child{text-align:left}
+thead th{font-weight:600}
+tbody tr:nth-child(3){background:#deebdf;color:#145247}
+@media(max-width:760px){
+  table{font-size:12px}
+  th,td{padding:6px 3px}
+  .dark .snap .row>strong{font-size:19px}
+  body{font-size:14px}
+  header{gap:9px;padding:13px 0}
+  header b{font-size:20px}
+  .hero{display:block;padding:22px 0}
+  .hero p{font-size:15px}
+  .hero aside{border:0;padding:0;margin-top:18px}
+  .hero strong{font-size:26px}
+  .hero .flex{margin-bottom:4px}
+  .tools{gap:8px}
+  button,select{padding:7px 9px;font-size:13px}
+  .bar{grid-template-columns:45px 1fr 56px;column-gap:8px;row-gap:0}
+  .bar small{grid-column:2 / 4}
+  .bar strong{font-size:17px}
+  .track{height:17px}
+  .dark{padding:16px 12px}
+  .legend{gap:9px;font-size:12px}
+  .timing{grid-template-columns:76px 1fr}
+  .timelabels{font-size:12px}
+  .observation{gap:16px}
+  .observation h3{font-size:14px}
+  .snap .row{gap:4px}
+  #people button{padding:7px}
+  .note,small{font-size:12px}
+  .info{padding:10px 13px}
+}
+</style>
+<body>
+<header>
+  <b><span class="logo" aria-hidden="true">隘</span>长风隘</b>
+  <nav class="flex"><a href="../M4.md">完整提案</a><a href="m4-baseline.json">逐场数据</a><a href="m4-baseline.mjs">复算脚本</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <span class="eyebrow">M4 设计研究　/　V21 实战记录</span>
+      <h1>何时该换装？</h1>
+      <p>枪骑兵最常陷入持续近身，也最常重新获得空间。建议先做左手小盾与枪、剑双向切换，由策略提出偏好，士兵判断时机。</p>
+    </div>
+    <aside>
+      <div class="flex"><div><strong>144</strong>组换边通过</div><div><strong>8,160</strong>人次纳入观测</div></div>
+      <small>288 场满编，四套策略两两对战。只计原向局中三种兵的记录。以下换装信号均为离线试算，现版士兵未实际换装。</small>
+    </aside>
+  </div>
+  <section>
+    <div class="row">
+      <h2><span class="ix">01</span>哪些人被持续近身？</h2>
+      <div class="tools">
+        <select id="roster" aria-label="选择编制">
+          <option value="all">全部编制</option><option value="standard">均衡</option>
+          <option value="mounted">骑兵偏重</option><option value="bows">弓手偏重</option>
+        </select>
+        <div class="pill" id="lengths" role="group" aria-label="最短持续时间">
+          <button data-key="halfSecond">0.5 秒</button><button data-key="second" aria-pressed="true">1 秒</button><button data-key="twoSeconds">2 秒</button>
+        </div>
+      </div>
+    </div>
+    <div class="bars" id="bars" aria-live="polite"></div>
+    <p class="note" id="rule"></p>
+    <p class="info" id="return" aria-live="polite"></p>
+  </section>
+  <section>
+    <h2><span class="ix">02</span>距离一变就切，会怎样？</h2>
+    <p class="note">固定看全部编制。对每个活人只记录一个是否倾向副装的开关，初始关闭。两次翻转相隔不超过 1 秒，就计一次快速反向。</p>
+    <div class="observation">
+      <div><h3>甲　过线立即切换</h3><strong class="big" id="instant"></strong><p id="instantNote"></p><p class="note">净距 ≤ 0.5 米时开启，一离开就关闭。</p></div>
+      <div><h3>乙　分开进入和退出条件</h3><strong class="big" id="held"></strong><p id="heldNote"></p><p class="note">近身满 0.3 秒后开启，净距 ≥ 1.5 米连续 1 秒后再关闭。</p></div>
+    </div>
+    <div class="info"><b>稳定性有代价。</b> 乙的快速反向次数减少了 <strong id="reduction"></strong>，也可能错过短暂的自卫机会。试算未改变战斗轨迹，不能由此推断新版胜率。</div>
+    <details>
+      <summary>分开改动每个条件，哪一步最有效？</summary>
+      <p><b>先稳住回切。</b> 保留甲的切入时机，只把回切改成净距至少 1.5 米且保持 1 秒，快速反向就减少了 88.3%。等满 0.3 秒再切入还会减少 168 次，却会让副装信号来得更晚。</p>
+      <table>
+        <thead><tr><th scope="col">对照条件</th><th scope="col">翻转数</th><th scope="col">快速反向</th><th scope="col">近身未开</th></tr></thead>
+        <tbody>
+<tr><th scope="row">甲 · 过线就切</th><td>13,200</td><td>3,629</td><td>0.0%</td></tr>
+<tr><th scope="row">只改回切距离</th><td>10,318</td><td>1,339</td><td>0.0%</td></tr>
+<tr><th scope="row">再延后回切</th><td>9,062</td><td>424</td><td>0.0%</td></tr>
+<tr><th scope="row">乙 · 再延后切入</th><td>8,302</td><td>256</td><td>8.1%</td></tr>
+<tr><th scope="row">乙 · 收窄距离</th><td>6,734</td><td>161</td><td>16.8%</td></tr>
+<tr><th scope="row">乙 · 放宽距离</th><td>10,194</td><td>376</td><td>4.7%</td></tr>
+        </tbody>
+      </table>
+      <p class="note">前四行逐项调整，先将回切距离改为 1.5 米，再要求保持 1 秒，最后增加 0.3 秒切入确认。最后两行只把乙的切入距离改为 0.25 米、0.75 米。近身未开指全部近身人步中副装信号尚未开启的比例。它不等同于错过攻击的概率。<a href="m4-timing.mjs">时序对照脚本</a></p>
+    </details>
+  </section>
+  <section>
+    <div class="row">
+      <h2><span class="ix">03</span>回到同一场交战</h2>
+      <div class="pill" id="people" role="group" aria-label="选择观察对象"></div>
+    </div>
+    <p class="note">铁壁推进 对 双翼奔袭　·　种子 17　·　均衡编制　·　坡度影响关闭　·　红方内部编号从 0 起</p>
+    <div class="dark">
+      <div class="row">
+        <strong id="stamp"></strong>
+        <div class="legend"><span><i class="z0"></i>近身</span><span><i class="z1"></i>中间</span><span><i class="z2"></i>有空间</span><span><i class="on"></i>倾向副装</span></div>
+      </div>
+      <div class="timing">
+        <div class="timelabels"><span>实战事件</span><span>实测净距</span><span>甲 · 即切</span><span>乙 · 确认</span></div>
+        <div class="timechart">
+          <div id="pins" class="markers"></div>
+          <div id="zones" class="strip"></div>
+          <div id="direct" class="strip"></div>
+          <div id="delayed" class="strip"></div>
+          <div id="cursor"></div>
+        </div>
+        <small>逐步查看</small>
+        <div><input type="range" id="scrub" step="1" aria-label="模拟步，方向键逐步移动"><div class="scale" id="scale"></div></div>
+      </div>
+      <div class="snap">
+        <div class="row"><strong id="who"></strong><small id="status"></small></div>
+        <p id="observed" aria-live="polite"></p>
+        <small id="advice"></small>
+        <div id="events" role="group" aria-label="跳至实际事件"></div>
+      </div>
+    </div>
+    <p class="note">可点菱形或时间按钮，拖动滑块，也可用左右方向键。实战事件只标出该人物在片段中的放箭和有效近战接触。时间轴截止于该人物最后存活步。中间区间为净距大于 0.5 米、小于 1.5 米。第一行是 v21 事件，两条金色带仅标记试算开关开启时段。</p>
+  </section>
+</main>
+<footer><span>长风隘　/　M4 设计评审　·　2026-12-13</span><a href="../M4.md">阅读人马分离和策略接口方案 ↗</a></footer>
+<script id="metrics" type="application/json">{"total":{"bow":{"people":3648,"touched":966,"halfSecond":735,"second":479,"twoSeconds":263,"clearedAfterSecond":91,"oneSecondNoJam":467,"livingTicks":4372554,"nearTicks":31177,"fire":45044,"fireAtNear":412,"fireWhileNear":469,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":1745,"directQuickReverse":529,"delayedChanges":1179,"delayedQuickReverse":3},"lance":{"people":2400,"touched":2187,"halfSecond":2040,"second":1863,"twoSeconds":1641,"clearedAfterSecond":785,"oneSecondNoJam":1863,"livingTicks":1437885,"nearTicks":260443,"fire":0,"fireAtNear":0,"fireWhileNear":0,"hits":13894,"compressed":6394,"charges":1572,"checked":161,"directChanges":8300,"directQuickReverse":2199,"delayedChanges":5119,"delayedQuickReverse":206},"rider":{"people":2112,"touched":1420,"halfSecond":1154,"second":936,"twoSeconds":767,"clearedAfterSecond":236,"oneSecondNoJam":911,"livingTicks":1025736,"nearTicks":107012,"fire":11670,"fireAtNear":1748,"fireWhileNear":2062,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":3155,"directQuickReverse":901,"delayedChanges":2004,"delayedQuickReverse":47}},"byRoster":{"standard":{"bow":{"people":960,"touched":193,"halfSecond":163,"second":94,"twoSeconds":54,"clearedAfterSecond":21,"oneSecondNoJam":94,"livingTicks":1041478,"nearTicks":6394,"fire":10212,"fireAtNear":80,"fireWhileNear":103,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":330,"directQuickReverse":93,"delayedChanges":259,"delayedQuickReverse":1},"lance":{"people":672,"touched":632,"halfSecond":595,"second":537,"twoSeconds":460,"clearedAfterSecond":217,"oneSecondNoJam":537,"livingTicks":396981,"nearTicks":77009,"fire":0,"fireAtNear":0,"fireWhileNear":0,"hits":3702,"compressed":1815,"charges":462,"checked":43,"directChanges":2154,"directQuickReverse":515,"delayedChanges":1411,"delayedQuickReverse":68},"rider":{"people":576,"touched":417,"halfSecond":337,"second":272,"twoSeconds":207,"clearedAfterSecond":70,"oneSecondNoJam":266,"livingTicks":271181,"nearTicks":33178,"fire":3100,"fireAtNear":574,"fireWhileNear":651,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":971,"directQuickReverse":288,"delayedChanges":593,"delayedQuickReverse":17}},"mounted":{"bow":{"people":960,"touched":397,"halfSecond":310,"second":216,"twoSeconds":131,"clearedAfterSecond":35,"oneSecondNoJam":212,"livingTicks":1086403,"nearTicks":14231,"fire":11389,"fireAtNear":184,"fireWhileNear":209,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":733,"directQuickReverse":213,"delayedChanges":480,"delayedQuickReverse":0},"lance":{"people":1056,"touched":981,"halfSecond":916,"second":839,"twoSeconds":752,"clearedAfterSecond":365,"oneSecondNoJam":839,"livingTicks":662198,"nearTicks":118158,"fire":0,"fireAtNear":0,"fireWhileNear":0,"hits":6579,"compressed":2926,"charges":678,"checked":44,"directChanges":4148,"directQuickReverse":1192,"delayedChanges":2422,"delayedQuickReverse":77},"rider":{"people":960,"touched":628,"halfSecond":534,"second":436,"twoSeconds":360,"clearedAfterSecond":111,"oneSecondNoJam":423,"livingTicks":479014,"nearTicks":44611,"fire":5422,"fireAtNear":710,"fireWhileNear":870,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":1365,"directQuickReverse":387,"delayedChanges":894,"delayedQuickReverse":15}},"bows":{"bow":{"people":1728,"touched":376,"halfSecond":262,"second":169,"twoSeconds":78,"clearedAfterSecond":35,"oneSecondNoJam":161,"livingTicks":2244673,"nearTicks":10552,"fire":23443,"fireAtNear":148,"fireWhileNear":157,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":682,"directQuickReverse":223,"delayedChanges":440,"delayedQuickReverse":2},"lance":{"people":672,"touched":574,"halfSecond":529,"second":487,"twoSeconds":429,"clearedAfterSecond":203,"oneSecondNoJam":487,"livingTicks":378706,"nearTicks":65276,"fire":0,"fireAtNear":0,"fireWhileNear":0,"hits":3613,"compressed":1653,"charges":432,"checked":74,"directChanges":1998,"directQuickReverse":492,"delayedChanges":1286,"delayedQuickReverse":61},"rider":{"people":576,"touched":375,"halfSecond":283,"second":228,"twoSeconds":200,"clearedAfterSecond":55,"oneSecondNoJam":222,"livingTicks":275541,"nearTicks":29223,"fire":3148,"fireAtNear":464,"fireWhileNear":541,"hits":0,"compressed":0,"charges":0,"checked":0,"directChanges":819,"directQuickReverse":226,"delayedChanges":517,"delayedQuickReverse":15}}},"traces":[{"id":36,"role":"lance","zones":[[1,2],[307,1],[310,0],[377,1],[411,2],[427,1],[436,0],[455,2],[500,1],[630,0]],"actions":[[316,"strike",88,3],[361,"strike",91,6],[406,"strike",88,0],[451,"strike",89,2],[505,"strike-block",63,0],[550,"strike-block",62,0],[595,"strike-block",61,0],[640,"strike-block",61,9]],"last":664},{"id":44,"role":"rider","zones":[[1,2],[264,1],[283,2],[294,1],[343,0],[433,1],[455,2],[692,1],[721,0]],"actions":[[224,"fire",87,0],[280,"fire",87,0],[336,"fire",91,0],[392,"fire",91,0],[448,"fire",89,0],[504,"fire",63,0],[560,"fire",62,0],[672,"fire",61,0],[728,"fire",61,0]],"last":766},{"id":29,"role":"bow","zones":[[1,2],[591,1],[599,0]],"actions":[[292,"fire",86,0],[384,"fire",92,0],[442,"fire",92,0],[500,"fire",60,0],[558,"fire",60,0],[616,"fire",59,0],[674,"fire",59,0]],"last":689}]}</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const data = JSON.parse(byId('metrics').textContent)
+const roles = { lance:'枪骑兵', rider:'弓骑兵', bow:'弓手' }
+const fmt = n => n.toLocaleString('en-US')
+const pct = (n,d) => (100*n/d).toFixed(1)+'%'
+const seconds = tick => (tick/20).toFixed(2)+' 秒'
+const choice = (root,key) => byId(root).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)))
+let duration = 'second'
+function drawBars(){
+  const key=byId('roster').value
+  const counts=key==='all'?data.total:data.byRoster[key]
+  choice('lengths',duration)
+  byId('bars').innerHTML=Object.keys(roles).map(k=>{
+    const c=counts[k], p=pct(c[duration],c.people)
+    return '<div class="bar"><b>'+roles[k]+'</b><div class="track"><i style="width:'+p+'"></i></div><strong>'+p+'</strong><small>'+fmt(c[duration])+' / '+fmt(c.people)+'</small></div>'
+  }).join('')
+  const label=byId('lengths').querySelector('[aria-pressed=true]').textContent
+  byId('rule').textContent='连续至少 '+label+' 与最近活敌的碰撞边缘净距 ≤ 0.5 米。每人每场最多计一次。分母为该编制下该兵种的出场人次。'
+  byId('return').innerHTML='<b>持续近身至少 1 秒后，</b> '+Object.keys(roles).map(k=>{
+    const c=counts[k]
+    return roles[k]+'有 '+pct(c.clearedAfterSecond,c.second)
+  }).join('，')+' 随后连续 1 秒与所有活敌保持至少 1.5 米净距。这个口径固定为 1 秒，敌军离开或阵亡都可能让空间恢复。'
+}
+byId('roster').onchange=drawBars
+byId('lengths').querySelectorAll('button').forEach(b=>b.onclick=()=>{duration=b.dataset.key;drawBars()})
+drawBars()
+function totals(k){return Object.values(data.total).reduce((sum,role)=>sum+role[k],0)}
+for(const [key,id] of [['direct','instant'],['delayed','held']]){
+  const total=totals(key+'Changes'), fast=totals(key+'QuickReverse')
+  byId(id).textContent=fmt(fast)+' 次'
+  byId(id+'Note').textContent='快速反向，占 '+fmt(total)+' 次翻转的 '+pct(fast,total)
+}
+const quick=totals('directQuickReverse')
+byId('reduction').textContent=pct(quick-totals('delayedQuickReverse'),quick)
+
+const descriptions=[
+  '第 316、361 步都出现了低速贴身扣减。第 411 步起虽然短暂出现空间，却只持续了 16 步。到第 474 步，乙才第一次在切入后满足恢复条件。',
+  '第 392 步仍在近身放箭。乙在第 474 步恢复主装倾向，第 504 步的实战记录则是重新获得空间后放箭。',
+  '第 599 步进入持续近身，第 616、674 步继续放箭。这个片段适合测试大剑自卫能否及时就绪。'
+]
+const scrub=byId('scrub')
+const zones=['近身','中间','有空间']
+const mode=flag=>flag?'副装':'主装'
+let track, sample, start, index
+const pos=t=>100*(t-start)/(track.last-start)
+function band(name,toClass){
+  let html='', a=start
+  for(let t=start+1;t<=track.last+1;t++){
+    if(t<=track.last && sample[t][name]===sample[a][name]) continue
+    const right=t>track.last?100:pos(t)
+    html+='<i class="'+toClass(sample[a][name])+'" style="left:'+pos(a)+'%;width:'+(right-pos(a))+'%"></i>'
+    a=t
+  }
+  byId(name).innerHTML=html
+}
+function describe(e){
+  if(!e)return '这一模拟步没有新的放箭或近战接触。'
+  if(e[1]==='fire')return '现版记录了向 #'+e[2]+' 放箭，命中另行结算。'
+  return '现版记录了与 #'+e[2]+' 的近战接触'+(e[1].endsWith('block')?'，对方盾生效':'')+(e[3]?'，触发贴身扣减 '+e[3]:'')+'。'
+}
+function update(){
+  const t=+scrub.value, s=sample[t]
+  byId('cursor').style.left=pos(t)+'%'
+  byId('stamp').textContent=seconds(t)+' · 第 '+t+' 步'
+  scrub.setAttribute('aria-valuetext',byId('stamp').textContent)
+  byId('who').textContent=roles[track.role]+' #'+track.id+'　'+zones[s.zones]+'已持续 '+seconds(s.run)
+  byId('status').textContent='甲倾向'+mode(s.direct)+'　/　乙倾向'+mode(s.delayed)
+  byId('observed').textContent=describe(track.actions.find(a=>a[0]===t))
+  for(const id of ['pins','events'])choice(id,String(t))
+}
+function show(i){
+  index=i
+  track=data.traces[index]
+  start=[275,252,510][i]
+  sample=[]
+  let zone=2,run=0,delayed=false
+  let z=0
+  for(let t=1;t<=track.last;t++){
+    if(track.zones[z]?.[0]===t){zone=track.zones[z++][1];run=0}
+    run++
+    if(!zone && run>=6)delayed=true
+    if(zone===2 && run>=20)delayed=false
+    sample[t]={zones:zone,direct:!zone,delayed,run}
+  }
+  choice('people',String(i))
+  byId('advice').textContent=descriptions[i]
+  byId('scale').innerHTML='<span>'+seconds(start)+'</span><span>'+seconds(track.last)+'</span>'
+  band('zones',v=>'z'+v)
+  for(const k of ['direct','delayed'])band(k,v=>v?'on':'idle')
+  for(const id of ['pins','events']){
+    const root=byId(id)
+    root.replaceChildren()
+    for(const a of track.actions)if(a[0]>=start){
+      const t=a[0], b=document.createElement('button')
+      b.dataset.key=String(t)
+      b.title=seconds(t)+'　'+describe(a)
+      b.setAttribute('aria-label',b.title)
+      b.textContent=id==='pins'?'◆':seconds(t)
+      if(id==='pins')b.style.left=pos(t)+'%'
+      b.onclick=()=>{scrub.value=t;update()}
+      root.append(b)
+    }
+  }
+  scrub.min=start
+  scrub.max=track.last
+  scrub.value=[316,392,616][index]
+  update()
+}
+data.traces.forEach((tr,i)=>{
+  const btn=document.createElement('button')
+  btn.dataset.key=String(i)
+  btn.textContent=roles[tr.role]+' #'+tr.id
+  btn.onclick=()=>show(i)
+  byId('people').append(btn)
+})
+scrub.oninput=update
+show(0)
+</script>
+</body>
+</html>

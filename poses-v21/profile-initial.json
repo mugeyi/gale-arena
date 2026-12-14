@@ -1,0 +1,267 @@
+{
+  "geometry": {
+    "Mesh-2592": {
+      "count": 1,
+      "tri": 2592,
+      "shadows": 0
+    },
+    "Mesh-309760": {
+      "count": 1,
+      "tri": 309760,
+      "shadows": 0
+    },
+    "Mesh-25344": {
+      "count": 1,
+      "tri": 25344,
+      "shadows": 0
+    },
+    "Mesh-318680": {
+      "count": 1,
+      "tri": 318680,
+      "shadows": 0
+    },
+    "Mesh-323692": {
+      "count": 1,
+      "tri": 323692,
+      "shadows": 323692
+    },
+    "Mesh-29952": {
+      "count": 3,
+      "tri": 89856,
+      "shadows": 0
+    },
+    "LineSegments-133": {
+      "count": 1,
+      "tri": 133,
+      "shadows": 0
+    },
+    "Mesh-2": {
+      "count": 152,
+      "tri": 304,
+      "shadows": 0
+    },
+    "skin": {
+      "count": 52,
+      "tri": 1313880,
+      "shadows": 1313880
+    },
+    "leg": {
+      "count": 192,
+      "tri": 39168,
+      "shadows": 39168
+    },
+    "boot": {
+      "count": 192,
+      "tri": 57600,
+      "shadows": 57600
+    },
+    "shoe": {
+      "count": 192,
+      "tri": 66816,
+      "shadows": 66816
+    },
+    "pad-1fine": {
+      "count": 41,
+      "tri": 75276,
+      "shadows": 75276
+    },
+    "arm0": {
+      "count": 192,
+      "tri": 51456,
+      "shadows": 51456
+    },
+    "arm1": {
+      "count": 192,
+      "tri": 51456,
+      "shadows": 51456
+    },
+    "fingers-1": {
+      "count": 51,
+      "tri": 82620,
+      "shadows": 82620
+    },
+    "gear0-1fine": {
+      "count": 23,
+      "tri": 108744,
+      "shadows": 108744
+    },
+    "pad1fine": {
+      "count": 41,
+      "tri": 75276,
+      "shadows": 75276
+    },
+    "fingers1": {
+      "count": 51,
+      "tri": 82620,
+      "shadows": 82620
+    },
+    "gear01": {
+      "count": 28,
+      "tri": 3360,
+      "shadows": 3360
+    },
+    "body0": {
+      "count": 5,
+      "tri": 19720,
+      "shadows": 19720
+    },
+    "pad-1": {
+      "count": 24,
+      "tri": 20736,
+      "shadows": 20736
+    },
+    "hand": {
+      "count": 90,
+      "tri": 9720,
+      "shadows": 9720
+    },
+    "gear0-1": {
+      "count": 5,
+      "tri": 9960,
+      "shadows": 9960
+    },
+    "pad1": {
+      "count": 24,
+      "tri": 20736,
+      "shadows": 20736
+    },
+    "gear11": {
+      "count": 24,
+      "tri": 6912,
+      "shadows": 6912
+    },
+    "body1": {
+      "count": 7,
+      "tri": 27608,
+      "shadows": 27608
+    },
+    "gear2-1": {
+      "count": 20,
+      "tri": 3840,
+      "shadows": 3840
+    },
+    "horse3": {
+      "count": 12,
+      "tri": 72336,
+      "shadows": 72336
+    },
+    "hthigh3": {
+      "count": 52,
+      "tri": 7280,
+      "shadows": 7280
+    },
+    "hoof": {
+      "count": 96,
+      "tri": 19584,
+      "shadows": 19584
+    },
+    "shin3": {
+      "count": 52,
+      "tri": 12272,
+      "shadows": 12272
+    },
+    "body3": {
+      "count": 12,
+      "tri": 47328,
+      "shadows": 47328
+    },
+    "gear31": {
+      "count": 13,
+      "tri": 2496,
+      "shadows": 2496
+    },
+    "horse4": {
+      "count": 9,
+      "tri": 54252,
+      "shadows": 54252
+    },
+    "hthigh4": {
+      "count": 36,
+      "tri": 5040,
+      "shadows": 5040
+    },
+    "shin4": {
+      "count": 36,
+      "tri": 8496,
+      "shadows": 8496
+    },
+    "body4": {
+      "count": 9,
+      "tri": 42120,
+      "shadows": 42120
+    },
+    "gear4-1": {
+      "count": 9,
+      "tri": 1728,
+      "shadows": 1728
+    },
+    "horse5": {
+      "count": 2,
+      "tri": 12056,
+      "shadows": 12056
+    },
+    "hthigh5": {
+      "count": 8,
+      "tri": 1120,
+      "shadows": 1120
+    },
+    "shin5": {
+      "count": 8,
+      "tri": 1888,
+      "shadows": 1888
+    },
+    "body5": {
+      "count": 2,
+      "tri": 13120,
+      "shadows": 13120
+    },
+    "gear51": {
+      "count": 2,
+      "tri": 240,
+      "shadows": 240
+    },
+    "body2": {
+      "count": 10,
+      "tri": 46800,
+      "shadows": 46800
+    }
+  },
+  "conditions": {
+    "complete": {
+      "ms": 8,
+      "p95": 8.799999997019768,
+      "tri": 6345544,
+      "calls": 190,
+      "focused": true
+    },
+    "frozenShadows": {
+      "ms": 6.600000001490116,
+      "p95": 7.100000001490116,
+      "tri": 3546192,
+      "calls": 101,
+      "focused": true
+    },
+    "noSkin": {
+      "ms": 5.799999997019768,
+      "p95": 6.299999997019768,
+      "tri": 3717784,
+      "calls": 86,
+      "focused": true
+    },
+    "noCharacters": {
+      "ms": 4,
+      "p95": 5,
+      "tri": 1394224,
+      "calls": 14,
+      "focused": true
+    },
+    "check": {
+      "ms": 7.799999997019768,
+      "p95": 8.399999998509884,
+      "tri": 6345544,
+      "calls": 190,
+      "focused": true
+    }
+  },
+  "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

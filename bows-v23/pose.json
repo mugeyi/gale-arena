@@ -1,0 +1,174 @@
+[
+  {
+    "k": 2,
+    "frames": 1189,
+    "keys": {
+      "shoot": 15,
+      "draw": 36,
+      "armed": 55,
+      "cut": 66,
+      "second": 106,
+      "stow": 152,
+      "bow": 171,
+      "again": 186
+    },
+    "max": {
+      "upperError": 0,
+      "lowerError": 0,
+      "joint": 0,
+      "bowGrip": 0,
+      "quality": 0,
+      "bladeLean": 0.995971,
+      "advancebow": 0.028625,
+      "degreesbow": 2.180312,
+      "advancesword": 0.040808,
+      "degreessword": 7.791593,
+      "advanceleft": 0.05417,
+      "degreesleft": 7.791593,
+      "advanceright": 0.063597,
+      "degreesright": 7.791593,
+      "advanceelbow": 0.060268,
+      "advanceelbowR": 0.060913,
+      "bladeGrip": 0,
+      "offGrip": 0,
+      "penetration": 0
+    },
+    "at": {
+      "upperError": 26.666667,
+      "lowerError": 174.833333,
+      "joint": 95.166667,
+      "bowGrip": 0,
+      "quality": 0,
+      "bladeLean": 45.5,
+      "advancebow": 165.666667,
+      "degreesbow": 37,
+      "advancesword": 156.5,
+      "degreessword": 101.833333,
+      "advanceleft": 157.666667,
+      "degreesleft": 101.833333,
+      "advanceright": 179.833333,
+      "degreesright": 101.833333,
+      "advanceelbow": 41.666667,
+      "advanceelbowR": 179.833333,
+      "bladeGrip": 43,
+      "offGrip": 52.333333,
+      "penetration": 63
+    },
+    "contacts": [
+      {
+        "t": 66,
+        "gap": 0.016224,
+        "depth": 0,
+        "tip": [
+          -3.767034,
+          1.718248,
+          0.869071
+        ]
+      },
+      {
+        "t": 106,
+        "gap": 0.016185,
+        "depth": 0,
+        "tip": [
+          -3.798619,
+          1.999395,
+          0.603507
+        ]
+      }
+    ],
+    "extents": {
+      "sword": {
+        "low": 0.226619,
+        "high": 2.421695
+      }
+    }
+  },
+  {
+    "k": 4,
+    "frames": 1225,
+    "keys": {
+      "shoot": 13,
+      "draw": 37,
+      "armed": 59,
+      "cut": 65,
+      "second": 104,
+      "stow": 157,
+      "bow": 179,
+      "again": 192
+    },
+    "max": {
+      "upperError": 0,
+      "lowerError": 0,
+      "joint": 0,
+      "bowGrip": 0,
+      "quality": 0,
+      "bladeLean": 0.999842,
+      "advancebow": 0.021345,
+      "degreesbow": 1.77607,
+      "advancesword": 0.048889,
+      "degreessword": 8.696378,
+      "advanceshield": 0.02623,
+      "degreesshield": 3.785139,
+      "advanceleft": 0.034695,
+      "degreesleft": 9.320014,
+      "advanceright": 0.073154,
+      "degreesright": 8.696378,
+      "advanceelbow": 0.036949,
+      "advanceelbowR": 0.07027,
+      "bladeGrip": 0,
+      "shieldGrip": 0,
+      "penetration": 0
+    },
+    "at": {
+      "upperError": 65,
+      "lowerError": 190.5,
+      "joint": 74.166667,
+      "bowGrip": 0,
+      "quality": 0,
+      "bladeLean": 63.166667,
+      "advancebow": 176.333333,
+      "degreesbow": 36.833333,
+      "advancesword": 59.833333,
+      "degreessword": 63.166667,
+      "advanceshield": 52.833333,
+      "degreesshield": 54.5,
+      "advanceleft": 167.833333,
+      "degreesleft": 168.666667,
+      "advanceright": 186.666667,
+      "degreesright": 63.166667,
+      "advanceelbow": 163.333333,
+      "advanceelbowR": 7.666667,
+      "bladeGrip": 45,
+      "shieldGrip": 50,
+      "penetration": 62
+    },
+    "contacts": [
+      {
+        "t": 65,
+        "gap": 0.026149,
+        "depth": 0,
+        "tip": [
+          -3.878393,
+          1.209842,
+          0.41374
+        ]
+      },
+      {
+        "t": 104,
+        "gap": 0.026149,
+        "depth": 0,
+        "tip": [
+          -3.895478,
+          1.233002,
+          0.407725
+        ]
+      }
+    ],
+    "extents": {
+      "sword": {
+        "low": 1.017752,
+        "high": 2.92246
+      }
+    }
+  }
+]

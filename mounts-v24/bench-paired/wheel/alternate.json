@@ -1,0 +1,1261 @@
+{
+  "scene": {
+    "slug": "break",
+    "name": "脱离与提速",
+    "seed": 173,
+    "j": 4,
+    "field": "standard",
+    "slopes": false,
+    "id": 36
+  },
+  "hardware": {
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memory": 16176
+  },
+  "files": {
+    "art.js": "f9f2445c45184dcbd492f42d7cb37827d2ad4d58db9925b12fa379379cd3a669",
+    "world.js": "7eb8d3add45ed4cb66cc38b244775f57816eb63a00c2240d0f5f56f5a2328fd2",
+    "wheel.js": "b803e5727136a2ba2e0dccfef0dccd239b148cbc517ab20ed7d06a131b510631",
+    "wheel-chart.js": "094a222e7f70808e1696955838455b277048b8fcd650db18b2e8692965c74b70",
+    "wheel.css": "759dc90ddfcec455f779a88a90ee393555e18c5a4248ffee124b8f2f38b0553e",
+    "view-motion.js": "6dbea94fb54568a4e6fae1b6555a0f4d63ef7747367937e4f8901b82bf5dc160",
+    "wheel-tape.js": "4f3f7e437192a9478659371cc2ce01649555e385f53eb8450be85a8fa495fab6",
+    "wheel-frames.js": "72c32ec7926e938c565d232bcadb67fb604fbe773208a4c3ad6631ca9eae0d67"
+  },
+  "previous": {
+    "wheel.js": "0bc45960d1f0f226cbe97c2cd9b92146158685d456a9d13d5108f267c4649865",
+    "wheel-chart.js": "094a222e7f70808e1696955838455b277048b8fcd650db18b2e8692965c74b70",
+    "wheel-tape.js": "6b11ec39116876995051094834ac5247ed567843fb99cf6e354eb22c8331a3b9",
+    "view-motion.js": "126ce96729ffe3691e39f08e3bcbe9323372c176cd5f710f984cf3c690cb5296"
+  },
+  "expected": [
+    {
+      "state": "6b661776d9ac3a2b49c9689648abb5489ec73eedc71599b0bac89f3e53f2e7c1",
+      "events": "a69b13144bdc3fbd94b6c994fe973c8f950490a91716542247fd8237dd1e8c38"
+    },
+    {
+      "state": "fc163726471639d17b22e9581c66005a511f53c4b8915220e3b13fcd55bcf682",
+      "events": "679e02a048ba5f335121de3a363970c80b3c2ced9da9ce773915451f6c58d0ec"
+    }
+  ],
+  "start": 162,
+  "firstLoss": 290,
+  "end": 462,
+  "alive": [
+    84,
+    86
+  ],
+  "rows": [
+    {
+      "cached": true,
+      "initMs": 4756.939,
+      "gpu": [
+        {
+          "t": 46.1799999999998,
+          "mhz": 1972,
+          "watt": 78.22,
+          "usage": 52,
+          "temperature": 60,
+          "vram": 1987,
+          "total": 6144
+        },
+        {
+          "t": 92.36000000000051,
+          "mhz": 1980,
+          "watt": 78.75,
+          "usage": 52,
+          "temperature": 62,
+          "vram": 1959,
+          "total": 6144
+        },
+        {
+          "t": 138.5440000000019,
+          "mhz": 1980,
+          "watt": 79.13,
+          "usage": 51,
+          "temperature": 62,
+          "vram": 1861,
+          "total": 6144
+        },
+        {
+          "t": 184.48800000000298,
+          "mhz": 1980,
+          "watt": 77.93,
+          "usage": 49,
+          "temperature": 63,
+          "vram": 1927,
+          "total": 6144
+        },
+        {
+          "t": 230.53800000000348,
+          "mhz": 1912,
+          "watt": 78.32,
+          "usage": 60,
+          "temperature": 63,
+          "vram": 1937,
+          "total": 6144
+        },
+        {
+          "t": 276.600000000004,
+          "mhz": 1957,
+          "watt": 77.41,
+          "usage": 55,
+          "temperature": 64,
+          "vram": 1858,
+          "total": 6144
+        },
+        {
+          "t": 322.9020000000057,
+          "mhz": 1920,
+          "watt": 77.84,
+          "usage": 59,
+          "temperature": 65,
+          "vram": 1863,
+          "total": 6144
+        },
+        {
+          "t": 368.96000000000726,
+          "mhz": 1867,
+          "watt": 77.89,
+          "usage": 66,
+          "temperature": 65,
+          "vram": 1906,
+          "total": 6144
+        },
+        {
+          "t": 415.0180000000087,
+          "mhz": 1897,
+          "watt": 78.43,
+          "usage": 65,
+          "temperature": 66,
+          "vram": 1898,
+          "total": 6144
+        },
+        {
+          "t": 461.2020000000108,
+          "mhz": 1875,
+          "watt": 78.06,
+          "usage": 64,
+          "temperature": 66,
+          "vram": 1957,
+          "total": 6144
+        }
+      ],
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1051,
+        "fps": 164.188,
+        "mean": 6.091,
+        "p95": 7.2,
+        "avgDraw": 3.63,
+        "focused": 1051
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2466,
+        "fps": 164.375,
+        "mean": 6.084,
+        "p95": 7.1,
+        "avgDraw": 4.165,
+        "focused": 2466
+      }
+    },
+    {
+      "cached": false,
+      "initMs": 3985.934,
+      "gpu": [
+        {
+          "t": 45.937999999999825,
+          "mhz": 1950,
+          "watt": 79.8,
+          "usage": 52,
+          "temperature": 66,
+          "vram": 1943,
+          "total": 6144
+        },
+        {
+          "t": 92.12000000000039,
+          "mhz": 1950,
+          "watt": 83.51,
+          "usage": 50,
+          "temperature": 66,
+          "vram": 1928,
+          "total": 6144
+        },
+        {
+          "t": 138.42200000000184,
+          "mhz": 1950,
+          "watt": 81.48,
+          "usage": 54,
+          "temperature": 67,
+          "vram": 1783,
+          "total": 6144
+        },
+        {
+          "t": 184.36000000000297,
+          "mhz": 1935,
+          "watt": 77.22,
+          "usage": 54,
+          "temperature": 66,
+          "vram": 1972,
+          "total": 6144
+        },
+        {
+          "t": 230.53800000000408,
+          "mhz": 1927,
+          "watt": 77.29,
+          "usage": 64,
+          "temperature": 66,
+          "vram": 2001,
+          "total": 6144
+        },
+        {
+          "t": 276.8420000000047,
+          "mhz": 1927,
+          "watt": 77.03,
+          "usage": 55,
+          "temperature": 67,
+          "vram": 1941,
+          "total": 6144
+        },
+        {
+          "t": 323.02400000000637,
+          "mhz": 1942,
+          "watt": 76.84,
+          "usage": 62,
+          "temperature": 67,
+          "vram": 1872,
+          "total": 6144
+        },
+        {
+          "t": 369.0820000000083,
+          "mhz": 1905,
+          "watt": 77.62,
+          "usage": 67,
+          "temperature": 67,
+          "vram": 1915,
+          "total": 6144
+        },
+        {
+          "t": 415.2640000000099,
+          "mhz": 1912,
+          "watt": 78.01,
+          "usage": 63,
+          "temperature": 67,
+          "vram": 1840,
+          "total": 6144
+        },
+        {
+          "t": 461.5660000000115,
+          "mhz": 1912,
+          "watt": 78.01,
+          "usage": 62,
+          "temperature": 67,
+          "vram": 1821,
+          "total": 6144
+        }
+      ],
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1043,
+        "fps": 162.948,
+        "mean": 6.137,
+        "p95": 10.2,
+        "avgDraw": 3.795,
+        "focused": 1043
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2444,
+        "fps": 162.915,
+        "mean": 6.138,
+        "p95": 9.9,
+        "avgDraw": 4.251,
+        "focused": 2444
+      }
+    },
+    {
+      "cached": false,
+      "initMs": 3943.586,
+      "gpu": [
+        {
+          "t": 46.05399999999983,
+          "mhz": 1830,
+          "watt": 78.96,
+          "usage": 71,
+          "temperature": 66,
+          "vram": 2213,
+          "total": 6144
+        },
+        {
+          "t": 92.11400000000056,
+          "mhz": 1792,
+          "watt": 79.77,
+          "usage": 74,
+          "temperature": 67,
+          "vram": 2198,
+          "total": 6144
+        },
+        {
+          "t": 138.17000000000198,
+          "mhz": 1785,
+          "watt": 79.65,
+          "usage": 75,
+          "temperature": 67,
+          "vram": 2053,
+          "total": 6144
+        },
+        {
+          "t": 184.110000000003,
+          "mhz": 1777,
+          "watt": 79.32,
+          "usage": 73,
+          "temperature": 67,
+          "vram": 2188,
+          "total": 6144
+        },
+        {
+          "t": 230.4140000000039,
+          "mhz": 1650,
+          "watt": 79.26,
+          "usage": 89,
+          "temperature": 68,
+          "vram": 2201,
+          "total": 6144
+        },
+        {
+          "t": 276.5920000000042,
+          "mhz": 1807,
+          "watt": 78.9,
+          "usage": 74,
+          "temperature": 68,
+          "vram": 2130,
+          "total": 6144
+        },
+        {
+          "t": 322.65200000000544,
+          "mhz": 1807,
+          "watt": 79.61,
+          "usage": 80,
+          "temperature": 68,
+          "vram": 2200,
+          "total": 6144
+        },
+        {
+          "t": 368.71200000000624,
+          "mhz": 1890,
+          "watt": 78.88,
+          "usage": 77,
+          "temperature": 69,
+          "vram": 2199,
+          "total": 6144
+        },
+        {
+          "t": 414.8940000000074,
+          "mhz": 1845,
+          "watt": 79.55,
+          "usage": 79,
+          "temperature": 69,
+          "vram": 2092,
+          "total": 6144
+        },
+        {
+          "t": 460.952000000009,
+          "mhz": 1822,
+          "watt": 79.58,
+          "usage": 77,
+          "temperature": 69,
+          "vram": 2092,
+          "total": 6144
+        }
+      ],
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1032,
+        "fps": 161.109,
+        "mean": 6.207,
+        "p95": 10.1,
+        "avgDraw": 4.761,
+        "focused": 1032
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2329,
+        "fps": 155.249,
+        "mean": 6.441,
+        "p95": 10.2,
+        "avgDraw": 5.324,
+        "focused": 2329
+      }
+    },
+    {
+      "cached": true,
+      "initMs": 4158.485,
+      "gpu": [
+        {
+          "t": 45.939999999999806,
+          "mhz": 1830,
+          "watt": 79.77,
+          "usage": 72,
+          "temperature": 68,
+          "vram": 2284,
+          "total": 6144
+        },
+        {
+          "t": 92.0000000000005,
+          "mhz": 1905,
+          "watt": 79.65,
+          "usage": 69,
+          "temperature": 68,
+          "vram": 2199,
+          "total": 6144
+        },
+        {
+          "t": 138.182000000002,
+          "mhz": 1837,
+          "watt": 79.68,
+          "usage": 70,
+          "temperature": 69,
+          "vram": 2138,
+          "total": 6144
+        },
+        {
+          "t": 184.3600000000032,
+          "mhz": 1837,
+          "watt": 79.66,
+          "usage": 69,
+          "temperature": 70,
+          "vram": 2264,
+          "total": 6144
+        },
+        {
+          "t": 230.6620000000041,
+          "mhz": 1672,
+          "watt": 79.8,
+          "usage": 92,
+          "temperature": 70,
+          "vram": 2201,
+          "total": 6144
+        },
+        {
+          "t": 276.9660000000045,
+          "mhz": 1837,
+          "watt": 79.28,
+          "usage": 73,
+          "temperature": 70,
+          "vram": 2124,
+          "total": 6144
+        },
+        {
+          "t": 323.024000000006,
+          "mhz": 1710,
+          "watt": 79.79,
+          "usage": 84,
+          "temperature": 70,
+          "vram": 2134,
+          "total": 6144
+        },
+        {
+          "t": 369.0840000000072,
+          "mhz": 1822,
+          "watt": 79.47,
+          "usage": 77,
+          "temperature": 70,
+          "vram": 2137,
+          "total": 6144
+        },
+        {
+          "t": 415.14400000000853,
+          "mhz": 1800,
+          "watt": 79.57,
+          "usage": 81,
+          "temperature": 71,
+          "vram": 2069,
+          "total": 6144
+        },
+        {
+          "t": 461.3260000000098,
+          "mhz": 1852,
+          "watt": 79.83,
+          "usage": 74,
+          "temperature": 71,
+          "vram": 2069,
+          "total": 6144
+        }
+      ],
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1044,
+        "fps": 163.043,
+        "mean": 6.133,
+        "p95": 7.4,
+        "avgDraw": 4.703,
+        "focused": 1044
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2409,
+        "fps": 160.553,
+        "mean": 6.228,
+        "p95": 7.4,
+        "avgDraw": 5.123,
+        "focused": 2409
+      }
+    },
+    {
+      "cached": true,
+      "initMs": 4004.528,
+      "gpu": [
+        {
+          "t": 45.93799999999983,
+          "mhz": 1800,
+          "watt": 79.59,
+          "usage": 73,
+          "temperature": 69,
+          "vram": 2214,
+          "total": 6144
+        },
+        {
+          "t": 92.00000000000054,
+          "mhz": 1762,
+          "watt": 79.71,
+          "usage": 76,
+          "temperature": 70,
+          "vram": 2255,
+          "total": 6144
+        },
+        {
+          "t": 138.05600000000211,
+          "mhz": 1770,
+          "watt": 79.66,
+          "usage": 78,
+          "temperature": 71,
+          "vram": 2112,
+          "total": 6144
+        },
+        {
+          "t": 184.1180000000033,
+          "mhz": 1770,
+          "watt": 79.7,
+          "usage": 74,
+          "temperature": 71,
+          "vram": 2244,
+          "total": 6144
+        },
+        {
+          "t": 230.17800000000435,
+          "mhz": 1657,
+          "watt": 79.62,
+          "usage": 91,
+          "temperature": 71,
+          "vram": 2230,
+          "total": 6144
+        },
+        {
+          "t": 276.2360000000051,
+          "mhz": 1792,
+          "watt": 79.5,
+          "usage": 74,
+          "temperature": 72,
+          "vram": 2209,
+          "total": 6144
+        },
+        {
+          "t": 322.2960000000069,
+          "mhz": 1732,
+          "watt": 79.78,
+          "usage": 87,
+          "temperature": 72,
+          "vram": 2155,
+          "total": 6144
+        },
+        {
+          "t": 368.23800000000847,
+          "mhz": 1777,
+          "watt": 79.53,
+          "usage": 85,
+          "temperature": 72,
+          "vram": 2230,
+          "total": 6144
+        },
+        {
+          "t": 414.41600000001023,
+          "mhz": 1762,
+          "watt": 79.53,
+          "usage": 83,
+          "temperature": 72,
+          "vram": 2189,
+          "total": 6144
+        },
+        {
+          "t": 460.73200000001185,
+          "mhz": 1732,
+          "watt": 79.48,
+          "usage": 77,
+          "temperature": 72,
+          "vram": 2068,
+          "total": 6144
+        }
+      ],
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1049,
+        "fps": 163.822,
+        "mean": 6.104,
+        "p95": 7.2,
+        "avgDraw": 4.271,
+        "focused": 1049
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2448,
+        "fps": 163.159,
+        "mean": 6.129,
+        "p95": 7.3,
+        "avgDraw": 4.73,
+        "focused": 2448
+      }
+    },
+    {
+      "cached": false,
+      "initMs": 4063.305,
+      "gpu": [
+        {
+          "t": 45.93799999999982,
+          "mhz": 1800,
+          "watt": 79.22,
+          "usage": 72,
+          "temperature": 70,
+          "vram": 2234,
+          "total": 6144
+        },
+        {
+          "t": 92.00000000000037,
+          "mhz": 1732,
+          "watt": 79.42,
+          "usage": 75,
+          "temperature": 71,
+          "vram": 2201,
+          "total": 6144
+        },
+        {
+          "t": 138.17600000000166,
+          "mhz": 1852,
+          "watt": 79.68,
+          "usage": 76,
+          "temperature": 71,
+          "vram": 2110,
+          "total": 6144
+        },
+        {
+          "t": 184.47800000000265,
+          "mhz": 1777,
+          "watt": 79.58,
+          "usage": 73,
+          "temperature": 71,
+          "vram": 2243,
+          "total": 6144
+        },
+        {
+          "t": 230.54000000000343,
+          "mhz": 1627,
+          "watt": 79.43,
+          "usage": 90,
+          "temperature": 71,
+          "vram": 2255,
+          "total": 6144
+        },
+        {
+          "t": 276.71800000000405,
+          "mhz": 1762,
+          "watt": 79.31,
+          "usage": 75,
+          "temperature": 72,
+          "vram": 2109,
+          "total": 6144
+        },
+        {
+          "t": 322.9000000000054,
+          "mhz": 1672,
+          "watt": 79.57,
+          "usage": 81,
+          "temperature": 72,
+          "vram": 2133,
+          "total": 6144
+        },
+        {
+          "t": 368.9700000000061,
+          "mhz": 1822,
+          "watt": 78.67,
+          "usage": 79,
+          "temperature": 72,
+          "vram": 2192,
+          "total": 6144
+        },
+        {
+          "t": 415.0200000000073,
+          "mhz": 1807,
+          "watt": 79.19,
+          "usage": 78,
+          "temperature": 72,
+          "vram": 2148,
+          "total": 6144
+        },
+        {
+          "t": 461.20200000000887,
+          "mhz": 1807,
+          "watt": 79.42,
+          "usage": 77,
+          "temperature": 72,
+          "vram": 2218,
+          "total": 6144
+        }
+      ],
+      "high": true,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 精细",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1030,
+        "fps": 160.809,
+        "mean": 6.219,
+        "p95": 10.1,
+        "avgDraw": 4.801,
+        "focused": 1030
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2363,
+        "fps": 157.457,
+        "mean": 6.351,
+        "p95": 10,
+        "avgDraw": 5.236,
+        "focused": 2363
+      }
+    },
+    {
+      "cached": false,
+      "initMs": 4045.876,
+      "gpu": [
+        {
+          "t": 46.17999999999982,
+          "mhz": 1920,
+          "watt": 76.92,
+          "usage": 52,
+          "temperature": 71,
+          "vram": 2007,
+          "total": 6144
+        },
+        {
+          "t": 92.36200000000049,
+          "mhz": 1950,
+          "watt": 77.31,
+          "usage": 52,
+          "temperature": 70,
+          "vram": 2006,
+          "total": 6144
+        },
+        {
+          "t": 138.54200000000185,
+          "mhz": 1957,
+          "watt": 81.81,
+          "usage": 52,
+          "temperature": 72,
+          "vram": 1917,
+          "total": 6144
+        },
+        {
+          "t": 184.7240000000029,
+          "mhz": 1912,
+          "watt": 76.37,
+          "usage": 53,
+          "temperature": 71,
+          "vram": 1973,
+          "total": 6144
+        },
+        {
+          "t": 230.78400000000408,
+          "mhz": 1890,
+          "watt": 78.42,
+          "usage": 63,
+          "temperature": 71,
+          "vram": 1977,
+          "total": 6144
+        },
+        {
+          "t": 277.08400000000427,
+          "mhz": 1935,
+          "watt": 77.01,
+          "usage": 56,
+          "temperature": 71,
+          "vram": 1903,
+          "total": 6144
+        },
+        {
+          "t": 323.26600000000604,
+          "mhz": 1875,
+          "watt": 77.31,
+          "usage": 60,
+          "temperature": 72,
+          "vram": 1885,
+          "total": 6144
+        },
+        {
+          "t": 369.20800000000725,
+          "mhz": 1920,
+          "watt": 77.84,
+          "usage": 71,
+          "temperature": 72,
+          "vram": 1858,
+          "total": 6144
+        },
+        {
+          "t": 415.26600000000894,
+          "mhz": 1890,
+          "watt": 77.86,
+          "usage": 65,
+          "temperature": 72,
+          "vram": 1897,
+          "total": 6144
+        },
+        {
+          "t": 461.32400000001036,
+          "mhz": 1875,
+          "watt": 77.63,
+          "usage": 64,
+          "temperature": 72,
+          "vram": 1945,
+          "total": 6144
+        }
+      ],
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1044,
+        "fps": 163.138,
+        "mean": 6.13,
+        "p95": 10.1,
+        "avgDraw": 3.926,
+        "focused": 1044
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2433,
+        "fps": 162.201,
+        "mean": 6.165,
+        "p95": 9.9,
+        "avgDraw": 4.431,
+        "focused": 2433
+      }
+    },
+    {
+      "cached": true,
+      "initMs": 4077.092,
+      "gpu": [
+        {
+          "t": 45.94199999999983,
+          "mhz": 1912,
+          "watt": 78.84,
+          "usage": 51,
+          "temperature": 71,
+          "vram": 1959,
+          "total": 6144
+        },
+        {
+          "t": 92.12000000000047,
+          "mhz": 1957,
+          "watt": 77.32,
+          "usage": 52,
+          "temperature": 71,
+          "vram": 1944,
+          "total": 6144
+        },
+        {
+          "t": 138.42000000000192,
+          "mhz": 1950,
+          "watt": 81.22,
+          "usage": 53,
+          "temperature": 72,
+          "vram": 1814,
+          "total": 6144
+        },
+        {
+          "t": 184.36200000000295,
+          "mhz": 1957,
+          "watt": 77.54,
+          "usage": 53,
+          "temperature": 71,
+          "vram": 1922,
+          "total": 6144
+        },
+        {
+          "t": 230.44200000000396,
+          "mhz": 1860,
+          "watt": 79.29,
+          "usage": 61,
+          "temperature": 71,
+          "vram": 1925,
+          "total": 6144
+        },
+        {
+          "t": 276.72400000000425,
+          "mhz": 1927,
+          "watt": 77.75,
+          "usage": 57,
+          "temperature": 72,
+          "vram": 1918,
+          "total": 6144
+        },
+        {
+          "t": 322.78000000000594,
+          "mhz": 1927,
+          "watt": 77.77,
+          "usage": 57,
+          "temperature": 72,
+          "vram": 1928,
+          "total": 6144
+        },
+        {
+          "t": 368.72200000000765,
+          "mhz": 1912,
+          "watt": 78.89,
+          "usage": 70,
+          "temperature": 72,
+          "vram": 1857,
+          "total": 6144
+        },
+        {
+          "t": 414.7800000000095,
+          "mhz": 1890,
+          "watt": 78.21,
+          "usage": 61,
+          "temperature": 72,
+          "vram": 1786,
+          "total": 6144
+        },
+        {
+          "t": 461.0820000000112,
+          "mhz": 1897,
+          "watt": 78.26,
+          "usage": 61,
+          "temperature": 72,
+          "vram": 1845,
+          "total": 6144
+        }
+      ],
+      "high": false,
+      "info": {
+        "pair": [
+          [
+            36,
+            917,
+            666
+          ],
+          [
+            36,
+            917,
+            666
+          ]
+        ],
+        "quality": "画质 · 流畅",
+        "size": [
+          1920,
+          1080
+        ],
+        "gpu": [
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        ]
+      },
+      "tick": 464,
+      "atStop": [
+        {
+          "state": "1eae7393a3dd49ffbfe200ef2a7b57db26f041e4353d77cfc8875527a58af04b",
+          "events": "1b86547f530ba2967ba9712569a2dfb5718ddbf21b4063d2172a8c6d7fc1f8bd"
+        },
+        {
+          "state": "821ce1536cd4191fe63b3d0d498120f27c8fa8b5efa7106aa592ed48d81d14b0",
+          "events": "80c80cf863f33350dca91215de6c755c8469b867ba2748c9e232169799a69164"
+        }
+      ],
+      "full": {
+        "from": 162,
+        "until": 290,
+        "n": 1046,
+        "fps": 163.404,
+        "mean": 6.12,
+        "p95": 7.2,
+        "avgDraw": 3.559,
+        "focused": 1046
+      },
+      "battle": {
+        "from": 162,
+        "until": 462,
+        "n": 2458,
+        "fps": 163.823,
+        "mean": 6.104,
+        "p95": 7.1,
+        "avgDraw": 4.032,
+        "focused": 2458
+      }
+    }
+  ],
+  "errors": []
+}

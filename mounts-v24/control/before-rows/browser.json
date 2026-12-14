@@ -1,0 +1,406 @@
+{
+  "hardware": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memoryMiB": 16176,
+    "headed": false,
+    "syncPixel": false,
+    "avoidBackgroundThrottling": false
+  },
+  "matches": [
+    {
+      "method": "4x, paused, followed cavalry",
+      "quality": "精细",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 929
+      },
+      "units": 100,
+      "count": 1113,
+      "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+      "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+      "paused": 48,
+      "jumps": [
+        {
+          "label": "10.15s 蓝方首次冲锋前 1 秒 · #86",
+          "id": 86,
+          "note": "HP 110 / 110 · 坐骑 66 / 66 · 骑乘 · 速度 8.2 m/s · 自动 · 持平 · 助跑 7.2 m · 最近敌军 12.3 m · 领先盾线 26.9 m · 7 m 内友 6 / 敌 0 · 最近步兵 28.6 m",
+          "tick": 203
+        },
+        {
+          "label": "11.00s 蓝方坐骑首次受击 · 枪骑兵 #87",
+          "id": 87,
+          "note": "HP 110 / 110 · 坐骑 49 / 66 · 骑乘 · 马受击 17 · 速度 7.5 m/s · 自动 · 持平 · 已蓄速 · 助跑 13.5 m · 最近敌军 5.9 m · 领先盾线 29.4 m · 7 m 内友 6 / 敌 2 · 最近步兵 30.1 m",
+          "tick": 220
+        },
+        {
+          "label": "13.95s 蓝方首次失马生还 · 枪骑兵 #86",
+          "id": 86,
+          "note": "HP 43 / 110 · 坐骑倒地 · 起身 1.50 s · 马受击 25 · 速度 0.0 m/s · 暂停攻击和格挡 · 保留剑盾 · 最近敌军 1.5 m · 领先盾线 23.8 m · 7 m 内友 6 / 敌 21 · 最近步兵 23.9 m",
+          "tick": 279
+        },
+        {
+          "label": "15.45s 蓝方首次起身 · 枪骑兵 #86",
+          "id": 86,
+          "note": "HP 25 / 110 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 自动 · 步行 · 剑盾 · 等待净空 · 步战距离 1.76 m · 最近敌军 1.1 m · 领先盾线 19.7 m · 7 m 内友 5 / 敌 18 · 最近步兵 19.9 m",
+          "tick": 309
+        },
+        {
+          "label": "15.75s 蓝方失马后首次近战命中 · 枪骑兵 #86",
+          "id": 86,
+          "note": "HP 25 / 110 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 自动 · 步行 · 剑盾 · 等待净空 · 步战距离 1.76 m · 最近敌军 1.1 m · 领先盾线 19.0 m · 7 m 内友 5 / 敌 17 · 最近步兵 19.2 m",
+          "tick": 315
+        },
+        {
+          "label": "38.55s 红方失马后首次步射 · 弓骑兵 #43",
+          "id": 43,
+          "note": "HP 58 / 80 · 坐骑倒地 · 步行 · 步行分列 · 速度 0.0 m/s · 自动 · 骑弓 · 已放箭 · 小盾收挂 · 射程 18 m · 净距 0.24 m · 目标 1.1 m · 7 m 内友 3 / 敌 3 · 最近步兵 10.9 m",
+          "tick": 771
+        },
+        {
+          "label": "14.30s 蓝方首次无主马退场 · 枪骑兵 #87",
+          "id": 87,
+          "note": "HP 0 / 110 · 无主马退场 · 人员阵亡 · 速度 0.0 m/s · 已停止受令 · 最近敌军 1.9 m · 领先盾线 24.2 m · 7 m 内友 6 / 敌 15 · 最近步兵 24.4 m",
+          "tick": 286
+        }
+      ],
+      "commanders": [
+        {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 6
+        },
+        {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 6
+        },
+        {
+          "winner": -1,
+          "reason": "both",
+          "tick": 6
+        }
+      ],
+      "exits": [
+        {
+          "start": 0,
+          "falls": [
+            1,
+            1
+          ],
+          "result": null,
+          "hp": [
+            146,
+            146
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            2,
+            1
+          ],
+          "result": {
+            "winner": 1,
+            "reason": "commander",
+            "tick": 1
+          },
+          "hp": [
+            0,
+            146
+          ],
+          "horse": [
+            66,
+            0
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            1,
+            2
+          ],
+          "result": {
+            "winner": 0,
+            "reason": "commander",
+            "tick": 1
+          },
+          "hp": [
+            146,
+            0
+          ],
+          "horse": [
+            0,
+            66
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            3,
+            3
+          ],
+          "result": {
+            "winner": -1,
+            "reason": "both",
+            "tick": 1
+          },
+          "hp": [
+            0,
+            0
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            1,
+            3
+          ],
+          "result": {
+            "winner": 0,
+            "reason": "commander",
+            "tick": 1
+          },
+          "hp": [
+            146,
+            0
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            3,
+            1
+          ],
+          "result": {
+            "winner": 1,
+            "reason": "commander",
+            "tick": 1
+          },
+          "hp": [
+            0,
+            146
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 0,
+          "falls": [
+            0,
+            0
+          ],
+          "result": null,
+          "hp": [
+            146,
+            146
+          ],
+          "horse": [
+            66,
+            66
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            1,
+            1
+          ],
+          "result": {
+            "winner": -1,
+            "reason": "timeout",
+            "tick": 2400
+          },
+          "hp": [
+            146,
+            146
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            2,
+            1
+          ],
+          "result": {
+            "winner": 1,
+            "reason": "commander",
+            "tick": 2400
+          },
+          "hp": [
+            0,
+            146
+          ],
+          "horse": [
+            66,
+            0
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            1,
+            2
+          ],
+          "result": {
+            "winner": 0,
+            "reason": "commander",
+            "tick": 2400
+          },
+          "hp": [
+            146,
+            0
+          ],
+          "horse": [
+            0,
+            66
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            3,
+            3
+          ],
+          "result": {
+            "winner": -1,
+            "reason": "both",
+            "tick": 2400
+          },
+          "hp": [
+            0,
+            0
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            1,
+            3
+          ],
+          "result": {
+            "winner": 0,
+            "reason": "commander",
+            "tick": 2400
+          },
+          "hp": [
+            146,
+            0
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            3,
+            1
+          ],
+          "result": {
+            "winner": 1,
+            "reason": "commander",
+            "tick": 2400
+          },
+          "hp": [
+            0,
+            146
+          ],
+          "horse": [
+            0,
+            0
+          ]
+        },
+        {
+          "start": 2399,
+          "falls": [
+            0,
+            0
+          ],
+          "result": {
+            "winner": -1,
+            "reason": "timeout",
+            "tick": 2400
+          },
+          "hp": [
+            146,
+            146
+          ],
+          "horse": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    {
+      "method": "4x, red and blue exchanged",
+      "quality": "流畅",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 929
+      },
+      "units": 100,
+      "count": 1113,
+      "events": "7869ebb64be8b59bb04258af8a0a51dc7733a68d1998a884da24ab46c540e2fd",
+      "state": "3d9ec2f6931c0dcafefd73bbb33a78a0995917877a1e2cc80ed556ab2cb3f5ed"
+    },
+    {
+      "method": "downloaded v10 file imported and re-run",
+      "quality": "流畅",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 929
+      },
+      "units": 100,
+      "count": 1113,
+      "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+      "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9"
+    },
+    {
+      "method": "4x, slopes, same plan, primary vs sidearm",
+      "quality": "流畅",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 906
+      },
+      "units": 100,
+      "count": 1231,
+      "events": "32c1075b10c2f6e35803a755067cc7d9ab3a49f067195d55c57772deb641b37a",
+      "state": "a6ea77810a34a02eea06b890bb3fbbea4416e13e685d2a05ad553ece0aff2d81"
+    }
+  ],
+  "errors": []
+}

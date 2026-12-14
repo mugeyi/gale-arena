@@ -1,0 +1,536 @@
+{
+  "summary": [
+    {
+      "mode": "fall-draw",
+      "count": 10,
+      "max": 0.062133
+    },
+    {
+      "mode": "fall-back",
+      "count": 10,
+      "max": 0.062373
+    },
+    {
+      "mode": "move",
+      "count": 38,
+      "max": 0.066846
+    }
+  ],
+  "rewinds": [
+    {
+      "i": 2,
+      "j": 2,
+      "id": 45,
+      "marks": [
+        219,
+        222,
+        225,
+        229,
+        231,
+        232,
+        249
+      ],
+      "error": 0
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "id": 26,
+      "marks": [
+        374,
+        385,
+        390,
+        404,
+        416,
+        521,
+        540,
+        555,
+        690,
+        695,
+        707
+      ],
+      "error": 0
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "id": 43,
+      "marks": [
+        275,
+        285,
+        298,
+        314,
+        522,
+        545,
+        558
+      ],
+      "error": 0
+    }
+  ],
+  "shifts": [
+    {
+      "k": 2,
+      "mode": "fall-draw",
+      "atTick": 37,
+      "peak": 0.032063,
+      "where": 47.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "fall-draw",
+      "atTick": 42,
+      "peak": 0.048825,
+      "where": 42.166667,
+      "item": "forearmL"
+    },
+    {
+      "k": 2,
+      "mode": "fall-draw",
+      "atTick": 45,
+      "peak": 0.056469,
+      "where": 45.333333,
+      "item": "forearmL"
+    },
+    {
+      "k": 2,
+      "mode": "fall-draw",
+      "atTick": 49,
+      "peak": 0.05418,
+      "where": 49.5,
+      "item": "left"
+    },
+    {
+      "k": 2,
+      "mode": "fall-draw",
+      "atTick": 52,
+      "peak": 0.031836,
+      "where": 61.833333,
+      "item": "bow"
+    },
+    {
+      "k": 2,
+      "mode": "fall-back",
+      "atTick": 153,
+      "peak": 0.031848,
+      "where": 162.833333,
+      "item": "bow"
+    },
+    {
+      "k": 2,
+      "mode": "fall-back",
+      "atTick": 158,
+      "peak": 0.047465,
+      "where": 158.166667,
+      "item": "left"
+    },
+    {
+      "k": 2,
+      "mode": "fall-back",
+      "atTick": 161,
+      "peak": 0.059798,
+      "where": 161.833333,
+      "item": "forearmL"
+    },
+    {
+      "k": 2,
+      "mode": "fall-back",
+      "atTick": 165,
+      "peak": 0.058897,
+      "where": 165.5,
+      "item": "forearmL"
+    },
+    {
+      "k": 2,
+      "mode": "fall-back",
+      "atTick": 168,
+      "peak": 0.032585,
+      "where": 178.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 1,
+      "peak": 0.02397,
+      "where": 2.166667,
+      "item": "right"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 2,
+      "peak": 0.022589,
+      "where": 4.833333,
+      "item": "left"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 3,
+      "peak": 0.029416,
+      "where": 5.5,
+      "item": "right"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 4,
+      "peak": 0.035607,
+      "where": 6.5,
+      "item": "right"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 5,
+      "peak": 0.035708,
+      "where": 7.5,
+      "item": "right"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 6,
+      "peak": 0.040803,
+      "where": 7.666667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 7,
+      "peak": 0.041503,
+      "where": 8.5,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 8,
+      "peak": 0.044778,
+      "where": 9.333333,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 9,
+      "peak": 0.062133,
+      "where": 9.833333,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 10,
+      "peak": 0.052317,
+      "where": 11.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 11,
+      "peak": 0.060238,
+      "where": 12.333333,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 12,
+      "peak": 0.064323,
+      "where": 13.5,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 13,
+      "peak": 0.066371,
+      "where": 14.5,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 14,
+      "peak": 0.066846,
+      "where": 15.5,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 59,
+      "peak": 0.018817,
+      "where": 59.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 60,
+      "peak": 0.021233,
+      "where": 60.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 61,
+      "peak": 0.022332,
+      "where": 61.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 62,
+      "peak": 0.022769,
+      "where": 62.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 63,
+      "peak": 0.024262,
+      "where": 63.166667,
+      "item": "forearm"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 64,
+      "peak": 0.029293,
+      "where": 64.166667,
+      "item": "left"
+    },
+    {
+      "k": 2,
+      "mode": "move",
+      "atTick": 65,
+      "peak": 0.036607,
+      "where": 65.833333,
+      "item": "left"
+    },
+    {
+      "k": 4,
+      "mode": "fall-draw",
+      "atTick": 38,
+      "peak": 0.055401,
+      "where": 46.833333,
+      "item": "shield"
+    },
+    {
+      "k": 4,
+      "mode": "fall-draw",
+      "atTick": 43,
+      "peak": 0.055819,
+      "where": 51.833333,
+      "item": "shield"
+    },
+    {
+      "k": 4,
+      "mode": "fall-draw",
+      "atTick": 46,
+      "peak": 0.057227,
+      "where": 54.666667,
+      "item": "forearmL"
+    },
+    {
+      "k": 4,
+      "mode": "fall-draw",
+      "atTick": 50,
+      "peak": 0.062133,
+      "where": 59,
+      "item": "forearmL"
+    },
+    {
+      "k": 4,
+      "mode": "fall-draw",
+      "atTick": 53,
+      "peak": 0.055387,
+      "where": 61.666667,
+      "item": "left"
+    },
+    {
+      "k": 4,
+      "mode": "fall-back",
+      "atTick": 158,
+      "peak": 0.054468,
+      "where": 166.833333,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "fall-back",
+      "atTick": 163,
+      "peak": 0.061652,
+      "where": 171.833333,
+      "item": "forearmL"
+    },
+    {
+      "k": 4,
+      "mode": "fall-back",
+      "atTick": 166,
+      "peak": 0.062373,
+      "where": 174.833333,
+      "item": "forearmL"
+    },
+    {
+      "k": 4,
+      "mode": "fall-back",
+      "atTick": 170,
+      "peak": 0.056221,
+      "where": 178.833333,
+      "item": "shield"
+    },
+    {
+      "k": 4,
+      "mode": "fall-back",
+      "atTick": 173,
+      "peak": 0.05567,
+      "where": 181.5,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 1,
+      "peak": 0.016369,
+      "where": 7,
+      "item": "left"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 2,
+      "peak": 0.026761,
+      "where": 4.666667,
+      "item": "right"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 3,
+      "peak": 0.037547,
+      "where": 5.5,
+      "item": "right"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 4,
+      "peak": 0.040531,
+      "where": 6.5,
+      "item": "right"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 5,
+      "peak": 0.0374,
+      "where": 7.5,
+      "item": "right"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 6,
+      "peak": 0.031805,
+      "where": 7.666667,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 7,
+      "peak": 0.034964,
+      "where": 8.333333,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 8,
+      "peak": 0.06115,
+      "where": 8.833333,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 9,
+      "peak": 0.045959,
+      "where": 10.333333,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 10,
+      "peak": 0.051511,
+      "where": 11.5,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 11,
+      "peak": 0.055422,
+      "where": 12.5,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 12,
+      "peak": 0.056586,
+      "where": 13.5,
+      "item": "forearm"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 60,
+      "peak": 0.019668,
+      "where": 62.833333,
+      "item": "bow"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 61,
+      "peak": 0.019644,
+      "where": 63.833333,
+      "item": "bow"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 62,
+      "peak": 0.019407,
+      "where": 66.666667,
+      "item": "bow"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 63,
+      "peak": 0.019406,
+      "where": 67.666667,
+      "item": "bow"
+    },
+    {
+      "k": 4,
+      "mode": "move",
+      "atTick": 64,
+      "peak": 0.03157,
+      "where": 65.833333,
+      "item": "right"
+    }
+  ]
+}

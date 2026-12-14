@@ -1,0 +1,97 @@
+
+> gale-pass@10.0.0 test
+> node tests.js
+
+PASS single commander death on tick 6, both sides, subsequent steps inert
+PASS same-tick draw, last-tick precedence, timeout even with unequal HP
+PASS front vs flank vs rear, collision separation
+PASS delayed flight, moving away avoids impact
+PASS reach, facing and turn rate gate attacks
+PASS mounted acceleration, charge with run-up only
+PASS input validation and command budget
+铁壁推进 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -6 ],
+  [ 'hold', -38, -5 ],
+  [ 'hold', -40, 8 ],
+  [ 'hold', -37, -11 ],
+  [ 'hold', -46, 0 ]
+]
+双翼奔袭 [
+  [ 'attack', -31, -8 ],
+  [ 'attack', -32, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'move', -27, 18 ],
+  [ 'move', -27, -26 ],
+  [ 'hold', -37, 0 ]
+]
+诱敌回射 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -23, 15 ],
+  [ 'kite', -24, -24 ],
+  [ 'hold', -36, 0 ]
+]
+游阵应变 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'attack', -23, 15 ],
+  [ 'attack', -26, -18 ],
+  [ 'hold', -37, 0 ]
+]
+纵深反击 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -27, 13 ],
+  [ 'hold', -27, -20 ],
+  [ 'hold', -37, 0 ]
+]
+机动补位 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -27, 13 ],
+  [ 'hold', -27, -20 ],
+  [ 'hold', -37, 0 ]
+]
+择机增援 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -27, 13 ],
+  [ 'hold', -27, -20 ],
+  [ 'hold', -37, 0 ]
+]
+PASS distinct formations and commander commands after 4s
+PASS repeat full state + events, exact mirror, different seed
+PASS replay checkpoints, isolated seeks and resume
+PASS metered program, no enemy command access, separate memory
+PASS adaptive regroup, feedback and target scoring
+PASS debrief damage conservation, deadlines and mirrored losses
+PASS v2 built-in plan archives reconstruct old tick and events
+PASS elbow geometry stays symmetric and finite
+PASS wide field deployment, single-role extremes, no initial range or overlap
+PASS field limits apply to orders and collision movement on both sides
+PASS blocked forward motion and turning reset actual charge distance
+PASS opening movement precedes firing and confirmed charges record their runs
+PASS ironwall uses ordinary commands and follows a displaced shield line
+PASS wing release, recall and regroup with separate thresholds
+PASS five-second escort persists after threat leaves and then disbands
+PASS review marks use the first snapshot containing the changed command
+PASS same charge eligibility: direction, contact speed, lost momentum
+PASS charge cannot repeat while stationary and ordinary contact does not restore the run
+PASS formation is inferred from poses, not hidden commands
+PASS commander has the highest armor and can fight
+PASS v5 reports remain verifiable
+PASS four presets stay complete, old plans frozen, reserve JSON portable
+PASS reserve release and cooldown depend on observations
+PASS same rider reaccelerates after recall on both sides
+PASS local observations are bounded, metered and private
+PASS same army with different local pressure releases nearby reserves and remembers the position
+PASS eta accounts for turning, speed, range, budget and field isolation
+PASS relief gates new departures, keeps a commitment, then releases it
+PASS v4 relief replay preserves v9 movement and all events
+PASS relocation is private and ends at the new slot

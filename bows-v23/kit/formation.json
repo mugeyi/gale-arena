@@ -1,0 +1,13 @@
+{
+  "name":"观阵换翼",
+  "rules":[
+    {"group":"lord","mode":"hold","at":[-33,0],"until":10},
+    {"group":"lord","mode":"hold","at":[-14,0]},
+    {"group":"lance","mode":"move","at":[2,23],"until":11,"if":["and",["<","me.run",8],["<","me.lane",10]]},
+    {"group":"lance","mode":"attack","score":["+",["hypot",["-","it.x","me.x"],["-","it.z","me.z"]],["*","it.braced",9]]},
+    {"group":"pike","mode":"hold","at":[-3,0],"cols":12,"gap":1.14,"until":32},
+    {"group":"rider","mode":"kite","range":13},
+    {"group":"bow","mode":"hold","at":[-8,0],"score":["+",["hypot",["-","it.x","me.x"],["-","it.z","me.z"]],["*",0.7,"it.actual"]]},
+    {"group":"*","mode":"attack"}
+  ]
+}

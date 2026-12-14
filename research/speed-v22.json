@@ -1,0 +1,876 @@
+{
+  "old": false,
+  "games": 24,
+  "total": 2640,
+  "charged": 222,
+  "singleRuns": [
+    {
+      "k": 1,
+      "kind": "line",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 2.6,
+          "path": 1.025,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 2.6,
+          "path": 2.325,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 2.6,
+          "path": 3.625,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 2.6,
+          "path": 4.925,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 2.6,
+          "path": 6.225,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 2.6,
+          "path": 7.525,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 2.6,
+          "path": 8.825,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 2.6,
+          "path": 10.125,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 2.6,
+          "path": 11.425,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 2.6,
+          "path": 12.725,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 2.6,
+          "path": 14.025,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 2.6,
+          "path": 15.325,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        }
+      },
+      "times": {
+        "10": 4,
+        "20": 7.8
+      },
+      "first": null,
+      "cruise": 2.6
+    },
+    {
+      "k": 1,
+      "kind": "turn",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 2.6,
+          "path": 1.025,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 2.6,
+          "path": 2.325,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 2.6,
+          "path": 3.625,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 2.6,
+          "path": 4.925,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 2.6,
+          "path": 6.225,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 2.6,
+          "path": 7.525,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 2.6,
+          "path": 8.825,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 2.6,
+          "path": 9.9,
+          "yaw": 1.576,
+          "run": 0,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 2.6,
+          "path": 11.2,
+          "yaw": 1.576,
+          "run": 0,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 2.6,
+          "path": 12.5,
+          "yaw": 1.576,
+          "run": 0,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 2.6,
+          "path": 13.8,
+          "yaw": 1.576,
+          "run": 0,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 2.6,
+          "path": 15.1,
+          "yaw": 1.576,
+          "run": 0,
+          "wind": 0
+        }
+      },
+      "times": {},
+      "first": null,
+      "cruise": 2.45,
+      "min": 1,
+      "turnMean": 2.487,
+      "to80": 0.25
+    },
+    {
+      "k": 3,
+      "kind": "line",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 1.83,
+          "path": 0.487,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 3.98,
+          "path": 1.994,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 6.13,
+          "path": 4.575,
+          "yaw": 0,
+          "run": 1.92,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 8.2,
+          "path": 8.227,
+          "yaw": 0,
+          "run": 5.572,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 8.2,
+          "path": 12.327,
+          "yaw": 0,
+          "run": 9.672,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 8.2,
+          "path": 16.427,
+          "yaw": 0,
+          "run": 13.772,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 8.2,
+          "path": 20.527,
+          "yaw": 0,
+          "run": 17.872,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 8.2,
+          "path": 24.627,
+          "yaw": 0,
+          "run": 21.972,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 8.2,
+          "path": 28.727,
+          "yaw": 0,
+          "run": 26.072,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 8.2,
+          "path": 32.827,
+          "yaw": 0,
+          "run": 30.172,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 8.2,
+          "path": 36.927,
+          "yaw": 0,
+          "run": 34.272,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 8.2,
+          "path": 41.027,
+          "yaw": 0,
+          "run": 38.372,
+          "wind": 0
+        }
+      },
+      "times": {
+        "10": 2.25,
+        "20": 3.45,
+        "40": 5.9
+      },
+      "first": null,
+      "cruise": 8.2
+    },
+    {
+      "k": 3,
+      "kind": "turn",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 1.83,
+          "path": 0.487,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 3.98,
+          "path": 1.994,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 6.13,
+          "path": 4.575,
+          "yaw": 0,
+          "run": 1.92,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 8.2,
+          "path": 8.227,
+          "yaw": 0,
+          "run": 5.572,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 8.2,
+          "path": 12.327,
+          "yaw": 0,
+          "run": 9.672,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 8.2,
+          "path": 16.427,
+          "yaw": 0,
+          "run": 13.772,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 8.2,
+          "path": 20.527,
+          "yaw": 0,
+          "run": 17.872,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 4.775,
+          "path": 23.556,
+          "yaw": 0.808,
+          "run": 0,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 6.35,
+          "path": 26.418,
+          "yaw": 1.658,
+          "run": 1.246,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 7.21,
+          "path": 29.7,
+          "yaw": 1.658,
+          "run": 4.528,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 8.2,
+          "path": 33.71,
+          "yaw": 1.658,
+          "run": 8.538,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 8.2,
+          "path": 37.81,
+          "yaw": 1.658,
+          "run": 12.638,
+          "wind": 0
+        }
+      },
+      "times": {},
+      "first": null,
+      "cruise": 6.115,
+      "min": 4.6,
+      "turnMean": 6.591,
+      "to80": 0.8
+    },
+    {
+      "k": 3,
+      "kind": "engage",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 1.83,
+          "path": 0.487,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 3.98,
+          "path": 1.994,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 6.13,
+          "path": 4.575,
+          "yaw": 0,
+          "run": 1.92,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 8.2,
+          "path": 8.227,
+          "yaw": 0,
+          "run": 5.572,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 8.2,
+          "path": 12.327,
+          "yaw": 0,
+          "run": 9.672,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 8.2,
+          "path": 16.427,
+          "yaw": 0,
+          "run": 13.772,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 8.2,
+          "path": 20.527,
+          "yaw": 0,
+          "run": 17.872,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 8.2,
+          "path": 24.627,
+          "yaw": 0,
+          "run": 21.972,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 8.2,
+          "path": 28.727,
+          "yaw": 0,
+          "run": 26.072,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 8.2,
+          "path": 32.827,
+          "yaw": 0,
+          "run": 30.172,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 8.2,
+          "path": 36.927,
+          "yaw": 0,
+          "run": 34.272,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 8.2,
+          "path": 41.027,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        }
+      },
+      "times": {},
+      "first": {
+        "tick": 120,
+        "speed": 8.2,
+        "path": 41.027,
+        "yaw": 0,
+        "run": 0,
+        "wind": 0,
+        "attack": "charge-block",
+        "damage": 29
+      },
+      "cruise": 8.2
+    },
+    {
+      "k": 4,
+      "kind": "line",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 1.83,
+          "path": 0.487,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 3.98,
+          "path": 1.994,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 6.13,
+          "path": 4.575,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 7.45,
+          "path": 8.13,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 7.45,
+          "path": 11.854,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 7.45,
+          "path": 15.579,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 7.45,
+          "path": 19.305,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 7.45,
+          "path": 23.029,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 7.45,
+          "path": 26.755,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 7.45,
+          "path": 30.48,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 7.45,
+          "path": 34.205,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 7.45,
+          "path": 37.929,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        }
+      },
+      "times": {
+        "10": 2.3,
+        "20": 3.6,
+        "40": 6.3
+      },
+      "first": null,
+      "cruise": 7.45
+    },
+    {
+      "k": 4,
+      "kind": "turn",
+      "samples": {
+        "0.5s": {
+          "tick": 10,
+          "speed": 1.83,
+          "path": 0.487,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1s": {
+          "tick": 20,
+          "speed": 3.98,
+          "path": 1.994,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "1.5s": {
+          "tick": 30,
+          "speed": 6.13,
+          "path": 4.575,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2s": {
+          "tick": 40,
+          "speed": 7.45,
+          "path": 8.13,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "2.5s": {
+          "tick": 50,
+          "speed": 7.45,
+          "path": 11.854,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3s": {
+          "tick": 60,
+          "speed": 7.45,
+          "path": 15.579,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "3.5s": {
+          "tick": 70,
+          "speed": 7.45,
+          "path": 19.305,
+          "yaw": 0,
+          "run": 0,
+          "wind": 0
+        },
+        "4s": {
+          "tick": 80,
+          "speed": 4.6,
+          "path": 22.016,
+          "yaw": 0.915,
+          "run": 0,
+          "wind": 0
+        },
+        "4.5s": {
+          "tick": 90,
+          "speed": 5.85,
+          "path": 24.752,
+          "yaw": 1.642,
+          "run": 0,
+          "wind": 0
+        },
+        "5s": {
+          "tick": 100,
+          "speed": 7.14,
+          "path": 27.902,
+          "yaw": 1.642,
+          "run": 0,
+          "wind": 0
+        },
+        "5.5s": {
+          "tick": 110,
+          "speed": 7.45,
+          "path": 31.622,
+          "yaw": 1.642,
+          "run": 0,
+          "wind": 0
+        },
+        "6s": {
+          "tick": 120,
+          "speed": 7.45,
+          "path": 35.347,
+          "yaw": 1.642,
+          "run": 0,
+          "wind": 0
+        }
+      },
+      "times": {},
+      "first": null,
+      "cruise": 5.732,
+      "min": 4.25,
+      "turnMean": 6.159,
+      "to80": 0.75
+    }
+  ],
+  "samples": {
+    "lance.all": {
+      "n": 256016,
+      "atPace": 62395,
+      "mean": 3.041,
+      "fast": 0.244
+    },
+    "rider.all": {
+      "n": 208683,
+      "atPace": 26428,
+      "mean": 2.702,
+      "fast": 0.127
+    },
+    "lance.move": {
+      "n": 24908,
+      "atPace": 11363,
+      "mean": 5.267,
+      "fast": 0.456
+    },
+    "rider.move": {
+      "n": 22508,
+      "atPace": 7404,
+      "mean": 4.799,
+      "fast": 0.329
+    },
+    "lance.open": {
+      "n": 51266,
+      "atPace": 34616,
+      "mean": 6.281,
+      "fast": 0.675
+    },
+    "rider.open": {
+      "n": 37656,
+      "atPace": 22360,
+      "mean": 5.98,
+      "fast": 0.594
+    },
+    "lance.stand": {
+      "n": 1596,
+      "atPace": 44,
+      "mean": 2.404,
+      "fast": 0.028
+    },
+    "rider.stand": {
+      "n": 17539,
+      "atPace": 644,
+      "mean": 0.893,
+      "fast": 0.037
+    },
+    "lance.approach": {
+      "n": 36243,
+      "atPace": 17940,
+      "mean": 5.434,
+      "fast": 0.495
+    },
+    "impact": {
+      "n": 2640,
+      "atPace": 213,
+      "mean": 1.134,
+      "fast": 0.081
+    },
+    "charge": {
+      "n": 222,
+      "atPace": 209,
+      "mean": 7.391,
+      "fast": 0.941
+    },
+    "lance.close": {
+      "n": 104809,
+      "atPace": 2389,
+      "mean": 0.778,
+      "fast": 0.023
+    },
+    "lance.crowd": {
+      "n": 70541,
+      "atPace": 673,
+      "mean": 0.598,
+      "fast": 0.01
+    },
+    "rider.approach": {
+      "n": 20192,
+      "atPace": 0,
+      "mean": 0.026,
+      "fast": 0
+    },
+    "rider.close": {
+      "n": 43782,
+      "atPace": 88,
+      "mean": 0.873,
+      "fast": 0.002
+    },
+    "rider.crowd": {
+      "n": 29991,
+      "atPace": 31,
+      "mean": 0.393,
+      "fast": 0.001
+    },
+    "rider.kite": {
+      "n": 41753,
+      "atPace": 485,
+      "mean": 4.416,
+      "fast": 0.012
+    }
+  }
+}

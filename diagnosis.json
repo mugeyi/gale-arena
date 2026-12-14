@@ -1,0 +1,4898 @@
+{
+  "formations": {
+    "standard": [
+      14,
+      12,
+      10,
+      7,
+      6
+    ],
+    "infantry": [
+      18,
+      16,
+      10,
+      3,
+      2
+    ],
+    "mounted": [
+      10,
+      8,
+      10,
+      11,
+      10
+    ],
+    "bows": [
+      10,
+      8,
+      18,
+      7,
+      6
+    ]
+  },
+  "summary": [
+    {
+      "name": "standard",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -3.17,
+      "charges": 5.56
+    },
+    {
+      "name": "direct",
+      "wins": 16,
+      "draws": 0,
+      "losses": 2,
+      "vs": [
+        5,
+        0,
+        6,
+        5
+      ],
+      "margin20": -2.67,
+      "charges": 3.5
+    },
+    {
+      "name": "noFocus",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -3.17,
+      "charges": 5.39
+    },
+    {
+      "name": "guardNearest",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -2.44,
+      "charges": 4.89
+    },
+    {
+      "name": "noEscort",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -3.17,
+      "charges": 5.56
+    },
+    {
+      "name": "infantry",
+      "wins": 17,
+      "draws": 0,
+      "losses": 1,
+      "vs": [
+        6,
+        0,
+        6,
+        5
+      ],
+      "margin20": -1.22,
+      "charges": 2.33
+    },
+    {
+      "name": "mounted",
+      "wins": 7,
+      "draws": 0,
+      "losses": 11,
+      "vs": [
+        5,
+        0,
+        2,
+        0
+      ],
+      "margin20": -5.78,
+      "charges": 5.33
+    },
+    {
+      "name": "bows",
+      "wins": 10,
+      "draws": 0,
+      "losses": 8,
+      "vs": [
+        4,
+        0,
+        6,
+        0
+      ],
+      "margin20": -5,
+      "charges": 5.5
+    },
+    {
+      "name": "pikeLine",
+      "wins": 8,
+      "draws": 0,
+      "losses": 10,
+      "vs": [
+        0,
+        0,
+        6,
+        2
+      ],
+      "margin20": -3.78,
+      "charges": 5.56
+    },
+    {
+      "name": "guardLine",
+      "wins": 2,
+      "draws": 0,
+      "losses": 16,
+      "vs": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "margin20": -3.83,
+      "charges": 5.06
+    },
+    {
+      "name": "bowKite",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -1.44,
+      "charges": 4.67
+    },
+    {
+      "name": "bowAdvance",
+      "wins": 18,
+      "draws": 0,
+      "losses": 0,
+      "vs": [
+        6,
+        0,
+        6,
+        6
+      ],
+      "margin20": -1.72,
+      "charges": 4.67
+    },
+    {
+      "name": "centerHold",
+      "wins": 6,
+      "draws": 0,
+      "losses": 12,
+      "vs": [
+        0,
+        0,
+        6,
+        0
+      ],
+      "margin20": -3.83,
+      "charges": 5.56
+    }
+  ],
+  "rows": [
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1004,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 978,
+      "byRole": [
+        0,
+        124,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 942,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 908,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1031,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 988,
+      "byRole": [
+        51,
+        122,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1018,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 922,
+      "byRole": [
+        85,
+        89,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 963,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 882,
+      "byRole": [
+        68,
+        106,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1060,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1013,
+      "byRole": [
+        34,
+        143,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 769,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 780,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 607,
+      "byRole": [
+        0,
+        0,
+        0,
+        167,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 727,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 652,
+      "byRole": [
+        0,
+        0,
+        0,
+        174,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 782,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 642,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 723,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 769,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        172,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 643,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 554,
+      "byRole": [
+        102,
+        71,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 602,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 532,
+      "byRole": [
+        51,
+        101,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 544,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 469,
+      "byRole": [
+        51,
+        42,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 661,
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": 513,
+      "byRole": [
+        17,
+        0,
+        70,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 594,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 500,
+      "byRole": [
+        68,
+        117,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "standard",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 709,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 567,
+      "byRole": [
+        34,
+        147,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1362,
+      "margin20": -5,
+      "charges": 2,
+      "firstLord": 1292,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1555,
+      "margin20": -5,
+      "charges": 2,
+      "firstLord": 1462,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1180,
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": 608,
+      "byRole": [
+        17,
+        10,
+        42,
+        0,
+        96,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1256,
+      "margin20": -5,
+      "charges": 2,
+      "firstLord": 1206,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1475,
+      "margin20": -5,
+      "charges": 2,
+      "firstLord": 1403,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1876,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 997,
+      "margin20": -1,
+      "charges": 8,
+      "firstLord": 964,
+      "byRole": [
+        34,
+        131,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1067,
+      "margin20": -1,
+      "charges": 8,
+      "firstLord": 990,
+      "byRole": [
+        0,
+        166,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1127,
+      "margin20": -1,
+      "charges": 8,
+      "firstLord": 1063,
+      "byRole": [
+        0,
+        183,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1117,
+      "margin20": -3,
+      "charges": 7,
+      "firstLord": 1014,
+      "byRole": [
+        0,
+        168,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1100,
+      "margin20": -2,
+      "charges": 8,
+      "firstLord": 991,
+      "byRole": [
+        0,
+        173,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 938,
+      "margin20": 0,
+      "charges": 6,
+      "firstLord": 917,
+      "byRole": [
+        51,
+        120,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 679,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 520,
+      "byRole": [
+        17,
+        116,
+        0,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1366,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 553,
+      "byRole": [
+        68,
+        0,
+        42,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 628,
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 508,
+      "byRole": [
+        119,
+        0,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 600,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 528,
+      "byRole": [
+        51,
+        0,
+        126,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 643,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 436,
+      "byRole": [
+        51,
+        22,
+        0,
+        96,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "direct",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 905,
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 626,
+      "byRole": [
+        68,
+        0,
+        42,
+        64,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1004,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 978,
+      "byRole": [
+        0,
+        124,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 942,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 908,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1031,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 988,
+      "byRole": [
+        51,
+        122,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1018,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 922,
+      "byRole": [
+        85,
+        89,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 963,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 882,
+      "byRole": [
+        68,
+        106,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1060,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1013,
+      "byRole": [
+        34,
+        143,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 970,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 667,
+      "byRole": [
+        17,
+        22,
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1014,
+      "margin20": -1,
+      "charges": 11,
+      "firstLord": 667,
+      "byRole": [
+        0,
+        38,
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 995,
+      "margin20": -1,
+      "charges": 11,
+      "firstLord": 667,
+      "byRole": [
+        0,
+        64,
+        0,
+        112,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1037,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 667,
+      "byRole": [
+        0,
+        58,
+        0,
+        112,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 999,
+      "margin20": 0,
+      "charges": 11,
+      "firstLord": 667,
+      "byRole": [
+        0,
+        32,
+        0,
+        144,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 983,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 667,
+      "byRole": [
+        51,
+        32,
+        0,
+        96,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 643,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 554,
+      "byRole": [
+        102,
+        71,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 602,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 532,
+      "byRole": [
+        51,
+        101,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 544,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 469,
+      "byRole": [
+        51,
+        42,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 661,
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": 513,
+      "byRole": [
+        17,
+        0,
+        70,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 594,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 500,
+      "byRole": [
+        68,
+        113,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noFocus",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 709,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 567,
+      "byRole": [
+        34,
+        147,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1188,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1120,
+      "byRole": [
+        0,
+        173,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1041,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 985,
+      "byRole": [
+        0,
+        184,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1095,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1024,
+      "byRole": [
+        17,
+        160,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1090,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1022,
+      "byRole": [
+        0,
+        175,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1258,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1114,
+      "byRole": [
+        0,
+        178,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1049,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1005,
+      "byRole": [
+        34,
+        136,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1135,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 580,
+      "byRole": [
+        85,
+        48,
+        0,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1117,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 578,
+      "byRole": [
+        102,
+        15,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1166,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 578,
+      "byRole": [
+        68,
+        52,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1090,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 580,
+      "byRole": [
+        102,
+        54,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1161,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 580,
+      "byRole": [
+        102,
+        32,
+        0,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1899,
+      "margin20": 0,
+      "charges": 10,
+      "firstLord": 578,
+      "byRole": [
+        0,
+        119,
+        14,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 951,
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 811,
+      "byRole": [
+        85,
+        80,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1005,
+      "margin20": -1,
+      "charges": 3,
+      "firstLord": 570,
+      "byRole": [
+        0,
+        53,
+        28,
+        96,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1067,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 947,
+      "byRole": [
+        0,
+        0,
+        210,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 995,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 879,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 995,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 601,
+      "byRole": [
+        0,
+        0,
+        154,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardNearest",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 996,
+      "margin20": -1,
+      "charges": 3,
+      "firstLord": 890,
+      "byRole": [
+        119,
+        51,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1004,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 978,
+      "byRole": [
+        0,
+        124,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 942,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 908,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1031,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 988,
+      "byRole": [
+        51,
+        122,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1018,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 922,
+      "byRole": [
+        85,
+        89,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 963,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 882,
+      "byRole": [
+        68,
+        106,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1060,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1013,
+      "byRole": [
+        34,
+        143,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 769,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 780,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 607,
+      "byRole": [
+        0,
+        0,
+        0,
+        167,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 727,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 652,
+      "byRole": [
+        0,
+        0,
+        0,
+        174,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 782,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 642,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 723,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 769,
+      "margin20": 0,
+      "charges": 12,
+      "firstLord": 631,
+      "byRole": [
+        0,
+        0,
+        0,
+        172,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 643,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 554,
+      "byRole": [
+        102,
+        71,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 602,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 532,
+      "byRole": [
+        51,
+        101,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 544,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 469,
+      "byRole": [
+        51,
+        42,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 661,
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": 513,
+      "byRole": [
+        17,
+        0,
+        70,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 594,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 500,
+      "byRole": [
+        68,
+        117,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "noEscort",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 709,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 567,
+      "byRole": [
+        34,
+        147,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 954,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 929,
+      "byRole": [
+        34,
+        132,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1106,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 978,
+      "byRole": [
+        0,
+        172,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1066,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 947,
+      "byRole": [
+        0,
+        182,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1208,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 1059,
+      "byRole": [
+        0,
+        139,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 968,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 908,
+      "byRole": [
+        51,
+        133,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 930,
+      "margin20": -3,
+      "charges": 1,
+      "firstLord": 908,
+      "byRole": [
+        34,
+        132,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 940,
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 659,
+      "byRole": [
+        17,
+        39,
+        0,
+        112,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 805,
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 665,
+      "byRole": [
+        51,
+        0,
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 817,
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 664,
+      "byRole": [
+        68,
+        0,
+        0,
+        112,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 775,
+      "margin20": 0,
+      "charges": 5,
+      "firstLord": 665,
+      "byRole": [
+        85,
+        0,
+        0,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 845,
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 665,
+      "byRole": [
+        17,
+        0,
+        0,
+        160,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 854,
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 665,
+      "byRole": [
+        34,
+        0,
+        0,
+        144,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 706,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 469,
+      "byRole": [
+        85,
+        80,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 764,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 448,
+      "byRole": [
+        102,
+        51,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 646,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 469,
+      "byRole": [
+        85,
+        103,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1304,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 449,
+      "byRole": [
+        34,
+        10,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 649,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 469,
+      "byRole": [
+        85,
+        80,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "infantry",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 646,
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 469,
+      "byRole": [
+        85,
+        82,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1724,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1955,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1849,
+      "byRole": [
+        0,
+        0,
+        98,
+        0,
+        0,
+        84
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1958,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1875,
+      "byRole": [
+        0,
+        0,
+        112,
+        0,
+        0,
+        63
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1101,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 992,
+      "byRole": [
+        51,
+        118,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1955,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1851,
+      "byRole": [
+        0,
+        0,
+        84,
+        0,
+        0,
+        84
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1881,
+      "margin20": -9,
+      "charges": 1,
+      "firstLord": 1742,
+      "byRole": [
+        0,
+        0,
+        140,
+        0,
+        0,
+        42
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 618,
+      "margin20": -3,
+      "charges": 11,
+      "firstLord": 375,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 646,
+      "margin20": -4,
+      "charges": 14,
+      "firstLord": 375,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 839,
+      "margin20": -4,
+      "charges": 11,
+      "firstLord": 383,
+      "byRole": [
+        0,
+        0,
+        0,
+        96,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 772,
+      "margin20": -5,
+      "charges": 14,
+      "firstLord": 393,
+      "byRole": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 905,
+      "margin20": -4,
+      "charges": 12,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 855,
+      "margin20": -5,
+      "charges": 7,
+      "firstLord": 653,
+      "byRole": [
+        0,
+        0,
+        0,
+        64,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1184,
+      "margin20": -4,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1202,
+      "margin20": -8,
+      "charges": 3,
+      "firstLord": 776,
+      "byRole": [
+        0,
+        0,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1061,
+      "margin20": -8,
+      "charges": 2,
+      "firstLord": 657,
+      "byRole": [
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1039,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 674,
+      "byRole": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1081,
+      "margin20": -6,
+      "charges": 3,
+      "firstLord": 630,
+      "byRole": [
+        0,
+        0,
+        0,
+        59,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mounted",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1314,
+      "margin20": -6,
+      "charges": 3,
+      "firstLord": 727,
+      "byRole": [
+        17,
+        26,
+        70,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1723,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1409,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1401,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1502,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1482,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1485,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1318,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 1290,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1553,
+      "margin20": -9,
+      "charges": 1,
+      "firstLord": 1492,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1919,
+      "margin20": -2,
+      "charges": 11,
+      "firstLord": 716,
+      "byRole": [
+        0,
+        14,
+        28,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 813,
+      "margin20": -2,
+      "charges": 14,
+      "firstLord": 716,
+      "byRole": [
+        51,
+        0,
+        0,
+        128,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 836,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 708,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 832,
+      "margin20": -1,
+      "charges": 12,
+      "firstLord": 708,
+      "byRole": [
+        0,
+        0,
+        0,
+        171,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1881,
+      "margin20": -1,
+      "charges": 10,
+      "firstLord": 677,
+      "byRole": [
+        0,
+        30,
+        0,
+        128,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 866,
+      "margin20": -1,
+      "charges": 11,
+      "firstLord": 621,
+      "byRole": [
+        85,
+        0,
+        0,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1120,
+      "margin20": -7,
+      "charges": 3,
+      "firstLord": 706,
+      "byRole": [
+        0,
+        0,
+        98,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1155,
+      "margin20": -7,
+      "charges": 3,
+      "firstLord": 666,
+      "byRole": [
+        17,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1179,
+      "margin20": -5,
+      "charges": 3,
+      "firstLord": 610,
+      "byRole": [
+        51,
+        0,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1153,
+      "margin20": -7,
+      "charges": 3,
+      "firstLord": 621,
+      "byRole": [
+        51,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1431,
+      "margin20": -6,
+      "charges": 3,
+      "firstLord": 755,
+      "byRole": [
+        34,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bows",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1208,
+      "margin20": -6,
+      "charges": 3,
+      "firstLord": 666,
+      "byRole": [
+        34,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 983,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 967,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 969,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 967,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 942,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 989,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 978,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 684,
+      "byRole": [
+        85,
+        16,
+        0,
+        75,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1052,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 678,
+      "byRole": [
+        0,
+        68,
+        0,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1060,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 678,
+      "byRole": [
+        51,
+        53,
+        0,
+        68,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1130,
+      "margin20": -2,
+      "charges": 13,
+      "firstLord": 684,
+      "byRole": [
+        0,
+        10,
+        0,
+        159,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1281,
+      "margin20": -2,
+      "charges": 11,
+      "firstLord": 687,
+      "byRole": [
+        0,
+        88,
+        0,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1152,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 684,
+      "byRole": [
+        0,
+        58,
+        0,
+        107,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1147,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 961,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": 596,
+      "byRole": [
+        17,
+        14,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1007,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": 560,
+      "byRole": [
+        17,
+        74,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 680,
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 560,
+      "byRole": [
+        17,
+        84,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 601,
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 474,
+      "byRole": [
+        34,
+        70,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "pikeLine",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 959,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 912,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 893,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 917,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 906,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 909,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 900,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1632,
+      "margin20": -1,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        45,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1898,
+      "margin20": -2,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1963,
+      "margin20": -2,
+      "charges": 11,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        14,
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1951,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        56,
+        48,
+        0,
+        63
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1942,
+      "margin20": -1,
+      "charges": 11,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        84,
+        48,
+        0,
+        42
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2011,
+      "margin20": -1,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        56,
+        48,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1715,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1410,
+      "byRole": [
+        0,
+        0,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1233,
+      "margin20": -4,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1162,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1412,
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1291,
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "guardLine",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1112,
+      "margin20": -4,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1025,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 957,
+      "byRole": [
+        34,
+        127,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1057,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 961,
+      "byRole": [
+        68,
+        104,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1061,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1004,
+      "byRole": [
+        17,
+        83,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 988,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 929,
+      "byRole": [
+        68,
+        112,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1003,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 941,
+      "byRole": [
+        51,
+        76,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1001,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 945,
+      "byRole": [
+        34,
+        120,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 720,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 724,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 711,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 720,
+      "margin20": 2,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 720,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 681,
+      "margin20": 2,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 599,
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 462,
+      "byRole": [
+        68,
+        31,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 563,
+      "margin20": 1,
+      "charges": 3,
+      "firstLord": 462,
+      "byRole": [
+        85,
+        73,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 641,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 465,
+      "byRole": [
+        102,
+        63,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 577,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 469,
+      "byRole": [
+        34,
+        49,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 597,
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 477,
+      "byRole": [
+        85,
+        38,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowKite",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 655,
+      "margin20": 1,
+      "charges": 3,
+      "firstLord": 587,
+      "byRole": [
+        34,
+        96,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1032,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 940,
+      "byRole": [
+        68,
+        110,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1175,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1038,
+      "byRole": [
+        17,
+        106,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1236,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": 1139,
+      "byRole": [
+        17,
+        113,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 975,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 922,
+      "byRole": [
+        85,
+        95,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 982,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 917,
+      "byRole": [
+        51,
+        116,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1047,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": 957,
+      "byRole": [
+        34,
+        90,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 739,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 724,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 719,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 681,
+      "margin20": 1,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 724,
+      "margin20": 2,
+      "charges": 9,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        176,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 681,
+      "margin20": 2,
+      "charges": 10,
+      "firstLord": 584,
+      "byRole": [
+        0,
+        0,
+        0,
+        173,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 599,
+      "margin20": -1,
+      "charges": 2,
+      "firstLord": 510,
+      "byRole": [
+        68,
+        79,
+        14,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 591,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 465,
+      "byRole": [
+        85,
+        35,
+        42,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 580,
+      "margin20": -1,
+      "charges": 3,
+      "firstLord": 499,
+      "byRole": [
+        34,
+        96,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 603,
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 472,
+      "byRole": [
+        68,
+        51,
+        42,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 643,
+      "margin20": -1,
+      "charges": 2,
+      "firstLord": 517,
+      "byRole": [
+        68,
+        28,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "bowAdvance",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 639,
+      "margin20": 1,
+      "charges": 3,
+      "firstLord": 558,
+      "byRole": [
+        68,
+        54,
+        14,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 937,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 946,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 979,
+      "margin20": -6,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 935,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 950,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 0,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 973,
+      "margin20": -7,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1145,
+      "margin20": -2,
+      "charges": 11,
+      "firstLord": 652,
+      "byRole": [
+        0,
+        85,
+        0,
+        80,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1853,
+      "margin20": -2,
+      "charges": 13,
+      "firstLord": 701,
+      "byRole": [
+        0,
+        0,
+        14,
+        156,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1853,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 684,
+      "byRole": [
+        0,
+        0,
+        42,
+        147,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1888,
+      "margin20": -2,
+      "charges": 13,
+      "firstLord": 701,
+      "byRole": [
+        0,
+        0,
+        28,
+        119,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1854,
+      "margin20": -2,
+      "charges": 12,
+      "firstLord": 685,
+      "byRole": [
+        0,
+        22,
+        70,
+        82,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 2,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1903,
+      "margin20": -2,
+      "charges": 11,
+      "firstLord": 666,
+      "byRole": [
+        0,
+        12,
+        70,
+        64,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 31,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1067,
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 32,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1094,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": 560,
+      "byRole": [
+        17,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 33,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1112,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": 619,
+      "byRole": [
+        0,
+        0,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 34,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1037,
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 393,
+      "byRole": [
+        17,
+        0,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 35,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 985,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": 568,
+      "byRole": [
+        0,
+        0,
+        98,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "centerHold",
+      "enemy": 3,
+      "seed": 36,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1066,
+      "margin20": -3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

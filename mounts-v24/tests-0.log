@@ -1,0 +1,34 @@
+
+> gale-pass@23.0.0 test
+> node tests.js && node m1-tests.js && node cup-tests.js && node m3-tests.js && node motion-tests.js && node pose-tests.js && node ride-tests.js && node bow-tests.js && node bow-audit.js && node bow-continuity.js
+
+PASS single commander death on tick 6, both sides, subsequent steps inert
+PASS same-tick draw, last-tick precedence, timeout even with unequal HP
+PASS front vs flank vs rear, collision separation
+node:internal/modules/esm/module_job:702
+    return this.module.evaluateSync();
+                       ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+146 !== 165
+
+    at <PROJECT>/tests.js:66:10
+    at test (<PROJECT>/tests.js:9:3)
+    at <PROJECT>/tests.js:56:1
+    at #evaluateSync (node:internal/modules/esm/module_job:702:24)
+    at ModuleJobSync.runSync (node:internal/modules/esm/module_job:717:43)
+    at node:internal/modules/esm/loader:383:11
+    at TracingChannel.traceSync (node:diagnostics_channel:557:14)
+    at ModuleLoader.importForEntryPoint (node:internal/modules/esm/loader:372:21)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:184:34)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 146,
+  expected: 165,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

@@ -1,0 +1,150 @@
+PASS single commander death on tick 6, both sides, subsequent steps inert
+PASS same-tick draw, last-tick precedence, timeout even with unequal HP
+PASS front vs flank vs rear, collision separation
+PASS delayed flight, moving away avoids impact
+PASS reach, facing and turn rate gate attacks
+PASS mounted acceleration, charge with run-up only
+PASS input validation and command budget
+铁壁推进 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -6 ],
+  [ 'hold', -38, -5 ],
+  [ 'hold', -40, 7 ],
+  [ 'hold', -37, -11 ],
+  [ 'hold', -46, 0 ]
+]
+双翼奔袭 [
+  [ 'attack', -31, -8 ],
+  [ 'attack', -32, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'move', -23, 18 ],
+  [ 'move', -24, -26 ],
+  [ 'hold', -37, 0 ]
+]
+诱敌回射 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+游阵应变 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'attack', -22, -16 ],
+  [ 'hold', -37, 0 ]
+]
+纵深反击 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+机动补位 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+择机增援 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+侧翼重整 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+步骑轮换 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'hold', -36, -5 ],
+  [ 'hold', -23, 12 ],
+  [ 'hold', -24, -18 ],
+  [ 'hold', -37, 0 ]
+]
+依阵回射 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+盾枪合阵 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+审势合阵 [
+  [ 'hold', -32, -8 ],
+  [ 'hold', -33, -7 ],
+  [ 'kite', -35, -5 ],
+  [ 'attack', -19, 15 ],
+  [ 'kite', -20, -23 ],
+  [ 'hold', -36, 0 ]
+]
+PASS distinct formations and commander commands after 4s
+PASS repeat full state + events, exact mirror, different seed
+PASS replay checkpoints, isolated seeks and resume
+PASS metered program, no enemy command access, separate memory
+PASS adaptive regroup, feedback and target scoring
+PASS debrief damage conservation, deadlines and mirrored losses
+PASS v2 built-in plan archives reconstruct old tick and events
+PASS elbow geometry stays symmetric and finite
+PASS wide field deployment, single-role extremes, no initial range or overlap
+PASS field limits apply to orders and collision movement on both sides
+PASS blocked forward motion and turning reset actual charge distance
+PASS opening movement precedes firing and confirmed charges record their runs
+PASS ironwall uses ordinary commands and follows a displaced shield line
+PASS wing release, recall and regroup with separate thresholds
+PASS five-second escort persists after threat leaves and then disbands
+PASS review marks use the first snapshot containing the changed command
+PASS same charge eligibility: direction, contact speed, lost momentum
+PASS charge cannot repeat while stationary and ordinary contact does not restore the run
+PASS formation is inferred from poses, not hidden commands
+PASS commander has the highest armor and can fight
+PASS v5 reports remain verifiable
+PASS four presets stay complete, old plans frozen, reserve JSON portable
+PASS reserve release and cooldown depend on observations
+PASS v21 rider reaccelerates after recall on both sides
+PASS local observations are bounded, metered and private
+PASS same army with different local pressure releases nearby reserves and remembers the position
+PASS eta accounts for turning, speed, range, budget and field isolation
+PASS relief gates new departures, keeps a commitment, then releases it
+PASS v4 relief replay preserves v9 movement and all events
+PASS relocation is private and ends at the new slot
+PASS rally locks its flank, respects wind and lord danger, and releases on deadline
+PASS same rider cycle jumps use post-order snapshots and exact impact ticks
+PASS old plans unchanged and rotation JSON portable
+PASS quota uses a global expression and only candidate observations in priority
+PASS quota preserves prior assignments, falls through and ties by roster on either side
+PASS v5 opening state selects two of three and resumes on lord danger
+PASS return windows exclude overkill and stop at the next withdrawal or timeout
+PASS short return report reproduces per rider damage and mirrored timing
+PASS mounted compression needs short distance and low aligned speed together
+PASS only own mounted unit sees estimated compression and can respond
+PASS v6 penalty records are reproducible and v5 replay keeps old outcomes
+PASS anchored plan only changes archer spacing rules and the original nine are intact
+PASS individual fallback respects infantry radius and leader threat for both sides
+PASS ranged summary separates in-flight arrows, blocked hits, and excessive damage
+PASS archer split is reproducible and the replay stores both groups
+PASS visible shield row separates gaps, limits depth and counts only mounted units ahead
+PASS paired formation checks advance before committing, is mirrored and expires at 38s

@@ -1,0 +1,44 @@
+http://127.0.0.1:59599
+pair [
+  [ 'other', 35.84 ],
+  [ 'three.core.js', 13.41 ],
+  [ 'art.js', 12.79 ],
+  [ 'three.module.js', 10.64 ],
+  [ 'view-motion.js', 7.38 ],
+  [ 'world.js', 3.19 ],
+  [ 'bow-pose.js', 2.86 ],
+  [ 'terrain.js', 1.92 ],
+  [ 'contact-pose.js', 1.8 ],
+  [ 'body-ik.js', 1.58 ]
+] [
+  [ '(program) other:0', 13.45 ],
+  [ '(idle) other:0', 12.51 ],
+  [ '? art.js:815', 9.61 ],
+  [ 'motionSample view-motion.js:156', 5.3 ],
+  [ 'bufferSubData other:0', 4.66 ],
+  [ 'draw world.js:643', 2.71 ],
+  [ 'setFromEuler three.core.js:4169', 2.52 ],
+  [ 'toArray three.core.js:5958', 2.32 ],
+  [ 'ground terrain.js:1', 1.92 ],
+  [ 'part art.js:637', 1.63 ],
+  [ 'draw wheel-chart.js:26', 1.44 ],
+  [ 'clearance view-motion.js:62', 1.4 ]
+] [
+  [ '(root) other:0', 100 ],
+  [ 'present wheel.js:222', 73.08 ],
+  [ 'render wheel.js:170', 72.54 ],
+  [ 'draw world.js:643', 68.36 ],
+  [ '? art.js:815', 43.43 ],
+  [ 'WebGLRenderer.render three.module.js:17464', 19.77 ],
+  [ '(program) other:0', 13.45 ],
+  [ '(idle) other:0', 12.51 ],
+  [ 'WebGLRenderer.renderBufferDirect three.module.js:17023', 9.65 ],
+  [ 'renderScene three.module.js:17814', 7.42 ],
+  [ 'renderObjects three.module.js:17964', 7.37 ],
+  [ 'projectObject three.module.js:17696', 7.28 ],
+  [ 'motionSample view-motion.js:156', 6.87 ],
+  [ 'update three.module.js:4360', 6.66 ],
+  [ 'update three.module.js:242', 6.39 ],
+  [ 'setProgram three.module.js:18220', 5.98 ],
+  [ 'updateBuffer three.module.js:141', 5.55 ]
+]

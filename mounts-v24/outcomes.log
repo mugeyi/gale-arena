@@ -1,0 +1,25 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '0/standard/false/9817'
+- '0/standard/true/9817'
+              ^
+
+    at difference (<PROJECT>/mount-outcomes.js:47:12)
+    at <PROJECT>/mount-outcomes.js:109:14
+    at ModuleJobSync.run (node:internal/modules/esm/module_job:679:46)
+    at node:internal/modules/run_main:199:19
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0/standard/false/9817',
+  expected: '0/standard/true/9817',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.14.0

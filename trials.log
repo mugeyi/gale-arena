@@ -1,0 +1,377 @@
+{
+  "v5": {
+    "clashes": [
+      [
+        318,
+        0
+      ],
+      [
+        246,
+        0
+      ]
+    ],
+    "shots": {
+      "near": {
+        "hits": 512,
+        "damage": 21
+      },
+      "far": {
+        "hits": 512,
+        "damage": 21
+      },
+      "head6": {
+        "hits": 57,
+        "damage": 21
+      },
+      "cross6": {
+        "hits": 57,
+        "damage": 21
+      },
+      "head": {
+        "hits": 0,
+        "damage": 0
+      },
+      "cross": {
+        "hits": 0,
+        "damage": 0
+      },
+      "narrow": {
+        "hits": 512,
+        "damage": 21
+      },
+      "broad": {
+        "hits": 512,
+        "damage": 21
+      },
+      "front": {
+        "hits": 512,
+        "damage": 5
+      },
+      "rear": {
+        "hits": 512,
+        "damage": 21
+      },
+      "flank": {
+        "hits": 512,
+        "damage": 21
+      },
+      "ground": {
+        "hits": 512,
+        "damage": 21
+      },
+      "mounted": {
+        "hits": 512,
+        "damage": 17
+      },
+      "moving": null
+    },
+    "stab": [
+      24,
+      24
+    ],
+    "contest": [
+      [
+        0,
+        68
+      ],
+      [
+        0,
+        68
+      ]
+    ],
+    "open": {
+      "first": 1.837,
+      "second": 5.26,
+      "cruise": 6.35,
+      "last": 6.35,
+      "drive": 6.35,
+      "min": 6.35
+    },
+    "foot": {
+      "first": 2.438,
+      "second": 2.75,
+      "cruise": 2.75,
+      "last": 2.75,
+      "drive": 2.75,
+      "min": 2.75
+    },
+    "turn": {
+      "first": 1.837,
+      "second": 5.26,
+      "cruise": 6.35,
+      "last": 4.766,
+      "drive": 4.766,
+      "min": 3.55
+    },
+    "crowd": {
+      "first": 0.287,
+      "second": 0.155,
+      "cruise": 0.023,
+      "last": 0.001,
+      "drive": 6.35,
+      "min": 0
+    },
+    "rush": {
+      "entry": 6.35,
+      "contact": 3.65,
+      "kind": "charge",
+      "damage": 64,
+      "remaining": 0
+    },
+    "close": {
+      "entry": 0,
+      "contact": 0,
+      "kind": "strike",
+      "damage": 29,
+      "remaining": 0
+    },
+    "formed": {
+      "entry": 6.35,
+      "contact": 3.65,
+      "kind": "charge",
+      "damage": 64,
+      "remaining": 0
+    },
+    "loose": {
+      "entry": 6.35,
+      "contact": 3.65,
+      "kind": "charge",
+      "damage": 64,
+      "remaining": 0
+    },
+    "side": {
+      "entry": 6.35,
+      "contact": 3.65,
+      "kind": "charge",
+      "damage": 64,
+      "remaining": 0
+    },
+    "stats": {
+      "redhold": {
+        "n": 1610,
+        "move": 2.714,
+        "drive": 2.774,
+        "fast": 0.095
+      },
+      "bluemove": {
+        "n": 1190,
+        "move": 4.525,
+        "drive": 4.586,
+        "fast": 0.734
+      },
+      "blueattack": {
+        "n": 572,
+        "move": 5.538,
+        "drive": 5.896,
+        "fast": 0.855
+      },
+      "redattack": {
+        "n": 1199,
+        "move": 3.885,
+        "drive": 4.766,
+        "fast": 0.46
+      },
+      "blueContact": {
+        "n": 911,
+        "move": 0.63,
+        "drive": 0.566,
+        "fast": 0.011
+      },
+      "redContact": {
+        "n": 1368,
+        "move": 1.178,
+        "drive": 1.205,
+        "fast": 0.02
+      }
+    }
+  },
+  "v6": {
+    "clashes": [
+      [
+        0,
+        93
+      ],
+      [
+        276,
+        0
+      ]
+    ],
+    "shots": {
+      "near": {
+        "hits": 512,
+        "damage": 18
+      },
+      "far": {
+        "hits": 166,
+        "damage": 18
+      },
+      "head6": {
+        "hits": 212,
+        "damage": 18
+      },
+      "cross6": {
+        "hits": 139,
+        "damage": 18
+      },
+      "head": {
+        "hits": 225,
+        "damage": 18
+      },
+      "cross": {
+        "hits": 136,
+        "damage": 18
+      },
+      "narrow": {
+        "hits": 227,
+        "damage": 18
+      },
+      "broad": {
+        "hits": 448,
+        "damage": 18
+      },
+      "front": {
+        "hits": 505,
+        "damage": 4
+      },
+      "rear": {
+        "hits": 505,
+        "damage": 17
+      },
+      "flank": {
+        "hits": 452,
+        "damage": 17
+      },
+      "ground": {
+        "hits": 412,
+        "damage": 18
+      },
+      "mounted": {
+        "hits": 309,
+        "damage": 15
+      },
+      "moving": {
+        "hits": 100,
+        "damage": 15
+      }
+    },
+    "stab": [
+      19,
+      7
+    ],
+    "contest": [
+      [
+        0,
+        89
+      ],
+      [
+        0,
+        98
+      ]
+    ],
+    "open": {
+      "first": 1.837,
+      "second": 5.26,
+      "cruise": 6.35,
+      "last": 6.35,
+      "drive": 6.35,
+      "min": 6.35
+    },
+    "foot": {
+      "first": 2.13,
+      "second": 2.35,
+      "cruise": 2.35,
+      "last": 2.35,
+      "drive": 2.35,
+      "min": 2.35
+    },
+    "turn": {
+      "first": 1.837,
+      "second": 5.26,
+      "cruise": 6.35,
+      "last": 4.766,
+      "drive": 4.766,
+      "min": 3.55
+    },
+    "crowd": {
+      "first": 0.287,
+      "second": 0.161,
+      "cruise": 0.055,
+      "last": 0.012,
+      "drive": 6.35,
+      "min": 0.005
+    },
+    "rush": {
+      "entry": 6.35,
+      "contact": 6.35,
+      "kind": "charge",
+      "damage": 58,
+      "remaining": 0
+    },
+    "close": {
+      "entry": 0,
+      "contact": 0,
+      "kind": "strike",
+      "damage": 21,
+      "remaining": 0
+    },
+    "formed": {
+      "entry": 6.35,
+      "contact": 0.2,
+      "kind": "checked",
+      "damage": 11,
+      "remaining": 0
+    },
+    "loose": {
+      "entry": 6.35,
+      "contact": 6.35,
+      "kind": "charge",
+      "damage": 58,
+      "remaining": 0
+    },
+    "side": {
+      "entry": 6.35,
+      "contact": 6.35,
+      "kind": "charge",
+      "damage": 58,
+      "remaining": 0
+    },
+    "stats": {
+      "redhold": {
+        "n": 1680,
+        "move": 2.428,
+        "drive": 2.476,
+        "fast": 0.079
+      },
+      "bluemove": {
+        "n": 1190,
+        "move": 4.525,
+        "drive": 4.586,
+        "fast": 0.734
+      },
+      "blueattack": {
+        "n": 583,
+        "move": 5.956,
+        "drive": 6.278,
+        "fast": 0.954
+      },
+      "blueContact": {
+        "n": 794,
+        "move": 0.63,
+        "drive": 0.669,
+        "fast": 0.016
+      },
+      "redattack": {
+        "n": 913,
+        "move": 4.095,
+        "drive": 4.552,
+        "fast": 0.488
+      },
+      "redContact": {
+        "n": 1607,
+        "move": 0.482,
+        "drive": 0.629,
+        "fast": 0.013
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+
+> gale-pass@24.0.0 bow-check
+> node bow-check.js && node bow-policy.js --check && node bow-policy.js --rider --check
+
+PASS before 144 paired inputs and outcome rows
+PASS foot 144 paired inputs and outcome rows
+PASS horse 144 paired inputs and outcome rows
+PASS after 144 paired inputs and outcome rows
+PASS fresh 288 paired inputs and outcome rows
+PASS policy 288 paired inputs and outcome rows
+PASS maneuver 96 paired inputs and outcome rows
+PASS Node vs Edge 159.0.4402.55 1728 matches; complete reports and ordered event streams
+PASS kit, current and archived replays, 47 Edge seeks, match controls, stage and tournament checks
+PASS all six 1x runs and raw in-combat frame windows
+PASS motion, grip and contact evidence
+PASS film 2346 frames, 46 sampled frames with recomputed state hashes
+PASS v23 report totals
+{
+  games: 288,
+  earlyWDL: [ 125, 105, 58 ],
+  cuts: [ 581, 1301 ],
+  both: 105,
+  timeout: 0
+}
+{
+  games: 288,
+  earlyWDL: [ 117, 33, 138 ],
+  cuts: [ 1369, 1897 ],
+  both: 33,
+  timeout: 0
+}

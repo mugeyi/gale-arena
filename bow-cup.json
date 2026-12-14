@@ -1,0 +1,27 @@
+{
+  "format":"gale-cup/3",
+  "api":"gale-plan/4",
+  "rules":"gale-m4/2",
+  "entries":[
+    0,
+    1,
+    {
+      "name": "归弦",
+      "rules": [
+        {"group":"lord","mode":"hold","at":[-24,0],"leash":4,"until":68},
+        {"group":"bow","mode":"attack","kitPolicy":"preferSidearm",
+          "if":["and",["<","me.proximity",1.55],["or",[">","me.pinned",2],[">","me.ready",10]]]},
+        {"group":"rider","mode":"kite","range":12,"kitPolicy":"preferSidearm",
+          "if":["and",["<","me.proximity",1.52],[">","me.pinned",8]]},
+        {"group":"rider","mode":"kite","range":12,"until":62},
+        {"group":"bow","mode":"hold","at":[-7,0],"leash":3,"cols":10,"until":62},
+        {"group":"pike","mode":"hold","at":[-3,0],"cols":12,"until":34},
+        {"group":"guard","mode":"hold","at":[-1,0],"cols":14,"until":34},
+        {"group":"*","mode":"attack","kitByRole":{"lance":"preferPrimary","bow":"preferSidearm","rider":"auto"}}
+      ]
+    }
+  ],
+  "fields":["standard","mounted"],
+  "seeds":[17,53],
+  "slopes":false
+}

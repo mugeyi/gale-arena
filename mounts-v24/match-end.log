@@ -1,0 +1,25 @@
+http://127.0.0.1:53684
+layout 1920 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":260.265625}
+layout 1366 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":104.265625}
+layout 1152 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":64.0625}
+layout 1024 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":60.0625}
+layout 844 {"dx":0,"dy":188,"kit":137,"clipped":[],"overlap":0,"bottom":20.8125}
+layout 768 {"dx":0,"dy":44,"kit":122,"clipped":[],"overlap":0,"bottom":23.8125}
+layout 667 {"dx":0,"dy":598,"kit":155,"clipped":[],"overlap":0,"bottom":22.5}
+layout 375 {"dx":0,"dy":397,"kit":157,"clipped":[],"overlap":0,"bottom":28.34375}
+layout 390 {"dx":0,"dy":168,"kit":115,"clipped":[],"overlap":0,"bottom":31.890625}
+layout 1536 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":152.265625}
+PASS invalid inputs, size, budget, hidden fields, modified v10 and draft cancellation
+PASS actual exported strategies 0 854 1 ee38cae614d4
+result 1920 {"hits":[true,true,true,true,true],"dx":0,"dy":0,"boundary":52.609375,"buttons":0}
+result 1366 {"hits":[true,true,true,true,true],"dx":0,"dy":0,"boundary":10.359375,"buttons":0}
+result 1152 {"hits":[true,true,true,true,true],"dx":0,"dy":39,"boundary":10,"buttons":0}
+result 1024 {"hits":[true,true,true,true,true],"dx":0,"dy":47,"boundary":10,"buttons":0}
+result 844 {"hits":[true,true,true,true,true],"dx":0,"dy":259,"boundary":5,"buttons":0}
+result 768 {"hits":[true,true,true,true,true],"dx":0,"dy":136,"boundary":38.71875,"buttons":0}
+result 667 {"hits":[true,true,true,true,true],"dx":0,"dy":274,"boundary":19.71875,"buttons":0}
+result 375 {"hits":[true,true,true,true,true],"dx":0,"dy":139,"boundary":51,"buttons":0}
+result 390 {"hits":[true,true,true,true,true],"dx":0,"dy":0,"boundary":53.859375,"buttons":0}
+result 1536 {"hits":[true,true,true,true,true],"dx":0,"dy":0,"boundary":17.859375,"buttons":0}
+PASS actual exported strategies 1 854 0 da175f48dd66
+PASS 10 layouts, cancel, red/blue imports, 2 full mirrors, 2 archived trials and 3 missing or invalid sessions

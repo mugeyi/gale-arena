@@ -1,0 +1,167 @@
+{
+  "geometry": {
+    "Mesh-2592": {
+      "count": 1,
+      "tri": 2592,
+      "shadows": 0
+    },
+    "Mesh-309760": {
+      "count": 1,
+      "tri": 309760,
+      "shadows": 0
+    },
+    "Mesh-25344": {
+      "count": 1,
+      "tri": 25344,
+      "shadows": 0
+    },
+    "Mesh-318680": {
+      "count": 1,
+      "tri": 318680,
+      "shadows": 0
+    },
+    "Mesh-323692": {
+      "count": 1,
+      "tri": 323692,
+      "shadows": 323692
+    },
+    "Mesh-29952": {
+      "count": 3,
+      "tri": 89856,
+      "shadows": 0
+    },
+    "LineSegments-133": {
+      "count": 1,
+      "tri": 133,
+      "shadows": 0
+    },
+    "Mesh-2": {
+      "count": 152,
+      "tri": 304,
+      "shadows": 0
+    },
+    "skin": {
+      "count": 52,
+      "tri": 1349304,
+      "shadows": 1349304
+    },
+    "Mesh-204": {
+      "count": 288,
+      "tri": 58752,
+      "shadows": 58752
+    },
+    "Mesh-312": {
+      "count": 192,
+      "tri": 59904,
+      "shadows": 59904
+    },
+    "Mesh-268": {
+      "count": 384,
+      "tri": 102912,
+      "shadows": 102912
+    },
+    "Mesh-648": {
+      "count": 102,
+      "tri": 66096,
+      "shadows": 66096
+    },
+    "Mesh-4728": {
+      "count": 23,
+      "tri": 108744,
+      "shadows": 108744
+    },
+    "Mesh-120": {
+      "count": 30,
+      "tri": 3600,
+      "shadows": 3600
+    },
+    "Mesh-4808": {
+      "count": 24,
+      "tri": 115392,
+      "shadows": 115392
+    },
+    "Mesh-108": {
+      "count": 90,
+      "tri": 9720,
+      "shadows": 9720
+    },
+    "Mesh-1992": {
+      "count": 5,
+      "tri": 9960,
+      "shadows": 9960
+    },
+    "Mesh-96": {
+      "count": 37,
+      "tri": 3552,
+      "shadows": 3552
+    },
+    "Mesh-192": {
+      "count": 29,
+      "tri": 5568,
+      "shadows": 5568
+    },
+    "Mesh-6028": {
+      "count": 23,
+      "tri": 138644,
+      "shadows": 138644
+    },
+    "Mesh-140": {
+      "count": 96,
+      "tri": 13440,
+      "shadows": 13440
+    },
+    "Mesh-236": {
+      "count": 96,
+      "tri": 22656,
+      "shadows": 22656
+    },
+    "Mesh-4680": {
+      "count": 19,
+      "tri": 88920,
+      "shadows": 88920
+    },
+    "Mesh-6560": {
+      "count": 2,
+      "tri": 13120,
+      "shadows": 13120
+    }
+  },
+  "conditions": {
+    "complete": {
+      "ms": 7.399999998509884,
+      "p95": 9.300000004470348,
+      "tri": 5734792,
+      "calls": 180,
+      "focused": true
+    },
+    "frozenShadows": {
+      "ms": 6.100000001490116,
+      "p95": 6.700000002980232,
+      "tri": 3240816,
+      "calls": 96,
+      "focused": true
+    },
+    "noSkin": {
+      "ms": 5.899999998509884,
+      "p95": 6.100000001490116,
+      "tri": 3036184,
+      "calls": 76,
+      "focused": true
+    },
+    "noCharacters": {
+      "ms": 5.899999998509884,
+      "p95": 6.200000002980232,
+      "tri": 3036184,
+      "calls": 76,
+      "focused": true
+    },
+    "check": {
+      "ms": 7.100000001490116,
+      "p95": 7.600000001490116,
+      "tri": 5734792,
+      "calls": 180,
+      "focused": true
+    }
+  },
+  "edge": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"
+}

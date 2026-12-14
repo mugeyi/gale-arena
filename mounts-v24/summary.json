@@ -1,0 +1,5004 @@
+{
+  "rules": 63,
+  "hp": 66,
+  "league": {
+    "pairs": 792,
+    "reasons": {
+      "commander": 764,
+      "both": 28
+    },
+    "last": {
+      "strike": 364,
+      "brace": 36,
+      "multiple": 144,
+      "arrow": 206,
+      "cut": 14
+    },
+    "byRole": {
+      "pike": 170,
+      "guard": 165,
+      "multiple": 144,
+      "bow": 187,
+      "rider": 31,
+      "lord": 62,
+      "lance": 5
+    },
+    "seconds": 70.989,
+    "table": [
+      {
+        "i": 0,
+        "name": "铁壁推进",
+        "win": 104,
+        "draw": 0,
+        "loss": 28,
+        "final": {
+          "strike": 13,
+          "brace": 2,
+          "multiple": 6,
+          "arrow": 7
+        },
+        "causes": {
+          "pike": 10,
+          "guard": 4,
+          "multiple": 6,
+          "lord": 1,
+          "bow": 7
+        }
+      },
+      {
+        "i": 1,
+        "name": "双翼奔袭",
+        "win": 121,
+        "draw": 0,
+        "loss": 11,
+        "final": {
+          "strike": 8,
+          "multiple": 1,
+          "arrow": 2
+        },
+        "causes": {
+          "lord": 2,
+          "guard": 3,
+          "multiple": 1,
+          "bow": 2,
+          "pike": 3
+        }
+      },
+      {
+        "i": 2,
+        "name": "诱敌回射",
+        "win": 27,
+        "draw": 0,
+        "loss": 105,
+        "final": {
+          "brace": 7,
+          "arrow": 15,
+          "strike": 56,
+          "multiple": 25,
+          "cut": 2
+        },
+        "causes": {
+          "pike": 30,
+          "bow": 14,
+          "guard": 32,
+          "multiple": 25,
+          "lance": 2,
+          "rider": 1,
+          "lord": 1
+        }
+      },
+      {
+        "i": 3,
+        "name": "游阵应变",
+        "win": 17,
+        "draw": 0,
+        "loss": 115,
+        "final": {
+          "multiple": 16,
+          "brace": 13,
+          "arrow": 44,
+          "strike": 39,
+          "cut": 3
+        },
+        "causes": {
+          "multiple": 16,
+          "pike": 36,
+          "bow": 47,
+          "lord": 5,
+          "guard": 11
+        }
+      },
+      {
+        "i": 4,
+        "name": "纵深反击",
+        "win": 70,
+        "draw": 4,
+        "loss": 58,
+        "final": {
+          "strike": 29,
+          "arrow": 14,
+          "brace": 1,
+          "multiple": 10,
+          "cut": 4
+        },
+        "causes": {
+          "pike": 7,
+          "rider": 7,
+          "bow": 11,
+          "guard": 12,
+          "lord": 11,
+          "multiple": 10
+        }
+      },
+      {
+        "i": 5,
+        "name": "机动补位",
+        "win": 89,
+        "draw": 3,
+        "loss": 40,
+        "final": {
+          "strike": 22,
+          "multiple": 10,
+          "arrow": 8
+        },
+        "causes": {
+          "pike": 4,
+          "multiple": 10,
+          "bow": 6,
+          "rider": 2,
+          "guard": 11,
+          "lord": 7
+        }
+      },
+      {
+        "i": 6,
+        "name": "择机增援",
+        "win": 84,
+        "draw": 6,
+        "loss": 42,
+        "final": {
+          "brace": 2,
+          "multiple": 10,
+          "strike": 22,
+          "arrow": 8
+        },
+        "causes": {
+          "pike": 4,
+          "multiple": 10,
+          "guard": 14,
+          "rider": 1,
+          "bow": 7,
+          "lord": 6
+        }
+      },
+      {
+        "i": 7,
+        "name": "侧翼重整",
+        "win": 57,
+        "draw": 4,
+        "loss": 71,
+        "final": {
+          "strike": 29,
+          "multiple": 18,
+          "brace": 2,
+          "arrow": 21,
+          "cut": 1
+        },
+        "causes": {
+          "guard": 15,
+          "multiple": 18,
+          "pike": 4,
+          "bow": 19,
+          "lord": 12,
+          "rider": 3
+        }
+      },
+      {
+        "i": 8,
+        "name": "步骑轮换",
+        "win": 70,
+        "draw": 3,
+        "loss": 59,
+        "final": {
+          "arrow": 22,
+          "strike": 27,
+          "multiple": 10
+        },
+        "causes": {
+          "bow": 18,
+          "guard": 14,
+          "rider": 4,
+          "multiple": 10,
+          "pike": 7,
+          "lord": 6
+        }
+      },
+      {
+        "i": 9,
+        "name": "依阵回射",
+        "win": 39,
+        "draw": 15,
+        "loss": 78,
+        "final": {
+          "brace": 5,
+          "multiple": 15,
+          "strike": 40,
+          "arrow": 16,
+          "cut": 2
+        },
+        "causes": {
+          "pike": 24,
+          "multiple": 15,
+          "guard": 16,
+          "bow": 13,
+          "lance": 1,
+          "lord": 4,
+          "rider": 5
+        }
+      },
+      {
+        "i": 10,
+        "name": "盾枪合阵",
+        "win": 37,
+        "draw": 6,
+        "loss": 89,
+        "final": {
+          "arrow": 33,
+          "strike": 42,
+          "multiple": 12,
+          "brace": 2
+        },
+        "causes": {
+          "bow": 30,
+          "pike": 22,
+          "multiple": 12,
+          "guard": 18,
+          "lance": 1,
+          "lord": 3,
+          "rider": 3
+        }
+      },
+      {
+        "i": 11,
+        "name": "审势合阵",
+        "win": 49,
+        "draw": 15,
+        "loss": 68,
+        "final": {
+          "strike": 37,
+          "arrow": 16,
+          "multiple": 11,
+          "brace": 2,
+          "cut": 2
+        },
+        "causes": {
+          "pike": 19,
+          "bow": 13,
+          "multiple": 11,
+          "guard": 15,
+          "lance": 1,
+          "lord": 4,
+          "rider": 5
+        }
+      }
+    ]
+  },
+  "after": {
+    "pairs": 144,
+    "reasons": {
+      "commander": 120,
+      "both": 24
+    },
+    "seconds": 68.48,
+    "all": {
+      "total": 4800,
+      "lost": 2397,
+      "loose": 1933,
+      "joint": 26,
+      "riding": 470,
+      "fallen": 2371,
+      "recovered": 1742,
+      "interrupted": 612,
+      "stillDown": 17,
+      "fought": 1310,
+      "footAlive": 212,
+      "footActions": 3515,
+      "footFire": 373,
+      "footSpear": 549,
+      "footBlade": 2476,
+      "footLord": 117,
+      "footSwaps": 462,
+      "horseDamage": 231311,
+      "damage": 1091007
+    },
+    "grouped": {
+      "lance": {
+        "riders": 2400,
+        "lost": 1303,
+        "survivors": 1285,
+        "rose": 986,
+        "fought": 826,
+        "changed": 258,
+        "cancelled": 93,
+        "fired": 0,
+        "sword": 704,
+        "spear": 294,
+        "hitByLord": 0
+      },
+      "rider": {
+        "riders": 2112,
+        "lost": 990,
+        "survivors": 982,
+        "rose": 685,
+        "fought": 426,
+        "changed": 121,
+        "cancelled": 109,
+        "fired": 61,
+        "sword": 391,
+        "spear": 0,
+        "hitByLord": 0
+      },
+      "lord": {
+        "riders": 288,
+        "lost": 104,
+        "survivors": 104,
+        "rose": 71,
+        "fought": 58,
+        "changed": 0,
+        "cancelled": 0,
+        "fired": 0,
+        "sword": 0,
+        "spear": 0,
+        "hitByLord": 58
+      }
+    },
+    "changed": 19,
+    "beforeSeconds": 67.692,
+    "beforeReasons": {
+      "commander": 120,
+      "both": 24
+    }
+  },
+  "fresh": {
+    "pairs": 288,
+    "reasons": {
+      "commander": 240,
+      "both": 48
+    },
+    "seconds": 68.924,
+    "all": {
+      "total": 6912,
+      "lost": 3319,
+      "loose": 2794,
+      "joint": 47,
+      "riding": 799,
+      "fallen": 3272,
+      "recovered": 2332,
+      "interrupted": 919,
+      "stillDown": 21,
+      "fought": 1773,
+      "footAlive": 231,
+      "footActions": 4765,
+      "footFire": 457,
+      "footSpear": 622,
+      "footBlade": 3514,
+      "footLord": 172,
+      "footSwaps": 552,
+      "horseDamage": 323690,
+      "damage": 2131213
+    },
+    "grouped": {
+      "lance": {
+        "riders": 3456,
+        "lost": 1900,
+        "survivors": 1875,
+        "rose": 1378,
+        "fought": 1149,
+        "changed": 329,
+        "cancelled": 127,
+        "fired": 0,
+        "sword": 983,
+        "spear": 363,
+        "hitByLord": 0
+      },
+      "rider": {
+        "riders": 2880,
+        "lost": 1222,
+        "survivors": 1203,
+        "rose": 838,
+        "fought": 538,
+        "changed": 149,
+        "cancelled": 122,
+        "fired": 84,
+        "sword": 499,
+        "spear": 0,
+        "hitByLord": 0
+      },
+      "lord": {
+        "riders": 576,
+        "lost": 197,
+        "survivors": 194,
+        "rose": 116,
+        "fought": 86,
+        "changed": 0,
+        "cancelled": 0,
+        "fired": 0,
+        "sword": 0,
+        "spear": 0,
+        "hitByLord": 86
+      }
+    }
+  },
+  "orders": {
+    "wdl": [
+      72,
+      13,
+      59
+    ],
+    "byPlan": {
+      "铁壁推进": [
+        6,
+        4,
+        14
+      ],
+      "双翼奔袭": [
+        19,
+        0,
+        5
+      ],
+      "诱敌回射": [
+        13,
+        0,
+        11
+      ],
+      "择机增援": [
+        10,
+        7,
+        7
+      ],
+      "依阵回射": [
+        12,
+        1,
+        11
+      ],
+      "审势合阵": [
+        12,
+        1,
+        11
+      ]
+    },
+    "byRoster": {
+      "standard": [
+        22,
+        4,
+        22
+      ],
+      "mounted": [
+        25,
+        1,
+        22
+      ],
+      "bows": [
+        25,
+        8,
+        15
+      ]
+    },
+    "pairs": 144,
+    "reasons": {
+      "commander": 131,
+      "both": 13
+    },
+    "seconds": 83.701,
+    "all": {
+      "total": 4800,
+      "lost": 2231,
+      "loose": 2221,
+      "joint": 52,
+      "riding": 348,
+      "fallen": 2179,
+      "recovered": 1417,
+      "interrupted": 758,
+      "stillDown": 4,
+      "fought": 640,
+      "footAlive": 91,
+      "footActions": 1912,
+      "footFire": 783,
+      "footSpear": 306,
+      "footBlade": 758,
+      "footLord": 65,
+      "footSwaps": 380,
+      "horseDamage": 216335,
+      "damage": 1144117
+    },
+    "grouped": {
+      "lance": {
+        "riders": 2400,
+        "lost": 1234,
+        "survivors": 1210,
+        "rose": 772,
+        "fought": 345,
+        "changed": 176,
+        "cancelled": 127,
+        "fired": 0,
+        "sword": 228,
+        "spear": 182,
+        "hitByLord": 0
+      },
+      "rider": {
+        "riders": 2112,
+        "lost": 893,
+        "survivors": 868,
+        "rose": 565,
+        "fought": 256,
+        "changed": 117,
+        "cancelled": 3,
+        "fired": 136,
+        "sword": 162,
+        "spear": 0,
+        "hitByLord": 0
+      },
+      "lord": {
+        "riders": 288,
+        "lost": 104,
+        "survivors": 101,
+        "rose": 80,
+        "fought": 39,
+        "changed": 0,
+        "cancelled": 0,
+        "fired": 0,
+        "sword": 0,
+        "spear": 0,
+        "hitByLord": 39
+      }
+    }
+  },
+  "reserves": {
+    "wdl": [
+      142,
+      48,
+      98
+    ],
+    "byPlan": {
+      "铁壁推进": [
+        22,
+        8,
+        18
+      ],
+      "双翼奔袭": [
+        32,
+        0,
+        16
+      ],
+      "诱敌回射": [
+        27,
+        3,
+        18
+      ],
+      "择机增援": [
+        23,
+        17,
+        8
+      ],
+      "依阵回射": [
+        19,
+        10,
+        19
+      ],
+      "审势合阵": [
+        19,
+        10,
+        19
+      ]
+    },
+    "byRoster": {
+      "standard": [
+        31,
+        2,
+        15
+      ],
+      "infantry": [
+        18,
+        14,
+        16
+      ],
+      "mounted": [
+        28,
+        0,
+        20
+      ],
+      "bows": [
+        18,
+        10,
+        20
+      ],
+      "line": [
+        14,
+        20,
+        14
+      ],
+      "mixed": [
+        33,
+        2,
+        13
+      ]
+    },
+    "pairs": 288,
+    "reasons": {
+      "commander": 240,
+      "both": 48
+    },
+    "seconds": 85.11,
+    "all": {
+      "total": 6912,
+      "lost": 3265,
+      "loose": 3150,
+      "joint": 96,
+      "riding": 497,
+      "fallen": 3169,
+      "recovered": 1967,
+      "interrupted": 1198,
+      "stillDown": 4,
+      "fought": 971,
+      "footAlive": 119,
+      "footActions": 2857,
+      "footFire": 1149,
+      "footSpear": 507,
+      "footBlade": 1125,
+      "footLord": 76,
+      "footSwaps": 586,
+      "horseDamage": 310177,
+      "damage": 2337948
+    },
+    "grouped": {
+      "lance": {
+        "riders": 3456,
+        "lost": 1847,
+        "survivors": 1800,
+        "rose": 1087,
+        "fought": 514,
+        "changed": 273,
+        "cancelled": 193,
+        "fired": 0,
+        "sword": 319,
+        "spear": 298,
+        "hitByLord": 0
+      },
+      "rider": {
+        "riders": 2880,
+        "lost": 1271,
+        "survivors": 1226,
+        "rose": 776,
+        "fought": 407,
+        "changed": 198,
+        "cancelled": 16,
+        "fired": 188,
+        "sword": 279,
+        "spear": 0,
+        "hitByLord": 0
+      },
+      "lord": {
+        "riders": 576,
+        "lost": 147,
+        "survivors": 143,
+        "rose": 104,
+        "fought": 50,
+        "changed": 0,
+        "cancelled": 0,
+        "fired": 0,
+        "sword": 0,
+        "spear": 0,
+        "hitByLord": 50
+      }
+    }
+  },
+  "balance": {
+    "bow/primaryOnly": {
+      "wdl": [
+        24,
+        37,
+        35
+      ],
+      "reasons": {
+        "commander": 59,
+        "both": 37
+      },
+      "sides": [
+        {
+          "n": 1280,
+          "close": 238,
+          "risk": 230,
+          "survived": 159,
+          "noSwordDeath": 71,
+          "lateWindow": 235,
+          "late": 36,
+          "readyAtPress": 0,
+          "drew": 0,
+          "stopped": 0,
+          "sword": 0,
+          "returning": 0,
+          "noContact": 0,
+          "resumed": 0,
+          "returned": 0,
+          "shot": 21685,
+          "cut": 0,
+          "cutDamage": 0,
+          "cutHorse": 0,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 0,
+          "personDamage": 145521,
+          "mountDamage": 9034,
+          "aliveK": 339
+        },
+        {
+          "n": 1280,
+          "close": 248,
+          "risk": 231,
+          "survived": 169,
+          "noSwordDeath": 21,
+          "lateWindow": 239,
+          "late": 11,
+          "readyAtPress": 0,
+          "drew": 201,
+          "stopped": 10,
+          "sword": 190,
+          "returning": 58,
+          "noContact": 6,
+          "resumed": 57,
+          "returned": 57,
+          "shot": 22162,
+          "cut": 310,
+          "cutDamage": 3075,
+          "cutHorse": 888,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 1935,
+          "personDamage": 151923,
+          "mountDamage": 10208,
+          "aliveK": 458
+        }
+      ]
+    },
+    "bow/preferPrimary": {
+      "wdl": [
+        19,
+        45,
+        32
+      ],
+      "reasons": {
+        "commander": 51,
+        "both": 45
+      },
+      "sides": [
+        {
+          "n": 1280,
+          "close": 238,
+          "risk": 230,
+          "survived": 162,
+          "noSwordDeath": 45,
+          "lateWindow": 235,
+          "late": 33,
+          "readyAtPress": 0,
+          "drew": 144,
+          "stopped": 17,
+          "sword": 127,
+          "returning": 32,
+          "noContact": 5,
+          "resumed": 31,
+          "returned": 32,
+          "shot": 21697,
+          "cut": 146,
+          "cutDamage": 1112,
+          "cutHorse": 719,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 1947,
+          "personDamage": 148428,
+          "mountDamage": 9890,
+          "aliveK": 348
+        },
+        {
+          "n": 1280,
+          "close": 255,
+          "risk": 238,
+          "survived": 175,
+          "noSwordDeath": 20,
+          "lateWindow": 246,
+          "late": 11,
+          "readyAtPress": 0,
+          "drew": 207,
+          "stopped": 9,
+          "sword": 196,
+          "returning": 58,
+          "noContact": 6,
+          "resumed": 57,
+          "returned": 58,
+          "shot": 21969,
+          "cut": 320,
+          "cutDamage": 3153,
+          "cutHorse": 1014,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 1948,
+          "personDamage": 151547,
+          "mountDamage": 10044,
+          "aliveK": 401
+        }
+      ]
+    },
+    "bow/preferSidearm": {
+      "wdl": [
+        51,
+        19,
+        26
+      ],
+      "reasons": {
+        "commander": 77,
+        "both": 19
+      },
+      "sides": [
+        {
+          "n": 1280,
+          "close": 301,
+          "risk": 282,
+          "survived": 215,
+          "noSwordDeath": 9,
+          "lateWindow": 273,
+          "late": 9,
+          "readyAtPress": 16,
+          "drew": 349,
+          "stopped": 27,
+          "sword": 327,
+          "returning": 126,
+          "noContact": 55,
+          "resumed": 105,
+          "returned": 121,
+          "shot": 21014,
+          "cut": 546,
+          "cutDamage": 6170,
+          "cutHorse": 1281,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 3027,
+          "personDamage": 145255,
+          "mountDamage": 10681,
+          "aliveK": 459
+        },
+        {
+          "n": 1280,
+          "close": 244,
+          "risk": 236,
+          "survived": 163,
+          "noSwordDeath": 25,
+          "lateWindow": 239,
+          "late": 15,
+          "readyAtPress": 1,
+          "drew": 190,
+          "stopped": 15,
+          "sword": 176,
+          "returning": 51,
+          "noContact": 4,
+          "resumed": 47,
+          "returned": 48,
+          "shot": 20978,
+          "cut": 295,
+          "cutDamage": 2954,
+          "cutHorse": 801,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 2081,
+          "personDamage": 143854,
+          "mountDamage": 9607,
+          "aliveK": 411
+        }
+      ]
+    },
+    "lance/primaryOnly": {
+      "wdl": [
+        58,
+        4,
+        34
+      ],
+      "reasons": {
+        "commander": 92,
+        "both": 4
+      },
+      "sides": [
+        {
+          "n": 576,
+          "close": 569,
+          "risk": 569,
+          "survived": 529,
+          "noSwordDeath": 40,
+          "lateWindow": 569,
+          "late": 13,
+          "readyAtPress": 0,
+          "drew": 0,
+          "stopped": 0,
+          "sword": 0,
+          "returning": 0,
+          "noContact": 0,
+          "resumed": 0,
+          "returned": 0,
+          "shot": 0,
+          "cut": 0,
+          "cutDamage": 0,
+          "cutHorse": 0,
+          "strike": 3308,
+          "charge": 427,
+          "blocks": 2115,
+          "activeLoss": 0,
+          "personDamage": 62137,
+          "mountDamage": 8642,
+          "aliveK": 49
+        },
+        {
+          "n": 576,
+          "close": 559,
+          "risk": 557,
+          "survived": 499,
+          "noSwordDeath": 29,
+          "lateWindow": 559,
+          "late": 14,
+          "readyAtPress": 0,
+          "drew": 729,
+          "stopped": 72,
+          "sword": 661,
+          "returning": 290,
+          "noContact": 66,
+          "resumed": 244,
+          "returned": 278,
+          "shot": 0,
+          "cut": 1837,
+          "cutDamage": 15815,
+          "cutHorse": 10950,
+          "strike": 1510,
+          "charge": 466,
+          "blocks": 2044,
+          "activeLoss": 4976,
+          "personDamage": 52608,
+          "mountDamage": 20034,
+          "aliveK": 35
+        }
+      ]
+    },
+    "lance/preferPrimary": {
+      "wdl": [
+        54,
+        9,
+        33
+      ],
+      "reasons": {
+        "commander": 87,
+        "both": 9
+      },
+      "sides": [
+        {
+          "n": 576,
+          "close": 568,
+          "risk": 568,
+          "survived": 519,
+          "noSwordDeath": 32,
+          "lateWindow": 568,
+          "late": 14,
+          "readyAtPress": 0,
+          "drew": 549,
+          "stopped": 81,
+          "sword": 467,
+          "returning": 168,
+          "noContact": 38,
+          "resumed": 160,
+          "returned": 168,
+          "shot": 0,
+          "cut": 1393,
+          "cutDamage": 11885,
+          "cutHorse": 8072,
+          "strike": 2123,
+          "charge": 456,
+          "blocks": 2162,
+          "activeLoss": 4780,
+          "personDamage": 57857,
+          "mountDamage": 16316,
+          "aliveK": 25
+        },
+        {
+          "n": 576,
+          "close": 561,
+          "risk": 561,
+          "survived": 500,
+          "noSwordDeath": 29,
+          "lateWindow": 561,
+          "late": 14,
+          "readyAtPress": 0,
+          "drew": 728,
+          "stopped": 68,
+          "sword": 667,
+          "returning": 277,
+          "noContact": 64,
+          "resumed": 239,
+          "returned": 269,
+          "shot": 0,
+          "cut": 1862,
+          "cutDamage": 16264,
+          "cutHorse": 10895,
+          "strike": 1480,
+          "charge": 460,
+          "blocks": 2135,
+          "activeLoss": 5089,
+          "personDamage": 52484,
+          "mountDamage": 19764,
+          "aliveK": 20
+        }
+      ]
+    },
+    "lance/preferSidearm": {
+      "wdl": [
+        37,
+        1,
+        58
+      ],
+      "reasons": {
+        "commander": 95,
+        "both": 1
+      },
+      "sides": [
+        {
+          "n": 576,
+          "close": 572,
+          "risk": 572,
+          "survived": 546,
+          "noSwordDeath": 0,
+          "lateWindow": 425,
+          "late": 0,
+          "readyAtPress": 145,
+          "drew": 823,
+          "stopped": 25,
+          "sword": 802,
+          "returning": 282,
+          "noContact": 63,
+          "resumed": 228,
+          "returned": 277,
+          "shot": 0,
+          "cut": 2544,
+          "cutDamage": 24443,
+          "cutHorse": 11960,
+          "strike": 467,
+          "charge": 352,
+          "blocks": 2035,
+          "activeLoss": 2389,
+          "personDamage": 43224,
+          "mountDamage": 18624,
+          "aliveK": 9
+        },
+        {
+          "n": 576,
+          "close": 560,
+          "risk": 560,
+          "survived": 497,
+          "noSwordDeath": 38,
+          "lateWindow": 560,
+          "late": 18,
+          "readyAtPress": 0,
+          "drew": 735,
+          "stopped": 68,
+          "sword": 671,
+          "returning": 283,
+          "noContact": 64,
+          "resumed": 255,
+          "returned": 279,
+          "shot": 0,
+          "cut": 1926,
+          "cutDamage": 16742,
+          "cutHorse": 11489,
+          "strike": 1445,
+          "charge": 461,
+          "blocks": 2149,
+          "activeLoss": 5006,
+          "personDamage": 52217,
+          "mountDamage": 20354,
+          "aliveK": 16
+        }
+      ]
+    },
+    "lance/noMountedShield": {
+      "wdl": [
+        36,
+        11,
+        49
+      ],
+      "reasons": {
+        "commander": 85,
+        "both": 11
+      },
+      "sides": [
+        {
+          "n": 576,
+          "close": 553,
+          "risk": 553,
+          "survived": 495,
+          "noSwordDeath": 29,
+          "lateWindow": 553,
+          "late": 17,
+          "readyAtPress": 0,
+          "drew": 692,
+          "stopped": 59,
+          "sword": 640,
+          "returning": 250,
+          "noContact": 73,
+          "resumed": 220,
+          "returned": 243,
+          "shot": 0,
+          "cut": 1745,
+          "cutDamage": 15057,
+          "cutHorse": 10586,
+          "strike": 1393,
+          "charge": 454,
+          "blocks": 459,
+          "activeLoss": 4926,
+          "personDamage": 49871,
+          "mountDamage": 19214,
+          "aliveK": 4
+        },
+        {
+          "n": 576,
+          "close": 562,
+          "risk": 562,
+          "survived": 506,
+          "noSwordDeath": 29,
+          "lateWindow": 562,
+          "late": 13,
+          "readyAtPress": 0,
+          "drew": 752,
+          "stopped": 76,
+          "sword": 683,
+          "returning": 279,
+          "noContact": 64,
+          "resumed": 251,
+          "returned": 272,
+          "shot": 0,
+          "cut": 1937,
+          "cutDamage": 16926,
+          "cutHorse": 11405,
+          "strike": 1438,
+          "charge": 445,
+          "blocks": 2157,
+          "activeLoss": 5501,
+          "personDamage": 52226,
+          "mountDamage": 20161,
+          "aliveK": 5
+        }
+      ]
+    },
+    "lance/neitherMounted": {
+      "wdl": [
+        56,
+        0,
+        40
+      ],
+      "reasons": {
+        "commander": 96
+      },
+      "sides": [
+        {
+          "n": 576,
+          "close": 560,
+          "risk": 560,
+          "survived": 521,
+          "noSwordDeath": 39,
+          "lateWindow": 560,
+          "late": 8,
+          "readyAtPress": 0,
+          "drew": 0,
+          "stopped": 0,
+          "sword": 0,
+          "returning": 0,
+          "noContact": 0,
+          "resumed": 0,
+          "returned": 0,
+          "shot": 0,
+          "cut": 0,
+          "cutDamage": 0,
+          "cutHorse": 0,
+          "strike": 3061,
+          "charge": 419,
+          "blocks": 459,
+          "activeLoss": 0,
+          "personDamage": 58186,
+          "mountDamage": 8420,
+          "aliveK": 44
+        },
+        {
+          "n": 576,
+          "close": 560,
+          "risk": 558,
+          "survived": 500,
+          "noSwordDeath": 29,
+          "lateWindow": 560,
+          "late": 14,
+          "readyAtPress": 0,
+          "drew": 716,
+          "stopped": 61,
+          "sword": 661,
+          "returning": 280,
+          "noContact": 64,
+          "resumed": 236,
+          "returned": 271,
+          "shot": 0,
+          "cut": 1876,
+          "cutDamage": 16256,
+          "cutHorse": 11079,
+          "strike": 1417,
+          "charge": 463,
+          "blocks": 2073,
+          "activeLoss": 4806,
+          "personDamage": 51659,
+          "mountDamage": 20055,
+          "aliveK": 32
+        }
+      ]
+    },
+    "rider/primaryOnly": {
+      "wdl": [
+        32,
+        25,
+        39
+      ],
+      "reasons": {
+        "commander": 71,
+        "both": 25
+      },
+      "sides": [
+        {
+          "n": 480,
+          "close": 382,
+          "risk": 382,
+          "survived": 297,
+          "noSwordDeath": 85,
+          "lateWindow": 382,
+          "late": 31,
+          "readyAtPress": 0,
+          "drew": 0,
+          "stopped": 0,
+          "sword": 0,
+          "returning": 0,
+          "noContact": 0,
+          "resumed": 0,
+          "returned": 0,
+          "shot": 3449,
+          "cut": 0,
+          "cutDamage": 0,
+          "cutHorse": 0,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 0,
+          "activeLoss": 0,
+          "personDamage": 30676,
+          "mountDamage": 2704,
+          "aliveK": 58
+        },
+        {
+          "n": 480,
+          "close": 379,
+          "risk": 379,
+          "survived": 297,
+          "noSwordDeath": 78,
+          "lateWindow": 379,
+          "late": 30,
+          "readyAtPress": 0,
+          "drew": 256,
+          "stopped": 24,
+          "sword": 233,
+          "returning": 43,
+          "noContact": 18,
+          "resumed": 39,
+          "returned": 42,
+          "shot": 2838,
+          "cut": 724,
+          "cutDamage": 2573,
+          "cutHorse": 7770,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 238,
+          "activeLoss": 1631,
+          "personDamage": 25712,
+          "mountDamage": 10623,
+          "aliveK": 65
+        }
+      ]
+    },
+    "rider/preferPrimary": {
+      "wdl": [
+        27,
+        41,
+        28
+      ],
+      "reasons": {
+        "commander": 55,
+        "both": 41
+      },
+      "sides": [
+        {
+          "n": 480,
+          "close": 388,
+          "risk": 387,
+          "survived": 302,
+          "noSwordDeath": 81,
+          "lateWindow": 387,
+          "late": 31,
+          "readyAtPress": 0,
+          "drew": 233,
+          "stopped": 18,
+          "sword": 216,
+          "returning": 43,
+          "noContact": 14,
+          "resumed": 36,
+          "returned": 42,
+          "shot": 2986,
+          "cut": 617,
+          "cutDamage": 1872,
+          "cutHorse": 7007,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 217,
+          "activeLoss": 1212,
+          "personDamage": 27009,
+          "mountDamage": 9843,
+          "aliveK": 64
+        },
+        {
+          "n": 480,
+          "close": 381,
+          "risk": 380,
+          "survived": 298,
+          "noSwordDeath": 78,
+          "lateWindow": 380,
+          "late": 30,
+          "readyAtPress": 0,
+          "drew": 257,
+          "stopped": 24,
+          "sword": 234,
+          "returning": 40,
+          "noContact": 18,
+          "resumed": 35,
+          "returned": 39,
+          "shot": 2805,
+          "cut": 732,
+          "cutDamage": 2597,
+          "cutHorse": 7852,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 255,
+          "activeLoss": 1617,
+          "personDamage": 26199,
+          "mountDamage": 10515,
+          "aliveK": 56
+        }
+      ]
+    },
+    "rider/preferSidearm": {
+      "wdl": [
+        46,
+        12,
+        38
+      ],
+      "reasons": {
+        "commander": 84,
+        "both": 12
+      },
+      "sides": [
+        {
+          "n": 480,
+          "close": 421,
+          "risk": 419,
+          "survived": 356,
+          "noSwordDeath": 9,
+          "lateWindow": 366,
+          "late": 9,
+          "readyAtPress": 54,
+          "drew": 440,
+          "stopped": 18,
+          "sword": 422,
+          "returning": 84,
+          "noContact": 39,
+          "resumed": 72,
+          "returned": 82,
+          "shot": 2139,
+          "cut": 1054,
+          "cutDamage": 4359,
+          "cutHorse": 10574,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 356,
+          "activeLoss": 2402,
+          "personDamage": 20913,
+          "mountDamage": 12873,
+          "aliveK": 54
+        },
+        {
+          "n": 480,
+          "close": 381,
+          "risk": 381,
+          "survived": 303,
+          "noSwordDeath": 75,
+          "lateWindow": 381,
+          "late": 25,
+          "readyAtPress": 0,
+          "drew": 260,
+          "stopped": 25,
+          "sword": 237,
+          "returning": 52,
+          "noContact": 18,
+          "resumed": 47,
+          "returned": 50,
+          "shot": 2739,
+          "cut": 753,
+          "cutDamage": 2814,
+          "cutHorse": 7841,
+          "strike": 0,
+          "charge": 0,
+          "blocks": 239,
+          "activeLoss": 1623,
+          "personDamage": 26083,
+          "mountDamage": 10319,
+          "aliveK": 50
+        }
+      ]
+    }
+  },
+  "lab": {
+    "line": [
+      {
+        "gap": 1.2,
+        "levelled": {
+          "tick": 33,
+          "distance": 12.4413,
+          "speed": 6.775
+        },
+        "crest": 8.2,
+        "first": {
+          "tick": 57,
+          "kind": "checked",
+          "damage": 11,
+          "formed": 3,
+          "speed": 8.2
+        },
+        "hp": 14,
+        "fall": 67,
+        "up": 97,
+        "report": "eb63c468f711149ffab916fc74436df78f144f65a12c1e1ea63433462177af42"
+      },
+      {
+        "gap": 3.2,
+        "levelled": {
+          "tick": 33,
+          "distance": 12.4413,
+          "speed": 6.775
+        },
+        "crest": 8.2,
+        "first": {
+          "tick": 57,
+          "kind": "charge",
+          "damage": 58,
+          "formed": 0,
+          "speed": 8.2
+        },
+        "hp": 77,
+        "fall": 0,
+        "up": 0,
+        "report": "88a22b59f41b821496634b197c6a71c21c46e45df0c349133f326db0e88a0e02"
+      }
+    ],
+    "variants": 105,
+    "scenarios": 4608,
+    "group": {
+      "bow/guard/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 8,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/attack/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 24
+      },
+      "bow/guard/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 24
+      },
+      "bow/guard/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 24
+      },
+      "bow/guard/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 33.292,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/1.4/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 24
+      },
+      "bow/guard/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 33.292,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.917,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 24
+      },
+      "bow/guard/attack/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 12,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/guard/attack/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 22,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 48
+      },
+      "bow/guard/attack/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 17,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 24
+      },
+      "bow/guard/attack/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 22,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 48
+      },
+      "bow/guard/kite/7/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 8,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/7/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 8,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/7/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 8,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/7/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 8,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/attack/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13.5,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/guard/attack/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 27.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 48
+      },
+      "bow/guard/attack/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 27.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 48
+      },
+      "bow/guard/attack/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 27.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 48
+      },
+      "bow/guard/kite/19/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/guard/kite/19/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/guard/kite/19/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/guard/kite/19/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/guard/attack/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 17.333,
+        "mountedDamage": 0,
+        "shots": 120,
+        "cuts": 0
+      },
+      "bow/guard/attack/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 27.333,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 48
+      },
+      "bow/guard/attack/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 22.333,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 24
+      },
+      "bow/guard/attack/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 27.333,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 48
+      },
+      "bow/guard/kite/28/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.333,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/28/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.333,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/28/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.333,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/guard/kite/28/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 5.333,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/pike/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 76,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/1.4/auto": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 96
+      },
+      "bow/pike/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 96
+      },
+      "bow/pike/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 96
+      },
+      "bow/pike/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/pike/kite/1.4/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/pike/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/pike/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/pike/attack/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/attack/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/attack/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/attack/7/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 96
+      },
+      "bow/pike/kite/7/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 37.208,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/7/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 37.208,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/7/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 37.208,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/7/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 37.208,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/attack/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 64.125,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 64.125,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 64.125,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/19/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 63
+      },
+      "bow/pike/kite/19/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 45.125,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/19/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 45.125,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/19/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 45.125,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/19/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 45.125,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/attack/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 63.333,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 63.333,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 63.333,
+        "mountedDamage": 0,
+        "shots": 96,
+        "cuts": 0
+      },
+      "bow/pike/attack/28/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 64
+      },
+      "bow/pike/kite/28/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 43.542,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/28/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 43.542,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/28/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 43.542,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/pike/kite/28/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 43.542,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/lance/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 26,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 60,
+        "shots": 0,
+        "cuts": 72
+      },
+      "bow/lance/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 40,
+        "shots": 24,
+        "cuts": 48
+      },
+      "bow/lance/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 60,
+        "shots": 0,
+        "cuts": 72
+      },
+      "bow/lance/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/attack/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 37.917,
+        "mountedDamage": 1.75,
+        "shots": 72,
+        "cuts": 0
+      },
+      "bow/lance/attack/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 11.917,
+        "mountedDamage": 60.5,
+        "shots": 24,
+        "cuts": 72
+      },
+      "bow/lance/attack/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 11.917,
+        "mountedDamage": 41.75,
+        "shots": 24,
+        "cuts": 48
+      },
+      "bow/lance/attack/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 11.917,
+        "mountedDamage": 60.5,
+        "shots": 24,
+        "cuts": 72
+      },
+      "bow/lance/kite/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/kite/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "bow/lance/attack/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0.875,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0.875,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0.875,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13,
+        "mountedDamage": 0.875,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/kite/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0.875,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0.875,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0.875,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0.875,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/attack/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 20.583,
+        "mountedDamage": 2.625,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 22.625,
+        "shots": 24,
+        "cuts": 24
+      },
+      "bow/lance/attack/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 20.583,
+        "mountedDamage": 2.625,
+        "shots": 48,
+        "cuts": 0
+      },
+      "bow/lance/attack/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 22.625,
+        "shots": 24,
+        "cuts": 24
+      },
+      "bow/lance/kite/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 2.625,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 2.625,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 2.625,
+        "shots": 24,
+        "cuts": 0
+      },
+      "bow/lance/kite/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.583,
+        "mountedDamage": 2.625,
+        "shots": 24,
+        "cuts": 0
+      },
+      "rider/guard/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 20,
+        "mountedDamage": 0,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/guard/attack/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 48,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 144
+      },
+      "rider/guard/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 44,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 120
+      },
+      "rider/guard/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 48,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 144
+      },
+      "rider/guard/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 19.667,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/1.4/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.333,
+        "mountedDamage": 0,
+        "shots": 240,
+        "cuts": 0
+      },
+      "rider/guard/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 19.667,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 11.5,
+        "mountedDamage": 0,
+        "shots": 216,
+        "cuts": 0
+      },
+      "rider/guard/attack/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 24,
+        "mountedDamage": 0,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/guard/attack/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 52,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/guard/attack/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 48,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 120
+      },
+      "rider/guard/attack/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 52,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/guard/kite/7/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.333,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/7/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.333,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/7/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.333,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/7/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 18.333,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/attack/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 21.5,
+        "mountedDamage": 0,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/guard/attack/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 144
+      },
+      "rider/guard/attack/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 144
+      },
+      "rider/guard/attack/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 144
+      },
+      "rider/guard/kite/19/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 15.167,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/19/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 15.167,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/19/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 15.167,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/kite/19/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 15.167,
+        "mountedDamage": 0,
+        "shots": 264,
+        "cuts": 0
+      },
+      "rider/guard/attack/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 25.5,
+        "mountedDamage": 0,
+        "shots": 168,
+        "cuts": 0
+      },
+      "rider/guard/attack/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 53.5,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 144
+      },
+      "rider/guard/attack/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 49.5,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 120
+      },
+      "rider/guard/attack/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 53.5,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 144
+      },
+      "rider/guard/kite/28/primaryOnly": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 13.333,
+        "mountedDamage": 0,
+        "shots": 240,
+        "cuts": 0
+      },
+      "rider/guard/kite/28/auto": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 13.333,
+        "mountedDamage": 0,
+        "shots": 240,
+        "cuts": 0
+      },
+      "rider/guard/kite/28/preferPrimary": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 13.333,
+        "mountedDamage": 0,
+        "shots": 240,
+        "cuts": 0
+      },
+      "rider/guard/kite/28/preferSidearm": {
+        "outcomes": {
+          "open": 24
+        },
+        "meanDamage": 13.333,
+        "mountedDamage": 0,
+        "shots": 240,
+        "cuts": 0
+      },
+      "rider/pike/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 80,
+        "mountedDamage": 0,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/pike/attack/1.4/auto": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 144
+      },
+      "rider/pike/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 120
+      },
+      "rider/pike/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 144
+      },
+      "rider/pike/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "open": 16,
+          "win": 8
+        },
+        "meanDamage": 72.667,
+        "mountedDamage": 0,
+        "shots": 245,
+        "cuts": 0
+      },
+      "rider/pike/kite/1.4/auto": {
+        "outcomes": {
+          "open": 19,
+          "win": 5
+        },
+        "meanDamage": 67.25,
+        "mountedDamage": 0,
+        "shots": 247,
+        "cuts": 0
+      },
+      "rider/pike/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "open": 16,
+          "win": 8
+        },
+        "meanDamage": 72.667,
+        "mountedDamage": 0,
+        "shots": 245,
+        "cuts": 0
+      },
+      "rider/pike/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "open": 22,
+          "win": 2
+        },
+        "meanDamage": 49.833,
+        "mountedDamage": 0,
+        "shots": 215,
+        "cuts": 0
+      },
+      "rider/pike/attack/7/primaryOnly": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/pike/attack/7/auto": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/pike/attack/7/preferPrimary": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/pike/attack/7/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 24,
+        "cuts": 120
+      },
+      "rider/pike/kite/7/primaryOnly": {
+        "outcomes": {
+          "open": 17,
+          "win": 7
+        },
+        "meanDamage": 67.75,
+        "mountedDamage": 0,
+        "shots": 248,
+        "cuts": 0
+      },
+      "rider/pike/kite/7/auto": {
+        "outcomes": {
+          "open": 17,
+          "win": 7
+        },
+        "meanDamage": 67.75,
+        "mountedDamage": 0,
+        "shots": 248,
+        "cuts": 0
+      },
+      "rider/pike/kite/7/preferPrimary": {
+        "outcomes": {
+          "open": 17,
+          "win": 7
+        },
+        "meanDamage": 67.75,
+        "mountedDamage": 0,
+        "shots": 248,
+        "cuts": 0
+      },
+      "rider/pike/kite/7/preferSidearm": {
+        "outcomes": {
+          "open": 17,
+          "win": 7
+        },
+        "meanDamage": 67.75,
+        "mountedDamage": 0,
+        "shots": 248,
+        "cuts": 0
+      },
+      "rider/pike/attack/19/primaryOnly": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/19/auto": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/19/preferPrimary": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/19/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 72,
+        "cuts": 87
+      },
+      "rider/pike/kite/19/primaryOnly": {
+        "outcomes": {
+          "open": 20,
+          "win": 4
+        },
+        "meanDamage": 56.333,
+        "mountedDamage": 0,
+        "shots": 253,
+        "cuts": 0
+      },
+      "rider/pike/kite/19/auto": {
+        "outcomes": {
+          "open": 20,
+          "win": 4
+        },
+        "meanDamage": 56.333,
+        "mountedDamage": 0,
+        "shots": 253,
+        "cuts": 0
+      },
+      "rider/pike/kite/19/preferPrimary": {
+        "outcomes": {
+          "open": 20,
+          "win": 4
+        },
+        "meanDamage": 56.333,
+        "mountedDamage": 0,
+        "shots": 253,
+        "cuts": 0
+      },
+      "rider/pike/kite/19/preferSidearm": {
+        "outcomes": {
+          "open": 20,
+          "win": 4
+        },
+        "meanDamage": 56.333,
+        "mountedDamage": 0,
+        "shots": 253,
+        "cuts": 0
+      },
+      "rider/pike/attack/28/primaryOnly": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/28/auto": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/28/preferPrimary": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 159,
+        "cuts": 0
+      },
+      "rider/pike/attack/28/preferSidearm": {
+        "outcomes": {
+          "win": 24
+        },
+        "meanDamage": 86,
+        "mountedDamage": 0,
+        "shots": 48,
+        "cuts": 111
+      },
+      "rider/pike/kite/28/primaryOnly": {
+        "outcomes": {
+          "open": 21,
+          "win": 3
+        },
+        "meanDamage": 54.083,
+        "mountedDamage": 0,
+        "shots": 235,
+        "cuts": 0
+      },
+      "rider/pike/kite/28/auto": {
+        "outcomes": {
+          "open": 21,
+          "win": 3
+        },
+        "meanDamage": 54.083,
+        "mountedDamage": 0,
+        "shots": 235,
+        "cuts": 0
+      },
+      "rider/pike/kite/28/preferPrimary": {
+        "outcomes": {
+          "open": 21,
+          "win": 3
+        },
+        "meanDamage": 54.083,
+        "mountedDamage": 0,
+        "shots": 235,
+        "cuts": 0
+      },
+      "rider/pike/kite/28/preferSidearm": {
+        "outcomes": {
+          "open": 21,
+          "win": 3
+        },
+        "meanDamage": 54.083,
+        "mountedDamage": 0,
+        "shots": 235,
+        "cuts": 0
+      },
+      "rider/lance/attack/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 55,
+        "mountedDamage": 0,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/attack/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 48,
+        "mountedDamage": 66,
+        "shots": 0,
+        "cuts": 216
+      },
+      "rider/lance/attack/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 47,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 192
+      },
+      "rider/lance/attack/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 48,
+        "mountedDamage": 66,
+        "shots": 0,
+        "cuts": 216
+      },
+      "rider/lance/kite/1.4/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 59.125,
+        "mountedDamage": 10.625,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/lance/kite/1.4/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 57.75,
+        "mountedDamage": 12.75,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/lance/kite/1.4/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 59.125,
+        "mountedDamage": 10.625,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/lance/kite/1.4/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 0,
+        "mountedDamage": 0,
+        "shots": 0,
+        "cuts": 0
+      },
+      "rider/lance/attack/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 62.792,
+        "mountedDamage": 4.958,
+        "shots": 144,
+        "cuts": 0
+      },
+      "rider/lance/attack/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 55.792,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 209
+      },
+      "rider/lance/attack/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 35.292,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 168
+      },
+      "rider/lance/attack/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 55.792,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 209
+      },
+      "rider/lance/kite/7/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 47.208,
+        "mountedDamage": 12.042,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/7/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 47.208,
+        "mountedDamage": 12.042,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/7/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 47.208,
+        "mountedDamage": 12.042,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/7/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 7.333,
+        "mountedDamage": 37.667,
+        "shots": 24,
+        "cuts": 48
+      },
+      "rider/lance/attack/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 44,
+        "mountedDamage": 2.125,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/attack/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13.5,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/lance/attack/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 22,
+        "mountedDamage": 64.25,
+        "shots": 72,
+        "cuts": 96
+      },
+      "rider/lance/attack/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 13.5,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/lance/kite/19/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 42.167,
+        "mountedDamage": 5.667,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/19/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 42.167,
+        "mountedDamage": 5.667,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/19/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 42.167,
+        "mountedDamage": 5.667,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/kite/19/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 11.458,
+        "mountedDamage": 2.125,
+        "shots": 48,
+        "cuts": 0
+      },
+      "rider/lance/attack/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 50.875,
+        "mountedDamage": 4.25,
+        "shots": 120,
+        "cuts": 0
+      },
+      "rider/lance/attack/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 21.875,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/lance/attack/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 21.875,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/lance/attack/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 21.875,
+        "mountedDamage": 66,
+        "shots": 24,
+        "cuts": 144
+      },
+      "rider/lance/kite/28/primaryOnly": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 34.375,
+        "mountedDamage": 11.333,
+        "shots": 96,
+        "cuts": 0
+      },
+      "rider/lance/kite/28/auto": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 34.375,
+        "mountedDamage": 11.333,
+        "shots": 96,
+        "cuts": 0
+      },
+      "rider/lance/kite/28/preferPrimary": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 34.375,
+        "mountedDamage": 11.333,
+        "shots": 96,
+        "cuts": 0
+      },
+      "rider/lance/kite/28/preferSidearm": {
+        "outcomes": {
+          "loss": 24
+        },
+        "meanDamage": 5.958,
+        "mountedDamage": 4.25,
+        "shots": 24,
+        "cuts": 0
+      }
+    }
+  },
+  "courses": [
+    {
+      "kind": "line",
+      "k": 0,
+      "times": {
+        "10": 4.35,
+        "20": 8.65
+      },
+      "cruise": 2.35,
+      "first": null
+    },
+    {
+      "kind": "turn",
+      "k": 0,
+      "times": {},
+      "cruise": 2.206,
+      "min": 0.75,
+      "turnMean": 2.242,
+      "to80": 0.25,
+      "first": null
+    },
+    {
+      "kind": "line",
+      "k": 1,
+      "times": {
+        "10": 4,
+        "20": 7.8
+      },
+      "cruise": 2.6,
+      "first": null
+    },
+    {
+      "kind": "turn",
+      "k": 1,
+      "times": {},
+      "cruise": 2.45,
+      "min": 1,
+      "turnMean": 2.487,
+      "to80": 0.25,
+      "first": null
+    },
+    {
+      "kind": "line",
+      "k": 2,
+      "times": {
+        "10": 4,
+        "20": 7.8
+      },
+      "cruise": 2.6,
+      "first": null
+    },
+    {
+      "kind": "turn",
+      "k": 2,
+      "times": {},
+      "cruise": 2.45,
+      "min": 1,
+      "turnMean": 2.487,
+      "to80": 0.25,
+      "first": null
+    },
+    {
+      "kind": "line",
+      "k": 3,
+      "times": {
+        "10": 2.25,
+        "20": 3.45,
+        "40": 5.9
+      },
+      "cruise": 8.2,
+      "first": null,
+      "level": {
+        "tick": 33,
+        "speed": 6.775,
+        "path": 5.559,
+        "yaw": 0,
+        "run": 2.904,
+        "wind": 0,
+        "level": 11,
+        "intended": 8.2,
+        "forward": 6.775,
+        "gap": 99.441
+      }
+    },
+    {
+      "kind": "turn",
+      "k": 3,
+      "times": {},
+      "cruise": 6.115,
+      "min": 4.6,
+      "turnMean": 6.591,
+      "to80": 0.8,
+      "first": null,
+      "level": {
+        "tick": 33,
+        "speed": 6.775,
+        "path": 5.559,
+        "yaw": 0,
+        "run": 2.904,
+        "wind": 0,
+        "level": 11,
+        "intended": 8.2,
+        "forward": 6.775,
+        "gap": 99.441
+      }
+    },
+    {
+      "kind": "engage",
+      "k": 3,
+      "times": {},
+      "cruise": 8.2,
+      "first": {
+        "tick": 120,
+        "speed": 8.2,
+        "path": 41.027,
+        "yaw": 0,
+        "run": 0,
+        "wind": 0,
+        "level": 11,
+        "intended": 8.2,
+        "forward": 8.2,
+        "gap": 2.973,
+        "attack": "charge-block",
+        "damage": 29
+      },
+      "level": {
+        "tick": 33,
+        "speed": 6.775,
+        "path": 5.559,
+        "yaw": 0,
+        "run": 2.904,
+        "wind": 0,
+        "level": 11,
+        "intended": 8.2,
+        "forward": 6.775,
+        "gap": 38.441
+      }
+    },
+    {
+      "kind": "line",
+      "k": 4,
+      "times": {
+        "10": 2.3,
+        "20": 3.6,
+        "40": 6.3
+      },
+      "cruise": 7.45,
+      "first": null
+    },
+    {
+      "kind": "turn",
+      "k": 4,
+      "times": {},
+      "cruise": 5.732,
+      "min": 4.25,
+      "turnMean": 6.159,
+      "to80": 0.75,
+      "first": null
+    }
+  ],
+  "pace": {
+    "v23": {
+      "early": [
+        {
+          "tag": "v23",
+          "k": 3,
+          "n": 2400,
+          "avgTime": 32.714,
+          "travelBeforeFirst": 47.19,
+          "meanPace": 5.306,
+          "early": 22,
+          "earlyCause": {
+            "person": 22
+          },
+          "preContact": 2,
+          "beforeAttack": 10,
+          "charge": 0,
+          "order": {
+            "attack": 22
+          },
+          "openingUnder5m": 0,
+          "maxVelocity": 8.8
+        },
+        {
+          "tag": "v23",
+          "k": 4,
+          "n": 2112,
+          "avgTime": 20.519,
+          "travelBeforeFirst": 42.156,
+          "meanPace": 4.748,
+          "early": 226,
+          "earlyCause": {
+            "person": 226
+          },
+          "preContact": 0,
+          "beforeAttack": 128,
+          "charge": 146,
+          "order": {
+            "hold": 34,
+            "move": 80,
+            "attack": 48,
+            "kite": 64
+          },
+          "openingUnder5m": 0,
+          "maxVelocity": 8.117
+        }
+      ],
+      "phases": {
+        "3-far": {
+          "n": 477766,
+          "mean": 4.97,
+          "forward": 4.935,
+          "wanted": 5.814,
+          "waiting": 5.16,
+          "blocked": 1.26,
+          "fast": 45.54,
+          "levelled": 42.92
+        },
+        "4-far": {
+          "n": 382751,
+          "mean": 4.657,
+          "forward": 4.628,
+          "wanted": 5.117,
+          "waiting": 9.94,
+          "blocked": 1.06,
+          "fast": 38.31,
+          "levelled": 0
+        },
+        "3-approach": {
+          "n": 234988,
+          "mean": 7.608,
+          "forward": 7.587,
+          "wanted": 7.806,
+          "waiting": 0.25,
+          "blocked": 0,
+          "fast": 100,
+          "levelled": 89.91
+        },
+        "3-middle": {
+          "n": 454694,
+          "mean": 4.296,
+          "forward": 4.137,
+          "wanted": 6.297,
+          "waiting": 4.42,
+          "blocked": 8.29,
+          "fast": 34.5,
+          "levelled": 30.14
+        },
+        "4-middle": {
+          "n": 264920,
+          "mean": 2.959,
+          "forward": 2.884,
+          "wanted": 3.276,
+          "waiting": 31.22,
+          "blocked": 2.88,
+          "fast": 2,
+          "levelled": 0
+        },
+        "3-near": {
+          "n": 264847,
+          "mean": 1.228,
+          "forward": 1.13,
+          "wanted": 1.857,
+          "waiting": 66.91,
+          "blocked": 10.68,
+          "fast": 4.99,
+          "levelled": 4.5
+        },
+        "3-crowd": {
+          "n": 370779,
+          "mean": 0.579,
+          "forward": 0.365,
+          "wanted": 1.155,
+          "waiting": 78.24,
+          "blocked": 10.06,
+          "fast": 0.84,
+          "levelled": 0.9
+        },
+        "4-crowd": {
+          "n": 118108,
+          "mean": 0.446,
+          "forward": 0.293,
+          "wanted": 1.739,
+          "waiting": 62.62,
+          "blocked": 23.93,
+          "fast": 0.12,
+          "levelled": 0
+        },
+        "3-sustained": {
+          "n": 262066,
+          "mean": 0.278,
+          "forward": 0.113,
+          "wanted": 0.876,
+          "waiting": 82.66,
+          "blocked": 10.11,
+          "fast": 0.01,
+          "levelled": 0
+        },
+        "4-near": {
+          "n": 98882,
+          "mean": 2.385,
+          "forward": 2.31,
+          "wanted": 3.095,
+          "waiting": 34.33,
+          "blocked": 9.92,
+          "fast": 0.3,
+          "levelled": 0
+        },
+        "4-sustained": {
+          "n": 81737,
+          "mean": 0.227,
+          "forward": 0.115,
+          "wanted": 1.445,
+          "waiting": 68.55,
+          "blocked": 24.7,
+          "fast": 0,
+          "levelled": 0
+        }
+      }
+    },
+    "v24": {
+      "early": [
+        {
+          "tag": "v24",
+          "k": 3,
+          "n": 2400,
+          "avgTime": 33.24,
+          "travelBeforeFirst": 47.128,
+          "meanPace": 5.303,
+          "early": 46,
+          "earlyCause": {
+            "mount": 38,
+            "person": 8
+          },
+          "preContact": 12,
+          "beforeAttack": 28,
+          "charge": 0,
+          "order": {
+            "attack": 38,
+            "move": 8
+          },
+          "openingUnder5m": 0,
+          "maxVelocity": 8.837
+        },
+        {
+          "tag": "v24",
+          "k": 4,
+          "n": 2112,
+          "avgTime": 23.927,
+          "travelBeforeFirst": 42.33,
+          "meanPace": 4.741,
+          "early": 176,
+          "earlyCause": {
+            "mount": 88,
+            "person": 88
+          },
+          "preContact": 0,
+          "beforeAttack": 88,
+          "charge": 48,
+          "order": {
+            "hold": 16,
+            "attack": 72,
+            "move": 16,
+            "kite": 72
+          },
+          "openingUnder5m": 0,
+          "maxVelocity": 8.117
+        }
+      ],
+      "phases": {
+        "3-far": {
+          "n": 472735,
+          "mean": 4.917,
+          "forward": 4.885,
+          "wanted": 5.815,
+          "waiting": 4.87,
+          "blocked": 1.38,
+          "fast": 44.67,
+          "levelled": 42.27
+        },
+        "4-far": {
+          "n": 425106,
+          "mean": 4.548,
+          "forward": 4.511,
+          "wanted": 5,
+          "waiting": 11.27,
+          "blocked": 1.15,
+          "fast": 35.35,
+          "levelled": 0
+        },
+        "3-approach": {
+          "n": 228990,
+          "mean": 7.613,
+          "forward": 7.593,
+          "wanted": 7.815,
+          "waiting": 0.25,
+          "blocked": 0,
+          "fast": 100,
+          "levelled": 90.24
+        },
+        "3-middle": {
+          "n": 438361,
+          "mean": 4.231,
+          "forward": 4.076,
+          "wanted": 6.328,
+          "waiting": 4.32,
+          "blocked": 8.94,
+          "fast": 34.39,
+          "levelled": 30.92
+        },
+        "4-middle": {
+          "n": 326088,
+          "mean": 3.011,
+          "forward": 2.924,
+          "wanted": 3.371,
+          "waiting": 29.21,
+          "blocked": 2.74,
+          "fast": 1.6,
+          "levelled": 0
+        },
+        "3-near": {
+          "n": 257123,
+          "mean": 1.408,
+          "forward": 1.305,
+          "wanted": 2.065,
+          "waiting": 63.2,
+          "blocked": 11.07,
+          "fast": 5.16,
+          "levelled": 5.13
+        },
+        "3-crowd": {
+          "n": 425170,
+          "mean": 0.529,
+          "forward": 0.337,
+          "wanted": 1.342,
+          "waiting": 74.41,
+          "blocked": 13.43,
+          "fast": 0.73,
+          "levelled": 0.82
+        },
+        "4-crowd": {
+          "n": 149612,
+          "mean": 0.41,
+          "forward": 0.268,
+          "wanted": 1.626,
+          "waiting": 64.89,
+          "blocked": 21.57,
+          "fast": 0.11,
+          "levelled": 0
+        },
+        "3-sustained": {
+          "n": 312439,
+          "mean": 0.253,
+          "forward": 0.105,
+          "wanted": 1.081,
+          "waiting": 78.48,
+          "blocked": 13.95,
+          "fast": 0,
+          "levelled": 0
+        },
+        "4-near": {
+          "n": 107858,
+          "mean": 2.39,
+          "forward": 2.329,
+          "wanted": 3.126,
+          "waiting": 33.97,
+          "blocked": 9.38,
+          "fast": 0.33,
+          "levelled": 0
+        },
+        "4-sustained": {
+          "n": 111500,
+          "mean": 0.225,
+          "forward": 0.118,
+          "wanted": 1.361,
+          "waiting": 69.92,
+          "blocked": 22.4,
+          "fast": 0,
+          "levelled": 0
+        }
+      }
+    }
+  },
+  "browser": {
+    "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+    "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+    "eventsCount": 1113,
+    "result": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 929
+    }
+  },
+  "stories": [
+    {
+      "slug": "ride",
+      "id": 91,
+      "start": 76,
+      "choices": 12,
+      "scrub": 0
+    },
+    {
+      "slug": "again",
+      "id": 39,
+      "start": 211,
+      "choices": 13,
+      "scrub": 0
+    },
+    {
+      "slug": "bow",
+      "id": 26,
+      "start": 355,
+      "choices": 12,
+      "scrub": 0
+    },
+    {
+      "slug": "rider",
+      "id": 43,
+      "start": 246,
+      "choices": 10,
+      "scrub": 0
+    },
+    {
+      "slug": "unseat",
+      "id": 86,
+      "start": 141,
+      "choices": 13,
+      "scrub": 10
+    },
+    {
+      "slug": "interrupt",
+      "id": 38,
+      "start": 742,
+      "choices": 15,
+      "scrub": 10
+    },
+    {
+      "slug": "shortbow",
+      "id": 43,
+      "start": 706,
+      "choices": 22,
+      "scrub": 10
+    },
+    {
+      "slug": "captain",
+      "id": 99,
+      "start": 868,
+      "choices": 8,
+      "scrub": 10
+    },
+    {
+      "slug": "loose",
+      "id": 40,
+      "start": 725,
+      "choices": 11,
+      "scrub": 10
+    }
+  ],
+  "pose": {
+    "frames": 7354,
+    "samples": 22,
+    "peaks": {
+      "joint": 0,
+      "grip": 0,
+      "hip": 0.07941,
+      "chest": 0.08125,
+      "left": 0.08555,
+      "right": 0.07802,
+      "kit": 0.07802,
+      "blade": 0.07773,
+      "barrel": 0.07735,
+      "crest": 0.08056,
+      "head": 0.08489,
+      "shield": 0.08555,
+      "hoof": 0.1185,
+      "knee": 0.12095,
+      "ankle": 0.09045,
+      "peakEnd": 0.27618,
+      "footEnd": 0.08842,
+      "bladeEnd": 0.24089
+    },
+    "floors": {
+      "lowBoot": 0.00155,
+      "lowKnee": 0.00457,
+      "lowHoof": -0.00632,
+      "handFloor": 0.08837,
+      "bladeFloor": 0.021,
+      "kitFloor": 0.03098,
+      "rim": 0.02844,
+      "hipFloor": 0.23705,
+      "chestFloor": 0.2594
+    }
+  },
+  "visibility": [
+    {
+      "name": "viewer",
+      "old": {
+        "n": 136,
+        "average": 81.84,
+        "clearOfPanel": 80.06,
+        "low": 16,
+        "blocked": 6
+      },
+      "follow": {
+        "n": 136,
+        "average": 89.91,
+        "clearOfPanel": 89.48,
+        "low": 1,
+        "blocked": 0
+      }
+    },
+    {
+      "name": "extra",
+      "old": {
+        "n": 140,
+        "average": 48.12,
+        "clearOfPanel": 47.73,
+        "low": 65,
+        "blocked": 23
+      },
+      "follow": {
+        "n": 140,
+        "average": 81.46,
+        "clearOfPanel": 81.43,
+        "low": 4,
+        "blocked": 0
+      }
+    },
+    {
+      "name": "validation",
+      "old": {
+        "n": 224,
+        "average": 58.85,
+        "clearOfPanel": 58.52,
+        "low": 66,
+        "blocked": 28
+      },
+      "follow": {
+        "n": 224,
+        "average": 81.02,
+        "clearOfPanel": 80.94,
+        "low": 4,
+        "blocked": 0
+      }
+    },
+    {
+      "name": "all",
+      "old": {
+        "n": 500,
+        "average": 62.1,
+        "clearOfPanel": 61.36,
+        "low": 147,
+        "blocked": 57
+      },
+      "follow": {
+        "n": 500,
+        "average": 83.56,
+        "clearOfPanel": 83.4,
+        "low": 9,
+        "blocked": 0
+      }
+    }
+  ],
+  "film": {
+    "frameCount": 3834,
+    "stillCount": 78,
+    "states": 98,
+    "checksum": "061ec0588209ed71ad795c2a00e8e79b5414e5fb8264dfbb0e5d84433b2b514f"
+  },
+  "timing": [
+    {
+      "sync": false,
+      "tier": "high",
+      "follow": null,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 231,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 14.261,
+        "fps": 70.123,
+        "p95": 24.9,
+        "p99": 28.1,
+        "low1": 31.746,
+        "drawMs": 11.029,
+        "calls": 94,
+        "triangles": 3636586,
+        "visible": 231,
+        "focused": 231,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 1589,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 9.434,
+        "fps": 106,
+        "p95": 19.7,
+        "p99": 26,
+        "low1": 34.357,
+        "drawMs": 6.427,
+        "calls": 93,
+        "triangles": 3571837,
+        "visible": 1589,
+        "focused": 1589,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 843,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 7.289,
+        "fps": 137.196,
+        "p95": 11.1,
+        "p99": 14.3,
+        "low1": 57.288,
+        "drawMs": 6.063,
+        "calls": 92,
+        "triangles": 2782830,
+        "visible": 843,
+        "focused": 843,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 4561,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 7.771,
+        "fps": 128.688,
+        "p95": 15,
+        "p99": 22.3,
+        "low1": 38.429,
+        "drawMs": 5.39,
+        "calls": 93,
+        "triangles": 3115050,
+        "visible": 4561,
+        "focused": 4561,
+        "over100": 0
+      }
+    },
+    {
+      "sync": false,
+      "tier": "low",
+      "follow": null,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 409,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 8.071,
+        "fps": 123.894,
+        "p95": 14.1,
+        "p99": 17.6,
+        "low1": 53.476,
+        "drawMs": 6.538,
+        "calls": 91,
+        "triangles": 3317573,
+        "visible": 409,
+        "focused": 409,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 1882,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 7.97,
+        "fps": 125.468,
+        "p95": 12.8,
+        "p99": 16.4,
+        "low1": 55.426,
+        "drawMs": 6.641,
+        "calls": 91,
+        "triangles": 3272578,
+        "visible": 1882,
+        "focused": 1882,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 974,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 6.31,
+        "fps": 158.48,
+        "p95": 8.7,
+        "p99": 10.1,
+        "low1": 91.827,
+        "drawMs": 5.211,
+        "calls": 90,
+        "triangles": 2465939,
+        "visible": 974,
+        "focused": 974,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 4981,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 7.116,
+        "fps": 140.53,
+        "p95": 11.2,
+        "p99": 14.7,
+        "low1": 60.739,
+        "drawMs": 5.777,
+        "calls": 90,
+        "triangles": 2804476,
+        "visible": 4981,
+        "focused": 4981,
+        "over100": 0
+      }
+    },
+    {
+      "sync": true,
+      "tier": "high",
+      "follow": null,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 136,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 24.343,
+        "fps": 41.079,
+        "p95": 35.5,
+        "p99": 44.4,
+        "low1": 21.716,
+        "drawMs": 19.585,
+        "calls": 94,
+        "triangles": 3636562,
+        "visible": 136,
+        "focused": 136,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 714,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 21.001,
+        "fps": 47.617,
+        "p95": 32.1,
+        "p99": 37,
+        "low1": 24.089,
+        "drawMs": 17.435,
+        "calls": 93,
+        "triangles": 3583920,
+        "visible": 714,
+        "focused": 714,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 542,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 11.354,
+        "fps": 88.077,
+        "p95": 15.2,
+        "p99": 18.1,
+        "low1": 54.152,
+        "drawMs": 10.181,
+        "calls": 92,
+        "triangles": 2786178,
+        "visible": 542,
+        "focused": 542,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 2449,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 14.474,
+        "fps": 69.089,
+        "p95": 26.6,
+        "p99": 33,
+        "low1": 27.385,
+        "drawMs": 12.533,
+        "calls": 93,
+        "triangles": 3042881,
+        "visible": 2449,
+        "focused": 2449,
+        "over100": 0
+      }
+    },
+    {
+      "sync": true,
+      "tier": "low",
+      "follow": null,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 243,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 13.584,
+        "fps": 73.619,
+        "p95": 20,
+        "p99": 25.9,
+        "low1": 36.675,
+        "drawMs": 11.324,
+        "calls": 91,
+        "triangles": 3317578,
+        "visible": 243,
+        "focused": 243,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 1170,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 12.82,
+        "fps": 78.004,
+        "p95": 18,
+        "p99": 21.3,
+        "low1": 41.943,
+        "drawMs": 11.005,
+        "calls": 91,
+        "triangles": 3272396,
+        "visible": 1170,
+        "focused": 1170,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 618,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 9.939,
+        "fps": 100.619,
+        "p95": 12.7,
+        "p99": 14.2,
+        "low1": 63.752,
+        "drawMs": 9.023,
+        "calls": 90,
+        "triangles": 2466707,
+        "visible": 618,
+        "focused": 618,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 3329,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 10.65,
+        "fps": 93.899,
+        "p95": 15.9,
+        "p99": 19.3,
+        "low1": 46.858,
+        "drawMs": 9.451,
+        "calls": 90,
+        "triangles": 2776695,
+        "visible": 3329,
+        "focused": 3329,
+        "over100": 0
+      }
+    },
+    {
+      "sync": true,
+      "tier": "high",
+      "follow": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 164,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 20.138,
+        "fps": 49.658,
+        "p95": 28.1,
+        "p99": 34.8,
+        "low1": 28.329,
+        "drawMs": 16.462,
+        "calls": 177,
+        "triangles": 3574780,
+        "visible": 164,
+        "focused": 164,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 780,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 19.232,
+        "fps": 51.995,
+        "p95": 27.3,
+        "p99": 33.3,
+        "low1": 26.981,
+        "drawMs": 16.001,
+        "calls": 171,
+        "triangles": 3552287,
+        "visible": 780,
+        "focused": 780,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 460,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 13.376,
+        "fps": 74.761,
+        "p95": 18.1,
+        "p99": 20.5,
+        "low1": 47.037,
+        "drawMs": 12.046,
+        "calls": 143,
+        "triangles": 2942890,
+        "visible": 460,
+        "focused": 460,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 2307,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 15.362,
+        "fps": 65.094,
+        "p95": 24.1,
+        "p99": 29.4,
+        "low1": 30.644,
+        "drawMs": 13.36,
+        "calls": 151,
+        "triangles": 3149234,
+        "visible": 2307,
+        "focused": 2307,
+        "over100": 0
+      }
+    },
+    {
+      "sync": true,
+      "tier": "low",
+      "follow": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 267,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 12.355,
+        "fps": 80.939,
+        "p95": 17.6,
+        "p99": 22.1,
+        "low1": 41.841,
+        "drawMs": 10.227,
+        "calls": 91,
+        "triangles": 2625891,
+        "visible": 267,
+        "focused": 267,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 1235,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 12.146,
+        "fps": 82.329,
+        "p95": 17.5,
+        "p99": 20.8,
+        "low1": 44.536,
+        "drawMs": 10.281,
+        "calls": 91,
+        "triangles": 2653168,
+        "visible": 1235,
+        "focused": 1235,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 707,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 8.694,
+        "fps": 115.023,
+        "p95": 11.3,
+        "p99": 12.8,
+        "low1": 74.349,
+        "drawMs": 7.938,
+        "calls": 90,
+        "triangles": 2225056,
+        "visible": 707,
+        "focused": 707,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 3639,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 9.741,
+        "fps": 102.659,
+        "p95": 15.1,
+        "p99": 18.2,
+        "low1": 49.156,
+        "drawMs": 8.413,
+        "calls": 89,
+        "triangles": 2361641,
+        "visible": 3639,
+        "focused": 3639,
+        "over100": 0
+      }
+    },
+    {
+      "sync": false,
+      "tier": "high",
+      "follow": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 544,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 6.062,
+        "fps": 164.973,
+        "p95": 8.5,
+        "p99": 10.4,
+        "low1": 92.879,
+        "drawMs": 3.004,
+        "calls": 177,
+        "triangles": 3570636,
+        "visible": 544,
+        "focused": 544,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 2475,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 6.061,
+        "fps": 164.999,
+        "p95": 8,
+        "p99": 9.3,
+        "low1": 99.404,
+        "drawMs": 2.925,
+        "calls": 171,
+        "triangles": 3554234,
+        "visible": 2475,
+        "focused": 2475,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 1015,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 6.06,
+        "fps": 165.019,
+        "p95": 6.9,
+        "p99": 7.6,
+        "low1": 127.462,
+        "drawMs": 2.375,
+        "calls": 143,
+        "triangles": 2947457,
+        "visible": 1015,
+        "focused": 1015,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 5843,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 6.067,
+        "fps": 164.835,
+        "p95": 7.6,
+        "p99": 8.8,
+        "low1": 101.149,
+        "drawMs": 2.632,
+        "calls": 155,
+        "triangles": 3249026,
+        "visible": 5843,
+        "focused": 5843,
+        "over100": 0
+      }
+    },
+    {
+      "sync": false,
+      "tier": "low",
+      "follow": 43,
+      "hundred": {
+        "from": 220,
+        "until": 286,
+        "frames": 400,
+        "alive": [
+          100,
+          100
+        ],
+        "leastAlive": 100,
+        "avgMs": 8.249,
+        "fps": 121.219,
+        "p95": 14.5,
+        "p99": 17.4,
+        "low1": 45.147,
+        "drawMs": 6.486,
+        "calls": 91,
+        "triangles": 2625843,
+        "visible": 400,
+        "focused": 400,
+        "over100": 0
+      },
+      "battle": {
+        "from": 220,
+        "until": 520,
+        "frames": 1867,
+        "alive": [
+          100,
+          81
+        ],
+        "leastAlive": 81,
+        "avgMs": 8.033,
+        "fps": 124.482,
+        "p95": 13.4,
+        "p99": 17.4,
+        "low1": 51.241,
+        "drawMs": 6.483,
+        "calls": 91,
+        "triangles": 2661483,
+        "visible": 1867,
+        "focused": 1867,
+        "over100": 0
+      },
+      "handover": {
+        "from": 698,
+        "until": 821,
+        "frames": 1006,
+        "alive": [
+          54,
+          38
+        ],
+        "leastAlive": 38,
+        "avgMs": 6.113,
+        "fps": 163.599,
+        "p95": 8.5,
+        "p99": 9.7,
+        "low1": 92.05,
+        "drawMs": 4.517,
+        "calls": 90,
+        "triangles": 2238394,
+        "visible": 1006,
+        "focused": 1006,
+        "over100": 0
+      },
+      "whole": {
+        "from": 220,
+        "until": 929,
+        "frames": 5119,
+        "alive": [
+          100,
+          31
+        ],
+        "leastAlive": 31,
+        "avgMs": 6.925,
+        "fps": 144.41,
+        "p95": 11.1,
+        "p99": 14.9,
+        "low1": 57.269,
+        "drawMs": 5.35,
+        "calls": 89,
+        "triangles": 2426500,
+        "visible": 5119,
+        "focused": 5119,
+        "over100": 0
+      }
+    }
+  ],
+  "hardware": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1.0000000298023224,
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memoryMiB": 16176,
+    "headed": true,
+    "syncPixel": false,
+    "avoidBackgroundThrottling": true
+  },
+  "competitions": {
+    "sample": {
+      "table": [
+        {
+          "name": "双翼奔袭",
+          "win": 5,
+          "draw": 0,
+          "loss": 3
+        },
+        {
+          "name": "离鞍归列",
+          "win": 5,
+          "draw": 0,
+          "loss": 3
+        },
+        {
+          "name": "铁壁推进",
+          "win": 2,
+          "draw": 0,
+          "loss": 6
+        }
+      ],
+      "webJumps": 8,
+      "pairs": {
+        "0/1": {
+          "wdl": [
+            1,
+            0,
+            3
+          ],
+          "fields": {
+            "standard": [
+              0,
+              0,
+              2
+            ],
+            "mounted": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "0/2": {
+          "wdl": [
+            1,
+            0,
+            3
+          ],
+          "fields": {
+            "standard": [
+              0,
+              0,
+              2
+            ],
+            "mounted": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "1/2": {
+          "wdl": [
+            2,
+            0,
+            2
+          ],
+          "fields": {
+            "standard": [
+              2,
+              0,
+              0
+            ],
+            "mounted": [
+              0,
+              0,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "choices": {
+      "table": [
+        {
+          "name": "双翼·换装偏好",
+          "win": 38,
+          "draw": 13,
+          "loss": 21
+        },
+        {
+          "name": "双翼·步行接敌",
+          "win": 36,
+          "draw": 13,
+          "loss": 23
+        },
+        {
+          "name": "双翼·步行护卫",
+          "win": 33,
+          "draw": 0,
+          "loss": 39
+        },
+        {
+          "name": "双翼奔袭",
+          "win": 24,
+          "draw": 0,
+          "loss": 48
+        }
+      ],
+      "webJumps": 5,
+      "pairs": {
+        "0/1": {
+          "wdl": [
+            7,
+            0,
+            17
+          ],
+          "fields": {
+            "standard": [
+              4,
+              0,
+              0
+            ],
+            "infantry": [
+              0,
+              0,
+              4
+            ],
+            "mounted": [
+              0,
+              0,
+              4
+            ],
+            "bows": [
+              1,
+              0,
+              3
+            ],
+            "line": [
+              1,
+              0,
+              3
+            ],
+            "mixed": [
+              1,
+              0,
+              3
+            ]
+          }
+        },
+        "0/2": {
+          "wdl": [
+            5,
+            0,
+            19
+          ],
+          "fields": {
+            "standard": [
+              3,
+              0,
+              1
+            ],
+            "infantry": [
+              0,
+              0,
+              4
+            ],
+            "mounted": [
+              0,
+              0,
+              4
+            ],
+            "bows": [
+              1,
+              0,
+              3
+            ],
+            "line": [
+              1,
+              0,
+              3
+            ],
+            "mixed": [
+              0,
+              0,
+              4
+            ]
+          }
+        },
+        "0/3": {
+          "wdl": [
+            12,
+            0,
+            12
+          ],
+          "fields": {
+            "standard": [
+              4,
+              0,
+              0
+            ],
+            "infantry": [
+              0,
+              0,
+              4
+            ],
+            "mounted": [
+              0,
+              0,
+              4
+            ],
+            "bows": [
+              3,
+              0,
+              1
+            ],
+            "line": [
+              1,
+              0,
+              3
+            ],
+            "mixed": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        "1/2": {
+          "wdl": [
+            7,
+            13,
+            4
+          ],
+          "fields": {
+            "standard": [
+              3,
+              0,
+              1
+            ],
+            "infantry": [
+              0,
+              4,
+              0
+            ],
+            "mounted": [
+              0,
+              4,
+              0
+            ],
+            "bows": [
+              2,
+              2,
+              0
+            ],
+            "line": [
+              1,
+              3,
+              0
+            ],
+            "mixed": [
+              1,
+              0,
+              3
+            ]
+          }
+        },
+        "1/3": {
+          "wdl": [
+            14,
+            0,
+            10
+          ],
+          "fields": {
+            "standard": [
+              3,
+              0,
+              1
+            ],
+            "infantry": [
+              0,
+              0,
+              4
+            ],
+            "mounted": [
+              4,
+              0,
+              0
+            ],
+            "bows": [
+              4,
+              0,
+              0
+            ],
+            "line": [
+              0,
+              0,
+              4
+            ],
+            "mixed": [
+              3,
+              0,
+              1
+            ]
+          }
+        },
+        "2/3": {
+          "wdl": [
+            13,
+            0,
+            11
+          ],
+          "fields": {
+            "standard": [
+              2,
+              0,
+              2
+            ],
+            "infantry": [
+              0,
+              0,
+              4
+            ],
+            "mounted": [
+              4,
+              0,
+              0
+            ],
+            "bows": [
+              4,
+              0,
+              0
+            ],
+            "line": [
+              0,
+              0,
+              4
+            ],
+            "mixed": [
+              3,
+              0,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "kit": {
+    "size": 44,
+    "names": [
+      "近卫斜阵",
+      "步行护卫",
+      "归弦",
+      "驰援短接",
+      "机动近卫",
+      "轮换示例"
+    ],
+    "checksum": "d0498e79380c4e9962087dd614065458e74c6e035bfa6fdc32b619c9b110a9e2"
+  }
+}

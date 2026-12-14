@@ -1,0 +1,116 @@
+{
+  "hardware": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "dpr": 1,
+    "edge": "159.0.4402.55",
+    "windows": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "memoryMiB": 16176,
+    "headed": false,
+    "syncPixel": false,
+    "avoidBackgroundThrottling": false
+  },
+  "matches": [
+    {
+      "method": "4x, paused, followed cavalry",
+      "quality": "精细",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 984
+      },
+      "units": 100,
+      "count": 1031,
+      "events": "ba475ef98d32465896d21d24359fee6afb8d8db8a654afc1a87ae972f2bf9fb2",
+      "state": "dee9d3c83c38d132efbf28fe949b0518eb4a81261cf77cb4d5ab31cc986bc50c",
+      "paused": 47,
+      "run": "HP 130 · 速度 8.2 m/s · 自动 · 持平 · 助跑 7.2 m · 最近敌军 12.3 m · 领先盾线 26.9 m · 7 m 内友 6 / 敌 0 · 最近步兵 28.6 m",
+      "jumps": [
+        {
+          "label": "11.80s 蓝方枪骑 #86 · 开始换剑 · 持续受阻",
+          "id": 86,
+          "note": "HP 96 · 速度 0.5 m/s · 自动 · 换剑 0.90 s · 持续受阻 · 小盾格挡 · 助跑 0.0 m · 最近敌军 1.5 m · 领先盾线 28.4 m · 7 m 内友 6 / 敌 14 · 最近步兵 28.4 m"
+        },
+        {
+          "label": "12.70s 蓝方枪骑 #86 · 剑盾就绪",
+          "id": 86,
+          "note": "HP 68 · 速度 0.7 m/s · 自动 · 剑盾 · 持续受阻 · 等待净空 · 助跑 0.0 m · 最近敌军 1.4 m · 领先盾线 26.7 m · 7 m 内友 6 / 敌 22 · 最近步兵 26.7 m"
+        },
+        {
+          "label": "13.60s 蓝方枪骑 #86 · 首次挥剑命中",
+          "id": 86,
+          "note": "HP 29 · 速度 0.4 m/s · 自动 · 剑盾 · 持续受阻 · 等待净空 · 助跑 0.0 m · 最近敌军 1.4 m · 领先盾线 24.6 m · 7 m 内友 6 / 敌 21 · 最近步兵 24.7 m"
+        },
+        {
+          "label": "27.55s 红方枪骑 #36 · 开始回枪 · 空间恢复",
+          "id": 36,
+          "note": "HP 119 · 速度 2.3 m/s · 自动 · 回枪 0.90 s · 空间恢复 · 助跑 0.0 m · 最近敌军 11.2 m · 落后盾线 3.2 m · 7 m 内友 5 / 敌 0 · 最近步兵 10.1 m"
+        },
+        {
+          "label": "28.45s 红方枪骑 #36 · 回枪就绪",
+          "id": 36,
+          "note": "HP 119 · 速度 6.1 m/s · 自动 · 放平中 · 空间恢复 · 助跑 0.3 m · 最近敌军 7.3 m · 落后盾线 1.9 m · 7 m 内友 6 / 敌 0 · 最近步兵 6.3 m"
+        }
+      ],
+      "commanders": [
+        {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 6
+        },
+        {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 6
+        },
+        {
+          "winner": -1,
+          "reason": "both",
+          "tick": 6
+        }
+      ]
+    },
+    {
+      "method": "4x, red and blue exchanged",
+      "quality": "流畅",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 984
+      },
+      "units": 100,
+      "count": 1031,
+      "events": "5ac9ab95074e9d497cbc6896b6f02b2c67d7e145b6343c8d12f0fa5a16da113a",
+      "state": "eba6ff32f4fecc46a837016d2c44559219ea3c5939d46213d31e97556623cbb7"
+    },
+    {
+      "method": "downloaded v9 file imported and re-run",
+      "quality": "流畅",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 984
+      },
+      "units": 100,
+      "count": 1031,
+      "events": "ba475ef98d32465896d21d24359fee6afb8d8db8a654afc1a87ae972f2bf9fb2",
+      "state": "dee9d3c83c38d132efbf28fe949b0518eb4a81261cf77cb4d5ab31cc986bc50c"
+    },
+    {
+      "method": "4x, slopes, same plan, primary vs sidearm",
+      "quality": "流畅",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 778
+      },
+      "units": 100,
+      "count": 1004,
+      "events": "9f63d8dbb1657c60ec788d77ea4b13c918ce96b28f7e2946c9c0599928de3ee9",
+      "state": "5adb84a8d3b9d224b549da5446ad4b768912fcd827bde8dbf7013cd3568e1a95"
+    }
+  ],
+  "errors": []
+}

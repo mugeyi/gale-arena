@@ -1,0 +1,181 @@
+{
+  "info": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "width": 1920,
+    "height": 1080,
+    "edge": "159.0.4402.55",
+    "headed": false,
+    "importTest": {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1174
+    }
+  },
+  "runs": [
+    {
+      "i": 0,
+      "j": 1,
+      "pause": true,
+      "speed": 1,
+      "quality": "精细",
+      "events": 922,
+      "eventsHash": "7dd4bd3dd7ee52c48d8319f47c1ea545f7999b7f1d0fb4508b9ba4da8c630344",
+      "stateHash": "c0e99b072d0f73cfdf10ab6d35f17cce98442b61a49576a1d2d4a1b298bb2c89",
+      "result": {
+        "winner": 1,
+        "reason": "commander",
+        "tick": 961
+      },
+      "frames": 182,
+      "low1": 96.1538461331807,
+      "firstEvent": 222,
+      "avgMs": 6.838461538469726,
+      "fps": 146.23172103469557,
+      "p95": 8.5,
+      "alive": [
+        100,
+        97
+      ],
+      "visibleFrames": 182,
+      "focusedFrames": 182,
+      "drawMs": 5.972527472732159,
+      "intervalsOver100ms": 0,
+      "ms100": 6.9534090908921575,
+      "fps100": 143.81434875014594,
+      "frames100": 88,
+      "low100": 90.09009007799597
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "pause": false,
+      "speed": 3,
+      "quality": "精细",
+      "events": 922,
+      "eventsHash": "e77959252c1bb02a3953eb0359c54ada00cbd6e3b477ea3be014a77460582947",
+      "stateHash": "50d571c11fa214fc13d60228cb3069e83c36aa1d8be7be88931c0b958f8a09aa",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 961
+      },
+      "frames": 186,
+      "low1": 103.62694298117883,
+      "firstEvent": 222,
+      "avgMs": 6.709139784938225,
+      "fps": 149.05040468004015,
+      "p95": 8.199999995529652,
+      "alive": [
+        100,
+        97
+      ],
+      "visibleFrames": 186,
+      "focusedFrames": 186,
+      "drawMs": 5.677956989175209,
+      "intervalsOver100ms": 0,
+      "ms100": 6.726373626390001,
+      "fps100": 148.66851821561588,
+      "frames100": 91,
+      "low100": 101.01010094928616
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "pause": false,
+      "speed": 3,
+      "quality": "精细",
+      "events": 1013,
+      "eventsHash": "72c2d8e5538e0ffedc65911d57c28c9b89e2169b7fbc3844664eaeee365cecc0",
+      "stateHash": "4d1927868212f18765080cc1bdec6eecfff66d361b4848ad194a89f7f7f2bf7e",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 1255
+      },
+      "frames": 186,
+      "low1": 106.3829787402684,
+      "firstEvent": 171,
+      "avgMs": 6.701075268809193,
+      "fps": 149.22978177168034,
+      "p95": 8.299999997019768,
+      "alive": [
+        100,
+        94
+      ],
+      "visibleFrames": 186,
+      "focusedFrames": 186,
+      "drawMs": 5.672580645169302,
+      "intervalsOver100ms": 0,
+      "ms100": 6.699999999254942,
+      "fps100": 149.253731359881,
+      "frames100": 2,
+      "low100": 133.33333333333334
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "pause": false,
+      "speed": 3,
+      "quality": "精细",
+      "events": 1191,
+      "eventsHash": "db28ca01e0102ba81acf08786765fbae66d10f8cac4067cdc1df4d48d56dc6be",
+      "stateHash": "1c842bb5fc29d91ec2329d6087aef189fdefe971989c16d8049a5dca07e114b6",
+      "result": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 2069
+      },
+      "frames": 185,
+      "low1": 90.49773755045918,
+      "firstEvent": 188,
+      "avgMs": 6.749189189197244,
+      "fps": 148.16594585918565,
+      "p95": 8.199999995529652,
+      "alive": [
+        100,
+        90
+      ],
+      "visibleFrames": 185,
+      "focusedFrames": 185,
+      "drawMs": 5.683243243275462,
+      "intervalsOver100ms": 0,
+      "ms100": 6.781818181953647,
+      "fps100": 147.45308310697422,
+      "frames100": 33,
+      "low100": 120.48192764595227
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "pause": false,
+      "speed": 3,
+      "quality": "精细",
+      "events": 815,
+      "eventsHash": "4174f575230d758362abeb47ac93fd1cf7c5585f717f70466e92af292a816edb",
+      "stateHash": "ada9b42441551973ca1bb84c36ee60e9af0792745c33068e0a00a121dff28c41",
+      "result": {
+        "winner": 0,
+        "reason": "commander",
+        "tick": 896
+      },
+      "frames": 200,
+      "low1": 116.27906974729427,
+      "firstEvent": 192,
+      "avgMs": 6.231000000014901,
+      "fps": 160.48788316443728,
+      "p95": 7.800000004470348,
+      "alive": [
+        100,
+        98
+      ],
+      "visibleFrames": 200,
+      "focusedFrames": 200,
+      "drawMs": 5.246500000022352,
+      "intervalsOver100ms": 0,
+      "ms100": 6.279999999701976,
+      "fps100": 159.2356687973656,
+      "frames100": 5,
+      "low100": 136.98630142578781
+    }
+  ]
+}

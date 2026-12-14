@@ -1,0 +1,7716 @@
+{
+  "formations": {
+    "standard": [
+      14,
+      12,
+      10,
+      7,
+      6
+    ],
+    "infantry": [
+      18,
+      16,
+      10,
+      3,
+      2
+    ],
+    "mounted": [
+      10,
+      8,
+      10,
+      11,
+      10
+    ],
+    "bows": [
+      10,
+      8,
+      18,
+      7,
+      6
+    ]
+  },
+  "summary": [
+    {
+      "name": "group",
+      "wins": 37,
+      "draws": 0,
+      "losses": 27,
+      "vs": [
+        2,
+        8,
+        15,
+        12
+      ],
+      "margin20": 0.55,
+      "charges": 3.13
+    },
+    {
+      "name": "off",
+      "wins": 41,
+      "draws": 0,
+      "losses": 23,
+      "vs": [
+        2,
+        11,
+        16,
+        12
+      ],
+      "margin20": 1.14,
+      "charges": 2.53
+    },
+    {
+      "name": "reserve",
+      "wins": 42,
+      "draws": 0,
+      "losses": 22,
+      "vs": [
+        3,
+        12,
+        16,
+        11
+      ],
+      "margin20": 1.11,
+      "charges": 2.73
+    }
+  ],
+  "rows": [
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1080,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        710,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780
+      ],
+      "chargeEvents": [
+        [
+          593,
+          39
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1075,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        710,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780
+      ],
+      "chargeEvents": [
+        [
+          593,
+          39
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1025,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        710,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780
+      ],
+      "chargeEvents": [
+        [
+          593,
+          39
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1084,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        710,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780
+      ],
+      "chargeEvents": [
+        [
+          592,
+          39
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1172,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          817,
+          41
+        ],
+        [
+          823,
+          42
+        ],
+        [
+          826,
+          38
+        ]
+      ],
+      "margin20": -1,
+      "charges": 5,
+      "firstLord": 1127,
+      "byRole": [
+        34,
+        64,
+        42,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1145,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          419,
+          39
+        ],
+        [
+          837,
+          38
+        ],
+        [
+          974,
+          37
+        ]
+      ],
+      "margin20": 0,
+      "charges": 5,
+      "firstLord": 1100,
+      "byRole": [
+        17,
+        80,
+        42,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1134,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          829,
+          41
+        ],
+        [
+          832,
+          38
+        ]
+      ],
+      "margin20": -1,
+      "charges": 4,
+      "firstLord": 1081,
+      "byRole": [
+        51,
+        67,
+        42,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1764,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        840,
+        850,
+        860,
+        870,
+        880,
+        890,
+        900,
+        910
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          1232,
+          38
+        ],
+        [
+          1233,
+          42
+        ]
+      ],
+      "margin20": -2,
+      "charges": 4,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1210,
+      "recalls": [
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          471,
+          40
+        ],
+        [
+          559,
+          41
+        ],
+        [
+          569,
+          42
+        ],
+        [
+          1069,
+          39
+        ],
+        [
+          1143,
+          39
+        ]
+      ],
+      "margin20": 2,
+      "charges": 7,
+      "firstLord": 1177,
+      "byRole": [
+        85,
+        82,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1322,
+      "recalls": [
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          545,
+          39
+        ],
+        [
+          552,
+          38
+        ],
+        [
+          560,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 1251,
+      "byRole": [
+        119,
+        35,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1192,
+      "recalls": [
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          535,
+          39
+        ],
+        [
+          537,
+          42
+        ]
+      ],
+      "margin20": 2,
+      "charges": 4,
+      "firstLord": 1131,
+      "byRole": [
+        85,
+        86,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1216,
+      "recalls": [
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          430,
+          40
+        ],
+        [
+          525,
+          42
+        ],
+        [
+          534,
+          40
+        ]
+      ],
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 1166,
+      "byRole": [
+        51,
+        116,
+        0,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1406,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1305,
+      "byRole": [
+        17,
+        68,
+        84,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1098,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ],
+        [
+          409,
+          39
+        ],
+        [
+          411,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 4,
+      "firstLord": 1019,
+      "byRole": [
+        51,
+        114,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1601,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1423,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -4,
+      "charges": 2,
+      "firstLord": 1191,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1096,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1063,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1045,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1023,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1746,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ],
+        [
+          397,
+          46
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1623,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1796,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ],
+        [
+          397,
+          46
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1619,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1568,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ],
+        [
+          397,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1450,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1568,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ],
+        [
+          397,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1391,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1208,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": -1,
+      "charges": 4,
+      "firstLord": 1172,
+      "byRole": [
+        68,
+        76,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1257,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1211,
+      "byRole": [
+        34,
+        113,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1241,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          44
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 5,
+      "firstLord": 1193,
+      "byRole": [
+        51,
+        122,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1209,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1173,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1238,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": 1,
+      "charges": 1,
+      "firstLord": 1173,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1369,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1285,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1169,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1820,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1517,
+      "byRole": [
+        0,
+        0,
+        28,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1235,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1108,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          596,
+          33
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1154,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          596,
+          33
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1159,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790,
+        800
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          593,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 757,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 752,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 4,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 751,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 797,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1150,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          338,
+          33
+        ],
+        [
+          348,
+          35
+        ],
+        [
+          528,
+          38
+        ],
+        [
+          541,
+          34
+        ],
+        [
+          611,
+          34
+        ],
+        [
+          620,
+          38
+        ],
+        [
+          758,
+          34
+        ],
+        [
+          940,
+          34
+        ]
+      ],
+      "margin20": 5,
+      "charges": 11,
+      "firstLord": 1032,
+      "byRole": [
+        51,
+        32,
+        84,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1145,
+      "recalls": [
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440
+      ],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          525,
+          37
+        ],
+        [
+          533,
+          38
+        ],
+        [
+          537,
+          36
+        ],
+        [
+          591,
+          37
+        ],
+        [
+          705,
+          29
+        ],
+        [
+          993,
+          29
+        ]
+      ],
+      "margin20": 2,
+      "charges": 11,
+      "firstLord": 1093,
+      "byRole": [
+        119,
+        48,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1110,
+      "recalls": [
+        840,
+        850,
+        860,
+        870,
+        880,
+        890,
+        900,
+        910
+      ],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          561,
+          36
+        ],
+        [
+          615,
+          31
+        ],
+        [
+          624,
+          29
+        ],
+        [
+          625,
+          38
+        ],
+        [
+          816,
+          34
+        ],
+        [
+          1021,
+          31
+        ]
+      ],
+      "margin20": 4,
+      "charges": 13,
+      "firstLord": 1067,
+      "byRole": [
+        34,
+        32,
+        70,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1104,
+      "recalls": [
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630
+      ],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          766,
+          38
+        ],
+        [
+          872,
+          38
+        ],
+        [
+          1000,
+          34
+        ],
+        [
+          1030,
+          38
+        ]
+      ],
+      "margin20": 6,
+      "charges": 11,
+      "firstLord": 1074,
+      "byRole": [
+        51,
+        48,
+        70,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1263,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1082,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1142,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ],
+        [
+          906,
+          37
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": 906,
+      "byRole": [
+        0,
+        0,
+        112,
+        75,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1441,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1315,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1441,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        520,
+        530,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ],
+        [
+          398,
+          32
+        ],
+        [
+          408,
+          34
+        ]
+      ],
+      "margin20": 1,
+      "charges": 4,
+      "firstLord": 1314,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1879,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790
+      ],
+      "chargeEvents": [
+        [
+          583,
+          40
+        ],
+        [
+          879,
+          40
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 1858,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1437,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790
+      ],
+      "chargeEvents": [
+        [
+          584,
+          40
+        ],
+        [
+          872,
+          38
+        ],
+        [
+          874,
+          41
+        ]
+      ],
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": 1307,
+      "byRole": [
+        0,
+        0,
+        14,
+        0,
+        156,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1826,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790
+      ],
+      "chargeEvents": [
+        [
+          584,
+          40
+        ],
+        [
+          877,
+          38
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 1578,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        168,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1412,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        720,
+        730,
+        740,
+        750,
+        760,
+        770,
+        780,
+        790
+      ],
+      "chargeEvents": [
+        [
+          583,
+          40
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1770,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          430,
+          41
+        ]
+      ],
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1506,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        860
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          419,
+          39
+        ],
+        [
+          425,
+          38
+        ],
+        [
+          430,
+          41
+        ],
+        [
+          838,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 6,
+      "firstLord": 1444,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1766,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        540,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          430,
+          41
+        ]
+      ],
+      "margin20": 0,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1764,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350,
+        550,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1037,
+      "recalls": [
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ],
+        [
+          559,
+          37
+        ]
+      ],
+      "margin20": 1,
+      "charges": 4,
+      "firstLord": 1009,
+      "byRole": [
+        51,
+        80,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1152,
+      "recalls": [
+        580,
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          399,
+          42
+        ],
+        [
+          568,
+          38
+        ],
+        [
+          980,
+          37
+        ]
+      ],
+      "margin20": 4,
+      "charges": 4,
+      "firstLord": 1065,
+      "byRole": [
+        119,
+        64,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1161,
+      "recalls": [
+        590,
+        600,
+        610,
+        620,
+        630,
+        640,
+        650,
+        660
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          550,
+          39
+        ]
+      ],
+      "margin20": 2,
+      "charges": 3,
+      "firstLord": 1083,
+      "byRole": [
+        17,
+        36,
+        112,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1884,
+      "recalls": [
+        410,
+        420,
+        430,
+        440,
+        450,
+        460,
+        470,
+        480
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ],
+        [
+          562,
+          41
+        ],
+        [
+          567,
+          40
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1378,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1280,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1818,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1390,
+      "byRole": [
+        0,
+        0,
+        140,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1337,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 1278,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "group",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1569,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1333,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1428,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1399,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": 1245,
+      "byRole": [
+        0,
+        0,
+        14,
+        0,
+        156,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1536,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1464,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1090,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1039,
+      "byRole": [
+        68,
+        112,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1073,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          982,
+          42
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": 1042,
+      "byRole": [
+        51,
+        60,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1131,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1103,
+      "byRole": [
+        34,
+        83,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1940,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 1914,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1254,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          471,
+          40
+        ],
+        [
+          559,
+          41
+        ],
+        [
+          569,
+          42
+        ]
+      ],
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 1203,
+      "byRole": [
+        34,
+        129,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1491,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          545,
+          39
+        ],
+        [
+          552,
+          38
+        ],
+        [
+          560,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 1223,
+      "byRole": [
+        153,
+        0,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1290,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          535,
+          39
+        ],
+        [
+          537,
+          42
+        ]
+      ],
+      "margin20": 2,
+      "charges": 4,
+      "firstLord": 1181,
+      "byRole": [
+        85,
+        79,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1136,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          430,
+          40
+        ],
+        [
+          525,
+          42
+        ],
+        [
+          534,
+          40
+        ]
+      ],
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 1062,
+      "byRole": [
+        68,
+        80,
+        0,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1107,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1020,
+      "byRole": [
+        119,
+        60,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1191,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1119,
+      "byRole": [
+        0,
+        20,
+        154,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1253,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1391,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1192,
+      "byRole": [
+        0,
+        26,
+        140,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1788,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1388,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1562,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1737,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1190,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 1,
+      "firstLord": 1134,
+      "byRole": [
+        0,
+        102,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1506,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 1,
+      "firstLord": 1357,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1564,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 3,
+      "charges": 1,
+      "firstLord": 1451,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1332,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 3,
+      "charges": 1,
+      "firstLord": 1193,
+      "byRole": [
+        0,
+        80,
+        98,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1208,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": -1,
+      "charges": 4,
+      "firstLord": 1172,
+      "byRole": [
+        68,
+        76,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1257,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1211,
+      "byRole": [
+        34,
+        113,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1241,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          44
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 5,
+      "firstLord": 1193,
+      "byRole": [
+        51,
+        122,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1209,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1173,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1441,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1310,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": 1173,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1818,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 1459,
+      "byRole": [
+        0,
+        0,
+        42,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1797,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": 1797,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1896,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1363,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        168,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1320,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1210,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1326,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 921,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 6,
+      "charges": 2,
+      "firstLord": 798,
+      "byRole": [
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1056,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ],
+        [
+          673,
+          37
+        ],
+        [
+          676,
+          38
+        ]
+      ],
+      "margin20": 9,
+      "charges": 4,
+      "firstLord": 818,
+      "byRole": [
+        0,
+        0,
+        0,
+        144,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1214,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 6,
+      "charges": 2,
+      "firstLord": 737,
+      "byRole": [
+        68,
+        32,
+        0,
+        48,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1265,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ],
+        [
+          718,
+          35
+        ]
+      ],
+      "margin20": 6,
+      "charges": 3,
+      "firstLord": 1238,
+      "byRole": [
+        51,
+        102,
+        0,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1150,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          338,
+          33
+        ],
+        [
+          348,
+          35
+        ],
+        [
+          528,
+          38
+        ],
+        [
+          541,
+          34
+        ],
+        [
+          611,
+          34
+        ],
+        [
+          620,
+          38
+        ],
+        [
+          758,
+          34
+        ],
+        [
+          940,
+          34
+        ]
+      ],
+      "margin20": 5,
+      "charges": 11,
+      "firstLord": 1032,
+      "byRole": [
+        51,
+        32,
+        84,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1169,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          380,
+          34
+        ],
+        [
+          397,
+          29
+        ],
+        [
+          411,
+          36
+        ],
+        [
+          493,
+          34
+        ],
+        [
+          501,
+          38
+        ],
+        [
+          509,
+          29
+        ],
+        [
+          631,
+          36
+        ],
+        [
+          665,
+          34
+        ],
+        [
+          676,
+          29
+        ]
+      ],
+      "margin20": 4,
+      "charges": 14,
+      "firstLord": 1105,
+      "byRole": [
+        68,
+        48,
+        70,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1098,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          561,
+          36
+        ],
+        [
+          615,
+          31
+        ],
+        [
+          624,
+          29
+        ],
+        [
+          625,
+          38
+        ],
+        [
+          816,
+          34
+        ]
+      ],
+      "margin20": 4,
+      "charges": 12,
+      "firstLord": 1041,
+      "byRole": [
+        34,
+        80,
+        56,
+        16,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1154,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          627,
+          38
+        ]
+      ],
+      "margin20": 6,
+      "charges": 8,
+      "firstLord": 1111,
+      "byRole": [
+        68,
+        80,
+        14,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1140,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 3,
+      "charges": 2,
+      "firstLord": 1082,
+      "byRole": [
+        17,
+        16,
+        140,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1147,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 3,
+      "charges": 2,
+      "firstLord": 1026,
+      "byRole": [
+        0,
+        11,
+        154,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1201,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1025,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1138,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1024,
+      "byRole": [
+        17,
+        0,
+        154,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1539,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1424,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1690,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1378,
+      "recalls": [],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1817,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          673,
+          38
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1092,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          639,
+          41
+        ]
+      ],
+      "margin20": 4,
+      "charges": 3,
+      "firstLord": 760,
+      "byRole": [
+        0,
+        125,
+        14,
+        32,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1810,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          673,
+          38
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1936,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 766,
+      "byRole": [
+        0,
+        0,
+        28,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1185,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 3,
+      "firstLord": 1110,
+      "byRole": [
+        17,
+        27,
+        126,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1126,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          399,
+          42
+        ],
+        [
+          568,
+          38
+        ]
+      ],
+      "margin20": 4,
+      "charges": 3,
+      "firstLord": 1067,
+      "byRole": [
+        85,
+        64,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1098,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          550,
+          39
+        ]
+      ],
+      "margin20": 2,
+      "charges": 3,
+      "firstLord": 1028,
+      "byRole": [
+        34,
+        100,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1124,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ],
+        [
+          562,
+          37
+        ],
+        [
+          577,
+          40
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 1077,
+      "byRole": [
+        17,
+        16,
+        140,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1222,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 860,
+      "byRole": [
+        51,
+        91,
+        42,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1219,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1159,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1221,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -1,
+      "charges": 2,
+      "firstLord": 1162,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "off",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1505,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1337,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1410,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510
+      ],
+      "chargeEvents": [
+        [
+          579,
+          42
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1410,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510
+      ],
+      "chargeEvents": [
+        [
+          579,
+          42
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1237,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        168,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1361,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510
+      ],
+      "chargeEvents": [
+        [
+          578,
+          42
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1243,
+      "byRole": [
+        0,
+        0,
+        28,
+        0,
+        144,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1367,
+      "recalls": [
+        440,
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1090,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1039,
+      "byRole": [
+        68,
+        112,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1067,
+      "recalls": [
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          896,
+          41
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": 1034,
+      "byRole": [
+        68,
+        92,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1131,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 2,
+      "charges": 2,
+      "firstLord": 1103,
+      "byRole": [
+        34,
+        83,
+        56,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1940,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": 1914,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1254,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          471,
+          40
+        ],
+        [
+          559,
+          41
+        ],
+        [
+          569,
+          42
+        ]
+      ],
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 1203,
+      "byRole": [
+        34,
+        129,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1491,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          545,
+          39
+        ],
+        [
+          552,
+          38
+        ],
+        [
+          560,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 1223,
+      "byRole": [
+        153,
+        0,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1290,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          320,
+          42
+        ],
+        [
+          535,
+          39
+        ],
+        [
+          537,
+          42
+        ]
+      ],
+      "margin20": 2,
+      "charges": 4,
+      "firstLord": 1181,
+      "byRole": [
+        85,
+        79,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1136,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          430,
+          40
+        ],
+        [
+          525,
+          42
+        ],
+        [
+          534,
+          40
+        ]
+      ],
+      "margin20": 2,
+      "charges": 5,
+      "firstLord": 1062,
+      "byRole": [
+        68,
+        80,
+        0,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1821,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1423,
+      "byRole": [
+        0,
+        0,
+        140,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1424,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": 1239,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "standard",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1207,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -3,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "standard",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1482,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ],
+        [
+          430,
+          39
+        ]
+      ],
+      "margin20": -4,
+      "charges": 3,
+      "firstLord": 1308,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1504,
+      "recalls": [
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1311,
+      "recalls": [
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1232,
+      "recalls": [
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1446,
+      "recalls": [
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1190,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 1,
+      "firstLord": 1134,
+      "byRole": [
+        0,
+        102,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1506,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 2,
+      "charges": 1,
+      "firstLord": 1357,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1564,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 3,
+      "charges": 1,
+      "firstLord": 1451,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1332,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          221,
+          46
+        ]
+      ],
+      "margin20": 3,
+      "charges": 1,
+      "firstLord": 1193,
+      "byRole": [
+        0,
+        80,
+        98,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1208,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": -1,
+      "charges": 4,
+      "firstLord": 1172,
+      "byRole": [
+        68,
+        76,
+        70,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1257,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1211,
+      "byRole": [
+        34,
+        113,
+        28,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1241,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          44
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 5,
+      "firstLord": 1193,
+      "byRole": [
+        51,
+        122,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1209,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          249,
+          46
+        ],
+        [
+          252,
+          44
+        ],
+        [
+          264,
+          45
+        ],
+        [
+          358,
+          46
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1173,
+      "byRole": [
+        51,
+        119,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1441,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "infantry",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1310,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": 1173,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1818,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -2,
+      "charges": 1,
+      "firstLord": 1459,
+      "byRole": [
+        0,
+        0,
+        42,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "infantry",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1797,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          242,
+          44
+        ]
+      ],
+      "margin20": -1,
+      "charges": 1,
+      "firstLord": 1797,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        21
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1266,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ]
+      ],
+      "margin20": 0,
+      "charges": 1,
+      "firstLord": 1176,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        168,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1272,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          599,
+          38
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1216,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          600,
+          38
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1265,
+      "recalls": [
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520,
+        530
+      ],
+      "chargeEvents": [
+        [
+          419,
+          32
+        ],
+        [
+          599,
+          38
+        ]
+      ],
+      "margin20": 0,
+      "charges": 2,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 921,
+      "recalls": [
+        320,
+        330,
+        340,
+        350
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ],
+        [
+          717,
+          32
+        ]
+      ],
+      "margin20": 5,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1255,
+      "recalls": [
+        310,
+        320,
+        330,
+        340,
+        350
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 8,
+      "charges": 2,
+      "firstLord": 794,
+      "byRole": [
+        85,
+        16,
+        0,
+        16,
+        48,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1444,
+      "recalls": [
+        320,
+        330,
+        340,
+        350
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ]
+      ],
+      "margin20": 5,
+      "charges": 2,
+      "firstLord": 1388,
+      "byRole": [
+        85,
+        86,
+        0,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1573,
+      "recalls": [
+        320,
+        330,
+        340,
+        350
+      ],
+      "chargeEvents": [
+        [
+          234,
+          31
+        ],
+        [
+          240,
+          29
+        ],
+        [
+          713,
+          37
+        ]
+      ],
+      "margin20": 5,
+      "charges": 3,
+      "firstLord": 1518,
+      "byRole": [
+        0,
+        145,
+        0,
+        0,
+        36,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1150,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          338,
+          33
+        ],
+        [
+          348,
+          35
+        ],
+        [
+          528,
+          38
+        ],
+        [
+          541,
+          34
+        ],
+        [
+          611,
+          34
+        ],
+        [
+          620,
+          38
+        ],
+        [
+          758,
+          34
+        ],
+        [
+          940,
+          34
+        ]
+      ],
+      "margin20": 5,
+      "charges": 11,
+      "firstLord": 1032,
+      "byRole": [
+        51,
+        32,
+        84,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1097,
+      "recalls": [
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430,
+        440
+      ],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          538,
+          38
+        ],
+        [
+          551,
+          36
+        ],
+        [
+          652,
+          29
+        ],
+        [
+          664,
+          36
+        ],
+        [
+          735,
+          38
+        ],
+        [
+          765,
+          34
+        ],
+        [
+          834,
+          38
+        ],
+        [
+          844,
+          34
+        ],
+        [
+          996,
+          29
+        ]
+      ],
+      "margin20": 3,
+      "charges": 14,
+      "firstLord": 1057,
+      "byRole": [
+        51,
+        76,
+        28,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1098,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          561,
+          36
+        ],
+        [
+          615,
+          31
+        ],
+        [
+          624,
+          29
+        ],
+        [
+          625,
+          38
+        ],
+        [
+          816,
+          34
+        ]
+      ],
+      "margin20": 4,
+      "charges": 12,
+      "firstLord": 1041,
+      "byRole": [
+        34,
+        80,
+        56,
+        16,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1130,
+      "recalls": [
+        560,
+        570,
+        580,
+        590,
+        600,
+        610,
+        620,
+        630
+      ],
+      "chargeEvents": [
+        [
+          208,
+          30
+        ],
+        [
+          217,
+          31
+        ],
+        [
+          232,
+          38
+        ],
+        [
+          330,
+          32
+        ],
+        [
+          336,
+          33
+        ],
+        [
+          529,
+          38
+        ],
+        [
+          543,
+          31
+        ],
+        [
+          627,
+          38
+        ],
+        [
+          726,
+          34
+        ]
+      ],
+      "margin20": 6,
+      "charges": 9,
+      "firstLord": 1064,
+      "byRole": [
+        85,
+        45,
+        14,
+        0,
+        24,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1174,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 4,
+      "charges": 2,
+      "firstLord": 1082,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1267,
+      "recalls": [
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ],
+        [
+          420,
+          37
+        ]
+      ],
+      "margin20": 4,
+      "charges": 3,
+      "firstLord": 1026,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1244,
+      "recalls": [
+        280,
+        290,
+        300,
+        310,
+        320,
+        330,
+        340,
+        350
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ],
+        [
+          451,
+          30
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": 1141,
+      "byRole": [
+        17,
+        32,
+        126,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "mounted",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1211,
+      "recalls": [
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        540,
+        550
+      ],
+      "chargeEvents": [
+        [
+          201,
+          28
+        ],
+        [
+          205,
+          32
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1090,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1424,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1207,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1483,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 0,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1322,
+      "recalls": [
+        450,
+        460,
+        470,
+        480,
+        490,
+        500,
+        510,
+        520
+      ],
+      "chargeEvents": [],
+      "margin20": 0,
+      "charges": 0,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1812,
+      "recalls": [
+        340
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          685,
+          38
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1136,
+      "recalls": [
+        330,
+        340,
+        560,
+        570,
+        580,
+        590,
+        600,
+        610
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          685,
+          36
+        ],
+        [
+          696,
+          42
+        ]
+      ],
+      "margin20": 4,
+      "charges": 4,
+      "firstLord": 1099,
+      "byRole": [
+        0,
+        83,
+        70,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 1,
+      "reason": "commander",
+      "tick": 1813,
+      "recalls": [
+        340
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ],
+        [
+          685,
+          38
+        ]
+      ],
+      "margin20": 3,
+      "charges": 3,
+      "firstLord": null,
+      "byRole": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 1,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1935,
+      "recalls": [
+        610,
+        620
+      ],
+      "chargeEvents": [
+        [
+          235,
+          39
+        ],
+        [
+          241,
+          37
+        ]
+      ],
+      "margin20": 1,
+      "charges": 2,
+      "firstLord": 1847,
+      "byRole": [
+        0,
+        0,
+        112,
+        0,
+        0,
+        63
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1185,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ]
+      ],
+      "margin20": 1,
+      "charges": 3,
+      "firstLord": 1110,
+      "byRole": [
+        17,
+        27,
+        126,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1126,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          399,
+          42
+        ],
+        [
+          568,
+          38
+        ]
+      ],
+      "margin20": 4,
+      "charges": 3,
+      "firstLord": 1067,
+      "byRole": [
+        85,
+        64,
+        0,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1089,
+      "recalls": [
+        590,
+        600
+      ],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          550,
+          39
+        ]
+      ],
+      "margin20": 2,
+      "charges": 3,
+      "firstLord": 1039,
+      "byRole": [
+        51,
+        84,
+        14,
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 2,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1124,
+      "recalls": [],
+      "chargeEvents": [
+        [
+          237,
+          42
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          338,
+          42
+        ],
+        [
+          562,
+          37
+        ],
+        [
+          577,
+          40
+        ]
+      ],
+      "margin20": 1,
+      "charges": 5,
+      "firstLord": 1077,
+      "byRole": [
+        17,
+        16,
+        140,
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 71,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1290,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1217,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 72,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1219,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ]
+      ],
+      "margin20": -2,
+      "charges": 2,
+      "firstLord": 1103,
+      "byRole": [
+        0,
+        0,
+        182,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 73,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1349,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ],
+        [
+          411,
+          37
+        ],
+        [
+          413,
+          39
+        ]
+      ],
+      "margin20": 0,
+      "charges": 4,
+      "firstLord": 1278,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reserve",
+      "enemy": 3,
+      "seed": 74,
+      "formation": "bows",
+      "winner": 0,
+      "reason": "commander",
+      "tick": 1354,
+      "recalls": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320,
+        330
+      ],
+      "chargeEvents": [
+        [
+          207,
+          36
+        ],
+        [
+          213,
+          40
+        ],
+        [
+          433,
+          39
+        ]
+      ],
+      "margin20": -2,
+      "charges": 3,
+      "firstLord": 1220,
+      "byRole": [
+        0,
+        0,
+        168,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

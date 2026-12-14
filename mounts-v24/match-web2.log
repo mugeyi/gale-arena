@@ -1,0 +1,76 @@
+http://127.0.0.1:62289
+layout 1920 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":260.265625}
+layout 1366 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":104.265625}
+layout 1152 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":64.0625}
+layout 1024 {"dx":0,"dy":0,"kit":142,"clipped":[],"overlap":0,"bottom":60.0625}
+layout 844 {"dx":0,"dy":188,"kit":137,"clipped":[],"overlap":0,"bottom":20.8125}
+layout 768 {"dx":0,"dy":44,"kit":122,"clipped":[],"overlap":0,"bottom":23.8125}
+layout 667 {"dx":0,"dy":598,"kit":155,"clipped":[],"overlap":0,"bottom":22.5}
+layout 375 {"dx":0,"dy":397,"kit":157,"clipped":[],"overlap":0,"bottom":28.34375}
+layout 390 {"dx":0,"dy":168,"kit":115,"clipped":[],"overlap":0,"bottom":31.890625}
+layout 1536 {"dx":0,"dy":0,"kit":135,"clipped":[],"overlap":0,"bottom":152.265625}
+PASS invalid inputs, size, budget, hidden fields, modified v10 and draft cancellation
+PASS actual exported strategies 0 854 1 ee38cae614d4
+[] [ '', '苍羽 已选「双翼·斜退」　成本 9058 / 65536。可继续导入另一方。', 854 ]
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.click: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('#reset')
+    - locator resolved to <button id="reset" title="按原种子重新布阵">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    172 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+    at <PROJECT>\match-browser.js:237:15 {
+  log: [
+    "  - waiting for locator('#reset')",
+    '    - locator resolved to <button id="reset" title="按原种子重新布阵">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    172 × waiting for element to be visible, enabled and stable',
+    '        - element is visible, enabled and stable',
+    '        - scrolling into view if needed',
+    '        - done scrolling',
+    '        - <button id="stay">查看战场</button> from <section id="result">…</section> subtree intercepts pointer events',
+    '      - retrying click action',
+    '        - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.14.0
