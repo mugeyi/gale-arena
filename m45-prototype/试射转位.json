@@ -1,0 +1,99 @@
+{
+  "name": "试射转位",
+  "rules": [
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        39.938223,
+        -9.007722
+      ],
+      "until": 6,
+      "leash": 1,
+      "slice": [
+        0,
+        1
+      ],
+      "face": 180,
+      "target": "guard",
+      "ignore": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        24.309846,
+        3.147682
+      ],
+      "until": 120,
+      "leash": 1,
+      "slice": [
+        0,
+        1
+      ],
+      "face": 180,
+      "target": "guard",
+      "ignore": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        39.938223,
+        -0.945464
+      ],
+      "until": 120,
+      "leash": 1,
+      "slice": [
+        1,
+        2
+      ],
+      "face": 180,
+      "target": "guard",
+      "ignore": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -40,
+        10
+      ],
+      "until": 120,
+      "leash": 1,
+      "slice": [
+        2,
+        3
+      ],
+      "face": 0,
+      "target": "pike",
+      "ignore": 0
+    },
+    {
+      "group": "rider",
+      "mode": "hold",
+      "at": [
+        40.310327,
+        -11.984556
+      ],
+      "until": 120,
+      "leash": 1,
+      "face": 180,
+      "target": "lance"
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -52,
+        0
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

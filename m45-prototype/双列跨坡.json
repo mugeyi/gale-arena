@@ -1,0 +1,83 @@
+{
+  "name": "双列跨坡",
+  "rules": [
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -15,
+        6
+      ],
+      "until": 120,
+      "leash": 1,
+      "cols": 14
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -18,
+        10
+      ],
+      "until": 120,
+      "leash": 1,
+      "cols": 10
+    },
+    {
+      "group": "lance",
+      "mode": "move",
+      "at": [
+        -12,
+        12
+      ],
+      "until": 6,
+      "cols": 4
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "target": "guard"
+    },
+    {
+      "group": "rider",
+      "mode": "move",
+      "at": [
+        -12,
+        [
+          "if",
+          [
+            ">",
+            [
+              "height",
+              -32,
+              10
+            ],
+            2
+          ],
+          -24,
+          -21
+        ]
+      ],
+      "until": 6
+    },
+    {
+      "group": "rider",
+      "mode": "kite",
+      "range": 14
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -52,
+        0
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "横移目标",
+  "rules": [
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -24.061777,
+        10.992278
+      ],
+      "until": 120,
+      "leash": 1,
+      "slice": [
+        0,
+        1
+      ]
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -22.077221,
+        3.17809
+      ],
+      "until": 120,
+      "leash": 1,
+      "slice": [
+        1,
+        2
+      ]
+    },
+    {
+      "group": "pike",
+      "mode": "move",
+      "at": [
+        24,
+        -28
+      ],
+      "until": 120
+    },
+    {
+      "group": "lance",
+      "mode": "hold",
+      "at": [
+        -24.433881,
+        13.969112
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -52,
+        0
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

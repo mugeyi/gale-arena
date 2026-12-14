@@ -1,0 +1,356 @@
+{
+  "name": "背坡转射",
+  "program": [
+    [
+      "m0",
+      [
+        "sum",
+        "allies",
+        [
+          "=",
+          "it.role",
+          0
+        ]
+      ]
+    ],
+    [
+      "m1",
+      [
+        "if",
+        "m0",
+        [
+          "/",
+          [
+            "sum",
+            "allies",
+            [
+              "if",
+              [
+                "=",
+                "it.role",
+                0
+              ],
+              "it.x",
+              0
+            ]
+          ],
+          "m0"
+        ],
+        [
+          "+",
+          "lord.x",
+          13
+        ]
+      ]
+    ],
+    [
+      "m2",
+      [
+        "min",
+        12,
+        "m1"
+      ]
+    ],
+    [
+      "m3",
+      [
+        "sum",
+        "enemies",
+        [
+          "<",
+          [
+            "hypot",
+            [
+              "-",
+              "it.x",
+              "m2"
+            ],
+            "it.z"
+          ],
+          15
+        ]
+      ]
+    ],
+    [
+      "m4",
+      [
+        "if",
+        [
+          "<",
+          "danger",
+          12
+        ],
+        [
+          "+",
+          "time",
+          5
+        ],
+        "m4"
+      ]
+    ],
+    [
+      "m5",
+      [
+        "or",
+        "m5",
+        [
+          "or",
+          [
+            "<",
+            "foes",
+            26
+          ],
+          [
+            "<",
+            "m0",
+            6
+          ]
+        ]
+      ]
+    ]
+  ],
+  "rules": [
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -40,
+        9
+      ],
+      "until": 34,
+      "leash": 1,
+      "cols": 10
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -31,
+        0
+      ],
+      "until": 43,
+      "leash": 1,
+      "cols": 10
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -36,
+        8
+      ],
+      "until": 38,
+      "leash": 1,
+      "cols": 7
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -35,
+        16
+      ],
+      "until": 38,
+      "leash": 1,
+      "cols": 6
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -46,
+        3
+      ],
+      "until": 38,
+      "leash": 1
+    },
+    {
+      "group": "lance",
+      "mode": "hold",
+      "at": [
+        -23,
+        26
+      ],
+      "until": 25,
+      "leash": 1
+    },
+    {
+      "group": "rider",
+      "mode": "hold",
+      "at": [
+        -24,
+        -15
+      ],
+      "until": 32,
+      "leash": 1
+    },
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "attack",
+      "when": {
+        "own": 3
+      }
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        [
+          "-",
+          "m2",
+          13
+        ],
+        0
+      ]
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        5
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "leash": 6,
+      "if": [
+        "<",
+        "time",
+        "m4"
+      ]
+    },
+    {
+      "group": "lance",
+      "mode": "move",
+      "at": [
+        [
+          "-",
+          "m2",
+          5
+        ],
+        10
+      ],
+      "cols": 4,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            ">",
+            "foes",
+            14
+          ],
+          [
+            ">",
+            "m0",
+            5
+          ]
+        ],
+        [
+          ">",
+          [
+            "-",
+            "me.x",
+            "m2"
+          ],
+          [
+            "if",
+            [
+              "=",
+              "prev",
+              11
+            ],
+            -2,
+            10
+          ]
+        ]
+      ]
+    },
+    {
+      "group": "*",
+      "mode": "attack",
+      "if": "m5"
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "if": [
+        ">",
+        "m3",
+        4
+      ]
+    },
+    {
+      "group": "lance",
+      "mode": "hold",
+      "at": [
+        [
+          "-",
+          "m2",
+          7
+        ],
+        10
+      ],
+      "cols": 4,
+      "leash": 4
+    },
+    {
+      "group": "rider",
+      "mode": "hold",
+      "at": [
+        [
+          "-",
+          "m2",
+          4
+        ],
+        -9
+      ],
+      "cols": 3
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        [
+          "-",
+          "m2",
+          5
+        ],
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        6,
+        0
+      ],
+      "cols": 14,
+      "gap": 1.14
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        [
+          "+",
+          "m2",
+          2
+        ],
+        0
+      ],
+      "cols": 12,
+      "gap": 1.17
+    }
+  ]
+}

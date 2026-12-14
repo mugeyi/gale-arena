@@ -1,0 +1,49 @@
+{
+  "name": "对向成阵",
+  "rules": [
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        4,
+        -10
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        0,
+        -15
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "lance",
+      "mode": "hold",
+      "at": [
+        8,
+        22
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -52,
+        0
+      ],
+      "until": 120,
+      "leash": 1
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

@@ -80,6 +80,7 @@ function unique(xs, max, label) {
   )
 }
 export async function prepare(input) {
+  if (input?.terrainExperiment) throw Error('隔离地形实验不能进入正式战报或赛事')
   check(
     legacyCup(input) ||
       lanceCup(input) ||
