@@ -1,0 +1,211 @@
+{
+  "name": "遇阵侧移",
+  "program": [
+    [
+      "m0",
+      [
+        "if",
+        [
+          "<",
+          "danger",
+          12
+        ],
+        [
+          "+",
+          "time",
+          4
+        ],
+        "m0"
+      ]
+    ],
+    [
+      "m1",
+      [
+        "sum",
+        "enemies",
+        [
+          "and",
+          "it.braced",
+          [
+            "<",
+            [
+              "hypot",
+              [
+                "-",
+                "it.x",
+                "enemy.x"
+              ],
+              [
+                "-",
+                "it.z",
+                "enemy.z"
+              ]
+            ],
+            4
+          ]
+        ]
+      ]
+    ]
+  ],
+  "rules": [
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "lance",
+      "mode": "move",
+      "at": [
+        6,
+        26
+      ],
+      "cols": 4,
+      "shape": "wedge",
+      "until": 8.5
+    },
+    {
+      "group": "rider",
+      "mode": "move",
+      "at": [
+        6,
+        -26
+      ],
+      "cols": 3,
+      "until": 9
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "anchor": "target",
+      "target": "lord",
+      "at": [
+        0,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            "enemy.z"
+          ],
+          -7,
+          7
+        ]
+      ],
+      "cols": 7,
+      "gap": 1.6,
+      "if": [
+        "and",
+        [
+          ">",
+          "m1",
+          0
+        ],
+        [
+          "<",
+          [
+            "hypot",
+            [
+              "-",
+              "me.x",
+              "enemy.x"
+            ],
+            [
+              "-",
+              "me.z",
+              "enemy.z"
+            ]
+          ],
+          18
+        ]
+      ]
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mode": "attack",
+      "target": "lord",
+      "if": [
+        ">",
+        "foes",
+        32
+      ]
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mode": "attack",
+      "target": "lord",
+      "ignore": 1.6
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -12,
+        -4
+      ]
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        6
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        1.7,
+        0
+      ],
+      "leash": 5,
+      "if": [
+        "<",
+        "time",
+        "m0"
+      ]
+    },
+    {
+      "group": "guard",
+      "mode": "attack",
+      "target": "bow",
+      "ignore": 3
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -14,
+        0
+      ],
+      "face": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -7,
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

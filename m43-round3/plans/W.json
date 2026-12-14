@@ -1,0 +1,496 @@
+{
+  "name": "双翼·斜退",
+  "program": [
+    [
+      "m0",
+      [
+        "if",
+        [
+          "<",
+          "danger",
+          12
+        ],
+        [
+          "+",
+          "time",
+          4
+        ],
+        "m0"
+      ]
+    ]
+  ],
+  "rules": [
+    {
+      "group": "*",
+      "mode": "attack",
+      "after": 90
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "lance",
+      "mode": "move",
+      "at": [
+        6,
+        26
+      ],
+      "cols": 4,
+      "shape": "wedge",
+      "until": 8.5
+    },
+    {
+      "group": "rider",
+      "mode": "move",
+      "at": [
+        6,
+        -26
+      ],
+      "cols": 3,
+      "until": 9
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "and",
+            [
+              "and",
+              [
+                "and",
+                [
+                  "and",
+                  [
+                    ">",
+                    "prev",
+                    11
+                  ],
+                  [
+                    ">",
+                    "danger",
+                    10
+                  ]
+                ],
+                [
+                  ">",
+                  "foes",
+                  17
+                ]
+              ],
+              [
+                "<",
+                "near",
+                3
+              ]
+            ],
+            [
+              "<",
+              "me.forward",
+              1.8
+            ]
+          ],
+          [
+            "=",
+            "me.wind",
+            0
+          ]
+        ],
+        [
+          ">",
+          "me.ready",
+          10
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            4
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            5
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            6
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            7
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            8
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            9
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": "lance",
+      "mobility": "mounted",
+      "mode": "move",
+      "at": [
+        -18,
+        [
+          "if",
+          [
+            "<",
+            "me.z",
+            0
+          ],
+          -36,
+          36
+        ]
+      ],
+      "cols": 7,
+      "gap": 2,
+      "if": [
+        "and",
+        [
+          "and",
+          [
+            "=",
+            "prev",
+            10
+          ],
+          [
+            "<",
+            "near",
+            13
+          ]
+        ],
+        [
+          ">",
+          "danger",
+          8
+        ]
+      ]
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mode": "attack",
+      "target": "nearest",
+      "if": [
+        ">",
+        "foes",
+        32
+      ]
+    },
+    {
+      "group": [
+        "lance",
+        "rider"
+      ],
+      "mode": "attack",
+      "target": "lord",
+      "ignore": 1.6
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -12,
+        -4
+      ]
+    },
+    {
+      "group": "pike",
+      "slice": [
+        0,
+        6
+      ],
+      "mode": "hold",
+      "anchor": "lord",
+      "at": [
+        1.7,
+        0
+      ],
+      "leash": 5,
+      "if": [
+        "<",
+        "time",
+        "m0"
+      ]
+    },
+    {
+      "group": "guard",
+      "mode": "attack",
+      "target": "bow",
+      "ignore": 3
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -14,
+        0
+      ],
+      "face": 0
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -7,
+        0
+      ],
+      "cols": 10
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}
