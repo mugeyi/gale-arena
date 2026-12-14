@@ -1,0 +1,257 @@
+{
+  "name": "游阵应变",
+  "program": [
+    [
+      "m0",
+      [
+        "sum",
+        "enemies",
+        [
+          "and",
+          [
+            "<",
+            "it.x",
+            -3
+          ],
+          [
+            ">",
+            "it.role",
+            2
+          ]
+        ]
+      ]
+    ],
+    [
+      "m1",
+      [
+        "if",
+        [
+          "or",
+          [
+            ">",
+            "m0",
+            2
+          ],
+          [
+            "<",
+            "danger",
+            11
+          ]
+        ],
+        [
+          "+",
+          "time",
+          6
+        ],
+        "m1"
+      ]
+    ],
+    [
+      "m2",
+      [
+        "sum",
+        "enemies",
+        [
+          "and",
+          [
+            "<",
+            "it.x",
+            0
+          ],
+          [
+            ">",
+            "it.z",
+            0
+          ]
+        ]
+      ]
+    ],
+    [
+      "m3",
+      [
+        "sum",
+        "enemies",
+        [
+          "and",
+          [
+            "<",
+            "it.x",
+            0
+          ],
+          [
+            "<",
+            "it.z",
+            0
+          ]
+        ]
+      ]
+    ],
+    [
+      "m4",
+      [
+        "if",
+        [
+          ">",
+          "m2",
+          "m3"
+        ],
+        -1,
+        1
+      ]
+    ],
+    [
+      "m5",
+      [
+        "if",
+        [
+          "<",
+          "foes",
+          21
+        ],
+        1,
+        "m5"
+      ]
+    ],
+    [
+      "m6",
+      [
+        "if",
+        [
+          ">",
+          [
+            "sum",
+            "allies",
+            [
+              "=",
+              "it.role",
+              1
+            ]
+          ],
+          2
+        ],
+        3,
+        -3
+      ]
+    ]
+  ],
+  "rules": [
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -36,
+        0
+      ],
+      "until": 10
+    },
+    {
+      "group": "lord",
+      "mode": "attack",
+      "after": 88,
+      "if": 0
+    },
+    {
+      "group": "lord",
+      "mode": "hold",
+      "at": [
+        -7,
+        "m6"
+      ]
+    },
+    {
+      "group": "bow",
+      "mode": "hold",
+      "at": [
+        -8,
+        0
+      ],
+      "target": "rider"
+    },
+    {
+      "group": "lance",
+      "mode": "attack",
+      "target": "rider",
+      "ignore": 1.5
+    },
+    {
+      "group": "rider",
+      "mode": "attack",
+      "target": "rider"
+    },
+    {
+      "group": [
+        "guard",
+        "pike"
+      ],
+      "mode": "attack",
+      "if": [
+        "or",
+        "m5",
+        "squad.blocked"
+      ]
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "if": [
+        "<",
+        "time",
+        "m1"
+      ],
+      "anchor": "lord",
+      "at": [
+        2,
+        0
+      ],
+      "cols": 6,
+      "leash": 7
+    },
+    {
+      "group": "guard",
+      "slice": [
+        0,
+        5
+      ],
+      "mode": "hold",
+      "if": [
+        "<",
+        "time",
+        "m1"
+      ],
+      "anchor": "lord",
+      "at": [
+        0,
+        [
+          "*",
+          -4,
+          "m4"
+        ]
+      ],
+      "leash": 6
+    },
+    {
+      "group": "guard",
+      "mode": "hold",
+      "at": [
+        -4,
+        0
+      ],
+      "cols": 12,
+      "until": 27
+    },
+    {
+      "group": "pike",
+      "mode": "hold",
+      "at": [
+        -6,
+        0
+      ],
+      "cols": 12,
+      "until": 27
+    },
+    {
+      "group": "*",
+      "mode": "attack"
+    }
+  ]
+}

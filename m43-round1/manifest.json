@@ -1,0 +1,556 @@
+{
+  "base": "84c691f0028440c07f6b1d869a2fce9fd3cf4a9d",
+  "branch": "main",
+  "initialStatus": "clean",
+  "atFreeze": "?? m43-round1/",
+  "node": "v26.14.0",
+  "api": "gale-plan/5",
+  "rules": "gale-m4/3",
+  "format": "gale-cup/4",
+  "hz": 20,
+  "limit": 2400,
+  "movementVersion": 1,
+  "engine": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+  "engines": {
+    "arena.js": "15ef9ba272782353f0dd41011cb0f0a49d53954dbe9e09aee626d5892f47b331",
+    "bypass.js": "8e580e72a5d7de079c5332fda84dc3b784c7f4798622c5c31809a5c2f21e2081",
+    "cavalry.js": "3c83319ea474658a23a537b026c27fa33f1e298484aa1f82bcc3928bf7d2ba9c",
+    "classic.js": "e4917c1420ac8d78a7888a638e922148d8eb686ff17068515f3dffe0ce3e8eef",
+    "conditions.js": "576465279486f13774eceaf7402bd02396ee5b5a4270dfcf5c787c2f42df9e45",
+    "debrief.js": "bc1160a7eff439323345f626111710581d92db8aa5e7f79f18860ed7a9240c81",
+    "local.js": "01b468656afa00412f81ec48b0bf37b646f2e2565b430742cbbbfaca3c7871df",
+    "mount-contact.js": "b4d5ed3355c1a8cdf34068514b51c8bf07c4360ab4c0a9ac08ef8fa9bae59e19",
+    "mount-summary.js": "1d3e55f997b63faef64a78ef17c90c4c66e245919a86097c014f302a170509e3",
+    "mounts.js": "6176a563c9226c01a74b2cbcd3b76ffc501b3298d56faf5a68ebcb036d81530b",
+    "orders.js": "add6ad557a3ea2cac5f81b295814c7204d74aab91a59da60bf862b4c6250bb19",
+    "program.js": "8e8fb0f8983b0ac8e723b9e80082b36de0bf86d9f4e3c5b8a19bd737d6e9492e",
+    "replay.js": "6488df13b27d9133e78d8a3f053d6de69773a89994358962138f910dd2f678fa",
+    "returns.js": "1aa480565c69c98694c01a8fa52ab97a1961b56e6e56e340a638767c14b3aab4",
+    "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+    "terrain.js": "3150c6854a34602256226e3e1fd7507f8ffd7b3da59547c17d825caca444ca2a"
+  },
+  "code": {
+    "m43-round1/freeze.mjs": "2aeeee02a6dc753a44d39ee6e362cb0b462e98a30f8e2cb39b6dde859448fc37",
+    "m43-round1/run.mjs": "a8687c6b18efaf2c8742e8a75de5524ed47844e71e9b80af8268bbc0e3326a98",
+    "m43-round1/protocol.md": "c71f5211af17150fdd72511666456ce8a02c06d46d8f8a5dfb20e7ac1fbc096e"
+  },
+  "historyInputs": {
+    "mounts-v24/kit/orders.js": "a409a1c635dfb3276f1ca89c3b9788cd9d460c2ec5d893e0db6469f3907f675b",
+    "mounts-v24/kit/sim.js": "f0d4c9be1710272d36ecccf109e2e49af2873f83987520f9d748379e55dcc87a",
+    "mounts-v24/league.json": "2339ff963e25416ce90391103b8a101784488356235c2319b385f45931ad2dc3"
+  },
+  "files": {
+    "O0": {
+      "path": "m43-round1/plans/O0.json",
+      "sha256": "6866da0ee7445f825a59c13cf1cef5861789712df23af720c277ee0205bb1c53",
+      "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+      "cost": 3480,
+      "budget": 65536
+    },
+    "D0": {
+      "path": "m43-round1/plans/D0.json",
+      "sha256": "14da8d3e5569a3790b902dc8b620cf23727875f0a67f4f1f58ebb92cf97516e7",
+      "id": "8122c971331ed52b53f2023f170f1e1e62b82374a8a113859b1df7703247467f",
+      "cost": 3480,
+      "budget": 65536
+    },
+    "O1": {
+      "path": "m43-round1/plans/O1.json",
+      "sha256": "3694da97d6b5f6674ed53bd6f2a188fd0fa10638346f9aa0505b7e8716c0dbb4",
+      "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+      "cost": 1058,
+      "budget": 65536
+    },
+    "O3": {
+      "path": "m43-round1/plans/O3.json",
+      "sha256": "75340a7eb6542037ac216c505c4ea43e3fde3ed13bbdf2ee59a35a2b7a8b0fdb",
+      "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+      "cost": 2483,
+      "budget": 65536
+    },
+    "D3": {
+      "path": "m43-round1/plans/D3.json",
+      "sha256": "d82d61fbfa89b27dbd03af773c4f0e10a19f6587720839af0cc2ac906089492a",
+      "id": "40c335dc3c974f23b2d9bcf3d69b84a7bf043d2e7b37caa46a99dbec21e47bb6",
+      "cost": 2533,
+      "budget": 65536
+    },
+    "O4": {
+      "path": "m43-round1/plans/O4.json",
+      "sha256": "1489c24a912104180e67122267e63b7ea5772cb3c9e781820990dc089d1a1eea",
+      "id": "d1833185b73a2957b83303adb29a9a4fc009a4a336e9a24c2384d138663fcd1e",
+      "cost": 31326,
+      "budget": 65536
+    },
+    "D4": {
+      "path": "m43-round1/plans/D4.json",
+      "sha256": "82b060a46f505dbf6d9b536fb0e2b6249d3d8dc71925a35ed7ce7f2f2c2a3682",
+      "id": "77c8e993883e28ccb1e3ab0fb04d2c0ac4fd6c2a6f985737e4b76ec4fa740bee",
+      "cost": 31326,
+      "budget": 65536
+    },
+    "O8": {
+      "path": "m43-round1/plans/O8.json",
+      "sha256": "7842dc7758d67084cb1e5bdcca6ea5a2716fc6e60872b78cabc553b4938fce45",
+      "id": "5671ad4f3fc8ef4f150a794fe263b1387768c407dab1f38483431a798d0889c2",
+      "cost": 45472,
+      "budget": 65536
+    },
+    "D8": {
+      "path": "m43-round1/plans/D8.json",
+      "sha256": "3e2be81ff663c8e3035721e7567e84a49dfb41274e6a89e9ca33aed0f9f93596",
+      "id": "50a9b8d38c70eaa71cf3070c0816601fee84c4309b032eb2fc4a30dbcb01630e",
+      "cost": 45472,
+      "budget": 65536
+    },
+    "O9": {
+      "path": "m43-round1/plans/O9.json",
+      "sha256": "403b47acfa3ccb6bdc74374f545206cee3eb4a02dfccf81cc6eb221108403dcd",
+      "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+      "cost": 6200,
+      "budget": 65536
+    },
+    "D9": {
+      "path": "m43-round1/plans/D9.json",
+      "sha256": "675dc0857fb515932db80e2784343f5ab731c4dc98d46c6381c71feec44621cf",
+      "id": "1cf57852d647458d8767a1dda00afe0d5401f66275eda22edef12e1692b34d2c",
+      "cost": 6200,
+      "budget": 65536
+    },
+    "O10": {
+      "path": "m43-round1/plans/O10.json",
+      "sha256": "7db4ee21dd671897051584a23118e5dd708dd75fb0a81979ad79e6c9ffc6c241",
+      "id": "82d2b00692c618f3ed28e7919360d9cf049288718d95557f58039b73ac57d4e6",
+      "cost": 9525,
+      "budget": 65536
+    },
+    "D10": {
+      "path": "m43-round1/plans/D10.json",
+      "sha256": "30f83934ae10ded94e149c6af342c4d3a6a6d32388cdfe9d08e583eea186ef96",
+      "id": "7a174930a78dfe4f63fa5f0ef42e85272b26ade5ad3a1599715edb5b70f6475d",
+      "cost": 9525,
+      "budget": 65536
+    },
+    "E4": {
+      "path": "m43-round1/plans/E4.json",
+      "sha256": "858146e19e1da82f828ce329aa1028129272d8d4e1eeee4321b3cf6077966b3c",
+      "id": "b50f1d02965880a1368293769b42a1394d0767ac6095d6e9dac2fb8f423e64ce",
+      "cost": 32190,
+      "budget": 65536
+    },
+    "P1": {
+      "path": "m43-round1/plans/P1.json",
+      "sha256": "016c263d5fe2a706c6d66ac9e07d67cbe5f7af51cea35c6e21960c7bb8a67f6d",
+      "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8",
+      "cost": 1058,
+      "budget": 65536
+    },
+    "C": {
+      "path": "m43-round1/plans/C.json",
+      "sha256": "0d400e09b68e7da812b461b40fc074610dc2aa7fe8b6f31f9dd7dd20a9d6cc5f",
+      "id": "296ccd7a61c8e9830f8d773e7ad52005740f56692a7a2efc1fd13f5de84c96ac",
+      "cost": 100,
+      "budget": 65536
+    }
+  },
+  "fields": {
+    "standard": [
+      14,
+      12,
+      10,
+      7,
+      6
+    ],
+    "infantry": [
+      18,
+      16,
+      10,
+      3,
+      2
+    ],
+    "mounted": [
+      10,
+      8,
+      10,
+      11,
+      10
+    ]
+  },
+  "slopes": false,
+  "swap": true,
+  "protocol": "m43-round1/protocol.md",
+  "blocks": [
+    {
+      "id": "late-4-8-1",
+      "seed": 1,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O4",
+          "O8"
+        ],
+        "DO": [
+          "D4",
+          "O8"
+        ],
+        "OD": [
+          "O4",
+          "D8"
+        ],
+        "DD": [
+          "D4",
+          "D8"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "late-4-8-2",
+      "seed": 2,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O4",
+          "O8"
+        ],
+        "DO": [
+          "D4",
+          "O8"
+        ],
+        "OD": [
+          "O4",
+          "D8"
+        ],
+        "DD": [
+          "D4",
+          "D8"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "late-3-9-4",
+      "seed": 4,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O3",
+          "O9"
+        ],
+        "DO": [
+          "D3",
+          "O9"
+        ],
+        "OD": [
+          "O3",
+          "D9"
+        ],
+        "DD": [
+          "D3",
+          "D9"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "late-3-9-5",
+      "seed": 5,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O3",
+          "O9"
+        ],
+        "DO": [
+          "D3",
+          "O9"
+        ],
+        "OD": [
+          "O3",
+          "D9"
+        ],
+        "DD": [
+          "D3",
+          "D9"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "late-0-10-1",
+      "seed": 1,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O0",
+          "O10"
+        ],
+        "DO": [
+          "D0",
+          "O10"
+        ],
+        "OD": [
+          "O0",
+          "D10"
+        ],
+        "DD": [
+          "D0",
+          "D10"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "late-0-10-2",
+      "seed": 2,
+      "field": "standard",
+      "cases": {
+        "OO": [
+          "O0",
+          "O10"
+        ],
+        "DO": [
+          "D0",
+          "O10"
+        ],
+        "OD": [
+          "O0",
+          "D10"
+        ],
+        "DD": [
+          "D0",
+          "D10"
+        ]
+      },
+      "contrasts": [
+        "OO:DO",
+        "OO:OD",
+        "DO:DD",
+        "OD:DD",
+        "OO:DD"
+      ]
+    },
+    {
+      "id": "escape-standard-O0-1",
+      "field": "standard",
+      "seed": 1,
+      "cases": {
+        "D": [
+          "D4",
+          "O0"
+        ],
+        "E": [
+          "E4",
+          "O0"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "escape-standard-O0-2",
+      "field": "standard",
+      "seed": 2,
+      "cases": {
+        "D": [
+          "D4",
+          "O0"
+        ],
+        "E": [
+          "E4",
+          "O0"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "escape-standard-O1-1",
+      "field": "standard",
+      "seed": 1,
+      "cases": {
+        "D": [
+          "D4",
+          "O1"
+        ],
+        "E": [
+          "E4",
+          "O1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "escape-standard-O1-2",
+      "field": "standard",
+      "seed": 2,
+      "cases": {
+        "D": [
+          "D4",
+          "O1"
+        ],
+        "E": [
+          "E4",
+          "O1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "escape-standard-P1-1",
+      "field": "standard",
+      "seed": 1,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "escape-standard-P1-2",
+      "field": "standard",
+      "seed": 2,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "control",
+      "seed": 1,
+      "field": "standard",
+      "cases": {
+        "C": [
+          "C",
+          "C"
+        ]
+      },
+      "contrasts": []
+    },
+    {
+      "id": "extra-infantry-P1-173",
+      "field": "infantry",
+      "seed": 173,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "extra-infantry-P1-5147",
+      "field": "infantry",
+      "seed": 5147,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "extra-mounted-P1-173",
+      "field": "mounted",
+      "seed": 173,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    },
+    {
+      "id": "extra-mounted-P1-5147",
+      "field": "mounted",
+      "seed": 5147,
+      "cases": {
+        "D": [
+          "D4",
+          "P1"
+        ],
+        "E": [
+          "E4",
+          "P1"
+        ]
+      },
+      "contrasts": [
+        "D:E"
+      ]
+    }
+  ]
+}

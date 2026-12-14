@@ -1,0 +1,60 @@
+{
+  "pins": {
+    "manifest.json": "60ad010dddf91ee52803b7003b9fec45871ef92ddc793c4fed31b20892fcc745",
+    "main.json": "7ff2303f18d7aff0736cc43b99ccedaf984b2a7663707b5e5085d14861ebeb90",
+    "extra.json": "cba86285fe4ceecee18504b2b001a06b9de1d8cbee26e6c9351af0b6932b8f7f",
+    "recheck.mjs": "5427a4c5b50593c34e7d0f39df65b202dcc4b2fd6c7913603aad3414ea807552"
+  },
+  "runs": [
+    {
+      "id": "escape-standard-O1-1",
+      "k": "D",
+      "state": "503831ebf86f5105a59eec6ed608e5afe807ac7749471360f46622392883033f",
+      "events": "e14d4723bda313e36c581ff5fb97c1b1339dda639dc9a9902013b1b252a83f97"
+    },
+    {
+      "id": "escape-standard-O1-1",
+      "k": "E",
+      "state": "1e1fe9b5c81a5876a8ad4c5cf282b3dedb80d88725fcd3f1f668dab0cc952195",
+      "events": "4756fcce80272ab28950d42f4971cd2a544d1800008654dcd359ff253e4571db"
+    },
+    {
+      "id": "escape-standard-O1-2",
+      "k": "D",
+      "state": "f2eb2dad984de4f6dfe2389734403006277a175d0b79fccafec8069a6ec2f041",
+      "events": "a4f65ecf125bc7592e0a45a1f4714af2c7750554a9f71563b296b55facee69da"
+    },
+    {
+      "id": "escape-standard-O1-2",
+      "k": "E",
+      "state": "734af54a5817f7500aca46d488f5bc78d338031c2c93ae81357de7b10b06ebb4",
+      "events": "5bf59a79a795296790d2f152284970248e0ec770a11d42b5cc14bd17d9457924"
+    },
+    {
+      "id": "extra-infantry-P1-173",
+      "k": "E",
+      "state": "8ee6a5b4a3f5d69267f0ae3a512d90a1ad9d9f206099f64a38b1ab4fe1722d1f",
+      "events": "59069fa81b287eef8d748ccf714b2def1466dee5f278205c7a35299e6318fdbb"
+    },
+    {
+      "id": "extra-infantry-P1-5147",
+      "k": "E",
+      "state": "1b4163f9ebd532e1b0bf20199a4b2ff09328229d018a89398bf9ea7977982214",
+      "events": "c05ffc9d40c175286deca60934fef2714ff3c973048b0e12ab998fa817092287"
+    },
+    {
+      "id": "extra-mounted-P1-173",
+      "k": "E",
+      "state": "17db017bcbe041bae019eb257bfa519ad923f7c7df96f9f66de57194271edda8",
+      "events": "4c389755d23d5704a5d57bf7097b15cb7fb418456432bcab3681c18e57b5e9f7"
+    },
+    {
+      "id": "extra-mounted-P1-5147",
+      "k": "E",
+      "state": "0043c4d8e1c391e102edeb838ad9025f9cc8d0b428ed5dd3534e5c46bbae35ef",
+      "events": "587f3e95f8b62cbc7ce610c81868f74cda53e2d99fcb53999af5b11e50beac33"
+    }
+  ],
+  "swap": false,
+  "reason": "复核追将资格门槛、追兵存活、主帅最后受击和解围时序。复用正向原输入核对 report 与有序事件哈希，不增样本。"
+}
