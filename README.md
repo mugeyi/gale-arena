@@ -59,7 +59,7 @@ r2 与 r1 的模拟内核相同。根目录不带版本后缀的 `Gale-Strategy-
 ## 开发状态与验证
 
 - 当前工程 v24.0.0，策略 `gale-plan/5`，赛事 `gale-cup/4`，模拟 `gale-m4/3`。新单场战报 v10 从开局写入 `movementVersion: 1`。早期中途战报可能缺少规则信息，见[续演验收](RESUME.md)。
-- 原 M4.2 已结项，原 M4 仍在进行，原 M4.3 已进入诊断阶段。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
+- 原 M4.2、原 M4.3 已结项，原 M4 整体仍在进行。「原 M4.4：体力与恢复」已进入[设计评审](M44-DESIGN.md)，尚未实施。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
 - 英文品牌 Gale Arena 暂定。人类玩家亲自指挥军队、与 AI 同场竞技是未来方向。当前由策略指挥，用户负责配置、观战和复盘。早期外部 AI 策略的兼容性和正式盲测尚待验证。
 - 在主工程运行 `npm.cmd test` 做核心回归，`npm.cmd run test:m42` 核对移动与续演，`npm.cmd run test:history` 核对历史验收，`npm.cmd run test:kit` 验证本地已生成的 r2 开发包。历史验收请保留完整 Git 仓库、封存包与 LFS 实体。
 
