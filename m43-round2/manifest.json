@@ -1,0 +1,364 @@
+{
+  "base": "42b0b17eccae4f9271b27aa1b44aeddf515634f7",
+  "branch": "main",
+  "initialStatus": "clean",
+  "atFreeze": "?? m43-round2/",
+  "node": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "v8": "14.6.202.34-node.58",
+  "version": "24.0.0",
+  "api": "gale-plan/5",
+  "rules": "gale-m4/3",
+  "format": "gale-cup/4",
+  "hz": 20,
+  "limit": 2400,
+  "movementVersion": 1,
+  "engine": {
+    "arena.js": "15ef9ba272782353f0dd41011cb0f0a49d53954dbe9e09aee626d5892f47b331",
+    "bypass.js": "8e580e72a5d7de079c5332fda84dc3b784c7f4798622c5c31809a5c2f21e2081",
+    "cavalry.js": "3c83319ea474658a23a537b026c27fa33f1e298484aa1f82bcc3928bf7d2ba9c",
+    "classic.js": "e4917c1420ac8d78a7888a638e922148d8eb686ff17068515f3dffe0ce3e8eef",
+    "conditions.js": "576465279486f13774eceaf7402bd02396ee5b5a4270dfcf5c787c2f42df9e45",
+    "debrief.js": "bc1160a7eff439323345f626111710581d92db8aa5e7f79f18860ed7a9240c81",
+    "local.js": "01b468656afa00412f81ec48b0bf37b646f2e2565b430742cbbbfaca3c7871df",
+    "mount-contact.js": "b4d5ed3355c1a8cdf34068514b51c8bf07c4360ab4c0a9ac08ef8fa9bae59e19",
+    "mount-summary.js": "1d3e55f997b63faef64a78ef17c90c4c66e245919a86097c014f302a170509e3",
+    "mounts.js": "6176a563c9226c01a74b2cbcd3b76ffc501b3298d56faf5a68ebcb036d81530b",
+    "orders.js": "add6ad557a3ea2cac5f81b295814c7204d74aab91a59da60bf862b4c6250bb19",
+    "program.js": "8e8fb0f8983b0ac8e723b9e80082b36de0bf86d9f4e3c5b8a19bd737d6e9492e",
+    "replay.js": "6488df13b27d9133e78d8a3f053d6de69773a89994358962138f910dd2f678fa",
+    "returns.js": "1aa480565c69c98694c01a8fa52ab97a1961b56e6e56e340a638767c14b3aab4",
+    "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+    "terrain.js": "3150c6854a34602256226e3e1fd7507f8ffd7b3da59547c17d825caca444ca2a"
+  },
+  "engineHash": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+  "code": {
+    "m43-round2/protocol.md": "28bc4f68627b58cbabb2ee2fb768bfa7e30374ca6c78e9e4073a2813085f3c9b",
+    "m43-round2/freeze.mjs": "64093e4baff4737ea29f3aecb7956a04477d3d73b9fc4ef71440cb67a402ab4e",
+    "m43-round2/run.mjs": "803e03c65f10cb2b4faedbfef8ebc67ad574c6afaae582db126156d974f683b7",
+    "m43-round2/observe.mjs": "aaeffd1aaa3301e3f59e4ed75c9d0907726077f6bcf584007bcb495887771f31",
+    "m43-round2/audit.mjs": "1fd384449bdc4fa811753f0156e5cee439ff09f4f04eaed49e149bfc18526368",
+    "source-inputs.js": "c129acd7586ef119e67f351ab647359b2b69062ef47341f1bbc1241d55904f0a",
+    "package.json": "d57a3ade90656a670ff567d9ee176e80051046e1f327ea8c2bf0ed48bad6d973",
+    "package-lock.json": "e1c6fcc84280c1d0954eb93d16e8756b05c780a9d997d0623a678abbec2b0ec4",
+    "m43-round1/plans/P1.json": "016c263d5fe2a706c6d66ac9e07d67cbe5f7af51cea35c6e21960c7bb8a67f6d",
+    "m43-round1/plans/D4.json": "82b060a46f505dbf6d9b536fb0e2b6249d3d8dc71925a35ed7ce7f2f2c2a3682"
+  },
+  "files": {
+    "D4": {
+      "file": "plans/D4.json",
+      "sha256": "82b060a46f505dbf6d9b536fb0e2b6249d3d8dc71925a35ed7ce7f2f2c2a3682",
+      "id": "77c8e993883e28ccb1e3ab0fb04d2c0ac4fd6c2a6f985737e4b76ec4fa740bee",
+      "cost": 31326,
+      "budget": 65536
+    },
+    "P1": {
+      "file": "plans/P1.json",
+      "sha256": "016c263d5fe2a706c6d66ac9e07d67cbe5f7af51cea35c6e21960c7bb8a67f6d",
+      "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8",
+      "cost": 1058,
+      "budget": 65536
+    },
+    "O0": {
+      "file": "plans/O0.json",
+      "sha256": "6866da0ee7445f825a59c13cf1cef5861789712df23af720c277ee0205bb1c53",
+      "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+      "cost": 3480,
+      "budget": 65536
+    },
+    "O1": {
+      "file": "plans/O1.json",
+      "sha256": "3694da97d6b5f6674ed53bd6f2a188fd0fa10638346f9aa0505b7e8716c0dbb4",
+      "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+      "cost": 1058,
+      "budget": 65536
+    },
+    "O4": {
+      "file": "plans/O4.json",
+      "sha256": "1489c24a912104180e67122267e63b7ea5772cb3c9e781820990dc089d1a1eea",
+      "id": "d1833185b73a2957b83303adb29a9a4fc009a4a336e9a24c2384d138663fcd1e",
+      "cost": 31326,
+      "budget": 65536
+    },
+    "G0": {
+      "file": "plans/G0.json",
+      "sha256": "76461d9526154205ecc9a3b65f2c5159205932008020c511559eb56f214988b6",
+      "id": "bf6c23a4b8a79f12af3ca8552c0701fff4ec78ba939e9a48cfbfeb53eaa4fb9e",
+      "cost": 31226,
+      "budget": 65536
+    },
+    "GP": {
+      "file": "plans/GP.json",
+      "sha256": "b48a8085c0c419fa7f03484d7b5b180fc3d34574894e038b8131affdb8d8cbf4",
+      "id": "debef569ebc67108c2222d0bb7a35eb996a7d5e1e1cd02dcae13afae1504e98a",
+      "cost": 31226,
+      "budget": 65536
+    },
+    "GS": {
+      "file": "plans/GS.json",
+      "sha256": "5ef2293b284817e81ff996932f28e74bf6b629975b0064fe6288f7928bac2e01",
+      "id": "e540e0dbcff0a7d844e1725c263194b50c9b0fa179c64cd1c21893c49013e45e",
+      "cost": 31226,
+      "budget": 65536
+    },
+    "A": {
+      "file": "plans/A.json",
+      "sha256": "3dbd2db770be681d4e93a6f1dabb82da0d71c01819849392d6ad4a76cb64842d",
+      "id": "8f45196004a0ed4471997c3f9331d37b64a02e6955607d6668e31ba3bbeb607e",
+      "cost": 31276,
+      "budget": 65536
+    },
+    "B": {
+      "file": "plans/B.json",
+      "sha256": "386960a162dfb257f7ea2b6d170442538a1c3cf1a5178fc1e26a4f62bf5d04b7",
+      "id": "7846e1ae709d273e9e5a3740b46d2a832840c17dd1fbf750797318cbcaa599a7",
+      "cost": 31276,
+      "budget": 65536
+    },
+    "C": {
+      "file": "plans/C.json",
+      "sha256": "dc5c87925a805dd4690f90efeeaefad59edc5c821aded3fc1d2a5e92cc4d50a5",
+      "id": "f748eeb2921958562a5c962ea34504c8ff1f81ca4a6660b0e023602aa86085ec",
+      "cost": 31276,
+      "budget": 65536
+    },
+    "D": {
+      "file": "plans/D.json",
+      "sha256": "0252c2d9e2865e58d065cf32b628d08928927f0291f1d21851048c9aee2015dc",
+      "id": "ed33b91a981436eba054afe6b37412ca1a2a9296c35a750a49e2afd71025b8a5",
+      "cost": 31276,
+      "budget": 65536
+    }
+  },
+  "roster": {
+    "standard": [
+      14,
+      12,
+      10,
+      7,
+      6
+    ],
+    "mounted": [
+      10,
+      8,
+      10,
+      11,
+      10
+    ],
+    "sub": [
+      10,
+      12,
+      14,
+      7,
+      6
+    ]
+  },
+  "seeds": [
+    73024193,
+    73024197
+  ],
+  "blocks": [
+    {
+      "id": "escort-P1-standard-73024193",
+      "topic": "escort",
+      "opponent": "P1",
+      "right": "standard",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-P1-standard-73024197",
+      "topic": "escort",
+      "opponent": "P1",
+      "right": "standard",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-P1-mounted-73024193",
+      "topic": "escort",
+      "opponent": "P1",
+      "right": "mounted",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-P1-mounted-73024197",
+      "topic": "escort",
+      "opponent": "P1",
+      "right": "mounted",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-O4-standard-73024193",
+      "topic": "escort",
+      "opponent": "O4",
+      "right": "standard",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-O4-standard-73024197",
+      "topic": "escort",
+      "opponent": "O4",
+      "right": "standard",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-O4-mounted-73024193",
+      "topic": "escort",
+      "opponent": "O4",
+      "right": "mounted",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "escort-O4-mounted-73024197",
+      "topic": "escort",
+      "opponent": "O4",
+      "right": "mounted",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "G0": "standard",
+        "GP": "standard",
+        "GS": "standard"
+      }
+    },
+    {
+      "id": "post-O0-standard-73024193",
+      "topic": "post",
+      "opponent": "O0",
+      "right": "standard",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    },
+    {
+      "id": "post-O0-standard-73024197",
+      "topic": "post",
+      "opponent": "O0",
+      "right": "standard",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    },
+    {
+      "id": "post-O1-standard-73024193",
+      "topic": "post",
+      "opponent": "O1",
+      "right": "standard",
+      "seed": 73024193,
+      "slopes": false,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    },
+    {
+      "id": "post-O1-standard-73024197",
+      "topic": "post",
+      "opponent": "O1",
+      "right": "standard",
+      "seed": 73024197,
+      "slopes": false,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    },
+    {
+      "id": "slope-O0-standard-73024193",
+      "topic": "slope",
+      "opponent": "O0",
+      "right": "standard",
+      "seed": 73024193,
+      "slopes": true,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    },
+    {
+      "id": "slope-O0-standard-73024197",
+      "topic": "slope",
+      "opponent": "O0",
+      "right": "standard",
+      "seed": 73024197,
+      "slopes": true,
+      "cases": {
+        "A": "standard",
+        "B": "sub",
+        "C": "sub",
+        "D": "sub"
+      }
+    }
+  ],
+  "swap": "both plans and rosters",
+  "archiveForward": [
+    "escort-P1-standard-73024193",
+    "post-O0-standard-73024193"
+  ],
+  "max": {
+    "escort": 48,
+    "post": 32,
+    "slope": 16,
+    "external": 12,
+    "checks": 8,
+    "total": 116
+  }
+}
