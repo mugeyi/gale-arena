@@ -17,7 +17,10 @@ export const guards = (b, team) => b.units.filter((u) => u.team === team && u.k 
 export function trial(config, before = false) {
   const b = init(17, ...config.map(plan), [14, 0, 0, 0, 0])
   // The same legacy path used when opening unmarked v24 reports.
-  if (before) delete b.rankTurns
+  if (before) {
+    delete b.rankTurns
+    b.legacyBypass = true
+  }
   const tape = recording(b)
   const data = config.map((cols) => ({ cols, settled: null, jam: 0, arrived: [] }))
   const totals = [[0, 0]]

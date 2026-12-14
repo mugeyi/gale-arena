@@ -3,7 +3,7 @@
   "version": "24.0.0",
   "description": "长风隘 · 3D AI 指挥对战",
   "scripts": {
-    "test": "node tests.js && node m1-tests.js && node cup-tests.js && node m3-tests.js && node motion-tests.js && node pose-tests.js && node ride-tests.js && node bow-tests.js && node bow-audit.js && node bow-continuity.js && node mount-tests.js && node mount-audit.js --check && node compare-tests.js",
+    "test": "node audit-run.mjs core",
     "start": "node server.js",
     "bench": "node browser.js",
     "league": "node league.js",
@@ -84,12 +84,12 @@
     "mount-bench": "node mount-browser.js --performance --natural && node mount-browser.js --performance && node mount-browser.js --performance --close && node mount-browser.js --performance --close --natural",
     "mount-cup": "node cup.js check mount-plan.json && node cup.js verify mounts-v24/sample.json",
     "mount-lab": "node mount-lab.js --check",
-    "mount-kit": "node mount-kit.js",
+    "mount-kit": "node audit-run.mjs kit",
     "mount-choices": "node mount-choices.js && node cup.js verify mounts-v24/choices.json && node mount-cup-browser.js --choices",
     "mount-verify": "node mount-browser.js && node mount-story.js && node mount-guide.js && node mount-stage.js && node mount-cup-browser.js",
     "mount-film": "node mount-film.js",
     "mount-pace": "node mount-tracks.js --check && node mount-pace.js --active",
-    "mount-check": "node mount-tracks.js --check && node mount-check.js && node wheel-check.js && node compare-check.js && node mount-outcomes.js",
+    "mount-check": "node audit-run.mjs history",
     "wheel-trial": "node wheel-trial.js screen && node wheel-trial.js slant && node wheel-trial.js relief",
     "wheel-browser": "node wheel-browser.js",
     "wheel-replay": "node wheel-replay.js",
@@ -103,7 +103,12 @@
     "wheel-bench": "node wheel-dual.js",
     "wheel-compare": "node wheel-dual.js --compare",
     "mount-layout": "node mount-layout.js",
-    "wheel-check": "node wheel-check.js"
+    "wheel-check": "node audit-run.mjs wheel",
+    "test:core": "node audit-run.mjs core",
+    "test:m42": "node audit-run.mjs m42",
+    "test:history": "node audit-run.mjs history",
+    "test:kit": "node kit-check.mjs",
+    "test:inputs": "node inputs-check.mjs"
   },
   "type": "module",
   "dependencies": {
@@ -113,5 +118,20 @@
   "devDependencies": {
     "playwright": "^1.66.0",
     "prettier": "^3.10.2"
-  }
+  },
+  "coreChecks": [
+    "tests.js",
+    "m1-tests.js",
+    "cup-tests.js",
+    "m3-tests.js",
+    "motion-tests.js",
+    "pose-tests.js",
+    "ride-tests.js",
+    "bow-tests.js",
+    "bow-audit.js",
+    "bow-continuity.js",
+    "mount-tests.js",
+    "mount-audit.js --check",
+    "compare-tests.js"
+  ]
 }

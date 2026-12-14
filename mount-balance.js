@@ -1,3 +1,4 @@
+import { studyInputs } from './source-inputs.js'
 // Frozen scenarios, fresh seeds, and matched one-variable ablations.
 // Reports are saved atomically and partials resume only on identical inputs.
 import { Worker, workerData, parentPort, isMainThread } from 'node:worker_threads'
@@ -12,7 +13,7 @@ import { mirror } from './arena.js'
 import { summary } from './debrief.js'
 import { kitPlan } from './riding-display.js'
 import { horseLife, capHP, down } from './mounts.js'
-const folder = 'mounts-v24/'
+const folder = '.experiments/v24/'
 // Offline controls below are loadout omissions at deployment. No such
 // option exists in an imported plan or tournament. The actual simulation,
 // unit motion and post-fall equipment rules are left unchanged.
@@ -29,27 +30,7 @@ for (const k of [2, 3, 4])
           for (const i of quick ? [0] : [0, 1, 2, 11]) jobs.push({ i, seed, field, slopes, k, variant })
 const hp = horseLife
 const digest = (x) => createHash('sha256').update(x).digest('hex')
-function fingerprint() {
-  const files = [
-    'mount-balance',
-    'riding-display',
-    'classic',
-    'returns',
-    'mounts',
-    'mount-contact',
-    'mount-summary',
-    'orders',
-    'sim',
-    'conditions',
-    'cavalry',
-    'arena',
-    'program',
-    'terrain',
-    'local',
-    'debrief',
-  ]
-  return Object.fromEntries(files.map((k) => [k, digest(readFileSync(k + '.js'))]))
-}
+const fingerprint = () => studyInputs('mount-balance.js')
 function stamp(b) {
   const p = report(b)
   return {

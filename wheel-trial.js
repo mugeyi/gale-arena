@@ -1,3 +1,4 @@
+import { studyInputs } from './source-inputs.js'
 // Matched policy trials. No direct engine edits or unit changes. Use the same
 // pre-order cohort in both branches, even if it falls before moving a metre.
 import { Worker, workerData, parentPort, isMainThread } from 'node:worker_threads'
@@ -11,7 +12,7 @@ import { mirror } from './arena.js'
 import { summary } from './debrief.js'
 import { destinations, peel } from './wheel-plan.js'
 import { mountRules } from './cavalry.js'
-const folder = 'mounts-v24/wheel/'
+const folder = '.experiments/v24/wheel/'
 const tag = process.argv[2] ?? 'screen'
 const trial = tag === 'screen' || tag === 'mini'
 const relief = tag === 'relief'
@@ -26,12 +27,7 @@ for (const j of trial ? [0, 4, 9] : relief ? [7] : [0, 4, 9, 11])
 if (tag === 'mini') jobs.length = 1
 const version = mountRules
 const digest = (x) => createHash('sha256').update(x).digest('hex')
-const fingerprint = () =>
-  Object.fromEntries(
-    'wheel-trial wheel-plan classic returns mounts mount-contact mount-summary orders sim conditions cavalry arena program terrain local debrief'
-      .split(' ')
-      .map((name) => [name, digest(readFileSync(name + '.js'))]),
-  )
+const fingerprint = () => studyInputs('wheel-trial.js')
 const stamp = (b) => {
   const r = report(b)
   return { state: digest(JSON.stringify(r)), events: digest(JSON.stringify(r.events)) }

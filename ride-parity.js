@@ -1,6 +1,7 @@
 // Recompute the entire current round robin in independent Edge contexts.
 // No WebGL, command transport, cache of Node results or common rounding layer.
 import { chromium } from 'playwright'
+import { studyInputs, studyKey, leagueKey } from './source-inputs.js'
 import { serve } from './server.js'
 import { readFileSync, writeFileSync, renameSync, existsSync, unlinkSync, mkdirSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
@@ -10,11 +11,13 @@ import { once } from 'node:events'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
-const path = 'mounts-v24/parity.json'
+const path = '.experiments/v24/parity.json'
 const partial = path + '.partial'
 const read = (f) => JSON.parse(readFileSync(f))
 const jobs = plans.flatMap((_, i) => plans.slice(i).map((_, k) => [i, i + k]))
 function digest(edge, source = '') {
+  if (!source) return studyKey(studyInputs('ride-parity.js', ['sim.js']), edge)
+  // v22 and v23 have a fixed, pre-manifest digest in their published evidence.
   const h = createHash('sha256').update(edge)
   for (const name of [
     'sim',
@@ -26,13 +29,12 @@ function digest(edge, source = '') {
     'terrain',
     'classic',
     'ride-parity',
-    ...(!source ? ['mounts', 'mount-contact'] : []),
   ])
     h.update(readFileSync(source + name + '.js'))
   return h.digest('hex')
 }
 async function run() {
-  mkdirSync('mounts-v24', { recursive: true })
+  mkdirSync('.experiments/v24', { recursive: true })
   const server = serve(0)
   await once(server, 'listening')
   let browser
@@ -109,14 +111,17 @@ async function run() {
   }
 }
 export function checkParity(version = 24) {
-  const folder = version === 22 ? 'ride-v22/' : version === 23 ? 'bows-v23/' : 'mounts-v24/'
+  const folder = version === 22 ? 'ride-v22/' : version === 23 ? 'bows-v23/' : '.experiments/v24/'
   const { edge, fingerprint, rows } = read(folder + 'parity.json')
   assert.equal(
     fingerprint,
     digest(edge, version === 24 ? '' : 'baseline-v' + version + '/'),
     'stale browser data',
   )
-  const peers = read(folder + 'league.json')
+  const target = folder + 'league.json'
+  const saved = read(target)
+  if (version === 24) assert.equal(saved.fingerprint, leagueKey(target), 'stale Node data')
+  const peers = version === 24 ? saved.all : saved
   assert.equal(rows.length, jobs.length)
   assert.equal(peers.length, jobs.length)
   let matches = 0

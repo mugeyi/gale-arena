@@ -1,3 +1,4 @@
+import { studyInputs } from './source-inputs.js'
 // Frozen scenarios, fresh seeds, and matched one-variable ablations.
 // Reports are saved atomically and partials resume only on identical inputs.
 import { Worker, workerData, parentPort, isMainThread } from 'node:worker_threads'
@@ -12,7 +13,7 @@ import { mirror } from './arena.js'
 import { summary } from './debrief.js'
 import { adapt } from './mount-plans.js'
 import { horseLife } from './mounts.js'
-const folder = 'mounts-v24/'
+const folder = '.experiments/v24/'
 const tag = process.argv[2] ?? 'after'
 const modes = ['after', 'fresh', 'orders', 'reserves']
 assert(modes.includes(tag))
@@ -33,27 +34,7 @@ for (const field of list)
     for (const seed of schedule) for (const [i, j] of pairs) jobs.push({ i, j, field, slopes, seed })
 const hp = horseLife
 const digest = (x) => createHash('sha256').update(x).digest('hex')
-function fingerprint() {
-  const files = [
-    'mount-study',
-    'mount-plans',
-    'classic',
-    'returns',
-    'mounts',
-    'mount-contact',
-    'mount-summary',
-    'orders',
-    'sim',
-    'conditions',
-    'cavalry',
-    'arena',
-    'program',
-    'terrain',
-    'local',
-    'debrief',
-  ]
-  return Object.fromEntries(files.map((k) => [k, digest(readFileSync(k + '.js'))]))
-}
+const fingerprint = () => studyInputs('mount-study.js')
 function stamp(b) {
   const p = report(b)
   return {

@@ -1,3 +1,5 @@
+import { existsSync as hasSeal } from 'node:fs'
+if (!hasSeal('.sealed-v24')) throw Error('Historical audit: node audit-run.mjs kit')
 // Exercise only the files in a real extraction of the distribution.
 import { readFileSync, writeFileSync, readdirSync, mkdtempSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -75,7 +77,8 @@ const record = {
   results: [cup, rep, mine].map((p) => hex(readFileSync(p))),
   sample: archive.result,
 }
-writeFileSync('mounts-v24/kit-check.json', JSON.stringify(record, null, 2) + '\n')
+const expected = JSON.parse(readFileSync('mounts-v24/kit-check.json'))
+assert.deepEqual(record, { ...expected, node: process.version })
 console.log(
   'PASS',
   Object.keys(files).length,

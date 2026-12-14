@@ -1,3 +1,4 @@
+import { studyInputs } from './source-inputs.js'
 // Matched 50v50 observations. Witnesses never mutate game objects. Each row
 // includes only the forward leg in the totals; reversed legs are independent checks.
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'
@@ -27,23 +28,7 @@ const packet = (b) => {
     count: r.events.length,
   }
 }
-function fingerprint() {
-  return Object.fromEntries(
-    [
-      'sim',
-      'orders',
-      'conditions',
-      'cavalry',
-      'local',
-      'program',
-      'terrain',
-      'classic',
-      'arena',
-      'riding-display',
-      'bow-study',
-    ].map((n) => [n, digest(readFileSync((n === 'bow-study' ? '' : source) + n + '.js'))]),
-  )
-}
+const fingerprint = () => studyInputs('bow-study.js', ['sim', 'orders', 'arena', 'cavalry'].map(n => source.slice(2) + n + '.js'))
 const cases = indices.flatMap((a, i) => indices.slice(i + 1).map((b) => [a, b]))
 const jobs = []
 for (const field of fields)
@@ -279,8 +264,8 @@ function run(index) {
 if (!isMainThread) {
   for (const i of workerData) parentPort.postMessage(run(i))
 } else {
-  mkdirSync('bows-v23', { recursive: true })
-  const file = 'bows-v23/' + mode + '.json',
+  mkdirSync('.experiments/bow', { recursive: true })
+  const file = '.experiments/bow/' + mode + '.json',
     part = file + '.partial',
     inputs = fingerprint()
   const info = { mode, mask, version: process.version, inputs }

@@ -1,3 +1,5 @@
+import { existsSync as hasSeal } from 'node:fs'
+if (!hasSeal('.sealed-v24')) throw Error('Historical audit: node audit-run.mjs mount')
 // Release audit. No random inputs, external services, or rendering inside the model.
 // Validate saved evidence; --save explicitly replaces only the derived overview.
 import { readFileSync, writeFileSync } from 'node:fs'

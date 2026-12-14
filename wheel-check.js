@@ -1,3 +1,5 @@
+import { existsSync as hasSeal } from 'node:fs'
+if (!hasSeal('.sealed-v24')) throw Error('Historical audit: node audit-run.mjs wheel')
 // Aggregate complete scenarios, not renderer frames or the swapped halves as extra samples.
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'

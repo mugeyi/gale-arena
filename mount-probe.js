@@ -2,6 +2,7 @@
 // stop a rider's hypothetical budget at the first casualty or the original
 // end of observation. Never use this as evidence of v24 survival.
 import { Worker, parentPort, isMainThread, workerData } from 'node:worker_threads'
+import { sources, studyKey } from './source-inputs.js'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -11,7 +12,7 @@ import { profile } from './baseline-v23/cavalry.js'
 import { melee, silhouette } from './baseline-v23/conditions.js'
 import { arrowPoint, closePoint, recipient } from './mount-contact.js'
 const src = JSON.parse(readFileSync('bows-v23/after.json')).rows
-const folder = 'mounts-v24/'
+const folder = '.experiments/probe/'
 const spans = [0.32, 0.43, 0.54, 0.66]
 const budgets = [
   [106, 78, 144, 44],
@@ -125,7 +126,13 @@ if (!isMainThread) {
   mkdirSync(folder, { recursive: true })
   let rows = []
   const cache = folder + 'points.json'
-  if (process.argv.includes('--read')) rows = JSON.parse(readFileSync(cache))
+  const key = () => studyKey(sources(['mount-probe.js']), src)
+  const fingerprint = key()
+  if (process.argv.includes('--read')) {
+    const saved = JSON.parse(readFileSync(cache))
+    assert.equal(saved.fingerprint, fingerprint, 'stale probe data')
+    rows = saved.rows
+  }
   else {
     await Promise.all(
       [0, 1, 2, 3].map(
@@ -148,7 +155,8 @@ if (!isMainThread) {
       rows.map((r) => r.index),
       src.map((r) => r.index),
     )
-    writeFileSync(cache, JSON.stringify(rows))
+    assert.equal(key(), fingerprint)
+    writeFileSync(cache, JSON.stringify({fingerprint, rows}))
   }
   const profile = spans.map((s) => tally(rows, s))
   writeFileSync(folder + 'probe.json', JSON.stringify(profile, null, 2) + '\n')

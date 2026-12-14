@@ -1,6 +1,7 @@
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'
 import { availableParallelism } from 'node:os'
 import { archive } from './replay.js'
+import { leagueKey } from './source-inputs.js'
 import { mountSummary } from './mount-summary.js'
 import { mirror } from './arena.js'
 import { plans, validate } from './orders.js'
@@ -14,7 +15,7 @@ const previous = args.includes('--v23')
 const study = prior || frozen || previous || args.includes('--v24')
 const studyVersion = prior ? 21 : frozen ? 22 : previous ? 23 : 24
 const source = studyVersion === 24 ? '' : 'baseline-v' + studyVersion + '/'
-const folder = studyVersion === 24 ? 'mounts-v24' : studyVersion === 23 ? 'bows-v23' : 'ride-v22'
+const folder = '.experiments/v' + studyVersion
 if (study && args.length !== 1) throw Error('请单独选择一个对照版本')
 if (study) args = []
 const slopes = args.includes('--slopes')
@@ -53,27 +54,24 @@ if (!isMainThread) {
 } else {
   if (slopes) throw Error('单局请提供种子')
   const pairs = plans.flatMap((_, i) => plans.slice(i).map((_, k) => [i, i + k]))
-  const n = Math.min(6, availableParallelism()),
-    all = args.length ? JSON.parse(readFileSync(baseline + '/league.json')) : []
-  if (args.length) {
+  const n = Math.min(6, availableParallelism())
+  const all = []
+  if (extend) {
+    const priorFile = baseline + '/league.json'
+    const saved = JSON.parse(readFileSync(priorFile))
+    assert.equal(saved.fingerprint, leagueKey(priorFile), 'Unversioned extension: use the original runner')
+    all.push(...saved.all)
     assert.deepEqual(
       plans.slice(0, baseline.endsWith('16') ? 11 : 10),
       JSON.parse(readFileSync(baseline + '/plans.json')),
     )
     assert.equal(all.length, baseline.endsWith('16') ? 66 : 55)
   }
-  const target = prior ? 'ride-v22/league-v21.json' : study ? folder + '/league.json' : 'league.json'
+  const target = folder + (study ? '/league.json' : '/local-league.json')
+  mkdirSync(folder, { recursive: true })
   const checkpoint = target + '.partial'
-  let fingerprint
+  const fingerprint = leagueKey(target, source)
   if (study) {
-    mkdirSync(folder, { recursive: true })
-    const digest = createHash('sha256').update(process.version).update(target)
-    const inputs = ['sim', 'orders', 'conditions', 'local', 'program', 'terrain', 'classic']
-    if (!prior) inputs.push('cavalry')
-    if (studyVersion === 24) inputs.push('mounts', 'mount-contact', 'mount-summary')
-    for (const file of [...inputs.map((f) => source + f), 'league', 'arena'])
-      digest.update(readFileSync(file + '.js'))
-    fingerprint = digest.digest('hex')
     if (existsSync(checkpoint)) {
       const saved = JSON.parse(readFileSync(checkpoint))
       if (saved.fingerprint === fingerprint) all.push(...saved.all)
@@ -109,7 +107,8 @@ if (!isMainThread) {
     assert.equal(all.find((p) => !p.i && !p.j).log[0].tick, control.tick)
   }
   all.sort((a, b) => a.i - b.i || a.j - b.j)
-  writeFileSync(target, JSON.stringify(all, null, 2) + '\n')
+  assert.equal(fingerprint, leagueKey(target, source), 'inputs changed during study')
+  writeFileSync(target, JSON.stringify({ fingerprint, all }, null, 2) + '\n')
   if (study && existsSync(checkpoint)) unlinkSync(checkpoint)
 }
 function hash(value) {
