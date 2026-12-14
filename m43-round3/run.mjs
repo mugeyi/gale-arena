@@ -24,8 +24,8 @@ for (const [file, h] of Object.entries({ ...m.engine, ...m.pins }))
   assert.equal(sha(readFileSync(file)), h, file)
 const plans = {}
 for (const [k, p] of Object.entries(m.files)) {
-  assert.equal(sha(raw(p.path)), p.sha256)
-  plans[k] = parsePlan(raw(p.path))
+  assert.equal(sha(readFileSync(p.path)), p.sha256)
+  plans[k] = parsePlan(readFileSync(p.path))
   assert.equal((await inspectPlan(plans[k])).id, p.id)
 }
 const log = dir + 'starts.ndjson'
