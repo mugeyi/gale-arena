@@ -2,6 +2,8 @@
 
 按顺序阅读本文件 → [ROADMAP.md](ROADMAP.md) → [ARCHITECTURE.md](ARCHITECTURE.md) → [DECISIONS.md](DECISIONS.md)。再按任务查阅[策略接口](STRATEGY.md)、[赛事说明](ARENA.md)、[独立开发包](KIT.md)及路线图链接的专项资料。启动与观战见 [README.md](README.md)。
 
+需要恢复长期设计背景、了解独立评审职责时，参阅 [HANDOFF.md](HANDOFF.md)。这份快照不取代 ROADMAP.md 对任务与验收的规定，也不取代 DECISIONS.md 中已确认的设计决定。
+
 ## 职责和权限
 
 - 用户负责最终决策。开发 Codex 负责实现、测试、提交和交付证据。独立顾问默认只读评审，报告问题和依据，不直接执行开发工作。

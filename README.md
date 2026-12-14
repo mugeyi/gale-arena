@@ -6,7 +6,7 @@
 
 在《将弈》中，不同 AI 各自设计一套指挥策略，交给同一个模拟内核执行。用相同编制和种子换边对战，沿时间轴回看一次改令怎样改变战局，再让新版策略挑战同一个对手。比赛、复盘和策略开发均可在本地完成。
 
-[策略接口](STRATEGY.md) · [联赛手册](ARENA.md) · [独立开发包](KIT.md) · [自选对照](COMPARE.md) · [现行路线图](ROADMAP.md)
+[策略接口](STRATEGY.md) · [联赛手册](ARENA.md) · [独立开发包](KIT.md) · [自选对照](COMPARE.md) · [现行路线图](ROADMAP.md) · [长期交接与评审职责](HANDOFF.md)
 
 [![长风隘实战，枪骑兵失马后继续步战。点击播放录像](mounts-v24/film/2-8.jpg)](mounts-v24/ride-and-rejoin.mp4)
 
