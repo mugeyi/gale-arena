@@ -385,7 +385,7 @@ trend.program = [
 ]
 plans.push(trend)
 const valid = (x, min, max) => Number.isFinite(x) && x >= min && x <= max
-export function validate(p, current = true, archery = current, horses = archery) {
+export function validate(p, current = true, archery = current, horses = archery, load = false) {
   const check = (b, k) => {
     if (!b) throw Error('策略格式错误 · ' + k)
   }
@@ -474,7 +474,7 @@ export function validate(p, current = true, archery = current, horses = archery)
         'when',
       )
   }
-  verifyProgram(p, current, archery, horses)
+  verifyProgram(p, current, archery, horses, load)
   return p
 }
 

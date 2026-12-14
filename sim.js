@@ -1,3 +1,4 @@
+import * as load from './m44-prototype/load.js'
 import {
   currentRules,
   lanceRules,
@@ -77,7 +78,13 @@ export function init(
   tight = routing,
   slopes = false,
   ruleset = !legacy && !classic && routing && tight ? currentRules : 0,
+  experiment = undefined,
 ) {
+  if (
+    experiment !== undefined &&
+    (experiment !== load.model || ruleset !== currentRules || classic || legacy || !routing || !tight)
+  )
+    throw Error('Unsupported experiment')
   const b = {
     ruleset,
     slopes,
@@ -87,7 +94,9 @@ export function init(
     tight,
     tick: 0,
     seed: seed >>> 0,
-    plans: [red, blue].map((p) => validate(p, !!ruleset, ruleset > lanceRules, !!(ruleset & mountRule))),
+    plans: [red, blue].map((p) =>
+      validate(p, !!ruleset, ruleset > lanceRules, !!(ruleset & mountRule), experiment === load.model),
+    ),
     memory: [Array(16).fill(0), Array(16).fill(0)],
     groups: [[], []],
     decisions: [],
@@ -152,12 +161,19 @@ export function init(
     })
   }
   if (ruleset & mountRule) attach(b)
+  if (experiment) {
+    Object.defineProperty(b, 'experiment', { value: experiment, enumerable: true })
+    for (const m of b.mounts) {
+      m.D = 0
+      m.q = 0
+    }
+  }
   if (ruleset === currentRules && b.plans.some((p) => p.rules.some(rankTurn))) b.rankTurns = true
   return b
 }
 const fixed = (x) => (Math.round(Math.abs(x) * 1e7) * Math.sign(x)) / 1e7 || 0
 
-export function observe(live, team, tight = true, tick = 0, mounts = undefined) {
+export function observe(live, team, tight = true, tick = 0, mounts = undefined, experiment = undefined) {
   const sign = team ? -1 : 1
   const view = (t) =>
     live
@@ -190,6 +206,12 @@ export function observe(live, team, tight = true, tick = 0, mounts = undefined) 
           ? {}
           : {
               ...(mounts ? { horse: mounts[u.mount]?.hp ?? 0, recover: recoveryLeft(u, tick) } : {}),
+              ...(experiment === load.model
+                ? {
+                    mountLoad: u.mounted ? mounts[u.mount].D : -1,
+                    quietTicks: u.mounted ? mounts[u.mount].q : -1,
+                  }
+                : {}),
               ready: Math.max(0, u.ready - tick),
               top: maxPace(u, stats[u.k][1]),
               ...(u.fast ? { fast: true, straight: u.straight } : {}),
@@ -224,8 +246,8 @@ function bounds(legacy) {
 function orders(b, live) {
   const [X, Z] = bounds(b.legacy)
   const snapshots = [
-    observe(live, 0, b.tight, b.tick, b.mounts),
-    observe(live, 1, b.tight, b.tick, b.mounts),
+    observe(live, 0, b.tight, b.tick, b.mounts, b.experiment),
+    observe(live, 1, b.tight, b.tick, b.mounts, b.experiment),
   ]
   for (let team of [0, 1]) {
     let [own, enemies] = snapshots[team]
@@ -373,7 +395,7 @@ function detour(u, live, face, left, top, tick, close) {
   const clearance = u.r + obstacle.r + 0.22 + offset * u.passSide
   return face + u.passSide * Math.min(1.24, Math.atan2(clearance, nearest * 0.72))
 }
-function move(b, u, live) {
+function move(b, u, live, t) {
   const [, , , , cycle, wind] = profile(u, stats[u.k]),
     baseSpeed = stats[u.k][1],
     top = maxPace(u, baseSpeed),
@@ -538,13 +560,32 @@ function move(b, u, live) {
     Math.abs(da) < 0.24 &&
     (left > 4 || (lance && (goal === target || (u.wind && u.charge))))
   if (u.fast && (!longRun || u.straight < 7)) speed = Math.min(speed, baseSpeed)
-  if (b.slopes && speed > 0) speed *= uphill(u.x, u.z, u.sign * Math.cos(u.a), u.sign * Math.sin(u.a))
+  const slope = b.slopes && speed > 0 ? uphill(u.x, u.z, u.sign * Math.cos(u.a), u.sign * Math.sin(u.a)) : 1
+  if (t) {
+    t.top = top
+    t.s0 = u.speed
+    t.original = speed
+    speed = Math.min(speed, load.cap(top, t.D))
+    t.target = speed
+    t.clipped = speed < t.original
+    t.request = t.original * slope
+  }
+  speed *= slope
   u.wanted = speed
   u.speed += clamp(
     speed - u.speed,
     -(m ? 8 : 16) / hz,
     (longRun && left > 4 && u.speed >= 1.4 ? straightAcceleration : m ? 3.5 : 10) / hz,
   )
+  if (t) {
+    t.w = speed
+    t.s1 = u.speed
+    t.coast = u.speed > speed && t.s0 > u.speed
+    t.freeSpeed =
+      t.s0 +
+      clamp(t.request - t.s0, -8 / hz, (longRun && left > 4 && t.s0 >= 1.4 ? straightAcceleration : 3.5) / hz)
+    t.integrated = t.clipped && fixed(t.freeSpeed) !== fixed(t.s1)
+  }
   u.dx = (u.sign * Math.cos(u.a) * u.speed) / hz
   u.dz = (u.sign * Math.sin(u.a) * u.speed) / hz
   if (speed > 0.8 && left > 1.2) {
@@ -565,6 +606,10 @@ function move(b, u, live) {
       let risk = clamp((rr + 0.48 - front) / 0.54, 0, 1) * (1 - Math.abs(lat) / rr)
       brake = Math.min(brake, 1 - 0.63 * risk)
       side += risk * (lat === 0 ? (u.idx > v.idx ? 1 : -1) : Math.sign(-lat))
+    }
+    if (t) {
+      t.brake = brake
+      t.side = clamp(side, -0.48, 0.48)
     }
     side = (clamp(side, -0.48, 0.48) * u.speed) / hz
     u.dx = u.dx * brake - side * fz
@@ -696,10 +741,11 @@ function fire(b, u, v) {
   })
   b.events.push([b.tick, 'fire', u.id, v.id])
 }
-export function step(b) {
+export function step(b, readLoad) {
   if (b.classic) return classicStep(b)
   if (b.result) return
   const live = b.units.filter((u) => u.hp > 0)
+  const rows = b.experiment === load.model ? load.begin(live, b.mounts) : null
   if (b.tick % 10 === 0) orders(b, live)
   b.tick++
   for (const u of live) u.braced = formed(u, live)
@@ -709,7 +755,8 @@ export function step(b) {
   if (b.ruleset) for (const u of live) if (!down(u)) updateLoadout(b, u, live)
   for (let u of live)
     if (down(u)) slide(b, u)
-    else move(b, u, live)
+    else move(b, u, live, rows?.get(u))
+  if (rows) load.shadow(rows, live, separate, fixed)
   for (let u of live) {
     u.px = u.x
     u.pz = u.z
@@ -741,6 +788,7 @@ export function step(b) {
         u.run = u.aligned && forward >= 4.8 ? fixed(u.run + Math.min(forward, u.speed) / hz) : 0
     }
   }
+  if (rows) load.project(rows, live, fixed)
   for (const u of live) u.braced = formed(u, live)
   for (let u of live) {
     if (!u.wind || --u.wind) continue
@@ -824,6 +872,7 @@ export function step(b) {
       b.events.push([b.tick, 'death', u.id])
       if (u.k === 5) fallen.push(u.team)
     }
+  if (rows) load.settle(rows, b.mounts, fixed, readLoad)
   if (fallen.length || b.tick >= limit) {
     b.result = {
       winner: fallen.length === 1 ? 1 - fallen[0] : -1,
@@ -841,6 +890,7 @@ export const report = (b) =>
   JSON.parse(
     JSON.stringify({
       ...(b.ruleset ? { ruleset: b.ruleset } : {}),
+      ...(b.experiment ? { experiment: b.experiment } : {}),
       tick: b.tick,
       memory: b.memory,
       decisions: b.decisions,

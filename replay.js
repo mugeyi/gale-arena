@@ -60,6 +60,8 @@ export function recording(start) {
 }
 
 export function archive(b) {
+  if (b.experiment || b.mounts?.some((m) => 'D' in m || 'q' in m))
+    throw Error('Experiment requires its own envelope')
   const counts = [0, 1].map((team) =>
     [0, 1, 2, 3, 4].map((k) => b.units.filter((u) => u.team === team && u.k === k).length),
   )
@@ -98,6 +100,7 @@ export function archive(b) {
 }
 // Never trust saved world state. Rebuild from the inputs, then compare.
 export function restore(file) {
+  if (file?.experiment) throw Error('Not a formal replay')
   if (
     ![2, 3, 4, 5, 6, 7, 8, 9, 10].includes(file?.version) ||
     (Object.hasOwn(file, 'movementVersion') &&

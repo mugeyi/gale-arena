@@ -39,7 +39,8 @@ const fields = new Set([
 const register = /^m(?:[0-9]|1[0-5])$/
 const folds = ['sum', 'least', 'most']
 const bounded = (x) => Math.round(Math.max(-1e6, Math.min(1e6, x)) * 1e5) / 1e5 || 0
-export function verifyProgram(p, current = true, archery = current, horses = archery) {
+export function verifyProgram(p, current = true, archery = current, horses = archery, load = false) {
+  let personal = false
   let cost = 0,
     wall = false,
     local = false
@@ -64,6 +65,7 @@ export function verifyProgram(p, current = true, archery = current, horses = arc
         if (cost > budget) throw Error('策略超过每轮 65536 条表达式指令预算')
         return
       }
+      if (load && personal && self && !item && ['me.mountLoad', 'me.quietTicks'].includes(e)) return
       if (fields.has(e) || register.test(e)) return
       if (
         horses &&
@@ -133,11 +135,13 @@ export function verifyProgram(p, current = true, archery = current, horses = arc
   }
   for (let r of p.rules) {
     if ('quota' in r) check(r.quota, 1)
+    personal = true
     if ('priority' in r) {
       if (!('quota' in r)) throw Error('priority 需要 quota')
       check(r.priority, 50, true)
     }
     if ('if' in r) check(r.if, 50, true)
+    personal = false
     if ('score' in r) check(r.score, 2500, true, true)
     if ('face' in r) check(r.face, 50, true)
     if (r.at) for (let e of r.at) check(e, 50, true)
