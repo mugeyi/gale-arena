@@ -31,11 +31,18 @@ export function damageTotal(hits) {
   return out
 }
 
+function checkZero(first,dead,recorded,path,event) {
+  const tick=first.tick??0
+  check(dead===tick && (recorded??0)===tick,path,
+    (tick?first.ref+' 首次归零步 '+tick:'未归零')+'，dead='+dead+'，'+event+'='+(recorded??0))
+}
+
 export function eventIndex({units,mounts,tick,events,result}) {
   check(array(events),'/events')
   const life=units.map(u=>u.capacity??footHP[u.k]), horses=mounts.map(m=>m.capacity)
   const people=units.map(()=>[]), groups=new Map(), warnings=[]
   const timeline=[], marks=units.map(()=>({}))
+  const firstZero={person:units.map(()=>absent),mount:mounts.map(()=>absent)}
   let last=0, ending=false
   for(const [i,raw] of events.entries()){
     const ref='/events/'+i
@@ -72,6 +79,12 @@ export function eventIndex({units,mounts,tick,events,result}) {
         continue
       }
       check(!marks[a][type],ref,'重复退出或恢复')
+      // In v10 all damage entries precede exits, even for simultaneous casualties.
+      if(type==='death') check(!life[a],ref,'死亡记录早于人员生命归零')
+      if(type==='mount-down'||type==='mount-loose')
+        check(!marks[a].death && (type==='mount-down'?!horses[u.mount]:!life[a] && horses[u.mount]>0),
+          ref,'坐骑退出须在对应归零后、骑手死亡记录前')
+      if(type==='unseated') check(marks[a]['mount-down']===t && life[a]>0,ref,'须先记录同步倒马且骑手生还')
       marks[a][type]=t
       if(type!=='death') {
         check(u.mount!=null,ref+'/2')
@@ -101,10 +114,15 @@ export function eventIndex({units,mounts,tick,events,result}) {
     const rawDamage=mounted?horse:amount
     check(entity!=null && int(rawDamage)&&rawDamage>0 && (mounted?amount===0:horse===undefined),ref,'伤害通道或数额无效')
     check(!units[b].dead||units[b].dead>=t,ref+'/3')
+    const victim=marks[b]
+    check(!victim.death && victim['mount-down']!==t && victim['mount-loose']!==t,
+      ref,'同一步伤害不能晚于受害者退出记录')
     if(mounted) check(!mounts[entity].exit||mounts[entity].exit>=t,ref+'/3')
     const loss=Math.min(pool[entity],rawDamage)
     pool[entity]-=loss
     const channel=mounted?'mount':'person'
+    // First exhaustion in ledger order, not attribution of a synchronous kill.
+    if(loss>0 && pool[entity]===0) firstZero[channel][entity]={tick:t,ref}
     e.damage={channel,entity,raw:rawDamage,loss,over:rawDamage-loss}
     e.attack=hit[1]
     e.blocked=hit[2]==='-block'
@@ -127,17 +145,19 @@ export function eventIndex({units,mounts,tick,events,result}) {
   for(const u of units){
     const ref='/units/'+u.id, m=mounts[u.mount], seen=marks[u.id]
     check(u.hp===life[u.id],ref+'/hp','人员生命与已识别伤害不符')
-    check(u.dead===(seen.death??0)&&!!u.dead===(u.hp===0),ref+'/dead')
+    checkZero(firstZero.person[u.id],u.dead,seen.death,ref+'/dead','death')
     if(!m) continue
     check(m.hp===horses[m.id],'/mounts/'+m.id+'/hp','坐骑生命与已识别伤害不符')
-    check(m.dead===(seen['mount-down']??0)&&m.loose===(seen['mount-loose']??0)&&
-      !!m.dead===(m.hp===0)&&!(m.dead&&m.loose)&&(m.exit??0)===(m.dead||m.loose)&&
-      u.mounted===!m.exit && (!m.loose||m.loose===u.dead),'/mounts/'+m.id+'/exit')
-    check(u.fall===(seen.unseated??0) && u.up===(seen['on-foot']??0) &&
-      (!u.up||u.fall&&u.up>u.fall) && (u.fall?u.fall===m.dead && u.dead!==u.fall:
-        !m.exit||u.dead===m.exit),ref+'/fall')
+    checkZero(firstZero.mount[m.id],m.dead,seen['mount-down'],'/mounts/'+m.id+'/dead','mount-down')
+    const loose=m.dead?0:u.dead
+    check(m.loose===loose && (seen['mount-loose']??0)===loose &&
+      (m.exit??0)===(m.dead||loose) && u.mounted===!m.exit && (!u.dead||m.exit<=u.dead),
+      '/mounts/'+m.id+'/exit','坐骑退出步、活马离场或骑手死亡步矛盾，owner='+u.id)
+    const fall=m.dead && u.dead!==m.dead?m.dead:0
+    check(u.fall===fall && (seen.unseated??0)===fall,ref+'/fall','仅失马生还者同一步落马，预期 '+fall)
+    check(u.up===(seen['on-foot']??0) && (!u.up||fall&&u.up>fall),ref+'/up','起身记录与落马步矛盾')
   }
-  return {timeline,people,warnings,find:indexed(timeline,['index','ref','attacker','victim','type','tick'])}
+  return {timeline,people,firstZero,warnings,find:indexed(timeline,['index','ref','attacker','victim','type','tick'])}
 }
 
 export function resources(team,units,mounts,timeline) {

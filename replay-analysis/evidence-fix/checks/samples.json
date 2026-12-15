@@ -1,0 +1,5882 @@
+[
+  {
+    "label": "赛事首行",
+    "source": "mounts-v24/sample.json",
+    "view": "tournament",
+    "filters": {
+      "row": 0
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843",
+        "bytes": 39074,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "cup",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "schedule, content IDs, standings, selected totals, stamp format",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "format": "gale-cup/4",
+        "api": "gale-plan/5",
+        "rules": "gale-m4/3",
+        "fields": [
+          "standard",
+          "mounted"
+        ],
+        "seeds": [
+          17,
+          53
+        ],
+        "slopes": false,
+        "batch": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843",
+        "players": [
+          {
+            "i": 0,
+            "ref": "/spec/entries/0",
+            "name": "铁壁推进",
+            "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            },
+            "cost": 3480,
+            "budget": 65536
+          },
+          {
+            "i": 1,
+            "ref": "/spec/entries/1",
+            "name": "双翼奔袭",
+            "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            },
+            "cost": 1058,
+            "budget": 65536
+          },
+          {
+            "i": 2,
+            "ref": "/spec/entries/2",
+            "name": "离鞍归列",
+            "id": "b8943fd49f25a89776d41119d4cc9372304cc5b6d9cd7a42e9419d1e23a558df",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            },
+            "cost": 1652,
+            "budget": 65536
+          }
+        ],
+        "pairs": 12,
+        "stamps": "readable-only",
+        "checks": "赛程/人员内容ID/3-1-0/名次/伤害与射击冲击总数，未复核全部细项"
+      },
+      "view": "tournament",
+      "filters": {
+        "row": 0
+      },
+      "coverage": {
+        "count": 1
+      },
+      "level": "L0",
+      "standingsAll": [
+        {
+          "i": 1,
+          "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "name": "双翼奔袭",
+          "win": 5,
+          "draw": 0,
+          "loss": 3,
+          "points": 15,
+          "damage": 33839,
+          "shots": 1001,
+          "hits": 717,
+          "charges": 21,
+          "rank": 1
+        },
+        {
+          "i": 2,
+          "id": "b8943fd49f25a89776d41119d4cc9372304cc5b6d9cd7a42e9419d1e23a558df",
+          "name": "离鞍归列",
+          "win": 5,
+          "draw": 0,
+          "loss": 3,
+          "points": 15,
+          "damage": 33393,
+          "shots": 1488,
+          "hits": 968,
+          "charges": 13,
+          "rank": 1
+        },
+        {
+          "i": 0,
+          "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "name": "铁壁推进",
+          "win": 2,
+          "draw": 0,
+          "loss": 6,
+          "points": 6,
+          "damage": 31315,
+          "shots": 1220,
+          "hits": 922,
+          "charges": 34,
+          "rank": 3
+        }
+      ],
+      "matched": 1,
+      "matches": [
+        {
+          "ref": "/rows/0",
+          "row": 0,
+          "groupId": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843/row/0",
+          "field": "standard",
+          "seed": 17,
+          "slopes": false,
+          "i": 0,
+          "j": 1,
+          "plans": [
+            "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+            "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91"
+          ],
+          "tick": 929,
+          "reason": "commander",
+          "winner": 1,
+          "winnerPlayer": 1,
+          "sides": [
+            {
+              "alive": 4,
+              "lord": 0,
+              "first": 876,
+              "damage": 3109,
+              "byRole": [
+                705,
+                469,
+                514,
+                730,
+                633,
+                58
+              ],
+              "sources": [
+                84,
+                62,
+                0,
+                0,
+                0,
+                0
+              ],
+              "kits": {
+                "blocks": 23,
+                "open": 21,
+                "sword": 10,
+                "lance": 6,
+                "lost": 3,
+                "hits": 40,
+                "damage": 364,
+                "first": {
+                  "tick": 303,
+                  "id": 39
+                }
+              },
+              "bows": {
+                "bow": {
+                  "draw": 9,
+                  "sword": 8,
+                  "bow": 0,
+                  "lost": 1,
+                  "hits": 9,
+                  "damage": 85,
+                  "resumed": 0,
+                  "blocks": 0,
+                  "open": 0,
+                  "stowed": 0,
+                  "changing": 0,
+                  "first": {
+                    "tick": 648,
+                    "id": 34
+                  },
+                  "firstCut": {
+                    "tick": 658,
+                    "id": 34
+                  },
+                  "firstReturn": null,
+                  "firstShot": null
+                },
+                "rider": {
+                  "draw": 6,
+                  "sword": 6,
+                  "bow": 3,
+                  "lost": 0,
+                  "hits": 17,
+                  "damage": 165,
+                  "resumed": 3,
+                  "blocks": 3,
+                  "open": 2,
+                  "stowed": 7,
+                  "changing": 3,
+                  "first": {
+                    "tick": 298,
+                    "id": 43
+                  },
+                  "firstCut": {
+                    "tick": 314,
+                    "id": 43
+                  },
+                  "firstReturn": {
+                    "tick": 565,
+                    "id": 43
+                  },
+                  "firstShot": {
+                    "tick": 578,
+                    "id": 43
+                  }
+                }
+              },
+              "mounts": {
+                "total": 14,
+                "riding": 3,
+                "lost": 8,
+                "loose": 3,
+                "fallen": 8,
+                "recovered": 5,
+                "interrupted": 3,
+                "footAlive": 1,
+                "stillDown": 0,
+                "joint": 0,
+                "horseHits": 34,
+                "horseDamage": 662,
+                "footActions": 7,
+                "fought": 4,
+                "footFire": 1,
+                "footBlade": 4,
+                "footSpear": 2,
+                "footLord": 0,
+                "footSwaps": 1,
+                "firstFall": {
+                  "tick": 643,
+                  "id": 45
+                },
+                "firstRise": {
+                  "tick": 730,
+                  "id": 39
+                },
+                "firstAction": {
+                  "tick": 771,
+                  "id": 43
+                },
+                "firstLoose": {
+                  "tick": 734,
+                  "id": 37
+                },
+                "captain": null
+              },
+              "charges": 1,
+              "shots": 110,
+              "hits": 101
+            },
+            {
+              "alive": 26,
+              "lord": 146,
+              "first": null,
+              "damage": 4403,
+              "byRole": [
+                1765,
+                1603,
+                527,
+                266,
+                242,
+                0
+              ],
+              "sources": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "kits": {
+                "blocks": 25,
+                "open": 27,
+                "sword": 6,
+                "lance": 0,
+                "lost": 0,
+                "hits": 19,
+                "damage": 122,
+                "first": {
+                  "tick": 254,
+                  "id": 86
+                }
+              },
+              "bows": {
+                "bow": {
+                  "draw": 0,
+                  "sword": 0,
+                  "bow": 0,
+                  "lost": 0,
+                  "hits": 0,
+                  "damage": 0,
+                  "resumed": 0,
+                  "blocks": 0,
+                  "open": 0,
+                  "stowed": 0,
+                  "changing": 0,
+                  "first": null,
+                  "firstCut": null,
+                  "firstReturn": null,
+                  "firstShot": null
+                },
+                "rider": {
+                  "draw": 6,
+                  "sword": 6,
+                  "bow": 0,
+                  "lost": 0,
+                  "hits": 20,
+                  "damage": 70,
+                  "resumed": 0,
+                  "blocks": 7,
+                  "open": 20,
+                  "stowed": 2,
+                  "changing": 1,
+                  "first": {
+                    "tick": 308,
+                    "id": 93
+                  },
+                  "firstCut": {
+                    "tick": 318,
+                    "id": 95
+                  },
+                  "firstReturn": null,
+                  "firstShot": null
+                }
+              },
+              "mounts": {
+                "total": 14,
+                "riding": 1,
+                "lost": 6,
+                "loose": 7,
+                "fallen": 6,
+                "recovered": 6,
+                "interrupted": 0,
+                "footAlive": 0,
+                "stillDown": 0,
+                "joint": 0,
+                "horseHits": 42,
+                "horseDamage": 704,
+                "footActions": 9,
+                "fought": 5,
+                "footFire": 0,
+                "footBlade": 9,
+                "footSpear": 0,
+                "footLord": 0,
+                "footSwaps": 1,
+                "firstFall": {
+                  "tick": 279,
+                  "id": 86
+                },
+                "firstRise": {
+                  "tick": 309,
+                  "id": 86
+                },
+                "firstAction": {
+                  "tick": 315,
+                  "id": 86
+                },
+                "firstLoose": {
+                  "tick": 286,
+                  "id": 87
+                },
+                "captain": null
+              },
+              "charges": 2,
+              "shots": 117,
+              "hits": 81
+            }
+          ],
+          "directions": [
+            {
+              "id": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843/row/0/0",
+              "players": [
+                0,
+                1
+              ],
+              "state": "08a6df11bd7c07da791757af75a207c76cb20d044c0b81fdb92376493d1343e9",
+              "events": "89a4ad7fbe3f681bd5b115adbd8b731a372290e6a01d4315632534b229ed3a47",
+              "summary": "/rows/0/sides"
+            },
+            {
+              "id": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843/row/0/1",
+              "players": [
+                1,
+                0
+              ],
+              "state": "3d9ec2f6931c0dcafefd73bbb33a78a0995917877a1e2cc80ed556ab2cb3f5ed",
+              "events": "7869ebb64be8b59bb04258af8a0a51dc7733a68d1998a884da24ab46c540e2fd",
+              "summary": {
+                "quality": "notCollected",
+                "reason": "反向仅有校验戳"
+              }
+            }
+          ],
+          "verification": "static-only"
+        }
+      ],
+      "evidence": {
+        "root": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843",
+        "raw": "S0",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "OO 左帅",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "group",
+    "filters": {
+      "tick": 1760,
+      "unit": 49
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "tick": 1760,
+        "unit": 49
+      },
+      "coverage": {
+        "requested": {
+          "from": 1760,
+          "to": 1760
+        },
+        "observed": {
+          "from": 1760,
+          "to": 1760
+        },
+        "extent": "full",
+        "count": 1,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L2",
+      "columns": [
+        {
+          "tick": 1760,
+          "firstPossible": 1761,
+          "phase": "G",
+          "team": 0,
+          "rule": 1,
+          "mode": "attack",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 1770,
+            "survival": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retention": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retained": [
+              49
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "1750/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "1770/0/1",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "split": false,
+          "ref": "/decisions/176/groups/2",
+          "column": 1,
+          "instance": "1760/0/1",
+          "detached": false,
+          "size": 1,
+          "direct": {
+            "id": 1,
+            "team": 0,
+            "mode": "attack",
+            "status": "moving",
+            "ids": [
+              49
+            ],
+            "cx": -6.9338,
+            "cz": -2.98483,
+            "size": 1,
+            "cohesion": 1,
+            "width": 0,
+            "blocked": 0,
+            "arrived": 0,
+            "engaged": 0,
+            "x": 13.7685195,
+            "z": -6.6611194,
+            "face": 0
+          },
+          "members": [
+            49
+          ],
+          "change": {
+            "previous": "new",
+            "joined": [
+              49
+            ],
+            "fresh": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            }
+          },
+          "merged": false
+        }
+      ],
+      "rules": [
+        {
+          "tick": 1760,
+          "firstPossible": 1761,
+          "phase": "G",
+          "team": 0,
+          "rule": 1,
+          "mode": "attack",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 1770,
+            "survival": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retention": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retained": [
+              49
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "1750/rule/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "1770/rule/0/1",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "split": false,
+          "instance": "1760/rule/0/1",
+          "members": [
+            49
+          ],
+          "columns": [
+            "1760/0/1"
+          ],
+          "size": 1,
+          "change": {
+            "previous": "new",
+            "joined": [
+              49
+            ],
+            "fresh": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            }
+          },
+          "merged": false
+        }
+      ],
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "DD 左帅",
+    "source": "m43-round1/main/late-3-9-4-DD.json",
+    "view": "group",
+    "filters": {
+      "tick": 1760,
+      "unit": 49
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+        "bytes": 553418,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "40c335dc3c974f23b2d9bcf3d69b84a7bf043d2e7b37caa46a99dbec21e47bb6",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "1cf57852d647458d8767a1dda00afe0d5401f66275eda22edef12e1692b34d2c",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2400,
+        "result": {
+          "winner": -1,
+          "reason": "timeout",
+          "tick": 2400
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1386,
+        "beats": 240,
+        "columns": 2058,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "tick": 1760,
+        "unit": 49
+      },
+      "coverage": {
+        "requested": {
+          "from": 1760,
+          "to": 1760
+        },
+        "observed": {
+          "from": 1760,
+          "to": 1760
+        },
+        "extent": "full",
+        "count": 1,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L2",
+      "columns": [
+        {
+          "tick": 1760,
+          "firstPossible": 1761,
+          "phase": "G",
+          "team": 0,
+          "rule": 2,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 1770,
+            "survival": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retention": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retained": [
+              49
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "1750/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "1770/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "split": false,
+          "ref": "/decisions/176/groups/2",
+          "column": 2,
+          "instance": "1760/0/2",
+          "detached": false,
+          "size": 1,
+          "direct": {
+            "id": 2,
+            "team": 0,
+            "mode": "hold",
+            "status": "arrived",
+            "ids": [
+              49
+            ],
+            "cx": -6.9338,
+            "cz": -2.98483,
+            "size": 1,
+            "cohesion": 1,
+            "width": 0,
+            "blocked": 0,
+            "arrived": 1,
+            "engaged": 0,
+            "x": -7,
+            "z": -3,
+            "face": 0
+          },
+          "members": [
+            49
+          ],
+          "change": {
+            "previous": "1750/0/2",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              49
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 1,
+              "value": 0
+            },
+            "centerDelta": [
+              0,
+              0
+            ],
+            "flagsChanged": []
+          },
+          "merged": false
+        }
+      ],
+      "rules": [
+        {
+          "tick": 1760,
+          "firstPossible": 1761,
+          "phase": "G",
+          "team": 0,
+          "rule": 2,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 1770,
+            "survival": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retention": {
+              "n": 1,
+              "d": 1,
+              "value": 1
+            },
+            "retained": [
+              49
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "1750/rule/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "1770/rule/0/2",
+              "common": [
+                49
+              ]
+            }
+          ],
+          "split": false,
+          "instance": "1760/rule/0/2",
+          "members": [
+            49
+          ],
+          "columns": [
+            "1760/0/2"
+          ],
+          "size": 1,
+          "change": {
+            "previous": "1750/rule/0/2",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              49
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 1,
+              "value": 0
+            }
+          },
+          "merged": false
+        }
+      ],
+      "evidence": {
+        "root": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2400,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "DD 两侧节点",
+    "source": "m43-round1/main/late-3-9-4-DD.json",
+    "view": "summary",
+    "filters": {},
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+        "bytes": 553418,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "40c335dc3c974f23b2d9bcf3d69b84a7bf043d2e7b37caa46a99dbec21e47bb6",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "1cf57852d647458d8767a1dda00afe0d5401f66275eda22edef12e1692b34d2c",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2400,
+        "result": {
+          "winner": -1,
+          "reason": "timeout",
+          "tick": 2400
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1386,
+        "beats": 240,
+        "columns": 2058,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "summary",
+      "filters": {},
+      "level": "L1",
+      "sides": [
+        {
+          "team": 0,
+          "ordinary": [
+            {
+              "tick": 0,
+              "alive": 49
+            },
+            {
+              "tick": 182,
+              "alive": 48,
+              "ref": "/events/61"
+            },
+            {
+              "tick": 302,
+              "alive": 47,
+              "ref": "/events/212"
+            },
+            {
+              "tick": 401,
+              "alive": 46,
+              "ref": "/events/317"
+            },
+            {
+              "tick": 413,
+              "alive": 45,
+              "ref": "/events/338"
+            },
+            {
+              "tick": 471,
+              "alive": 44,
+              "ref": "/events/393"
+            },
+            {
+              "tick": 524,
+              "alive": 43,
+              "ref": "/events/424"
+            },
+            {
+              "tick": 534,
+              "alive": 42,
+              "ref": "/events/437"
+            },
+            {
+              "tick": 676,
+              "alive": 41,
+              "ref": "/events/579"
+            },
+            {
+              "tick": 678,
+              "alive": 40,
+              "ref": "/events/583"
+            },
+            {
+              "tick": 688,
+              "alive": 39,
+              "ref": "/events/594"
+            },
+            {
+              "tick": 713,
+              "alive": 38,
+              "ref": "/events/627"
+            },
+            {
+              "tick": 719,
+              "alive": 37,
+              "ref": "/events/638"
+            },
+            {
+              "tick": 727,
+              "alive": 36,
+              "ref": "/events/644"
+            },
+            {
+              "tick": 739,
+              "alive": 35,
+              "ref": "/events/655"
+            },
+            {
+              "tick": 769,
+              "alive": 34,
+              "ref": "/events/690"
+            },
+            {
+              "tick": 778,
+              "alive": 33,
+              "ref": "/events/707"
+            },
+            {
+              "tick": 796,
+              "alive": 32,
+              "ref": "/events/720"
+            },
+            {
+              "tick": 860,
+              "alive": 31,
+              "ref": "/events/770"
+            },
+            {
+              "tick": 868,
+              "alive": 30,
+              "ref": "/events/784"
+            },
+            {
+              "tick": 885,
+              "alive": 29,
+              "ref": "/events/806"
+            },
+            {
+              "tick": 907,
+              "alive": 28,
+              "ref": "/events/821"
+            },
+            {
+              "tick": 939,
+              "alive": 27,
+              "ref": "/events/849"
+            },
+            {
+              "tick": 959,
+              "alive": 26,
+              "ref": "/events/870"
+            },
+            {
+              "tick": 1015,
+              "alive": 25,
+              "ref": "/events/903"
+            },
+            {
+              "tick": 1052,
+              "alive": 24,
+              "ref": "/events/923"
+            },
+            {
+              "tick": 1096,
+              "alive": 23,
+              "ref": "/events/969"
+            },
+            {
+              "tick": 1116,
+              "alive": 22,
+              "ref": "/events/991"
+            },
+            {
+              "tick": 1116,
+              "alive": 21,
+              "ref": "/events/992"
+            },
+            {
+              "tick": 1138,
+              "alive": 20,
+              "ref": "/events/1016"
+            },
+            {
+              "tick": 1139,
+              "alive": 19,
+              "ref": "/events/1018"
+            },
+            {
+              "tick": 1164,
+              "alive": 18,
+              "ref": "/events/1032"
+            },
+            {
+              "tick": 1187,
+              "alive": 17,
+              "ref": "/events/1062"
+            },
+            {
+              "tick": 1240,
+              "alive": 16,
+              "ref": "/events/1109"
+            },
+            {
+              "tick": 1401,
+              "alive": 15,
+              "ref": "/events/1179"
+            },
+            {
+              "tick": 1495,
+              "alive": 14,
+              "ref": "/events/1210"
+            },
+            {
+              "tick": 1678,
+              "alive": 13,
+              "ref": "/events/1252"
+            },
+            {
+              "tick": 1713,
+              "alive": 12,
+              "ref": "/events/1260"
+            },
+            {
+              "tick": 1745,
+              "alive": 11,
+              "ref": "/events/1269"
+            },
+            {
+              "tick": 1866,
+              "alive": 10,
+              "ref": "/events/1286"
+            }
+          ],
+          "firstZero": {
+            "quality": "none",
+            "reason": "记录覆盖区间无此事件"
+          },
+          "lord": {
+            "id": 49,
+            "hp": 104,
+            "mount": 13,
+            "mountHP": 66,
+            "firstPerson": {
+              "tick": 1954,
+              "ref": "/events/1303"
+            },
+            "firstHorse": {
+              "quality": "none",
+              "reason": "记录覆盖区间无此事件"
+            },
+            "fall": {
+              "quality": "none",
+              "reason": "记录覆盖区间无此事件"
+            },
+            "up": {
+              "quality": "none",
+              "reason": "记录覆盖区间无此事件"
+            },
+            "dead": {
+              "quality": "none",
+              "reason": "记录覆盖区间无此事件"
+            }
+          },
+          "dealt": {
+            "person": {
+              "hits": 345,
+              "raw": 5253,
+              "loss": 4597,
+              "over": 656,
+              "proportional": 4597
+            },
+            "mount": {
+              "hits": 39,
+              "raw": 885,
+              "loss": 776,
+              "over": 109,
+              "proportional": 776
+            }
+          },
+          "received": {
+            "person": {
+              "hits": 283,
+              "raw": 4288,
+              "loss": 3927,
+              "over": 361,
+              "proportional": 3927
+            },
+            "mount": {
+              "hits": 40,
+              "raw": 874,
+              "loss": 759,
+              "over": 115,
+              "proportional": 759
+            }
+          }
+        },
+        {
+          "team": 1,
+          "ordinary": [
+            {
+              "tick": 0,
+              "alive": 49
+            },
+            {
+              "tick": 190,
+              "alive": 48,
+              "ref": "/events/70"
+            },
+            {
+              "tick": 215,
+              "alive": 47,
+              "ref": "/events/92"
+            },
+            {
+              "tick": 258,
+              "alive": 46,
+              "ref": "/events/153"
+            },
+            {
+              "tick": 282,
+              "alive": 45,
+              "ref": "/events/179"
+            },
+            {
+              "tick": 331,
+              "alive": 44,
+              "ref": "/events/235"
+            },
+            {
+              "tick": 362,
+              "alive": 43,
+              "ref": "/events/279"
+            },
+            {
+              "tick": 367,
+              "alive": 42,
+              "ref": "/events/289"
+            },
+            {
+              "tick": 419,
+              "alive": 41,
+              "ref": "/events/349"
+            },
+            {
+              "tick": 419,
+              "alive": 40,
+              "ref": "/events/350"
+            },
+            {
+              "tick": 420,
+              "alive": 39,
+              "ref": "/events/354"
+            },
+            {
+              "tick": 483,
+              "alive": 38,
+              "ref": "/events/407"
+            },
+            {
+              "tick": 507,
+              "alive": 37,
+              "ref": "/events/413"
+            },
+            {
+              "tick": 536,
+              "alive": 36,
+              "ref": "/events/439"
+            },
+            {
+              "tick": 549,
+              "alive": 35,
+              "ref": "/events/453"
+            },
+            {
+              "tick": 555,
+              "alive": 34,
+              "ref": "/events/455"
+            },
+            {
+              "tick": 622,
+              "alive": 33,
+              "ref": "/events/498"
+            },
+            {
+              "tick": 680,
+              "alive": 32,
+              "ref": "/events/588"
+            },
+            {
+              "tick": 692,
+              "alive": 31,
+              "ref": "/events/599"
+            },
+            {
+              "tick": 742,
+              "alive": 30,
+              "ref": "/events/660"
+            },
+            {
+              "tick": 803,
+              "alive": 29,
+              "ref": "/events/728"
+            },
+            {
+              "tick": 821,
+              "alive": 28,
+              "ref": "/events/741"
+            },
+            {
+              "tick": 829,
+              "alive": 27,
+              "ref": "/events/754"
+            },
+            {
+              "tick": 870,
+              "alive": 26,
+              "ref": "/events/789"
+            },
+            {
+              "tick": 911,
+              "alive": 25,
+              "ref": "/events/828"
+            },
+            {
+              "tick": 912,
+              "alive": 24,
+              "ref": "/events/831"
+            },
+            {
+              "tick": 912,
+              "alive": 23,
+              "ref": "/events/832"
+            },
+            {
+              "tick": 954,
+              "alive": 22,
+              "ref": "/events/866"
+            },
+            {
+              "tick": 1005,
+              "alive": 21,
+              "ref": "/events/896"
+            },
+            {
+              "tick": 1062,
+              "alive": 20,
+              "ref": "/events/940"
+            },
+            {
+              "tick": 1078,
+              "alive": 19,
+              "ref": "/events/950"
+            },
+            {
+              "tick": 1087,
+              "alive": 18,
+              "ref": "/events/960"
+            },
+            {
+              "tick": 1119,
+              "alive": 17,
+              "ref": "/events/997"
+            },
+            {
+              "tick": 1134,
+              "alive": 16,
+              "ref": "/events/1012"
+            },
+            {
+              "tick": 1153,
+              "alive": 15,
+              "ref": "/events/1025"
+            },
+            {
+              "tick": 1177,
+              "alive": 14,
+              "ref": "/events/1056"
+            },
+            {
+              "tick": 1209,
+              "alive": 13,
+              "ref": "/events/1077"
+            },
+            {
+              "tick": 1236,
+              "alive": 12,
+              "ref": "/events/1107"
+            },
+            {
+              "tick": 1293,
+              "alive": 11,
+              "ref": "/events/1142"
+            },
+            {
+              "tick": 1294,
+              "alive": 10,
+              "ref": "/events/1145"
+            },
+            {
+              "tick": 1302,
+              "alive": 9,
+              "ref": "/events/1147"
+            },
+            {
+              "tick": 1321,
+              "alive": 8,
+              "ref": "/events/1151"
+            },
+            {
+              "tick": 1420,
+              "alive": 7,
+              "ref": "/events/1187"
+            },
+            {
+              "tick": 1464,
+              "alive": 6,
+              "ref": "/events/1198"
+            },
+            {
+              "tick": 1521,
+              "alive": 5,
+              "ref": "/events/1213"
+            },
+            {
+              "tick": 1555,
+              "alive": 4,
+              "ref": "/events/1224"
+            },
+            {
+              "tick": 1983,
+              "alive": 3,
+              "ref": "/events/1320"
+            },
+            {
+              "tick": 2039,
+              "alive": 2,
+              "ref": "/events/1339"
+            },
+            {
+              "tick": 2097,
+              "alive": 1,
+              "ref": "/events/1356"
+            },
+            {
+              "tick": 2214,
+              "alive": 0,
+              "ref": "/events/1384"
+            }
+          ],
+          "firstZero": {
+            "tick": 2214,
+            "alive": 0,
+            "ref": "/events/1384",
+            "remainingSeconds": 9.3
+          },
+          "lord": {
+            "id": 99,
+            "hp": 41,
+            "mount": 27,
+            "mountHP": 0,
+            "firstPerson": {
+              "tick": 1593,
+              "ref": "/events/1228"
+            },
+            "firstHorse": {
+              "tick": 1598,
+              "ref": "/events/1230"
+            },
+            "fall": 1641,
+            "up": 1671,
+            "dead": {
+              "quality": "none",
+              "reason": "记录覆盖区间无此事件"
+            }
+          },
+          "dealt": {
+            "person": {
+              "hits": 283,
+              "raw": 4288,
+              "loss": 3927,
+              "over": 361,
+              "proportional": 3927
+            },
+            "mount": {
+              "hits": 40,
+              "raw": 874,
+              "loss": 759,
+              "over": 115,
+              "proportional": 759
+            }
+          },
+          "received": {
+            "person": {
+              "hits": 345,
+              "raw": 5253,
+              "loss": 4597,
+              "over": 656,
+              "proportional": 4597
+            },
+            "mount": {
+              "hits": 39,
+              "raw": 885,
+              "loss": 776,
+              "over": 109,
+              "proportional": 776
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "root": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2400,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "枪卫原反馈",
+    "source": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+    "view": "group",
+    "filters": {
+      "tick": 260,
+      "team": 0,
+      "column": 3,
+      "rule": 3
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "bytes": 265878,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "护卫 GP",
+            "id": "debef569ebc67108c2222d0bb7a35eb996a7d5e1e1cd02dcae13afae1504e98a",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "双翼直追探针",
+            "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 73024193,
+        "slopes": false,
+        "tick": 636,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 636
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 630,
+        "beats": 64,
+        "columns": 762,
+        "arrows": 2,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "column": 3,
+        "rule": 3,
+        "team": 0,
+        "tick": 260
+      },
+      "coverage": {
+        "requested": {
+          "from": 260,
+          "to": 260
+        },
+        "observed": {
+          "from": 260,
+          "to": 260
+        },
+        "extent": "full",
+        "count": 1,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L2",
+      "columns": [
+        {
+          "tick": 260,
+          "firstPossible": 261,
+          "phase": "G",
+          "team": 0,
+          "rule": 3,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 270,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retained": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "250/0/3",
+              "common": [
+                18,
+                19,
+                20,
+                21
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "270/0/3",
+              "common": [
+                18,
+                19,
+                20,
+                21
+              ]
+            }
+          ],
+          "split": false,
+          "ref": "/decisions/26/groups/1",
+          "column": 3,
+          "instance": "260/0/3",
+          "detached": false,
+          "size": 4,
+          "direct": {
+            "id": 3,
+            "team": 0,
+            "mode": "hold",
+            "status": "engaged",
+            "ids": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "cx": -27.82356,
+            "cz": -0.06241,
+            "size": 4,
+            "cohesion": 0.98271,
+            "width": 3.66461,
+            "blocked": 0,
+            "arrived": 1,
+            "engaged": 1,
+            "x": -26.7828768,
+            "z": -0.1433983,
+            "face": 0
+          },
+          "members": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "change": {
+            "previous": "250/0/3",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            },
+            "centerDelta": [
+              1.0376899999999978,
+              -0.022260000000000002
+            ],
+            "flagsChanged": [
+              "engaged",
+              "status"
+            ]
+          },
+          "merged": false
+        }
+      ],
+      "rules": [
+        {
+          "tick": 260,
+          "firstPossible": 261,
+          "phase": "G",
+          "team": 0,
+          "rule": 3,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 270,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retained": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "250/rule/0/3",
+              "common": [
+                18,
+                19,
+                20,
+                21
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "270/rule/0/3",
+              "common": [
+                18,
+                19,
+                20,
+                21
+              ]
+            }
+          ],
+          "split": false,
+          "instance": "260/rule/0/3",
+          "members": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "columns": [
+            "260/0/3"
+          ],
+          "size": 4,
+          "change": {
+            "previous": "250/rule/0/3",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              18,
+              19,
+              20,
+              21
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            }
+          },
+          "merged": false
+        }
+      ],
+      "evidence": {
+        "root": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 636,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "冲击原事件",
+    "source": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+    "view": "events",
+    "filters": {
+      "tick": 262,
+      "attacker": 88,
+      "victim": 18
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "bytes": 265878,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "护卫 GP",
+            "id": "debef569ebc67108c2222d0bb7a35eb996a7d5e1e1cd02dcae13afae1504e98a",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "双翼直追探针",
+            "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 73024193,
+        "slopes": false,
+        "tick": 636,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 636
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 630,
+        "beats": 64,
+        "columns": 762,
+        "arrows": 2,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "attacker": 88,
+        "tick": 262,
+        "victim": 18
+      },
+      "coverage": {
+        "requested": {
+          "from": 262,
+          "to": 262
+        },
+        "observed": {
+          "from": 262,
+          "to": 262
+        },
+        "extent": "full",
+        "count": 1,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L3",
+      "events": [
+        {
+          "index": 75,
+          "ref": "/events/75",
+          "tick": 262,
+          "type": "charge",
+          "raw": [
+            262,
+            "charge",
+            88,
+            18,
+            34,
+            29.9078046
+          ],
+          "phase": "X",
+          "actor": 88,
+          "team": 1,
+          "attacker": 88,
+          "otherTeam": 0,
+          "victim": 18,
+          "damage": {
+            "channel": "person",
+            "entity": 18,
+            "raw": 34,
+            "loss": 34,
+            "over": 0,
+            "proportional": 34
+          },
+          "attack": "charge",
+          "blocked": false,
+          "approach": 29.9078046
+        }
+      ],
+      "hits": {
+        "person": {
+          "hits": 1,
+          "raw": 34,
+          "loss": 34,
+          "over": 0,
+          "proportional": 34
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 636,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "四弓守中命中",
+    "source": "m43-round3/trace/B-O1-73024193-RL-v10.json",
+    "view": "events",
+    "filters": {
+      "victim": 50,
+      "from": 540,
+      "to": 542
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+        "bytes": 340240,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "四弓 RL",
+            "id": "589ab6e3d3899bfb3bc9a6dffde01da99ddc141d1c951973bbfdc3f97844e3e4",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "双翼奔袭",
+            "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            10,
+            12,
+            14,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 73024193,
+        "slopes": false,
+        "tick": 1145,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1145
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1094,
+        "beats": 115,
+        "columns": 1047,
+        "arrows": 2,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "from": 540,
+        "to": 542,
+        "victim": 50
+      },
+      "coverage": {
+        "requested": {
+          "from": 540,
+          "to": 542
+        },
+        "observed": {
+          "from": 540,
+          "to": 542
+        },
+        "extent": "full",
+        "count": 3,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L3",
+      "events": [
+        {
+          "index": 582,
+          "ref": "/events/582",
+          "tick": 540,
+          "type": "cut-block",
+          "raw": [
+            540,
+            "cut-block",
+            32,
+            50,
+            9
+          ],
+          "phase": "X",
+          "actor": 32,
+          "team": 0,
+          "attacker": 32,
+          "otherTeam": 1,
+          "victim": 50,
+          "damage": {
+            "channel": "person",
+            "entity": 50,
+            "raw": 9,
+            "loss": 9,
+            "over": 0,
+            "proportional": 9
+          },
+          "attack": "cut",
+          "blocked": true
+        },
+        {
+          "index": 584,
+          "ref": "/events/584",
+          "tick": 542,
+          "type": "cut-block",
+          "raw": [
+            542,
+            "cut-block",
+            34,
+            50,
+            9
+          ],
+          "phase": "X",
+          "actor": 34,
+          "team": 0,
+          "attacker": 34,
+          "otherTeam": 1,
+          "victim": 50,
+          "damage": {
+            "channel": "person",
+            "entity": 50,
+            "raw": 9,
+            "loss": 9,
+            "over": 0,
+            "proportional": 9
+          },
+          "attack": "cut",
+          "blocked": true
+        },
+        {
+          "index": 585,
+          "ref": "/events/585",
+          "tick": 542,
+          "type": "cut-block",
+          "raw": [
+            542,
+            "cut-block",
+            35,
+            50,
+            9
+          ],
+          "phase": "X",
+          "actor": 35,
+          "team": 0,
+          "attacker": 35,
+          "otherTeam": 1,
+          "victim": 50,
+          "damage": {
+            "channel": "person",
+            "entity": 50,
+            "raw": 9,
+            "loss": 9,
+            "over": 0,
+            "proportional": 9
+          },
+          "attack": "cut",
+          "blocked": true
+        }
+      ],
+      "hits": {
+        "person": {
+          "hits": 3,
+          "raw": 27,
+          "loss": 27,
+          "over": 0,
+          "proportional": 27
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 1145,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "四弓换令",
+    "source": "m43-round3/trace/B-O1-73024193-RL-v10.json",
+    "view": "group",
+    "filters": {
+      "unit": 32,
+      "from": 540,
+      "to": 550
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+        "bytes": 340240,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "四弓 RL",
+            "id": "589ab6e3d3899bfb3bc9a6dffde01da99ddc141d1c951973bbfdc3f97844e3e4",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "双翼奔袭",
+            "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            10,
+            12,
+            14,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 73024193,
+        "slopes": false,
+        "tick": 1145,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1145
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1094,
+        "beats": 115,
+        "columns": 1047,
+        "arrows": 2,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "from": 540,
+        "to": 550,
+        "unit": 32
+      },
+      "coverage": {
+        "requested": {
+          "from": 540,
+          "to": 550
+        },
+        "observed": {
+          "from": 540,
+          "to": 550
+        },
+        "extent": "full",
+        "count": 2,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L2",
+      "columns": [
+        {
+          "tick": 540,
+          "firstPossible": 541,
+          "phase": "G",
+          "team": 0,
+          "rule": 0,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 550,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            },
+            "retained": [],
+            "died": [],
+            "leftAlive": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "disappeared": true
+          },
+          "incoming": [
+            {
+              "from": "530/0/0",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "550/0/3",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "split": false,
+          "ref": "/decisions/54/groups/1",
+          "column": 0,
+          "instance": "540/0/0",
+          "detached": false,
+          "size": 4,
+          "direct": {
+            "id": 0,
+            "team": 0,
+            "mode": "hold",
+            "status": "engaged",
+            "ids": [
+              33,
+              34,
+              35,
+              32
+            ],
+            "cx": -13.50253,
+            "cz": 5.69017,
+            "size": 4,
+            "cohesion": 0.92254,
+            "width": 3.07628,
+            "blocked": 0,
+            "arrived": 1,
+            "engaged": 1,
+            "x": -13.6,
+            "z": 5.8,
+            "face": 0
+          },
+          "members": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "change": {
+            "previous": "530/0/0",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            },
+            "centerDelta": [
+              0,
+              0
+            ],
+            "flagsChanged": []
+          },
+          "merged": false
+        },
+        {
+          "tick": 550,
+          "firstPossible": 551,
+          "phase": "G",
+          "team": 0,
+          "rule": 3,
+          "mode": "attack",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 560,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retained": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "540/0/0",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "560/0/3",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "split": false,
+          "ref": "/decisions/55/groups/1",
+          "column": 3,
+          "instance": "550/0/3",
+          "detached": false,
+          "size": 4,
+          "direct": {
+            "id": 3,
+            "team": 0,
+            "mode": "attack",
+            "status": "engaged",
+            "ids": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "cx": -13.50253,
+            "cz": 5.69017,
+            "size": 4,
+            "cohesion": 0.63838,
+            "width": 3.07628,
+            "blocked": 0,
+            "arrived": 1,
+            "engaged": 1,
+            "x": -12.551586,
+            "z": 5.7288498,
+            "face": 0
+          },
+          "members": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "change": {
+            "previous": "new",
+            "joined": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "fresh": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            }
+          },
+          "merged": false
+        }
+      ],
+      "rules": [
+        {
+          "tick": 540,
+          "firstPossible": 541,
+          "phase": "G",
+          "team": 0,
+          "rule": 0,
+          "mode": "hold",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 550,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            },
+            "retained": [],
+            "died": [],
+            "leftAlive": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "disappeared": true
+          },
+          "incoming": [
+            {
+              "from": "530/rule/0/0",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "550/rule/0/3",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "split": false,
+          "instance": "540/rule/0/0",
+          "members": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "columns": [
+            "540/0/0"
+          ],
+          "size": 4,
+          "change": {
+            "previous": "530/rule/0/0",
+            "continued": true,
+            "joined": [],
+            "retained": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "deltaSize": 0,
+            "fresh": {
+              "n": 0,
+              "d": 4,
+              "value": 0
+            }
+          },
+          "merged": false
+        },
+        {
+          "tick": 550,
+          "firstPossible": 551,
+          "phase": "G",
+          "team": 0,
+          "rule": 3,
+          "mode": "attack",
+          "quota": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "candidates": {
+            "quality": "notApplicable",
+            "reason": "无对应对象或分母"
+          },
+          "following": {
+            "tick": 560,
+            "survival": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retention": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            },
+            "retained": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "died": [],
+            "leftAlive": [],
+            "disappeared": false
+          },
+          "incoming": [
+            {
+              "from": "540/rule/0/0",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "outgoing": [
+            {
+              "to": "560/rule/0/3",
+              "common": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ],
+          "split": false,
+          "instance": "550/rule/0/3",
+          "members": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "columns": [
+            "550/0/3"
+          ],
+          "size": 4,
+          "change": {
+            "previous": "new",
+            "joined": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "fresh": {
+              "n": 4,
+              "d": 4,
+              "value": 1
+            }
+          },
+          "merged": false
+        }
+      ],
+      "evidence": {
+        "root": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 1145,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "成员 46 离鞍",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "unit",
+    "filters": {
+      "unit": 46,
+      "from": 327,
+      "to": 327
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "unit",
+      "filters": {
+        "from": 327,
+        "to": 327,
+        "unit": 46
+      },
+      "coverage": {
+        "requested": {
+          "from": 327,
+          "to": 327
+        },
+        "observed": {
+          "from": 327,
+          "to": 327
+        },
+        "extent": "full",
+        "count": 3,
+        "assignments": 0,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L3",
+      "identity": {
+        "id": 46,
+        "idx": 46,
+        "j": 3,
+        "k": 4,
+        "role": "rider",
+        "team": 0,
+        "mount": 10,
+        "ref": "/units/46"
+      },
+      "saved": {
+        "tick": 2076,
+        "phase": "X",
+        "unit": {
+          "id": 46,
+          "idx": 46,
+          "team": 0,
+          "sign": 1,
+          "k": 4,
+          "j": 3,
+          "mounted": false,
+          "fast": false,
+          "straight": 0,
+          "buckler": true,
+          "pinned": 8,
+          "turnBack": 0,
+          "secondary": true,
+          "kit": 1,
+          "change": {
+            "to": 1,
+            "start": 216,
+            "end": 238,
+            "reason": "pressure"
+          },
+          "pending": 0,
+          "pressure": 8,
+          "free": 0,
+          "proximity": 0.3,
+          "defer": 358,
+          "x": -0.5695929,
+          "z": 3.0335644,
+          "a": -0.953704,
+          "hp": 0,
+          "r": 0.44,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "path": 51.8466316,
+          "ready": 561,
+          "wind": 3,
+          "aim": 92,
+          "hit": 524,
+          "dead": 524,
+          "shots": 2,
+          "run": 0,
+          "cmd": {
+            "id": 46,
+            "group": 5,
+            "column": 37,
+            "ox": 0,
+            "oz": 0,
+            "mode": "attack",
+            "face": 0,
+            "target": 92,
+            "x": 0.2348978,
+            "z": 1.8997259,
+            "ignore": 2.2,
+            "range": 13,
+            "leash": 3.3,
+            "pace": 2.53
+          },
+          "jam": 0,
+          "contact": true,
+          "mount": 10,
+          "capacity": 80,
+          "up": 357,
+          "stand": 357,
+          "fall": 327,
+          "braced": false,
+          "before": -0.953704,
+          "nearContact": false,
+          "pa": -0.953704,
+          "wanted": 0,
+          "dx": 0,
+          "dz": 0,
+          "oldLook": -0.953704,
+          "look": -0.953704,
+          "px": -0.5695929,
+          "pz": 3.0335644,
+          "charge": false,
+          "animEnd": 527,
+          "pre": 6,
+          "aligned": false,
+          "passId": -1,
+          "passUntil": 0
+        },
+        "mount": {
+          "id": 10,
+          "owner": 46,
+          "team": 0,
+          "capacity": 66,
+          "hp": 0,
+          "hit": 327,
+          "dead": 327,
+          "loose": 0,
+          "exit": 327,
+          "x": -3.0244612,
+          "z": 3.1439473,
+          "a": -1.474837,
+          "path": 47.7512783,
+          "speed": 0,
+          "side": 1,
+          "gesture": {
+            "animEnd": 332,
+            "pre": 6,
+            "aim": 86,
+            "charge": false,
+            "buckler": true,
+            "level": 0,
+            "prevLevel": 0,
+            "look": -1.474837,
+            "oldLook": -1.4734013
+          }
+        },
+        "firstZero": {
+          "person": {
+            "tick": 524,
+            "ref": "/events/423"
+          },
+          "mount": {
+            "tick": 327,
+            "ref": "/events/231"
+          }
+        }
+      },
+      "historicalState": {
+        "quality": "notCollected",
+        "reason": "S3/S4 未采集"
+      },
+      "context": {
+        "outsideWindow": true,
+        "tick": 320,
+        "team": 0,
+        "id": 46,
+        "phase": "G",
+        "state": "assigned",
+        "change": "retained",
+        "previous": "310/0/5",
+        "instance": "320/0/5",
+        "ref": "/decisions/32/groups/5",
+        "column": 5,
+        "rule": 5,
+        "mode": "attack",
+        "firstPossible": 321
+      },
+      "exitEvidence": {
+        "ref": "/mounts/10/gesture",
+        "exit": 327,
+        "owner": 46,
+        "mount": 10,
+        "phase": "X",
+        "direct": {
+          "animEnd": 332,
+          "pre": 6,
+          "aim": 86,
+          "charge": false,
+          "buckler": true,
+          "level": 0,
+          "prevLevel": 0,
+          "look": -1.474837,
+          "oldLook": -1.4734013
+        },
+        "derived": {
+          "source": "S2",
+          "precision": "conditional",
+          "start": 327,
+          "status": "possiblyPending",
+          "release": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      },
+      "assignments": [],
+      "events": [
+        {
+          "index": 231,
+          "ref": "/events/231",
+          "tick": 327,
+          "type": "cut-mount",
+          "raw": [
+            327,
+            "cut-mount",
+            86,
+            46,
+            0,
+            null,
+            null,
+            18
+          ],
+          "phase": "X",
+          "actor": 86,
+          "team": 1,
+          "attacker": 86,
+          "otherTeam": 0,
+          "victim": 46,
+          "damage": {
+            "channel": "mount",
+            "entity": 10,
+            "raw": 18,
+            "loss": 7,
+            "over": 11,
+            "proportional": 7
+          },
+          "attack": "cut",
+          "blocked": false
+        },
+        {
+          "index": 232,
+          "ref": "/events/232",
+          "tick": 327,
+          "type": "mount-down",
+          "raw": [
+            327,
+            "mount-down",
+            46
+          ],
+          "phase": "X",
+          "actor": 46,
+          "team": 0,
+          "mount": 10
+        },
+        {
+          "index": 233,
+          "ref": "/events/233",
+          "tick": 327,
+          "type": "unseated",
+          "raw": [
+            327,
+            "unseated",
+            46
+          ],
+          "phase": "X",
+          "actor": 46,
+          "team": 0,
+          "mount": 10
+        }
+      ],
+      "dealt": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "received": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 1,
+          "raw": 18,
+          "loss": 7,
+          "over": 11,
+          "proportional": 7
+        }
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "空窗口",
+    "source": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+    "view": "events",
+    "filters": {
+      "from": 0,
+      "to": 0
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "bytes": 265878,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "护卫 GP",
+            "id": "debef569ebc67108c2222d0bb7a35eb996a7d5e1e1cd02dcae13afae1504e98a",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "双翼直追探针",
+            "id": "9b755f64503e58e3fc3316f0a7e5dab44cbdb80bfefc494e92ae260e7315bcb8",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 73024193,
+        "slopes": false,
+        "tick": 636,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 636
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 630,
+        "beats": 64,
+        "columns": 762,
+        "arrows": 2,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "from": 0,
+        "to": 0
+      },
+      "coverage": {
+        "requested": {
+          "from": 0,
+          "to": 0
+        },
+        "observed": {
+          "from": 0,
+          "to": 0
+        },
+        "extent": "full",
+        "count": 0,
+        "matches": "none",
+        "quality": "none",
+        "reason": "覆盖区间内无匹配记录"
+      },
+      "level": "L3",
+      "events": [],
+      "hits": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 636,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "有发射记录，命中为零",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "events",
+    "filters": {
+      "attacker": 46,
+      "type": "fire"
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "attacker": 46,
+        "type": "fire"
+      },
+      "coverage": {
+        "requested": {
+          "from": 0,
+          "to": 2076
+        },
+        "observed": {
+          "from": 0,
+          "to": 2076
+        },
+        "extent": "full",
+        "count": 2,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L3",
+      "events": [
+        {
+          "index": 19,
+          "ref": "/events/19",
+          "tick": 149,
+          "type": "fire",
+          "raw": [
+            149,
+            "fire",
+            46,
+            98
+          ],
+          "phase": "K",
+          "actor": 46,
+          "team": 0,
+          "attacker": 46,
+          "otherTeam": 1,
+          "designated": 98
+        },
+        {
+          "index": 79,
+          "ref": "/events/79",
+          "tick": 205,
+          "type": "fire",
+          "raw": [
+            205,
+            "fire",
+            46,
+            98
+          ],
+          "phase": "K",
+          "actor": 46,
+          "team": 0,
+          "attacker": 46,
+          "otherTeam": 1,
+          "designated": 98
+        }
+      ],
+      "hits": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "终局后 unit",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "unit",
+    "filters": {
+      "unit": 46,
+      "from": 2077,
+      "to": 2080
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "unit",
+      "filters": {
+        "from": 2077,
+        "to": 2080,
+        "unit": 46
+      },
+      "coverage": {
+        "requested": {
+          "from": 2077,
+          "to": 2080
+        },
+        "observed": null,
+        "extent": "outside",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076",
+        "count": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "assignments": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        }
+      },
+      "level": "L3",
+      "identity": {
+        "id": 46,
+        "idx": 46,
+        "j": 3,
+        "k": 4,
+        "role": "rider",
+        "team": 0,
+        "mount": 10,
+        "ref": "/units/46"
+      },
+      "saved": {
+        "tick": 2076,
+        "phase": "X",
+        "unit": {
+          "id": 46,
+          "idx": 46,
+          "team": 0,
+          "sign": 1,
+          "k": 4,
+          "j": 3,
+          "mounted": false,
+          "fast": false,
+          "straight": 0,
+          "buckler": true,
+          "pinned": 8,
+          "turnBack": 0,
+          "secondary": true,
+          "kit": 1,
+          "change": {
+            "to": 1,
+            "start": 216,
+            "end": 238,
+            "reason": "pressure"
+          },
+          "pending": 0,
+          "pressure": 8,
+          "free": 0,
+          "proximity": 0.3,
+          "defer": 358,
+          "x": -0.5695929,
+          "z": 3.0335644,
+          "a": -0.953704,
+          "hp": 0,
+          "r": 0.44,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "path": 51.8466316,
+          "ready": 561,
+          "wind": 3,
+          "aim": 92,
+          "hit": 524,
+          "dead": 524,
+          "shots": 2,
+          "run": 0,
+          "cmd": {
+            "id": 46,
+            "group": 5,
+            "column": 37,
+            "ox": 0,
+            "oz": 0,
+            "mode": "attack",
+            "face": 0,
+            "target": 92,
+            "x": 0.2348978,
+            "z": 1.8997259,
+            "ignore": 2.2,
+            "range": 13,
+            "leash": 3.3,
+            "pace": 2.53
+          },
+          "jam": 0,
+          "contact": true,
+          "mount": 10,
+          "capacity": 80,
+          "up": 357,
+          "stand": 357,
+          "fall": 327,
+          "braced": false,
+          "before": -0.953704,
+          "nearContact": false,
+          "pa": -0.953704,
+          "wanted": 0,
+          "dx": 0,
+          "dz": 0,
+          "oldLook": -0.953704,
+          "look": -0.953704,
+          "px": -0.5695929,
+          "pz": 3.0335644,
+          "charge": false,
+          "animEnd": 527,
+          "pre": 6,
+          "aligned": false,
+          "passId": -1,
+          "passUntil": 0
+        },
+        "mount": {
+          "id": 10,
+          "owner": 46,
+          "team": 0,
+          "capacity": 66,
+          "hp": 0,
+          "hit": 327,
+          "dead": 327,
+          "loose": 0,
+          "exit": 327,
+          "x": -3.0244612,
+          "z": 3.1439473,
+          "a": -1.474837,
+          "path": 47.7512783,
+          "speed": 0,
+          "side": 1,
+          "gesture": {
+            "animEnd": 332,
+            "pre": 6,
+            "aim": 86,
+            "charge": false,
+            "buckler": true,
+            "level": 0,
+            "prevLevel": 0,
+            "look": -1.474837,
+            "oldLook": -1.4734013
+          }
+        },
+        "firstZero": {
+          "person": {
+            "tick": 524,
+            "ref": "/events/423"
+          },
+          "mount": {
+            "tick": 327,
+            "ref": "/events/231"
+          }
+        }
+      },
+      "historicalState": {
+        "quality": "notCollected",
+        "reason": "S3/S4 未采集"
+      },
+      "context": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "exitEvidence": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "assignments": [],
+      "events": [],
+      "dealt": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "received": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "终局后 events",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "events",
+    "filters": {
+      "from": 2077,
+      "to": 2080
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "from": 2077,
+        "to": 2080
+      },
+      "coverage": {
+        "requested": {
+          "from": 2077,
+          "to": 2080
+        },
+        "observed": null,
+        "extent": "outside",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076",
+        "count": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        }
+      },
+      "level": "L3",
+      "events": [],
+      "hits": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "终局后 group",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "group",
+    "filters": {
+      "from": 2077,
+      "to": 2080
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "from": 2077,
+        "to": 2080
+      },
+      "coverage": {
+        "requested": {
+          "from": 2077,
+          "to": 2080
+        },
+        "observed": null,
+        "extent": "outside",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076",
+        "count": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        }
+      },
+      "level": "L2",
+      "columns": [],
+      "rules": [],
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "跨终局 unit",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "unit",
+    "filters": {
+      "unit": 46,
+      "from": 2075,
+      "to": 2078
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "unit",
+      "filters": {
+        "from": 2075,
+        "to": 2078,
+        "unit": 46
+      },
+      "coverage": {
+        "requested": {
+          "from": 2075,
+          "to": 2078
+        },
+        "observed": {
+          "from": 2075,
+          "to": 2076
+        },
+        "extent": "partial",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "count": 0,
+        "assignments": 0,
+        "matches": "none",
+        "quality": "partial",
+        "reason": "仅统计实际覆盖区间"
+      },
+      "level": "L3",
+      "identity": {
+        "id": 46,
+        "idx": 46,
+        "j": 3,
+        "k": 4,
+        "role": "rider",
+        "team": 0,
+        "mount": 10,
+        "ref": "/units/46"
+      },
+      "saved": {
+        "tick": 2076,
+        "phase": "X",
+        "unit": {
+          "id": 46,
+          "idx": 46,
+          "team": 0,
+          "sign": 1,
+          "k": 4,
+          "j": 3,
+          "mounted": false,
+          "fast": false,
+          "straight": 0,
+          "buckler": true,
+          "pinned": 8,
+          "turnBack": 0,
+          "secondary": true,
+          "kit": 1,
+          "change": {
+            "to": 1,
+            "start": 216,
+            "end": 238,
+            "reason": "pressure"
+          },
+          "pending": 0,
+          "pressure": 8,
+          "free": 0,
+          "proximity": 0.3,
+          "defer": 358,
+          "x": -0.5695929,
+          "z": 3.0335644,
+          "a": -0.953704,
+          "hp": 0,
+          "r": 0.44,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "path": 51.8466316,
+          "ready": 561,
+          "wind": 3,
+          "aim": 92,
+          "hit": 524,
+          "dead": 524,
+          "shots": 2,
+          "run": 0,
+          "cmd": {
+            "id": 46,
+            "group": 5,
+            "column": 37,
+            "ox": 0,
+            "oz": 0,
+            "mode": "attack",
+            "face": 0,
+            "target": 92,
+            "x": 0.2348978,
+            "z": 1.8997259,
+            "ignore": 2.2,
+            "range": 13,
+            "leash": 3.3,
+            "pace": 2.53
+          },
+          "jam": 0,
+          "contact": true,
+          "mount": 10,
+          "capacity": 80,
+          "up": 357,
+          "stand": 357,
+          "fall": 327,
+          "braced": false,
+          "before": -0.953704,
+          "nearContact": false,
+          "pa": -0.953704,
+          "wanted": 0,
+          "dx": 0,
+          "dz": 0,
+          "oldLook": -0.953704,
+          "look": -0.953704,
+          "px": -0.5695929,
+          "pz": 3.0335644,
+          "charge": false,
+          "animEnd": 527,
+          "pre": 6,
+          "aligned": false,
+          "passId": -1,
+          "passUntil": 0
+        },
+        "mount": {
+          "id": 10,
+          "owner": 46,
+          "team": 0,
+          "capacity": 66,
+          "hp": 0,
+          "hit": 327,
+          "dead": 327,
+          "loose": 0,
+          "exit": 327,
+          "x": -3.0244612,
+          "z": 3.1439473,
+          "a": -1.474837,
+          "path": 47.7512783,
+          "speed": 0,
+          "side": 1,
+          "gesture": {
+            "animEnd": 332,
+            "pre": 6,
+            "aim": 86,
+            "charge": false,
+            "buckler": true,
+            "level": 0,
+            "prevLevel": 0,
+            "look": -1.474837,
+            "oldLook": -1.4734013
+          }
+        },
+        "firstZero": {
+          "person": {
+            "tick": 524,
+            "ref": "/events/423"
+          },
+          "mount": {
+            "tick": 327,
+            "ref": "/events/231"
+          }
+        }
+      },
+      "historicalState": {
+        "quality": "notCollected",
+        "reason": "S3/S4 未采集"
+      },
+      "context": {
+        "quality": "exited",
+        "reason": "窗口前已阵亡",
+        "outsideWindow": true,
+        "tick": 524,
+        "ref": "/events/424"
+      },
+      "exitEvidence": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "assignments": [],
+      "events": [],
+      "dealt": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "received": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "跨终局 events",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "events",
+    "filters": {
+      "from": 2075,
+      "to": 2078
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "events",
+      "filters": {
+        "from": 2075,
+        "to": 2078
+      },
+      "coverage": {
+        "requested": {
+          "from": 2075,
+          "to": 2078
+        },
+        "observed": {
+          "from": 2075,
+          "to": 2076
+        },
+        "extent": "partial",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "count": 4,
+        "matches": "observed",
+        "quality": "partial",
+        "reason": "仅统计实际覆盖区间"
+      },
+      "level": "L3",
+      "events": [
+        {
+          "index": 1329,
+          "ref": "/events/1329",
+          "tick": 2076,
+          "type": "cut",
+          "raw": [
+            2076,
+            "cut",
+            82,
+            49,
+            14
+          ],
+          "phase": "X",
+          "actor": 82,
+          "team": 1,
+          "attacker": 82,
+          "otherTeam": 0,
+          "victim": 49,
+          "damage": {
+            "channel": "person",
+            "entity": 49,
+            "raw": 14,
+            "loss": 6,
+            "over": 8,
+            "proportional": 6
+          },
+          "attack": "cut",
+          "blocked": false
+        },
+        {
+          "index": 1330,
+          "ref": "/events/1330",
+          "tick": 2076,
+          "type": "mount-loose",
+          "raw": [
+            2076,
+            "mount-loose",
+            49
+          ],
+          "phase": "X",
+          "actor": 49,
+          "team": 0,
+          "mount": 13
+        },
+        {
+          "index": 1331,
+          "ref": "/events/1331",
+          "tick": 2076,
+          "type": "death",
+          "raw": [
+            2076,
+            "death",
+            49
+          ],
+          "phase": "X",
+          "actor": 49,
+          "team": 0
+        },
+        {
+          "index": 1332,
+          "ref": "/events/1332",
+          "tick": 2076,
+          "type": "end",
+          "raw": [
+            2076,
+            "end",
+            1,
+            "commander"
+          ],
+          "phase": "X"
+        }
+      ],
+      "hits": {
+        "person": {
+          "hits": 1,
+          "raw": 14,
+          "loss": 6,
+          "over": 8,
+          "proportional": 6
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "跨终局 group",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "group",
+    "filters": {
+      "from": 2075,
+      "to": 2078
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "group",
+      "filters": {
+        "from": 2075,
+        "to": 2078
+      },
+      "coverage": {
+        "requested": {
+          "from": 2075,
+          "to": 2078
+        },
+        "observed": {
+          "from": 2075,
+          "to": 2076
+        },
+        "extent": "partial",
+        "beyondSave": {
+          "quality": "exited",
+          "reason": "比赛已结束，超出终局步 2076"
+        },
+        "count": 0,
+        "matches": "none",
+        "quality": "partial",
+        "reason": "仅统计实际覆盖区间"
+      },
+      "level": "L2",
+      "columns": [],
+      "rules": [],
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "决策拍与首次可能执行分开",
+    "source": "m43-round1/main/late-3-9-4-OO.json",
+    "view": "unit",
+    "filters": {
+      "unit": 46,
+      "tick": 330
+    },
+    "output": {
+      "analyzer": "replay-static/1.1",
+      "source": {
+        "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "bytes": 528298,
+        "origin": "input",
+        "generator": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        },
+        "runtime": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      },
+      "kind": "match",
+      "disclosure": {
+        "access": "internal-review",
+        "blindSafe": false,
+        "plansIncluded": false,
+        "scope": "双方身份与行为可能泄露对手信息。禁止用于盲测披露或回流比赛。"
+      },
+      "verification": {
+        "parsed": true,
+        "structure": true,
+        "links": "static",
+        "resimulated": false,
+        "checks": "roster, bindings, decision membership and flags, event times, HP balance and first zero, result",
+        "strategyInterpreter": false,
+        "environmentVerified": false,
+        "anomaly": false
+      },
+      "info": {
+        "version": 10,
+        "ruleset": 63,
+        "movementVersion": 1,
+        "direction": "asSaved",
+        "cupLink": {
+          "quality": "unknown",
+          "reason": "单场未声明所属赛事方向"
+        },
+        "flags": {},
+        "players": [
+          {
+            "i": 0,
+            "ref": "/plans/0",
+            "name": "游阵应变",
+            "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          },
+          {
+            "i": 1,
+            "ref": "/plans/1",
+            "name": "依阵回射",
+            "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+            "authorFile": {
+              "quality": "unknown",
+              "reason": "原件不足以确定"
+            }
+          }
+        ],
+        "counts": [
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ],
+          [
+            14,
+            12,
+            10,
+            7,
+            6
+          ]
+        ],
+        "seed": 4,
+        "slopes": false,
+        "tick": 2076,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 2076
+        },
+        "units": 100,
+        "mounts": 28,
+        "events": 1333,
+        "beats": 208,
+        "columns": 1929,
+        "arrows": 0,
+        "warnings": []
+      },
+      "view": "unit",
+      "filters": {
+        "tick": 330,
+        "unit": 46
+      },
+      "coverage": {
+        "requested": {
+          "from": 330,
+          "to": 330
+        },
+        "observed": {
+          "from": 330,
+          "to": 330
+        },
+        "extent": "full",
+        "count": 1,
+        "assignments": 1,
+        "matches": "observed",
+        "quality": "observed"
+      },
+      "level": "L3",
+      "identity": {
+        "id": 46,
+        "idx": 46,
+        "j": 3,
+        "k": 4,
+        "role": "rider",
+        "team": 0,
+        "mount": 10,
+        "ref": "/units/46"
+      },
+      "saved": {
+        "tick": 2076,
+        "phase": "X",
+        "unit": {
+          "id": 46,
+          "idx": 46,
+          "team": 0,
+          "sign": 1,
+          "k": 4,
+          "j": 3,
+          "mounted": false,
+          "fast": false,
+          "straight": 0,
+          "buckler": true,
+          "pinned": 8,
+          "turnBack": 0,
+          "secondary": true,
+          "kit": 1,
+          "change": {
+            "to": 1,
+            "start": 216,
+            "end": 238,
+            "reason": "pressure"
+          },
+          "pending": 0,
+          "pressure": 8,
+          "free": 0,
+          "proximity": 0.3,
+          "defer": 358,
+          "x": -0.5695929,
+          "z": 3.0335644,
+          "a": -0.953704,
+          "hp": 0,
+          "r": 0.44,
+          "speed": 0,
+          "vx": 0,
+          "vz": 0,
+          "path": 51.8466316,
+          "ready": 561,
+          "wind": 3,
+          "aim": 92,
+          "hit": 524,
+          "dead": 524,
+          "shots": 2,
+          "run": 0,
+          "cmd": {
+            "id": 46,
+            "group": 5,
+            "column": 37,
+            "ox": 0,
+            "oz": 0,
+            "mode": "attack",
+            "face": 0,
+            "target": 92,
+            "x": 0.2348978,
+            "z": 1.8997259,
+            "ignore": 2.2,
+            "range": 13,
+            "leash": 3.3,
+            "pace": 2.53
+          },
+          "jam": 0,
+          "contact": true,
+          "mount": 10,
+          "capacity": 80,
+          "up": 357,
+          "stand": 357,
+          "fall": 327,
+          "braced": false,
+          "before": -0.953704,
+          "nearContact": false,
+          "pa": -0.953704,
+          "wanted": 0,
+          "dx": 0,
+          "dz": 0,
+          "oldLook": -0.953704,
+          "look": -0.953704,
+          "px": -0.5695929,
+          "pz": 3.0335644,
+          "charge": false,
+          "animEnd": 527,
+          "pre": 6,
+          "aligned": false,
+          "passId": -1,
+          "passUntil": 0
+        },
+        "mount": {
+          "id": 10,
+          "owner": 46,
+          "team": 0,
+          "capacity": 66,
+          "hp": 0,
+          "hit": 327,
+          "dead": 327,
+          "loose": 0,
+          "exit": 327,
+          "x": -3.0244612,
+          "z": 3.1439473,
+          "a": -1.474837,
+          "path": 47.7512783,
+          "speed": 0,
+          "side": 1,
+          "gesture": {
+            "animEnd": 332,
+            "pre": 6,
+            "aim": 86,
+            "charge": false,
+            "buckler": true,
+            "level": 0,
+            "prevLevel": 0,
+            "look": -1.474837,
+            "oldLook": -1.4734013
+          }
+        },
+        "firstZero": {
+          "person": {
+            "tick": 524,
+            "ref": "/events/423"
+          },
+          "mount": {
+            "tick": 327,
+            "ref": "/events/231"
+          }
+        }
+      },
+      "historicalState": {
+        "quality": "notCollected",
+        "reason": "S3/S4 未采集"
+      },
+      "context": {
+        "outsideWindow": true,
+        "tick": 320,
+        "team": 0,
+        "id": 46,
+        "phase": "G",
+        "state": "assigned",
+        "change": "retained",
+        "previous": "310/0/5",
+        "instance": "320/0/5",
+        "ref": "/decisions/32/groups/5",
+        "column": 5,
+        "rule": 5,
+        "mode": "attack",
+        "firstPossible": 321
+      },
+      "exitEvidence": {
+        "quality": "none",
+        "reason": "记录覆盖区间无此事件"
+      },
+      "assignments": [
+        {
+          "tick": 330,
+          "team": 0,
+          "id": 46,
+          "phase": "G",
+          "state": "assigned",
+          "change": "columnChanged",
+          "previous": "320/0/5",
+          "instance": "330/0/37",
+          "ref": "/decisions/33/groups/6",
+          "column": 37,
+          "rule": 5,
+          "mode": "attack",
+          "firstPossible": 331
+        }
+      ],
+      "events": [],
+      "dealt": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "received": {
+        "person": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        },
+        "mount": {
+          "hits": 0,
+          "raw": 0,
+          "loss": 0,
+          "over": 0,
+          "proportional": 0
+        }
+      },
+      "evidence": {
+        "root": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+        "raw": "S1",
+        "derived": "S2",
+        "dictionary": "replay-static/1.1",
+        "precision": "JSON / double",
+        "clock": "20Hz",
+        "through": 2076,
+        "unavailable": {
+          "individualHistory": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "executor": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "geometry": {
+            "quality": "notCollected",
+            "reason": "S3/S4 未采集"
+          },
+          "intent": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          },
+          "causalBenefit": {
+            "quality": "unknown",
+            "reason": "原件不足以确定"
+          }
+        }
+      }
+    }
+  }
+]

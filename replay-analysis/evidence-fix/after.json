@@ -1,0 +1,306 @@
+{
+  "loaded": [
+    "competition.js",
+    "events.js",
+    "facts.js",
+    "groups.js",
+    "index.js",
+    "node:fs",
+    "single.js"
+  ],
+  "version": "replay-static/1.1",
+  "ddDeath": {
+    "change": {
+      "event": 1384,
+      "unit": 80,
+      "death": [
+        2214,
+        2215
+      ]
+    },
+    "accepted": false,
+    "error": {
+      "quality": "failed",
+      "access": "internal-review",
+      "path": "/units/80/dead",
+      "issue": "/events/1383 首次归零步 2214，dead=2215，death=2215",
+      "resimulated": false
+    }
+  },
+  "ooHorse": {
+    "change": {
+      "event": 231,
+      "mount": 10,
+      "damageTick": [
+        327,
+        326
+      ]
+    },
+    "accepted": false,
+    "error": {
+      "quality": "failed",
+      "access": "internal-review",
+      "path": "/mounts/10/dead",
+      "issue": "/events/231 首次归零步 326，dead=327，mount-down=327",
+      "resimulated": false
+    }
+  },
+  "feedback": {
+    "change": {
+      "tick": 260,
+      "team": 0,
+      "column": 3,
+      "blocked": [
+        0,
+        1
+      ]
+    },
+    "accepted": false,
+    "error": {
+      "quality": "failed",
+      "access": "internal-review",
+      "path": "/decisions/26/groups/1/blocked",
+      "issue": "受阻与到位或接战互斥",
+      "resimulated": false
+    }
+  },
+  "syntheticOpen": {
+    "view": "unit",
+    "q": {
+      "unit": 0,
+      "from": 1,
+      "to": 2
+    },
+    "coverage": {
+      "requested": {
+        "from": 1,
+        "to": 2
+      },
+      "observed": null,
+      "extent": "outside",
+      "beyondSave": {
+        "quality": "notCollected",
+        "reason": "中途文件仅保存至 0 步"
+      },
+      "quality": "notCollected",
+      "reason": "中途文件仅保存至 0 步",
+      "count": {
+        "quality": "notCollected",
+        "reason": "中途文件仅保存至 0 步"
+      },
+      "assignments": {
+        "quality": "notCollected",
+        "reason": "中途文件仅保存至 0 步"
+      }
+    },
+    "identity": {
+      "id": 0,
+      "idx": 0,
+      "j": 0,
+      "k": 5,
+      "role": "lord",
+      "team": 0,
+      "mount": 0,
+      "ref": "/units/0"
+    },
+    "context": {
+      "quality": "notCollected",
+      "reason": "中途文件仅保存至 0 步"
+    },
+    "savedTick": 0,
+    "dealt": {
+      "quality": "notCollected",
+      "reason": "中途文件仅保存至 0 步"
+    },
+    "received": {
+      "quality": "notCollected",
+      "reason": "中途文件仅保存至 0 步"
+    },
+    "exitEvidence": {
+      "quality": "notCollected",
+      "reason": "中途文件仅保存至 0 步"
+    }
+  },
+  "afterEnd": {
+    "view": "events",
+    "q": {
+      "from": 2077,
+      "to": 2080
+    },
+    "coverage": {
+      "requested": {
+        "from": 2077,
+        "to": 2080
+      },
+      "observed": null,
+      "extent": "outside",
+      "beyondSave": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "quality": "exited",
+      "reason": "比赛已结束，超出终局步 2076",
+      "count": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      }
+    },
+    "hits": {
+      "quality": "exited",
+      "reason": "比赛已结束，超出终局步 2076"
+    }
+  },
+  "partial": {
+    "view": "events",
+    "q": {
+      "from": 2076,
+      "to": 2078,
+      "type": "fire"
+    },
+    "coverage": {
+      "requested": {
+        "from": 2076,
+        "to": 2078
+      },
+      "observed": {
+        "from": 2076,
+        "to": 2076
+      },
+      "extent": "partial",
+      "beyondSave": {
+        "quality": "exited",
+        "reason": "比赛已结束，超出终局步 2076"
+      },
+      "count": 0,
+      "matches": "none",
+      "quality": "partial",
+      "reason": "仅统计实际覆盖区间"
+    },
+    "hits": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    }
+  },
+  "historical": {
+    "view": "unit",
+    "q": {
+      "unit": 46,
+      "from": 327,
+      "to": 327
+    },
+    "coverage": {
+      "requested": {
+        "from": 327,
+        "to": 327
+      },
+      "observed": {
+        "from": 327,
+        "to": 327
+      },
+      "extent": "full",
+      "count": 3,
+      "assignments": 0,
+      "matches": "observed",
+      "quality": "observed"
+    },
+    "identity": {
+      "id": 46,
+      "idx": 46,
+      "j": 3,
+      "k": 4,
+      "role": "rider",
+      "team": 0,
+      "mount": 10,
+      "ref": "/units/46"
+    },
+    "context": {
+      "outsideWindow": true,
+      "tick": 320,
+      "team": 0,
+      "id": 46,
+      "phase": "G",
+      "state": "assigned",
+      "change": "retained",
+      "previous": "310/0/5",
+      "instance": "320/0/5",
+      "ref": "/decisions/32/groups/5",
+      "column": 5,
+      "rule": 5,
+      "mode": "attack",
+      "firstPossible": 321
+    },
+    "savedTick": 2076,
+    "dealt": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    },
+    "received": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 1,
+        "raw": 18,
+        "loss": 7,
+        "over": 11,
+        "proportional": 7
+      }
+    },
+    "exitEvidence": {
+      "ref": "/mounts/10/gesture",
+      "exit": 327,
+      "owner": 46,
+      "mount": 10,
+      "phase": "X",
+      "direct": {
+        "animEnd": 332,
+        "pre": 6,
+        "aim": 86,
+        "charge": false,
+        "buckler": true,
+        "level": 0,
+        "prevLevel": 0,
+        "look": -1.474837,
+        "oldLook": -1.4734013
+      },
+      "derived": {
+        "source": "S2",
+        "precision": "conditional",
+        "start": 327,
+        "status": "possiblyPending",
+        "release": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      }
+    }
+  }
+}

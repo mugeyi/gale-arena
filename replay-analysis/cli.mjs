@@ -15,7 +15,7 @@ unit          --unit 全局编号 [--team 0|1]
 group         --column 列号 --rule 下标 --team 0|1 --unit 编号
 events        --type 类型 --attacker 编号 --victim 编号 --index 下标 --team 0|1 --unit 编号
 export        全部静态资料（默认 JSON，不含策略正文）
-赛事、事件、编组可用 --ref "/rows/0" 等指针。组与事件可用 --tick。
+赛事、事件、编组可用 --ref "/rows/0" 等指针。组、个人与事件可用 --tick。
 赛事、组、事件和个人可用 --from 步 --to 步，含两端。可加 --fileId 原件SHA256。
 赛事默认左方视角。退出 0 成功，2 输入或参数错误，3 读写或内部错误。
 `

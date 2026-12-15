@@ -1,5 +1,7 @@
 # 《将弈》原 M4.7.2b 第一轮 · 静态战报分析工程验证
 
+**静态修正待复核**　[第 9 节](#fix-review)记录本次改前与改后结果及输出兼容范围。第 1–8 节和原证据保留初交时点的口径。当前分析器输出为 `replay-static/1.1`。
+
 2026-12-15 · **功能分支交付，等待独立评审**。正式 main 尚未合入分析器。[使用说明](replay-analysis/README.md) · [实际查询](replay-analysis/evidence/samples.md) · [对应 JSON](replay-analysis/evidence/samples.json) · [核验账本](replay-analysis/evidence/verification.json)
 
 ## 1. 基线、交付与结论
@@ -111,3 +113,60 @@ node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs
 3. 对前轮设计的补充是 gesture 可能留下条件性起手证据。控制字段一致也不保证执行上下文一致。队友改派、生命、装备、处于旧动作中均需另列。本轮未发现需要推翻分层方案的证据。
 4. 原件键、相位、列和成员键可以承接后续命令史。尚需建立同版依赖身份、窗口覆盖、动作关联和完整前缀校验。整场导出体积提示应按需生成详细层，避免在每个字段重复存档。
 5. 建议第二轮另审少量已有、能确认生成依赖的单场，先验证同向顺序读取、开关等价、保存步一致和镜像，再决定是否有无法由外围取得的核心事实。不预批内核观察、实际场次、预算、盲测披露或界面。第三轮及其他阶段均未启动。
+
+<a id="fix-review"></a>
+
+## 9. 第一轮静态修正与补充验收
+
+2026-12-15，`feature/m472-replay-analysis` 从 `b31b8a669403e39e2b130af23fdbdd2c26bafb57` 修正。正式 main 保持 `5fabe4af807deebc910bb189d78cc66ee459526c`。范围限 S0–S2。下列战斗记录来自已有文件，新增实测只针对分析器。等待用户及独立评审。
+
+### 9.1 改前复现与改后复查
+
+同一份[静态探针](replay-analysis/review-probe.mjs)在修改分析器前和修正后分别执行。仅在内存深拷贝上构造矛盾，另手写零步中途片段。对照 [before.json](replay-analysis/evidence-fix/before.json) 和 [after.json](replay-analysis/evidence-fix/after.json)。错误路径以输入原件根为基准，事件及成员下标从零开始。
+
+| 输入与操作 | 初交版实测 | 修正版实测 |
+| --- | --- | --- |
+| DD 80 号，伤害不变，将 /events/1384 和 dead 一起推迟到 2215 | 接受 | 拒收 /units/80/dead，/events/1383 首次归零 2214，death 和 dead 均为 2215 |
+| OO 46 号，单独将 /events/231 的致命马伤提前到 326 | 接受 | 拒收 /mounts/10/dead，首次归零 326，mount-down 和 dead 仍为 327 |
+| GP/P1，t=260 的 0 队列 3 额外置 blocked=1 | 接受 | 拒收 /decisions/26/groups/1/blocked。原件到位与接战均为 1，状态 engaged，继续接受 |
+| 中途保存步 0，查人物 0 的 1–2 步 | 已提示未采集，但双向伤害为零，离鞍为 none | observed 为空值，统计和离鞍均为 notCollected |
+| OO 终局 2076，查 2077–2080 事件 | 提示已退出，hits 仍为全零 | 完全超界，hits 与计数均为 exited |
+| OO 查 2076–2078 的 fire | 无匹配与超界提示并列，汇总未标实际区间 | partial，仅 2076 被覆盖，该步无匹配。2077–2078 已超出终局 |
+| OO 46 号只查 327 步 | 无背景，identity 含 hp=0 和 dead=524 | 固定身份不带生命和死期，保存态明确标 2076。只引用 320 拍列 5 为窗口外背景，3 条事件、0 条窗内成员决策 |
+
+### 9.2 源码核对与输出边界
+
+- [sim.js](sim.js#L815) 先合并同步伤害，再处理离鞍和死亡。[mounts.js](mounts.js#L57) 区分活马离场、倒马与骑手是否生还。[events.js](replay-analysis/events.js) 按人、马两个独立生命池记首次耗尽步和事件指针，核对存档生命、dead、对应事件、exit、loose、fall、up 和绑定状态。退出不能早于相应伤害，落马须先有同一步倒马。活马随骑手死亡离场，人马同亡不产生生还落马，失马后人员可继续存活。同步多击和过量伤害保留，指针仅定位原序账面归零，不判定唯一致死者。在途箭可晚于射手死亡命中。没有重建弹道或推导确切起身所需时长。
+- [orders.js](orders.js#L494) 与 [sim.js](sim.js#L263) 支持的静态约束已在 [groups.js](replay-analysis/groups.js) 核对。受阻与到位、接战分别互斥，接战优先，其次受阻，随后仅 move 或 hold 可报 arrived，余下为 moving。未依据组摘要反推个人速度、位置或战术成败。
+- [single.js](replay-analysis/single.js) 和 [index.js](replay-analysis/index.js) 在返回事实前分开请求范围和实际统计范围。观测到零、无匹配、部分覆盖、中途越界、赛后越界和无适用对象分别验证。闭区间内的成员计数为事件数加成员决策行数。G 拍 t 最早在 t+1 生效。窗口起点前的最近一拍单列为 context，保留指针和是否获令，不跳过未获令拍，死亡当步仍可读前拍，之后标明退出。初态和完全超界不补旧令。
+- **既有实测与边界**　OO 46 号在 /decisions/32/groups/5 获配列 5，327 步倒马并生还，330 拍分列 37 最早可在 331 步执行，357 步起身，524 步阵亡。人员在 327 步的完整状态没有快照。保存步残余命令、首次归零等资料只属于保存前缀，不能倒填。此前五份正常案例的原始记录和原断言均保留。
+- **兼容**　[字段说明](replay-analysis/README.md#如何读取局部窗口)列明分析器输出变化。原调用方需从 saved.unit 读取保存态，并先检查 coverage.extent 和 observed，再消费计数或伤害。空数组不能独自证明未发生。JSON 与 API 同源，Markdown 摘录相同范围、背景及缺测原因。正式 v10 与赛事文件、旧版移动解释及原始证据均未改动。
+
+### 9.3 本轮静态执行与成本
+
+项目根目录，Windows x64，Node v26.14.0。探针命令分别用于改前和改后。检查先不写盘，再使用全新目录，随后不带目录重复核对。旧 evidence 目录未作为输出。
+
+```powershell
+$env:NODE_OPTIONS=''
+Get-Content -Raw -Encoding UTF8 replay-analysis/review-probe.mjs | node --import ./replay-analysis/guard.mjs --input-type=module
+node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs
+node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs replay-analysis/evidence-fix/checks
+$lines=node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs
+$rr=$lines -join "`n" | ConvertFrom-Json
+$r=Get-Content -Encoding UTF8 -Raw replay-analysis/evidence-fix/checks/verification.json | ConvertFrom-Json
+if(($r.stats.exportSHA256 -join '/') -ne ($rr.stats.exportSHA256 -join '/')){throw 'export mismatch'}
+```
+
+[验证账本](replay-analysis/evidence-fix/checks/verification.json)记录原 40 项、新增 15 项共 55 项通过，失败 0。18 份[查询样例](replay-analysis/evidence-fix/checks/samples.json)逐例核对 CLI JSON、[Markdown](replay-analysis/evidence-fix/checks/samples.md) 与 API。另见[拒收路径](replay-analysis/evidence-fix/checks/rejections.json)。五份输入前后 SHA-256 与固定值一致，原事件与编组顺序未变。重复打开、交错查询、修改返回拷贝后再查均一致。两次最终全导出 SHA-256 逐份相同。新旧分析器输出结构不同，不要求跨分析器版本字节相同。
+
+| 输入 | 读入与索引 ms | 拷贝与序列化 ms | 全导出字节 |
+| --- | ---: | ---: | ---: |
+| sample | 4.56 | 0.69 | 45,345 |
+| OO | 33.96 | 65.22 | 6,262,747 |
+| DD | 19.21 | 57.65 | 6,582,948 |
+| GP/P1 | 11.96 | 22.13 | 2,914,720 |
+| RL | 13.80 | 35.10 | 3,945,446 |
+
+计时取写出账本那一次的内存操作，不含导出文件落盘，不代表游戏性能。随后去掉空事件列表的 Markdown 空标题，再次执行无目录检查并比对导出摘要。用相同加载器的标准输入入口逐例对照 18 份 JSON 与重新查询结果，仅重新排版本次 samples.md。
+
+[加载器](replay-analysis/guard.mjs)白名单未扩展，实际模块清单见探针与账本。白名单外模块拒载检查通过。只运行静态入口，未加载游戏、策略执行器或战报恢复模块，新增战斗初始化 0、复算 0。未运行项目回归、联赛、历史实验、浏览器或确定性重建。静态一致性不证明文件真实性、每次执行或因果收益，未覆盖其他生成环境及 S3 以上能力。

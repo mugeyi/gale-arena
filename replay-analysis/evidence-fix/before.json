@@ -1,0 +1,263 @@
+{
+  "loaded": [
+    "competition.js",
+    "events.js",
+    "facts.js",
+    "groups.js",
+    "index.js",
+    "node:fs",
+    "single.js"
+  ],
+  "version": "replay-static/1",
+  "ddDeath": {
+    "change": {
+      "event": 1384,
+      "unit": 80,
+      "death": [
+        2214,
+        2215
+      ]
+    },
+    "accepted": true
+  },
+  "ooHorse": {
+    "change": {
+      "event": 231,
+      "mount": 10,
+      "damageTick": [
+        327,
+        326
+      ]
+    },
+    "accepted": true
+  },
+  "feedback": {
+    "change": {
+      "tick": 260,
+      "team": 0,
+      "column": 3,
+      "blocked": [
+        0,
+        1
+      ]
+    },
+    "accepted": true
+  },
+  "syntheticOpen": {
+    "view": "unit",
+    "q": {
+      "unit": 0,
+      "from": 1,
+      "to": 2
+    },
+    "coverage": {
+      "count": 0,
+      "assignments": 0,
+      "quality": "notCollected",
+      "reason": "超出保存步",
+      "beyondSave": {
+        "quality": "notCollected",
+        "reason": "超出保存步"
+      }
+    },
+    "identity": {
+      "id": 0,
+      "idx": 0,
+      "j": 0,
+      "k": 5,
+      "role": "lord",
+      "team": 0,
+      "mount": 0,
+      "hp": 146,
+      "dead": 0,
+      "ref": "/units/0"
+    },
+    "savedTick": 0,
+    "dealt": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    },
+    "received": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    },
+    "exitEvidence": {
+      "quality": "none",
+      "reason": "记录覆盖区间无此事件"
+    }
+  },
+  "afterEnd": {
+    "view": "events",
+    "q": {
+      "from": 2077,
+      "to": 2080
+    },
+    "coverage": {
+      "count": 0,
+      "quality": "exited",
+      "reason": "超出保存步",
+      "beyondSave": {
+        "quality": "exited",
+        "reason": "超出保存步"
+      }
+    },
+    "hits": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    }
+  },
+  "partial": {
+    "view": "events",
+    "q": {
+      "from": 2076,
+      "to": 2078,
+      "type": "fire"
+    },
+    "coverage": {
+      "count": 0,
+      "quality": "none",
+      "reason": "筛选范围内无匹配项，不能外推到保存步之后",
+      "beyondSave": {
+        "quality": "exited",
+        "reason": "超出保存步"
+      }
+    },
+    "hits": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    }
+  },
+  "historical": {
+    "view": "unit",
+    "q": {
+      "unit": 46,
+      "from": 327,
+      "to": 327
+    },
+    "coverage": {
+      "count": 3,
+      "assignments": 0
+    },
+    "identity": {
+      "id": 46,
+      "idx": 46,
+      "j": 3,
+      "k": 4,
+      "role": "rider",
+      "team": 0,
+      "mount": 10,
+      "hp": 0,
+      "dead": 524,
+      "ref": "/units/46"
+    },
+    "savedTick": 2076,
+    "dealt": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      }
+    },
+    "received": {
+      "person": {
+        "hits": 0,
+        "raw": 0,
+        "loss": 0,
+        "over": 0,
+        "proportional": 0
+      },
+      "mount": {
+        "hits": 1,
+        "raw": 18,
+        "loss": 7,
+        "over": 11,
+        "proportional": 7
+      }
+    },
+    "exitEvidence": {
+      "ref": "/mounts/10/gesture",
+      "exit": 327,
+      "owner": 46,
+      "mount": 10,
+      "phase": "X",
+      "direct": {
+        "animEnd": 332,
+        "pre": 6,
+        "aim": 86,
+        "charge": false,
+        "buckler": true,
+        "level": 0,
+        "prevLevel": 0,
+        "look": -1.474837,
+        "oldLook": -1.4734013
+      },
+      "derived": {
+        "source": "S2",
+        "precision": "conditional",
+        "start": 327,
+        "status": "possiblyPending",
+        "release": {
+          "quality": "unknown",
+          "reason": "原件不足以确定"
+        }
+      }
+    }
+  }
+}

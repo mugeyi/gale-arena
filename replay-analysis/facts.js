@@ -1,4 +1,4 @@
-export const version = 'replay-static/1'
+export const version = 'replay-static/1.1'
 export const roles = ['guard','pike','bow','lance','rider','lord']
 export const missing = (quality, reason) => ({ quality, reason })
 export const na = missing('notApplicable', '无对应对象或分母')
@@ -12,18 +12,20 @@ export const disclosure = {
 export const facts = {
   sources: { S0:'赛事', S1:'单场', S2:'静态派生', S3:'未实现重建', S4:'未实施观察', S5:'不可确定' },
   phases: { P:'决策前', D:'程序分配', G:'新组及旧姿态反馈', I:'个人落令', R:'准备', M:'执行', K:'位移与释放', X:'结算及步末' },
-  quality: { zero:'已观察零，数值 0 原样保留', none:'未发生', notApplicable:'不适用',
+  quality: { observed:'完整覆盖且有记录', partial:'统计仅对应 observed 区间',
+    zero:'已观察零，数值 0 原样保留', none:'覆盖区间无匹配记录', notApplicable:'不适用',
     notTriggered:'有证据未触发', ineligible:'明确无资格', notCollected:'未采集',
     unsupported:'历史不支持', exited:'已退出', unknown:'无法确定', failed:'核验失败' },
   precision: '原件保留 JSON 数值精度。派生数为双精度。步 20 Hz，距离米，角度弧度，伤害生命点。',
   address: 'source.sha256 下 JSON Pointer。team 0/1，成员 id 全局，idx 队内，j 兵种内。指针和所有编号从零开始。',
-  time: '窗口两端均含。G 用 t，首次可能执行 t+1。事件用实际步。保存态只代表保存步。时间窗不重置相邻拍关系或生命。',
+  time: '窗口两端均含。G 用 t，首次可能执行 t+1。事件用实际步。保存态只代表保存步。窗口统计仅覆盖 coverage.observed，context 不计数。时间窗不重置相邻拍关系或生命。',
   S0: 'spec/players/table、rows[i] 的原向赛果与 sides、hashes 两方向。反向不复制摘要。',
   S1: '名册、存档态、decisions[t拍].groups 原列及 events 原序。raw 和 direct 为原字段。',
   S2: {
     lineage:'相邻 G 按活人交集连边。survival=旧列生还/旧人数，retention=同列留任/旧列生还，fresh=新增/当前人数',
     center:'当前与前拍同号列 cx,cz 差，含换人影响。width 为 z 跨度，非逐人几何',
     damage:'按事件顺序逐实体截断。loss=min(raw,剩余生命)，over=raw-loss。proportional 按同步同实体原伤份额分配实际总损失，仅供研究',
+    firstZero:'保存前缀内首次归零步及账面耗尽引用。按人员或坐骑编号索引，不判定同步致死归属。',
     life:'步兵初始生命依 v10 sim.js stats [110,86,67]，骑手及马依 capacity。普通兵按 death 扣减，剩余秒=(2400-tick)/20',
     gesture:'离鞍时保存的预定动作，候选起手=animEnd-pre+1，不证明释放或命中',
     plan:'内容 ID=SHA256(JSON 递归键排序 [program或空数组,rules])。不代表作者原始文件哈希'

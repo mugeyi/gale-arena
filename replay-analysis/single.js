@@ -1,4 +1,4 @@
-import {check,roles,int,array,obj,numeric,identities,outcome,na,absent,missing,eq,inRange} from './facts.js'
+import {check,roles,int,array,obj,numeric,identities,outcome,na,absent,missing,unseen,eq,inRange} from './facts.js'
 import {eventIndex,resources,damageTotal,gesture} from './events.js'
 import {history} from './groups.js'
 
@@ -26,6 +26,34 @@ function roster(f) {
     check(m?.id===i && int(m.owner)&&units[m.owner]?.mount===i&&m.team===units[m.owner].team&&
       int(m.capacity)&&m.capacity>0&&int(m.hp,m.capacity),'/mounts/'+i,'坐骑编号、owner 或生命矛盾')
   }
+}
+// Inclusive saved prefix. An empty filter result is distinct from no intersection.
+function windowFor(q,info){
+  const from=q.tick??q.from??0, to=q.tick??q.to??Math.max(from,info.tick)
+  const observed=from<=info.tick?{from,to:Math.min(to,info.tick)}:null
+  const range={requested:{from,to},observed,extent:!observed?'outside':to>info.tick?'partial':'full'}
+  if(to>info.tick) range.beyondSave=info.result?
+    missing('exited','比赛已结束，超出终局步 '+info.tick):missing('notCollected','中途文件仅保存至 '+info.tick+' 步')
+  return range
+}
+function coverage(range,n,assignments){
+  if(!range.observed) return {...range,...range.beyondSave,count:range.beyondSave,
+    ...(assignments===undefined?{}:{assignments:range.beyondSave})}
+  const count=n+(assignments??0)
+  return {...range,count,...(assignments===undefined?{}:{assignments}),
+    matches:count?'observed':'none',
+    ...(range.beyondSave?missing('partial','仅统计实际覆盖区间'):
+      count?{quality:'observed'}:missing('none','覆盖区间内无匹配记录'))}
+}
+function background(range,u,rows,events){
+  if(!range.observed) return range.beyondSave
+  const {from}=range.observed
+  if(!from) return missing('notApplicable','初态之前无决策拍')
+  if(u.dead && u.dead<from) return {...missing('exited','窗口前已阵亡'),outsideWindow:true,
+    tick:u.dead,ref:events.find(e=>e.type==='death').ref}
+  // A G row at t can only apply starting at t+1. Do not skip an unassigned beat.
+  const row=rows.findLast(a=>a.tick<from)
+  return row?{outsideWindow:true,...row}:unseen
 }
 export async function single(f){
   const {version,movementVersion,ruleset,plans,units,mounts,tick,result,seed,slopes,counts,memory,arrows}=f
@@ -60,15 +88,10 @@ export async function single(f){
     beats:f.decisions.length,columns:groups.columns.length,arrows:arrows.length,warnings:log.warnings}
   const sides=[0,1].map(t=>resources(t,units,mounts,log.timeline))
   const rosterRows=units.map(({id,idx,j,k,team,mount,hp,dead})=>({
-    id,idx,j,k,role:roles[k],team,mount:mount??na,hp,dead,ref:'/units/'+id
+    id,idx,j,k,role:roles[k],team,mount:mount??na,hp,dead,savedTick:tick,ref:'/units/'+id
   }))
   const snapshots=mounts.map(m=>gesture(m,units))
-  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory}
-  function events(q) {
-    const selected=log.find(q).filter(e=>(q.team===undefined||e.team===q.team||e.otherTeam===q.team)&&
-      (q.unit===undefined||e.actor===q.unit||e.designated===q.unit||e.victim===q.unit))
-    return {events:selected,hits:damageTotal(selected)}
-  }
+  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory,firstZero:log.firstZero}
   return {kind:'match',info,read(view,q){
     for(const k of ['unit','attacker','victim']) if(q[k]!==undefined) check(int(q[k],units.length-1),k,'人员编号越界')
     if(view==='summary') return {level:'L1',sides}
@@ -76,21 +99,34 @@ export async function single(f){
       check(int(q.team,1),'team','请指定 --team 0 或 1')
       return {level:'L1',side:sides[q.team],roster:rosterRows.filter(u=>u.team===q.team)}
     }
-    if(view==='events') return {level:'L3',...events(q)}
+    const range=windowFor(q,info)
+    if(view==='events'){
+      const selected=log.find(q).filter(e=>(q.team===undefined||e.team===q.team||e.otherTeam===q.team)&&
+        (q.unit===undefined||e.actor===q.unit||e.designated===q.unit||e.victim===q.unit))
+      return {level:'L3',coverage:coverage(range,selected.length),events:selected,
+        hits:range.observed?damageTotal(selected):range.beyondSave}
+    }
     if(view==='unit'){
       const id=q.unit,u=units[id]
       check(int(id,units.length-1)&&eq(q.team,u.team),'unit','请提供与阵营对应的 --unit 全局编号')
-      const list=log.people[id].filter(e=>inRange(e.tick,q))
-      const assignments=groups.members[id].filter(x=>inRange(x.tick,q))
+      const list=range.observed?log.people[id].filter(e=>inRange(e.tick,range.observed)):[]
+      const assignments=range.observed?groups.members[id].filter(x=>inRange(x.tick,range.observed)):[]
       const m=mounts[u.mount]
-      return {level:'L3',identity:rosterRows[id],saved:{tick,unit:u,mount:m??na},
-        exitEvidence:m && m.exit && inRange(m.exit,q)?snapshots[m.id]:m?absent:na,
-        assignments,events:list,dealt:damageTotal(list.filter(e=>e.actor===id)),received:damageTotal(list.filter(e=>e.victim===id))}
+      const {hp,dead,savedTick,...identity}=rosterRows[id]
+      const firstZero={person:log.firstZero.person[id],mount:m?log.firstZero.mount[m.id]:na}
+      return {level:'L3',coverage:coverage(range,list.length,assignments.length),identity,
+        saved:{tick,phase:saved.phase,unit:u,mount:m??na,firstZero},historicalState:unseen,
+        context:background(range,u,groups.members[id],log.people[id]),
+        exitEvidence:!m?na:range.observed&&m.exit&&inRange(m.exit,range.observed)?snapshots[m.id]:range.beyondSave??absent,
+        assignments,events:list,
+        dealt:range.observed?damageTotal(list.filter(e=>e.actor===id)):range.beyondSave,
+        received:range.observed?damageTotal(list.filter(e=>e.victim===id)):range.beyondSave}
     }
     if(view==='group'){
       const columns=groups.find(q).filter(g=>q.unit===undefined||g.members.includes(q.unit))
       const links=new Set(columns.map(c=>c.instance))
-      return {level:'L2',columns,rules:groups.byRule(q).filter(r=>r.columns.some(c=>links.has(c)))}
+      return {level:'L2',coverage:coverage(range,columns.length),columns,
+        rules:groups.byRule(q).filter(r=>r.columns.some(c=>links.has(c)))}
     }
     check(view==='export','view','不适用于单场的查询')
     return {level:'L1–L4',sides,roster:rosterRows,saved,snapshots,events:log.timeline,

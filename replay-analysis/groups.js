@@ -69,7 +69,10 @@ export function history({units,decisions,tick,plans}) {
       for(const k of ['cx','cz','x','z','face','width','cohesion']) check(numeric(g[k]),ref+'/'+k)
       check(g.width>=0&&g.cohesion>=0&&g.cohesion<=1,ref+'/cohesion')
       for(const k of ['engaged','arrived','blocked']) check(int(g[k],1),ref+'/'+k)
-      check(['moving','engaged','blocked','arrived'].includes(g.status),ref+'/status')
+      check(!g.blocked||(!g.arrived&&!g.engaged),ref+'/blocked','受阻与到位或接战互斥')
+      const expected=g.engaged?'engaged':g.blocked?'blocked':
+        g.arrived&&(mode==='move'||mode==='hold')?'arrived':'moving'
+      check(g.status===expected,ref+'/status','反馈与模式不符，预期 '+expected)
       const limited=quota!==undefined||candidates!==undefined
       check(!limited || (int(quota,50)&&int(candidates,50)),ref+'/quota')
       const common={tick,firstPossible:tick+1,phase:'G',team,rule,mode,

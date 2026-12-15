@@ -314,6 +314,160 @@ await test('CLI · 原件和已有文件不可覆盖',async()=>{
   assert.throws(()=>oo.query('events',{from:7,to:6}))
   assert.throws(()=>oo.query('unit',{unit:101}))
 })
+// Supplemental review. All contradictory inputs stay in memory.
+const reviewStart=log.length
+async function rejectCopy(src,edit,path,pattern){
+  const f=structuredClone(src)
+  edit(f)
+  await assert.rejects(openObject(f),e=>{
+    eq(e.detail.path,path)
+    assert.match(e.detail.issue,pattern)
+    failures.push({synthetic:true,name:src.synthetic?'合成片段':'原件内存变体',...e.detail})
+    return true
+  })
+}
+await test('归零 · DD 80 号延后死亡及 dead 仍须拒收',async()=>{
+  const a=dd.query('unit',{unit:80,tick:2214})
+  eq(a.saved.firstZero.person,{tick:2214,ref:'/events/1383'})
+  eq(raw[2].events[1384].slice(0,3),[2214,'death',80])
+  await rejectCopy(raw[2],f=>f.events[1384][0]=f.units[80].dead=2215,'/units/80/dead',/2214.*2215.*2215/)
+})
+await test('归零 · OO 10 号马致命伤提前，退出、落马、起身错步',async()=>{
+  const a=oo.query('unit',{unit:46,tick:327})
+  eq(a.saved.firstZero.mount,{tick:327,ref:'/events/231'})
+  eq([a.saved.unit.fall,a.saved.unit.up,a.saved.unit.dead],[327,357,524])
+  await rejectCopy(raw[1],f=>f.events[231][0]=326,'/mounts/10/dead',/326.*327.*327/)
+  await rejectCopy(raw[1],f=>f.mounts[10].exit++,'/mounts/10/exit',/退出/)
+  await rejectCopy(raw[1],f=>f.units[46].fall++,'/units/46/fall',/落马/)
+  await rejectCopy(raw[1],f=>f.units[46].up++,'/units/46/up',/起身/)
+})
+await test('归零 · 人马同亡、坐骑同步过量与活马离场',async()=>{
+  const f=frames([])
+  Object.assign(f.units[4],{hp:0,dead:1,mounted:false})
+  Object.assign(f.mounts[0],{hp:0,dead:1,exit:1})
+  f.result={tick:1,winner:1,reason:'commander'}
+  f.events=[[1,'cut',5,4,150],[1,'cut-mount',6,4,0,null,null,70],[1,'cut-mount',7,4,0,null,null,8],
+    [1,'mount-down',4],[1,'death',4],[1,'end',1,'commander']]
+  const a=(await openObject(f)).query('unit',{unit:4})
+  eq(a.saved.firstZero,{person:{tick:1,ref:'/events/0'},mount:{tick:1,ref:'/events/1'}})
+  eq([a.saved.unit.fall,a.received.mount.loss,a.received.mount.over],[0,66,12])
+  await rejectCopy(f,x=>x.units[4].fall=1,'/units/4/fall',/落马/)
+  const b=oo.query('unit',{unit:49,tick:2076}).saved
+  eq([b.mount.exit,b.mount.loose,b.firstZero.mount.quality,b.unit.dead],[2076,2076,'none',2076])
+  await rejectCopy(raw[1],x=>{x.mounts[x.units[49].mount].loose=0},'/mounts/'+b.mount.id+'/exit',/离场/)
+})
+await test('归零 · 同步退出不能早于结算，落马不能先于倒马',async()=>{
+  await rejectCopy(loss(),f=>f.events.splice(1,2,f.events[2],f.events[1]),'/events/1',/早于/)
+  await rejectCopy(raw[1],f=>f.events.splice(232,2,f.events[233],f.events[232]),'/events/232',/倒马/)
+  await rejectCopy(loss(),f=>f.events.push([4,'strike',7,0,2]),'/events/3',/晚于/)
+})
+await test('归零 · 同步人员过量和射手死亡后到达的箭',async()=>{
+  const f=loss()
+  f.events.splice(2,0,[4,'strike',7,0,20])
+  f.events.unshift([1,'fire',0,6])
+  f.events.push([7,'arrow',0,6,9])
+  f.units[6].hp-=9
+  const a=(await openObject(f)).query('unit',{unit:0})
+  eq(a.saved.firstZero.person,{tick:4,ref:'/events/2'})
+  eq([a.received.person.loss,a.received.person.over,a.dealt.person.loss],[110,35,9])
+  await rejectCopy(f,x=>x.events.at(-1)[1]='strike','/events/5/2',/.+/)
+})
+await test('反馈 · 到位接战并存，受阻分别与两者互斥',async()=>{
+  const g=gp.query('group',{tick:260,team:0,column:3}).columns[0].direct
+  eq([g.arrived,g.engaged,g.blocked,g.status],[1,1,0,'engaged'])
+  await rejectCopy(raw[3],f=>f.decisions[26].groups[1].blocked=1,'/decisions/26/groups/1/blocked',/互斥/)
+  for(const engaged of [0,1]) await rejectCopy(frames([column(0,[0])]),f=>{
+    Object.assign(f.decisions[0].groups[0],{arrived:1-engaged,engaged,blocked:1,status:engaged?'engaged':'blocked'})
+  },'/decisions/0/groups/0/blocked',/互斥/)
+})
+await test('反馈 · 接战优先、守位到位、进攻到位仍 moving、受阻优先于移动',async()=>{
+  const f=frames([column(0,[0]),column(1,[1],{mode:'attack',status:'moving'}),
+    column(2,[2],{arrived:0,blocked:1,status:'blocked'})])
+  await openObject(f)
+  for(const [i,wrong] of ['moving','arrived','moving'].entries())
+    await rejectCopy(f,x=>x.decisions[0].groups[i].status=wrong,'/decisions/0/groups/'+i+'/status',/预期/)
+  await rejectCopy(raw[3],x=>x.decisions[26].groups[1].status='arrived','/decisions/26/groups/1/status',/engaged/)
+})
+await test('覆盖 · 真实零值、无匹配、不适用',()=>{
+  const r=example(1,'events',{attacker:46,type:'fire'},'有发射记录，命中为零')
+  eq([r.coverage.extent,r.coverage.quality,r.coverage.count,r.hits.person.loss],['full','observed',2,0])
+  const a=oo.query('unit',{unit:0,tick:0})
+  eq(a.exitEvidence.quality,'notApplicable')
+  eq(oo.query('unit',{unit:46,tick:326}).exitEvidence.quality,'none')
+  const b=oo.query('group',{tick:327})
+  eq([b.coverage.extent,b.coverage.count,b.coverage.quality],['full',0,'none'])
+  assert.throws(()=>oo.query('events',{tick:9,from:10}))
+})
+for(const ended of [false,true]){
+  const reason=ended?'exited':'notCollected', t=ended?2076:1
+  const cases=[['unit',{unit:ended?46:4}],['events',{}],['group',{}]]
+  await test('覆盖 · 完全超界 '+reason,async()=>{
+    const src=ended?oo:await openObject(frames([]))
+    for(const [view,filter] of cases){
+      const q={...filter,from:t+1,to:t+4}
+      const a=ended?example(1,view,q,'终局后 '+view):src.query(view,q)
+      const c=a.coverage
+      eq([c.extent,c.observed,c.quality,c.count.quality],['outside',null,reason,reason])
+      const keys=view==='unit'?['received','dealt','exitEvidence','context']:view==='events'?['hits']:[]
+      for(const k of keys) eq(a[k],c.beyondSave)
+      if(view==='unit') eq(c.assignments.quality,reason)
+      assert(markdown(a).includes('实际统计区间 无'))
+      assert(!markdown(a).includes('"loss":0'))
+    }
+    eq(src.query('events',{tick:t+1}).hits.quality,reason)
+  })
+  await test('覆盖 · 部分截断 '+reason,async()=>{
+    const src=ended?oo:await openObject(frames([column(0,[0])]))
+    for(const [view,filter] of cases){
+      const q={...filter,from:t-1,to:t+2}
+      const a=ended?example(1,view,q,'跨终局 '+view):src.query(view,q)
+      const c=a.coverage
+      eq([c.extent,c.quality,c.beyondSave.quality],['partial','partial',reason])
+      eq(c.requested,{from:t-1,to:t+2})
+      eq(c.observed,{from:t-1,to:t})
+      eq(c.count,src.query(view,{...q,to:t}).coverage.count)
+      if(view==='unit') eq(a.exitEvidence.quality,reason)
+      if(view==='events'&&ended) assert(a.hits.person.loss>0)
+      assert(markdown(a).includes('实际统计区间 '+(t-1)+'–'+t))
+    }
+    const b=src.query('events',{from:t,to:t+1,type:'fire'})
+    eq([b.coverage.matches,b.coverage.quality,b.hits.mount.loss],['none','partial',0])
+  })
+}
+await test('成员 · 327 步背景与保存态分离，330 拍不倒填',()=>{
+  const a=oo.query('unit',{unit:46,tick:327})
+  eq([a.context.tick,a.context.column,a.context.ref,a.context.outsideWindow],[320,5,'/decisions/32/groups/5',true])
+  eq([a.assignments.length,a.coverage.count,a.events.length],[0,3,3])
+  eq([a.saved.tick,a.saved.unit.hp,a.saved.unit.dead,a.historicalState.quality],[2076,0,524,'notCollected'])
+  assert(!('dead' in a.identity)&&!('hp' in a.identity))
+  assert(markdown(a).includes('仅保存步 2076'))
+  const b=example(1,'unit',{unit:46,tick:330},'决策拍与首次可能执行分开')
+  eq([b.context.column,b.assignments[0].column,b.assignments[0].firstPossible],[5,37,331])
+  eq(oo.query('unit',{unit:46,tick:331}).context.column,37)
+})
+await test('成员 · 初态、未获令、死亡当步及退出后',async()=>{
+  const a=await openObject(frames([column(0,[0])],[]))
+  eq(a.query('unit',{unit:0,tick:0}).context.quality,'notApplicable')
+  eq(a.query('unit',{unit:0,tick:1}).context.tick,0)
+  const c=a.query('unit',{unit:0,tick:11}).context
+  eq([c.state,c.ref,c.tick],['unassigned','/decisions/1',10])
+  const b=await openObject(loss())
+  eq(b.query('unit',{unit:0,tick:4}).context.column,0)
+  for(const tick of [5,11]){
+    const e=b.query('unit',{unit:0,tick}).context
+    eq([e.quality,e.tick,e.ref],['exited',4,'/events/2'])
+  }
+})
+await test('成员 · 背景、归零与覆盖副本隔离',()=>{
+  const read=()=>oo.query('unit',{unit:46,tick:327})
+  const a=read(),b=read()
+  a.context.column=37
+  a.saved.firstZero.mount.tick=0
+  a.coverage.observed.to=400
+  oo.query('group',{unit:46,tick:330})
+  eq(read(),b)
+})
+const supplemental=log.length-reviewStart
 await test('CLI · JSON、Markdown 和 API 逐例一致',async()=>{
   for(const sample of samples){
     const {source,view,filters,output}=sample
@@ -367,7 +521,7 @@ await test('五份原件 SHA-256 前后一致',()=>eq(after,initial))
 stats.forEach((s,i)=>s.shaAfter=after[i])
 const pass=log.filter(t=>t.ok).length
 const report={node:process.version,platform:process.platform,arch:process.arch,analysisOnly:true,
-  pass,failed:log.length-pass,log,stats,dependencyCheck:audit()}
+  pass,failed:log.length-pass,original:log.length-supplemental,supplemental,samples:samples.length,log,stats,dependencyCheck:audit()}
 console.log(pack(report))
 if(pass!==log.length) process.exitCode=1
 else if(dir) {

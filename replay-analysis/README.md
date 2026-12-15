@@ -28,6 +28,9 @@ node @runner events $gp --ref '/events/75' --json
 node @runner events $rl --victim 50 --from 540 --to 542
 node @runner group $rl --unit 32 --from 540 --to 550
 node @runner unit $oo --unit 46 --from 327 --to 327
+node @runner unit $oo --unit 46 --tick 330 --json
+node @runner events $oo --from 2075 --to 2078
+node @runner group $oo --from 2077 --to 2080 --json
 ```
 
 输出默认 Markdown 摘要，附加 `--json` 获取同一视图的完整结构。export 始终输出紧凑 JSON，包括事实字典、名册、索引与存档态，不复制完整策略。原件仍需单独保管。人类输出只摘录部分字段。诊断和加载清单走 stderr，JSON 数据走 stdout。退出码 0 表示成功（含空结果），2 表示参数或证据错误，3 表示读写或内部错误。无参数显示帮助。
@@ -51,6 +54,19 @@ node @runner export $oo --out (Join-Path $dest 'index.json')
 - **L3** unit 使用全局成员号，保留出生身份、保存步状态与最后残留命令，事件与获配历史按窗过滤。events 的 --team 和 --unit 包含参与两侧，--attacker 包括命中及发射，--victim 限命中的受害人或坐骑 owner。fire 中 designated 是射击指定对象。--index 是原事件数组下标。未知事件按原序保留且警告，不猜成员。
 - **L4** inspect 返回原件身份、输入概要、支持范围。指针相对原件，例 /decisions/26/groups/1。所有编号从零开始，单场保存方向不暗配赛事行。编组指令 t 最早在 t+1 执行，事件取自身步号。时间窗是闭区间，连续分窗下一段从上段末步加一开始。窗口不重置生命池，保存后没有观察值。
 
+## 如何读取局部窗口
+
+分析器输出标识为 `replay-static/1.1`。原有 v10 输入格式和赛事读取范围不变。使用旧版结果的调用者需检查分析器标识，再取成员字段和统计值。单场 unit、events、group 共用以下规则。
+
+- `coverage.requested` 为请求闭区间，`coverage.observed` 为实际统计闭区间。无筛选时取 0 至保存步。只给起点时，终点默认为保存步，起点已越界则按该单步处理。`tick` 指定单步，若同时给出范围则该步须在范围内。组按 G 拍、事件按实际步筛选。
+- `extent=full` 时，`quality=observed` 表示有匹配。发射记录的命中数可真实为 0。`quality=none` 表示这段没有匹配记录，即使汇总数同为 0，也不能推论其他范围或未采集动作。步兵没有坐骑，离鞍证据为 `notApplicable`。
+- `extent=partial` 时，`quality=partial`，`matches` 仅描述已覆盖区间，`beyondSave` 解释截断原因。count、assignments 数量与伤害汇总仅统计 observed。未看到离鞍且请求被截断时不对整窗作否定判断。
+- `extent=outside` 时，`observed=null`。中途未采集为 `notCollected`，已结束为 `exited`。空数组只用于列举可返回的行。计数、伤害及适用的离鞍证据等改为含 quality 和 reason 的对象，不可直接取 loss 或把缺值补成 0。
+
+成员的 `identity` 只含固定身份。`saved.unit`、`saved.mount` 和保存命令只对应 `saved.tick`。`saved.firstZero` 记录截至该步的首次归零步及伤害指针，完整导出按 person、mount 各自编号索引。team 和 export 的名册生命值标有 savedTick。局部查询不会重建逐步状态，`historicalState` 标为未采集。
+
+`context` 取窗口起点前最近的决策拍，单独标出 outsideWindow、tick 和原件 ref。该行不计入窗口内事件和成员决策数量，未获令时不向前找旧令。初态无前拍，已阵亡者引用死亡事件，完全超界不推延旧令。OO 的 46 号在第 327 步只带入 t=320 的列 5。t=330 的列 37 最早从 331 步开始影响执行。编组反馈只检查可证明的标记关系，无法凭汇总记录复原个人是否实际到位。
+
 ## 作为库复用
 
 `index.js` 导出异步 openBytes(Uint8Array) 和 openObject(解析对象)。前者按原始字节取身份，后者以对象的 JSON 编码取摘要，明确标记 object-json-not-original。返回对象的同步 query(view, filters) 使用和 CLI 同名的参数，数值传整数。一个实例只解析一次，内存中建立事件、成员、列、规则及赛事索引。结果深拷贝，可交错查询。核心无文件系统依赖，未来浏览器须具备安全环境下的 Web Crypto，本轮没有网页接入或浏览器验收。
@@ -65,4 +81,11 @@ node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs
 
 只读五份固定输入及本目录源码，另有人工数据片段和排他写入保护检查。默认不生成证据文件。可在末尾传一个尚不存在的目录，全部通过后才创建并写入独立证据。不得复用已提交的 evidence 路径。guard 仅放行本分析器文件和清单内的 Node 内建模块，既有游戏模块、比赛入口与项目测试均不在依赖链内。
 
-[复盘选例](evidence/samples.md) · [同源 JSON](evidence/samples.json) · [运行记录与哈希](evidence/verification.json) · [合成拒收记录](evidence/rejections.json)
+本次修正见[改前](evidence-fix/before.json)、[改后](evidence-fix/after.json)、[复盘选例](evidence-fix/checks/samples.md)、[同源 JSON](evidence-fix/checks/samples.json)、[运行与哈希](evidence-fix/checks/verification.json)和[拒收记录](evidence-fix/checks/rejections.json)。[初交证据](evidence/)保留原分析器输出。两个目录都不可复用为验收输出路径。
+
+复查内存反例时在项目根目录按下列方式将探针作为标准输入执行。这样可使用与修正前相同的加载白名单。标准输出为探针结果，标准错误输出为模块清单，保存的对照 JSON 将清单放在 loaded 中。
+
+```powershell
+$env:NODE_OPTIONS=''
+Get-Content -Raw -Encoding UTF8 replay-analysis/review-probe.mjs | node --import ./replay-analysis/guard.mjs --input-type=module
+```
