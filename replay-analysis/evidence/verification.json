@@ -1,0 +1,289 @@
+{
+  "node": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "analysisOnly": true,
+  "pass": 40,
+  "failed": 0,
+  "log": [
+    {
+      "name": "原件 0 · 内容引用及文件隔离",
+      "ok": true
+    },
+    {
+      "name": "原件 0 · 重复读取、对象不变与交错查询",
+      "ok": true
+    },
+    {
+      "name": "原件 1 · 内容引用及文件隔离",
+      "ok": true
+    },
+    {
+      "name": "原件 1 · 重复读取、对象不变与交错查询",
+      "ok": true
+    },
+    {
+      "name": "原件 2 · 内容引用及文件隔离",
+      "ok": true
+    },
+    {
+      "name": "原件 2 · 重复读取、对象不变与交错查询",
+      "ok": true
+    },
+    {
+      "name": "原件 3 · 内容引用及文件隔离",
+      "ok": true
+    },
+    {
+      "name": "原件 3 · 重复读取、对象不变与交错查询",
+      "ok": true
+    },
+    {
+      "name": "原件 4 · 内容引用及文件隔离",
+      "ok": true
+    },
+    {
+      "name": "原件 4 · 重复读取、对象不变与交错查询",
+      "ok": true
+    },
+    {
+      "name": "赛事 · 计分一次、方向身份、原始索引",
+      "ok": true
+    },
+    {
+      "name": "3/9 · 决策与普通兵清零",
+      "ok": true
+    },
+    {
+      "name": "枪卫 · G 与冲击分开",
+      "ok": true
+    },
+    {
+      "name": "四弓 · 三次命中早于转攻",
+      "ok": true
+    },
+    {
+      "name": "46 · 离鞍原始字段、伤害与条件推导",
+      "ok": true
+    },
+    {
+      "name": "无匹配、缺测、截断与非内置编组",
+      "ok": true
+    },
+    {
+      "name": "合成 · 首拍、同号完全换人、未分配、消失与复现",
+      "ok": true
+    },
+    {
+      "name": "合成 · 步骑拆列、共享名额、再合并",
+      "ok": true
+    },
+    {
+      "name": "合成 · 牺牲、调入、调出与多人同一步过量",
+      "ok": true
+    },
+    {
+      "name": "合成 · 零分母、同时死亡与双帅同亡",
+      "ok": true
+    },
+    {
+      "name": "合成 · 初态、中途、无移动声明、未知事件",
+      "ok": true
+    },
+    {
+      "name": "合成 · 旧动作残留、到期、哨兵、缺字段、无效记录",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 重复人员",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 人马错配",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 事件越界",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 决策越界",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 名单冲突",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 终局冲突",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 缺失字段",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 未知移动",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 未知战报",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 伪伤害",
+      "ok": true
+    },
+    {
+      "name": "合成拒绝 · 赛事积分、戳、JSON 损坏",
+      "ok": true
+    },
+    {
+      "name": "CLI · 原件和已有文件不可覆盖",
+      "ok": true
+    },
+    {
+      "name": "CLI · JSON、Markdown 和 API 逐例一致",
+      "ok": true
+    },
+    {
+      "name": "实际记录 · 发射与命中分离，失马后成员连续",
+      "ok": true
+    },
+    {
+      "name": "合成 · 在途对象仅在保存态，保存之后无事件",
+      "ok": true
+    },
+    {
+      "name": "合成 · 内容身份与原字节、旧动作取消与装备取消分开",
+      "ok": true
+    },
+    {
+      "name": "依赖 · 受控加载器拒绝白名单外模块",
+      "ok": true
+    },
+    {
+      "name": "五份原件 SHA-256 前后一致",
+      "ok": true
+    }
+  ],
+  "stats": [
+    {
+      "path": "mounts-v24/sample.json",
+      "bytes": 39074,
+      "shaBefore": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843",
+      "index": 12,
+      "readIndexMs": 4.83,
+      "exportMs": 0.71,
+      "exportBytes": 45047,
+      "exportSHA256": "0e2e8dcf50258c77bc3f180c0a2554894e30e516ddd2358eda3bbc5702fb6145",
+      "shaAfter": "1d674a8dd4f4c45eaf5db63ba62e8650859dae8459462dd43443f54a83fe2843"
+    },
+    {
+      "path": "m43-round1/main/late-3-9-4-OO.json",
+      "bytes": 528298,
+      "shaBefore": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+      "index": {
+        "beats": 208,
+        "columns": 1929,
+        "events": 1333,
+        "units": 100,
+        "mounts": 28
+      },
+      "readIndexMs": 33.7,
+      "exportMs": 61.82,
+      "exportBytes": 6255812,
+      "exportSHA256": "e390833ea0af50bfc4be5432b3886b8d86a0910a390b2f7aafb4c67050c63644",
+      "shaAfter": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e"
+    },
+    {
+      "path": "m43-round1/main/late-3-9-4-DD.json",
+      "bytes": 553418,
+      "shaBefore": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+      "index": {
+        "beats": 240,
+        "columns": 2058,
+        "events": 1386,
+        "units": 100,
+        "mounts": 28
+      },
+      "readIndexMs": 21.76,
+      "exportMs": 78.6,
+      "exportBytes": 6576039,
+      "exportSHA256": "550f2c505723a9e12743248557e373247fca868c784d84186a73e0727a686ed4",
+      "shaAfter": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55"
+    },
+    {
+      "path": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+      "bytes": 265878,
+      "shaBefore": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+      "index": {
+        "beats": 64,
+        "columns": 762,
+        "events": 630,
+        "units": 100,
+        "mounts": 28
+      },
+      "readIndexMs": 9.57,
+      "exportMs": 29.88,
+      "exportBytes": 2906469,
+      "exportSHA256": "e4695aed2a3eaad4fd21cc457bce09f9bc45a7e5a9b4a10723d3f3ff855fbc1e",
+      "shaAfter": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa"
+    },
+    {
+      "path": "m43-round3/trace/B-O1-73024193-RL-v10.json",
+      "bytes": 340240,
+      "shaBefore": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+      "index": {
+        "beats": 115,
+        "columns": 1047,
+        "events": 1094,
+        "units": 100,
+        "mounts": 28
+      },
+      "readIndexMs": 11.65,
+      "exportMs": 35.94,
+      "exportBytes": 3938140,
+      "exportSHA256": "8b86837e81d3d16a03b1629d3455108440454225a40def09d066de2e1c6c6206",
+      "shaAfter": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04"
+    }
+  ],
+  "dependencyCheck": {
+    "names": [
+      "facts.js",
+      "competition.js",
+      "events.js",
+      "groups.js",
+      "single.js",
+      "index.js",
+      "format.js",
+      "cli.mjs",
+      "verify.mjs",
+      "guard.mjs"
+    ],
+    "builtins": [
+      "node:fs",
+      "node:path",
+      "node:assert/strict",
+      "node:crypto",
+      "node:module"
+    ],
+    "loaded": [
+      "cli.mjs",
+      "competition.js",
+      "events.js",
+      "facts.js",
+      "format.js",
+      "groups.js",
+      "guard.mjs",
+      "index.js",
+      "node:assert/strict",
+      "node:crypto",
+      "node:fs",
+      "node:path",
+      "single.js",
+      "verify.mjs"
+    ],
+    "policy": "reject all other module URLs"
+  }
+}

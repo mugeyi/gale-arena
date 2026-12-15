@@ -1,0 +1,99 @@
+import {check,roles,int,array,obj,numeric,identities,outcome,na,absent,missing,eq,inRange} from './facts.js'
+import {eventIndex,resources,damageTotal,gesture} from './events.js'
+import {history} from './groups.js'
+
+function roster(f) {
+  const {units,mounts,counts,tick}=f
+  check(array(counts,2)&&counts.every(c=>array(c,5)&&c.every(n=>int(n,49))&&c.reduce((a,b)=>a+b,0)<=49),'/counts')
+  check(array(units)&&array(mounts),'/units')
+  let id=0
+  for(const [team,list] of counts.entries()){
+    let idx=0
+    for(const [k,n] of [...list,1].entries()) for(let j=0;j<n;j++){
+      const u=units[id], ref='/units/'+id
+      check(u?.id===id&&u.team===team&&u.k===k&&u.j===j&&u.idx===idx,ref,'人员编号或编制矛盾')
+      check(int(u.hp)&&int(u.dead,tick)&&numeric(u.x)&&numeric(u.z),ref+'/hp')
+      check(u.cmd===null||obj(u.cmd)&&u.cmd.id===id&&int(u.cmd.target,units.length-1)&&
+        int(u.cmd.group,31)&&f.plans[team].rules[u.cmd.group]?.mode===u.cmd.mode,ref+'/cmd')
+      if(k>=3) check(int(u.mount)&&mounts[u.mount]?.owner===id&&int(u.capacity)&&u.capacity>0,ref+'/mount')
+      else check(u.mount==null&&u.capacity==null,ref+'/mount')
+      id++
+      idx++
+    }
+  }
+  check(units.length===id,'/units','名册长度有误')
+  for(const [i,m] of mounts.entries()){
+    check(m?.id===i && int(m.owner)&&units[m.owner]?.mount===i&&m.team===units[m.owner].team&&
+      int(m.capacity)&&m.capacity>0&&int(m.hp,m.capacity),'/mounts/'+i,'坐骑编号、owner 或生命矛盾')
+  }
+}
+export async function single(f){
+  const {version,movementVersion,ruleset,plans,units,mounts,tick,result,seed,slopes,counts,memory,arrows}=f
+  check(version===10&&ruleset===63,'/version','只接受正式 v10、ruleset 63')
+  check(movementVersion===1||movementVersion===undefined,'/movementVersion','未知移动版本')
+  check(int(tick,2400)&&int(seed,4294967295)&&typeof slopes==='boolean','/tick','保存步、种子或坡速无效')
+  const flags={}
+  for(const k of ['rankTurns','rankMerge','rankReturn','bypass']) if(Object.hasOwn(f,k)){
+    check(f[k]===true,'/'+k)
+    flags[k]=true
+  }
+  check(!flags.rankReturn||flags.rankTurns,'/rankReturn')
+  check(array(plans,2),'/plans')
+  const players=await identities(plans,'/plans')
+  roster(f)
+  check(array(memory,2)&&memory.every(r=>array(r,16)&&r.every(numeric)),'/memory')
+  check(array(arrows),'/arrows')
+  for(const [i,a] of arrows.entries()) check(obj(a)&&int(a.id,units.length-1)&&int(a.start,tick)&&
+    int(a.end)&&a.end>tick&&[a.sx,a.sz,a.x,a.z].every(numeric),'/arrows/'+i)
+  const dead=units.filter(u=>u.k===5&&u.dead)
+  if(result===null) check(!dead.length&&tick<2400,'/result')
+  else {
+    outcome(result,'/result')
+    check(result.tick===tick&&dead.every(u=>u.dead===tick)&&
+      result.reason===['timeout','commander','both'][dead.length]&&
+      (dead.length!==1||result.winner===1-dead[0].team),'/result','主帅状态矛盾')
+  }
+  const log=eventIndex(f)
+  const groups=history(f)
+  const info={version,ruleset,...(movementVersion===1?{movementVersion}:{legacy:missing('unsupported','无移动版本声明，限静态记录')}),
+    direction:'asSaved',cupLink:missing('unknown','单场未声明所属赛事方向'),flags,players,counts,seed,slopes,tick,result,units:units.length,mounts:mounts.length,events:f.events.length,
+    beats:f.decisions.length,columns:groups.columns.length,arrows:arrows.length,warnings:log.warnings}
+  const sides=[0,1].map(t=>resources(t,units,mounts,log.timeline))
+  const rosterRows=units.map(({id,idx,j,k,team,mount,hp,dead})=>({
+    id,idx,j,k,role:roles[k],team,mount:mount??na,hp,dead,ref:'/units/'+id
+  }))
+  const snapshots=mounts.map(m=>gesture(m,units))
+  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory}
+  function events(q) {
+    const selected=log.find(q).filter(e=>(q.team===undefined||e.team===q.team||e.otherTeam===q.team)&&
+      (q.unit===undefined||e.actor===q.unit||e.designated===q.unit||e.victim===q.unit))
+    return {events:selected,hits:damageTotal(selected)}
+  }
+  return {kind:'match',info,read(view,q){
+    for(const k of ['unit','attacker','victim']) if(q[k]!==undefined) check(int(q[k],units.length-1),k,'人员编号越界')
+    if(view==='summary') return {level:'L1',sides}
+    if(view==='team'){
+      check(int(q.team,1),'team','请指定 --team 0 或 1')
+      return {level:'L1',side:sides[q.team],roster:rosterRows.filter(u=>u.team===q.team)}
+    }
+    if(view==='events') return {level:'L3',...events(q)}
+    if(view==='unit'){
+      const id=q.unit,u=units[id]
+      check(int(id,units.length-1)&&eq(q.team,u.team),'unit','请提供与阵营对应的 --unit 全局编号')
+      const list=log.people[id].filter(e=>inRange(e.tick,q))
+      const assignments=groups.members[id].filter(x=>inRange(x.tick,q))
+      const m=mounts[u.mount]
+      return {level:'L3',identity:rosterRows[id],saved:{tick,unit:u,mount:m??na},
+        exitEvidence:m && m.exit && inRange(m.exit,q)?snapshots[m.id]:m?absent:na,
+        assignments,events:list,dealt:damageTotal(list.filter(e=>e.actor===id)),received:damageTotal(list.filter(e=>e.victim===id))}
+    }
+    if(view==='group'){
+      const columns=groups.find(q).filter(g=>q.unit===undefined||g.members.includes(q.unit))
+      const links=new Set(columns.map(c=>c.instance))
+      return {level:'L2',columns,rules:groups.byRule(q).filter(r=>r.columns.some(c=>links.has(c)))}
+    }
+    check(view==='export','view','不适用于单场的查询')
+    return {level:'L1–L4',sides,roster:rosterRows,saved,snapshots,events:log.timeline,
+      columns:groups.columns,rules:groups.rules,assignments:groups.members}
+  }}
+}
