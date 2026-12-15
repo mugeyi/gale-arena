@@ -4,7 +4,7 @@
 
 ## 在 PowerShell 中使用
 
-在含本目录的功能分支工作树运行。以下变量只在当前会话使用。若分析其他可信原件，改对应文件变量。每条命令仅打开所选文件。
+在项目根目录运行。以下变量只在当前会话使用。若分析其他可信原件，改对应文件变量。每条命令仅打开所选文件。
 
 ```powershell
 Set-Location -LiteralPath 'D:\codex\workspace\AIPK'
@@ -71,7 +71,34 @@ node @runner export $oo --out (Join-Path $dest 'index.json')
 
 `index.js` 导出异步 openBytes(Uint8Array) 和 openObject(解析对象)。前者按原始字节取身份，后者以对象的 JSON 编码取摘要，明确标记 object-json-not-original。返回对象的同步 query(view, filters) 使用和 CLI 同名的参数，数值传整数。一个实例只解析一次，内存中建立事件、成员、列、规则及赛事索引。结果深拷贝，可交错查询。核心无文件系统依赖，未来浏览器须具备安全环境下的 Web Crypto，本轮没有网页接入或浏览器验收。
 
-静态一致只涵盖显式检查。不执行策略、校验表达式合法性、证明生成环境、认证文件来源或还原历史个人命令。S3、S4 未实现。缺测状态、层次、公式和兼容边界见[验证报告](../M472B-STATIC-ANALYSIS.md)。即使删去策略正文，双方行为仍可能泄密，不可直接对外披露。
+静态一致只涵盖显式检查。不执行策略、校验表达式合法性、证明生成环境、认证文件来源或还原历史个人命令。静态入口不加载 S3，未实现 S4。缺测状态、层次、公式和兼容边界见[验证报告](../M472B-STATIC-ANALYSIS.md)。即使删去策略正文，双方行为仍可能泄密，不可直接对外披露。
+
+## S3 独立入口（第二轮待评审）
+
+静态命令和 `index.js` 保持 replay-static/1.1。仅在本功能分支增加了 [S3 同版重建](../M472B-RECONSTRUCTION.md)。本轮初始化预算已用完。以下命令只验证磁盘上的证据、读取已导出窗口，不导入模拟器。
+
+```powershell
+node replay-analysis/s3/inspect.mjs
+node replay-analysis/s3/inspect.mjs 4
+node replay-analysis/s3/inspect.mjs 8 --json
+```
+
+无参列出样例编号和审计结果。4 是 OO 46 号离鞍及起身，8 是 GP 18 号 258–263 步。也可直接查 [JSON](evidence-s3-final/samples.json) 和 [Markdown](evidence-s3-final/samples.md)。
+
+仅在另行获得重建预算后才能调用 [createSession](s3/session.mjs) 和 [专用重建验证](s3/verify.mjs)。会话需要独占的新账本路径，第一次 `await session.reconstruct('OO')` 才执行正式恢复和双路扫描。同会话重复请求命中已核验索引，释放后再请求会重新计费。只支持 OO、DD、GP、RL 四个固定输入，以及 OO 已核验后的 OO-0、OO-327 和 GP 已核验后的 GP-swap。任一路径失败后停止该会话。下例假定已取得 OO 的核验结果 `db`，查询本身不推进。
+
+```js
+import {markdown} from './replay-analysis/s3/query.mjs'
+const r = db.query('member', {unit:46, from:320, to:357})
+console.log(markdown(r), JSON.stringify(r))
+db.query('match', {from:149,to:209})       // 事实范围、事件与在途箭
+db.query('decisions', {tick:330})          // P、记忆端点、G、条件还原的落令
+db.query('column', {team:0,column:37,from:320,to:350})
+db.query('commands', {unit:46,from:320,to:357})
+db.query('actions', {unit:46,tick:331})
+```
+
+时间取 0–2400 闭区间。决策与列按拍 t 筛选，命令段和行动按最早执行步 t+1 起算。commands 和 actions 可按 team、column、unit 交叉筛选。member 需要全局 unit。默认全窗，建议先限成员和时间，避免生成大对象。命令段返回完整段边界及窗口交集，邻拍关系、保存结果、整段变化属于上下文。逐步状态以 frames 为准。退出后不续写个人帧，射手死后仍可有箭命中。空数组和缺测值不能当成战术判断。所有资料仅供内部评审。
 
 ## 专用检查
 

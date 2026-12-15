@@ -1,0 +1,21 @@
+{
+  "completed": [
+    "missing movementVersion stays static",
+    "wrong origin and altered bytes rejected before init",
+    "presence and coexisting control/source changes",
+    "static synthetic simultaneous person ledger",
+    "synthetic nonunique arrivals retain candidates; no hit does not identify cancellation",
+    "OO full, restore, append, same-direction, coverage, continuity, repeat"
+  ],
+  "ledger": {
+    "starts": 6,
+    "steps": 13428,
+    "pending": 0,
+    "uses": 2,
+    "cache": [
+      "OO",
+      "DD"
+    ]
+  },
+  "error": "The expression evaluated to a falsy value:\n\n  assert(Number.isInteger(q[k])&&q[k]>=0&&q[k]<=({unit:file.units.length-1,team:1,column:63}[k]??2400))\n"
+}

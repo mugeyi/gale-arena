@@ -67,7 +67,9 @@ const started=performance.now()
 const save=(name,value)=>writeFileSync(join(dir,name),typeof value==='string'?value:JSON.stringify(value,null,2)+'\n',{flag:'wx'})
 save('identity.json',{...pins,baseline:'2265c38fa02fb06cf7aa8bc62dacc7680013a703',
   verification:Object.fromEntries(['verify.mjs','compare.mjs','plan.md'].map(f=>[f,sha(bytes('replay-analysis/s3/'+f))]))})
-const session=await createSession(join(dir,'ledger.ndjson'))
+const prior=bytes('replay-analysis/evidence-s3/ledger.ndjson')
+assert.equal(sha(prior),'311f3e9e7ae221976bd9f858aa7eaf4870026c51e370eebf714ad094b7815545')
+const session=await createSession(join(dir,'ledger.ndjson'),prior.toString())
 const audits=[],usage={},cases=[]
 const print=x=>console.log(JSON.stringify(x))
 async function read(name){
@@ -87,8 +89,14 @@ async function read(name){
   eq(audit.frames,through+1)
   eq(audit.decisions,Math.ceil(through/10))
   eq(all.flights.length,raw.filter(e=>e[1]==='fire').length)
-  eq(db.query('actions',{tick:through+1}).coverage.extent,'outside')
-  eq(db.query('commands',{from:through,to:through+1}).coverage.observed,[through,through])
+  if(through===2400){
+    assert.throws(()=>db.query('actions',{tick:2401}))
+    assert.throws(()=>db.query('commands',{from:2400,to:2401}))
+    eq(db.query('actions',{tick:2400}).coverage.observed,[2400,2400])
+  }else{
+    eq(db.query('actions',{tick:through+1}).coverage.extent,'outside')
+    eq(db.query('commands',{from:through,to:through+1}).coverage.observed,[through,through])
+  }
   const deaths=new Map(raw.filter(e=>e[1]==='death').map(e=>[e[2],e[0]]))
   let steps=0,commands=0
   for(const u of all.info.roster){

@@ -1,0 +1,91 @@
+{
+  "common": {
+    "kernel": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+    "runtime": {
+      "node": "v26.14.0",
+      "v8": "14.6.202.34-node.58",
+      "arch": "x64",
+      "platform": "win32"
+    },
+    "analysis": "replay-history/1",
+    "static": "replay-static/1.1",
+    "analyzerHash": "d4c2d19adfa6322ae1f421d0173cd3e038077966a3797a543e79627a307f4b82",
+    "projection": "M472-10/v1",
+    "scope": "internal-review/S0-S3",
+    "movementVersion": 1
+  },
+  "manifests": {
+    "m43-round1/manifest.json": "60ad010dddf91ee52803b7003b9fec45871ef92ddc793c4fed31b20892fcc745",
+    "m43-round3/manifest.json": "8fb7c4ae537764949121e5d2a5464b92b74006532f52075e4714a8ec8622227e",
+    "replay-analysis/evidence-fix/checks/verification.json": "3cc4f457090afb5ce885a6efa6b3518dcb6d26423a553f3bf7f7fb6f121659b4"
+  },
+  "engine": {
+    "arena.js": "15ef9ba272782353f0dd41011cb0f0a49d53954dbe9e09aee626d5892f47b331",
+    "bypass.js": "8e580e72a5d7de079c5332fda84dc3b784c7f4798622c5c31809a5c2f21e2081",
+    "cavalry.js": "3c83319ea474658a23a537b026c27fa33f1e298484aa1f82bcc3928bf7d2ba9c",
+    "classic.js": "e4917c1420ac8d78a7888a638e922148d8eb686ff17068515f3dffe0ce3e8eef",
+    "conditions.js": "576465279486f13774eceaf7402bd02396ee5b5a4270dfcf5c787c2f42df9e45",
+    "debrief.js": "bc1160a7eff439323345f626111710581d92db8aa5e7f79f18860ed7a9240c81",
+    "local.js": "01b468656afa00412f81ec48b0bf37b646f2e2565b430742cbbbfaca3c7871df",
+    "mount-contact.js": "b4d5ed3355c1a8cdf34068514b51c8bf07c4360ab4c0a9ac08ef8fa9bae59e19",
+    "mount-summary.js": "1d3e55f997b63faef64a78ef17c90c4c66e245919a86097c014f302a170509e3",
+    "mounts.js": "6176a563c9226c01a74b2cbcd3b76ffc501b3298d56faf5a68ebcb036d81530b",
+    "orders.js": "add6ad557a3ea2cac5f81b295814c7204d74aab91a59da60bf862b4c6250bb19",
+    "program.js": "8e8fb0f8983b0ac8e723b9e80082b36de0bf86d9f4e3c5b8a19bd737d6e9492e",
+    "replay.js": "6488df13b27d9133e78d8a3f053d6de69773a89994358962138f910dd2f678fa",
+    "returns.js": "1aa480565c69c98694c01a8fa52ab97a1961b56e6e56e340a638767c14b3aab4",
+    "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+    "terrain.js": "3150c6854a34602256226e3e1fd7507f8ffd7b3da59547c17d825caca444ca2a"
+  },
+  "modules": {
+    "replay-analysis/s3/identity.mjs": "654b2343647b450390a5752bc0bfb00ec12cc5030b8bc6ddedd1792a7a0843bd",
+    "replay-analysis/s3/session.mjs": "544b04244bc99d4549ab85dc17d09fba32d3ce695f6e739121d8b6818ab89c8b",
+    "replay-analysis/s3/history.mjs": "91548ba777fd5067012aca2321865b1a3f1eae97ce6209f347a8dff37a2e3a9f",
+    "replay-analysis/s3/query.mjs": "1adde346092274633b340fafa3a725b70d0229254030c3ba54f52871d86bafbe",
+    "replay-analysis/facts.js": "2b00b591673f6404f40c38d06fe30d1dbef239489168ba9e3bcb006687aefaeb",
+    "replay-analysis/index.js": "f69b8cc9b381bd57df329a368714dbf81b8b75c673f07047f2d4dd10f5b796ca",
+    "replay-analysis/single.js": "a2b3395f504d7a90cd14c295af1370582751f0ed45785fbfc62c5dc57544abef",
+    "replay-analysis/events.js": "73f5600b42fab1f254790207af4f2bec552d7836ba0d3421c306a5e1343d540e",
+    "replay-analysis/groups.js": "993b2d376196afc91a6f9e983a1e910241168b32d4e4fb0b5c0e31a54f56ce41",
+    "replay-analysis/competition.js": "0a67ccdadc931975eead38611ba34b33b4f5b9b87b970261923383dd0a190ae2"
+  },
+  "sources": {
+    "OO": {
+      "path": "m43-round1/main/late-3-9-4-OO.json",
+      "sha256": "e79a4913cb0a166bf4ec62367539a8ac2d7127b62dc7f63e96e6850f944ad51e",
+      "round": 1
+    },
+    "DD": {
+      "path": "m43-round1/main/late-3-9-4-DD.json",
+      "sha256": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+      "round": 1
+    },
+    "GP": {
+      "path": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+      "sha256": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+      "round": 3
+    },
+    "RL": {
+      "path": "m43-round3/trace/B-O1-73024193-RL-v10.json",
+      "sha256": "9ed2b5a92a5a460a0a3fc2b70cfb7d484dfced5bf714c2dcfc68f174b3e17b04",
+      "round": 3
+    }
+  },
+  "historicalRuntimeKeys": {
+    "1": [
+      "node"
+    ],
+    "3": [
+      "node",
+      "v8",
+      "arch",
+      "platform"
+    ]
+  },
+  "baseline": "2265c38fa02fb06cf7aa8bc62dacc7680013a703",
+  "verification": {
+    "verify.mjs": "49c4f13c19df5253274382847877e6b895c2c0e40a3b1057a23053f80c4c588d",
+    "compare.mjs": "eea73915bf429cbccae61db6777355c6e5af5989d108b744bfcf85baa9fb0f8e",
+    "plan.md": "4302ba5beb3e4b529e700ad4331c995f32e5679258be8a82f05ca0070e5844a0"
+  }
+}

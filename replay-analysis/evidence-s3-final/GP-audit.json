@@ -1,0 +1,62 @@
+{
+  "name": "GP",
+  "key": "0fb1cb0ecab779dad40da460c5ba566dff7e071c5a4595ec659b63cba026c03c",
+  "identity": {
+    "kernel": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+    "runtime": {
+      "node": "v26.14.0",
+      "v8": "14.6.202.34-node.58",
+      "arch": "x64",
+      "platform": "win32"
+    },
+    "analysis": "replay-history/1",
+    "static": "replay-static/1.1",
+    "analyzerHash": "2faf59bf167a112ce89e0f0cb4a3da110283ef28eafa0ff434eb77f36ddbdf79",
+    "projection": "M472-10/v1",
+    "scope": "internal-review/S0-S3",
+    "movementVersion": 1,
+    "source": "m43-round3/trace/A-GP-73024193-P1-v10.json",
+    "sha256": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+    "direction": "asSaved",
+    "parent": null
+  },
+  "through": 636,
+  "result": {
+    "winner": 1,
+    "reason": "commander",
+    "tick": 636
+  },
+  "reportHash": "88103e32dc8912f2fcf972400a2253c0a6d400dcaa57f7f7f1e1dd28b810ead0",
+  "frames": 637,
+  "decisions": 64,
+  "events": 630,
+  "passesFrames": 0,
+  "stream": "21be11aa4e4353bc4bc38a940139027bba3df162213f5bcacda46970f961b110",
+  "personSteps": 57197,
+  "commands": 5761,
+  "oldOrders": 5661,
+  "exits": 39,
+  "clears": 2,
+  "firstClears": 0,
+  "issued": {
+    "absent": 5738,
+    "true": 23,
+    "false": 0,
+    "noOrder": 0
+  },
+  "endSteps": {
+    "absent": 56967,
+    "true": 217,
+    "false": 13,
+    "noOrder": 0
+  },
+  "arrows": 124,
+  "readMs": 3911.1443,
+  "peakKiB": 689420,
+  "sourceAfter": "0b13923a4b47ff5c91db7a39e5fa903f191d0ff7d36cf6c7747fe8c4205af2aa",
+  "matchBytes": 186615,
+  "matchDigest": "4d1e44f26db8ed5ac5b198165f103009d7e9a97c07b292796cfc7960a524e723",
+  "repeatDigest": "4d1e44f26db8ed5ac5b198165f103009d7e9a97c07b292796cfc7960a524e723",
+  "simultaneousDamageGroups": 6,
+  "unresolvedArrivals": 0
+}

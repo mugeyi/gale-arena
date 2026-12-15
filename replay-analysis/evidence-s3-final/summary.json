@@ -1,0 +1,127 @@
+{
+  "checks": [
+    "missing movementVersion stays static",
+    "wrong origin and altered bytes rejected before init",
+    "presence and coexisting control/source changes",
+    "static synthetic simultaneous person ledger",
+    "synthetic nonunique arrivals retain candidates; no hit does not identify cancellation",
+    "OO full, restore, append, same-direction, coverage, continuity, repeat",
+    "DD full, restore, append, same-direction, coverage, continuity, repeat",
+    "OO/DD independent historical projection and common prefix",
+    "in flight at window boundary",
+    "OO arrow release and actual victim",
+    "OO down with order and no future assignment",
+    "OO retained command not reissued",
+    "OO-0 full, restore, append, same-direction, coverage, continuity, repeat",
+    "OO-327 full, restore, append, same-direction, coverage, continuity, repeat",
+    "OO prefixes 0 and 327 stop, exact X and no 330 assignment",
+    "GP full, restore, append, same-direction, coverage, continuity, repeat",
+    "GP-swap full, restore, append, same-direction, coverage, continuity, repeat",
+    "GP arrived without braced",
+    "GP charge 88 to 18",
+    "GP official mirror plus individual analysis mapping",
+    "RL full, restore, append, same-direction, coverage, continuity, repeat",
+    "RL three earlier hits and four 551 attacks",
+    "four original SHA256 unchanged"
+  ],
+  "usage": {
+    "OO-0": {
+      "hits": 2,
+      "misses": 107,
+      "entries": 12
+    },
+    "OO-327": {
+      "hits": 3,
+      "misses": 108,
+      "entries": 4
+    },
+    "OO": {
+      "hits": 5,
+      "misses": 215,
+      "entries": 5
+    },
+    "DD": {
+      "hits": 3,
+      "misses": 206,
+      "entries": 2
+    },
+    "GP": {
+      "hits": 7,
+      "misses": 236,
+      "entries": 6
+    },
+    "GP-swap": {
+      "hits": 3,
+      "misses": 230,
+      "entries": 2
+    },
+    "RL": {
+      "hits": 6,
+      "misses": 109,
+      "entries": 5
+    }
+  },
+  "files": {
+    "contrast.json": {
+      "bytes": 6640,
+      "sha256": "b38f60bd68c987d345028f8dcc5bca07dd84e7a949e4855ebddf894574f97b49"
+    },
+    "DD-audit.json": {
+      "bytes": 1814,
+      "sha256": "3ff5d4f7404cfda595c34f14de973fdbfa3b3b2d5cead7722e13fc93c0dd6ce1"
+    },
+    "GP-audit.json": {
+      "bytes": 1807,
+      "sha256": "f5466e3ee62a7caa8131c13dfaf3974d167c20dcf9523b1c5901913be1be7173"
+    },
+    "GP-swap-audit.json": {
+      "bytes": 1855,
+      "sha256": "8d7a92c88d32c3ad5bb9d9c8b62e94c6c664d2e4abc53c9db4e810e5cafd9e96"
+    },
+    "identity.json": {
+      "bytes": 4488,
+      "sha256": "d36f3db4355354b087e7d7295275fd96a54a26070ce1d1cf4ce45d736ee01988"
+    },
+    "ledger.ndjson": {
+      "bytes": 3911,
+      "sha256": "b44a9a12b4ea2dcbd4b9f7dbc5f60859e4518af5ba75e772cec49a4a1c60f465"
+    },
+    "mirror.json": {
+      "bytes": 1164,
+      "sha256": "25cf19d9449386cf5b70700fd9f6b2376f2ddd140814730213f01acc1814139e"
+    },
+    "OO-0-audit.json": {
+      "bytes": 1782,
+      "sha256": "6ce418afff9b6b614686a0a56d603e9010e22252feace4cd900602e5ce4b8cbe"
+    },
+    "OO-327-audit.json": {
+      "bytes": 1819,
+      "sha256": "cc425a45a06f2a85d68908653e1217b861ad9b96a2a39c64dba6e703d1d8d6e8"
+    },
+    "OO-audit.json": {
+      "bytes": 1813,
+      "sha256": "c297b385c9f8a6e870327bfe879df7a0f4d0d00a377146bf8adedb33a3108456"
+    },
+    "RL-audit.json": {
+      "bytes": 1821,
+      "sha256": "43d83bb9eea2a69666388f4c339d7bceb33ea4851c77a5b6c3679a47396ff107"
+    },
+    "samples.json": {
+      "bytes": 446683,
+      "sha256": "f7d47ed60778adabdab7c31010fcbbcbc55f33690e81888839534190857e25f1"
+    },
+    "samples.md": {
+      "bytes": 24447,
+      "sha256": "4c96b7265d80a89c577c1fbd8e515739cb1e90f33e4261b7d58273dc1a5d20c9"
+    }
+  },
+  "ledger": {
+    "starts": 24,
+    "steps": 35070,
+    "pending": 0,
+    "uses": 7,
+    "cache": []
+  },
+  "elapsedMs": 32918.1286,
+  "peakKiB": 882040
+}

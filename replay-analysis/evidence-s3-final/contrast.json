@@ -1,0 +1,356 @@
+{
+  "through": 2076,
+  "first": {
+    "event": {
+      "tick": 1822,
+      "id": null,
+      "a": [
+        [
+          1822,
+          "fire",
+          85,
+          49
+        ]
+      ],
+      "b": [
+        [
+          1822,
+          "fire",
+          85,
+          48
+        ]
+      ]
+    },
+    "ordinaryExecutedControl": {
+      "tick": 1791,
+      "id": 85,
+      "a": {
+        "mode": "kite",
+        "target": 49,
+        "x": -2.8851594,
+        "z": -3.3414454,
+        "face": 0,
+        "pace": 2.6,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      },
+      "b": {
+        "mode": "kite",
+        "target": 48,
+        "x": 14.9961058,
+        "z": 13.728362,
+        "face": 0,
+        "pace": 2.6,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      }
+    },
+    "ordinaryRaw": {
+      "tick": 1791,
+      "id": 85,
+      "a": {
+        "id": 85,
+        "group": 7,
+        "ox": 0,
+        "oz": 1.815,
+        "mode": "kite",
+        "face": 0,
+        "target": 49,
+        "x": -2.8851594,
+        "z": -3.3414454,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "pace": 2.6
+      },
+      "b": {
+        "id": 85,
+        "group": 7,
+        "ox": 0,
+        "oz": 1.815,
+        "mode": "kite",
+        "face": 0,
+        "target": 48,
+        "x": 14.9961058,
+        "z": 13.728362,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "pace": 2.6
+      }
+    },
+    "ordinaryLegacy": {
+      "tick": 1791,
+      "id": 85,
+      "a": {
+        "id": 85,
+        "mode": "kite",
+        "face": 0,
+        "target": 49,
+        "x": -2.8851594,
+        "z": -3.3414454,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "pace": 2.6
+      },
+      "b": {
+        "id": 85,
+        "mode": "kite",
+        "face": 0,
+        "target": 48,
+        "x": 14.9961058,
+        "z": 13.728362,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "pace": 2.6
+      }
+    },
+    "ordinaryIssuedControl": {
+      "tick": 1791,
+      "id": 85,
+      "a": {
+        "mode": "kite",
+        "target": 49,
+        "x": -2.8851594,
+        "z": -3.3414454,
+        "face": 0,
+        "pace": 2.6,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      },
+      "b": {
+        "mode": "kite",
+        "target": 48,
+        "x": 14.9961058,
+        "z": 13.728362,
+        "face": 0,
+        "pace": 2.6,
+        "ignore": 0,
+        "range": 14,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      }
+    },
+    "ordinaryMotion": {
+      "tick": 1791,
+      "id": 85,
+      "a": [
+        13.867519,
+        -3.4709213,
+        -1.3438029,
+        -0.405088,
+        1.753822
+      ],
+      "b": [
+        13.8960911,
+        -3.4288788,
+        -1.6348224,
+        0.166354,
+        2.594672
+      ]
+    },
+    "lordPosition": {
+      "tick": 1761,
+      "id": 49,
+      "a": [
+        -6.9251887,
+        -2.9863563
+      ],
+      "b": [
+        -6.9338039,
+        -2.9848264
+      ]
+    },
+    "lordMotion": {
+      "tick": 1761,
+      "id": 49,
+      "a": [
+        -6.9251887,
+        -2.9863563,
+        -0.1757467,
+        0.172304,
+        -0.030598
+      ],
+      "b": [
+        -6.9338039,
+        -2.9848264,
+        0,
+        0,
+        0
+      ]
+    },
+    "lordExecutedControl": {
+      "tick": 1761,
+      "id": 49,
+      "a": {
+        "mode": "attack",
+        "target": 85,
+        "x": 13.7685195,
+        "z": -6.6611194,
+        "face": 0,
+        "pace": 5.3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      },
+      "b": {
+        "mode": "hold",
+        "target": 85,
+        "x": -7,
+        "z": -3,
+        "face": 0,
+        "pace": 5.3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      }
+    },
+    "lordRaw": {
+      "tick": 1761,
+      "id": 49,
+      "a": {
+        "id": 49,
+        "group": 1,
+        "ox": 0,
+        "oz": 0,
+        "mode": "attack",
+        "face": 0,
+        "target": 85,
+        "x": 13.7685195,
+        "z": -6.6611194,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "pace": 5.3
+      },
+      "b": {
+        "id": 49,
+        "group": 2,
+        "ox": 0,
+        "oz": 0,
+        "mode": "hold",
+        "face": 0,
+        "target": 85,
+        "x": -7,
+        "z": -3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "pace": 5.3
+      }
+    },
+    "lordLegacy": {
+      "tick": 1761,
+      "id": 49,
+      "a": {
+        "id": 49,
+        "mode": "attack",
+        "face": 0,
+        "target": 85,
+        "x": 13.7685195,
+        "z": -6.6611194,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "pace": 5.3
+      },
+      "b": {
+        "id": 49,
+        "mode": "hold",
+        "face": 0,
+        "target": 85,
+        "x": -7,
+        "z": -3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "pace": 5.3
+      }
+    },
+    "lordIssuedControl": {
+      "tick": 1761,
+      "id": 49,
+      "a": {
+        "mode": "attack",
+        "target": 85,
+        "x": 13.7685195,
+        "z": -6.6611194,
+        "face": 0,
+        "pace": 5.3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      },
+      "b": {
+        "mode": "hold",
+        "target": 85,
+        "x": -7,
+        "z": -3,
+        "face": 0,
+        "pace": 5.3,
+        "ignore": 0,
+        "range": 13,
+        "leash": 3.3,
+        "transit": false,
+        "kitPolicy": "auto"
+      }
+    },
+    "ordinaryPosition": {
+      "tick": 1791,
+      "id": 85,
+      "a": [
+        13.867519,
+        -3.4709213
+      ],
+      "b": [
+        13.8960911,
+        -3.4288788
+      ]
+    }
+  },
+  "compared": {
+    "event": 2076,
+    "ordinaryPosition": 103600,
+    "ordinaryMotion": 103600,
+    "ordinaryExecutedControl": 103502,
+    "ordinaryRaw": 10394,
+    "ordinaryLegacy": 10394,
+    "ordinaryIssuedControl": 10394,
+    "lordPosition": 4154,
+    "lordMotion": 4154,
+    "lordExecutedControl": 4152,
+    "lordRaw": 416,
+    "lordLegacy": 416,
+    "lordIssuedControl": 416
+  },
+  "results": [
+    {
+      "winner": 1,
+      "reason": "commander",
+      "tick": 2076
+    },
+    {
+      "winner": -1,
+      "reason": "timeout",
+      "tick": 2400
+    }
+  ]
+}

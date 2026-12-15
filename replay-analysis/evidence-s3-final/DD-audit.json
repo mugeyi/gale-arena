@@ -1,0 +1,62 @@
+{
+  "name": "DD",
+  "key": "56b3a6dc448b9d076cb05d77804f2ba5c539b48ea6964594ecaceb8a4568036d",
+  "identity": {
+    "kernel": "636183a1447448fd1c791e2eb01e2b0c2eebf44f842a532b871020e9980dfb7a",
+    "runtime": {
+      "node": "v26.14.0",
+      "v8": "14.6.202.34-node.58",
+      "arch": "x64",
+      "platform": "win32"
+    },
+    "analysis": "replay-history/1",
+    "static": "replay-static/1.1",
+    "analyzerHash": "2faf59bf167a112ce89e0f0cb4a3da110283ef28eafa0ff434eb77f36ddbdf79",
+    "projection": "M472-10/v1",
+    "scope": "internal-review/S0-S3",
+    "movementVersion": 1,
+    "source": "m43-round1/main/late-3-9-4-DD.json",
+    "sha256": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+    "direction": "asSaved",
+    "parent": null
+  },
+  "through": 2400,
+  "result": {
+    "winner": -1,
+    "reason": "timeout",
+    "tick": 2400
+  },
+  "reportHash": "68c0d2685eff7c6d95ed6d5ff3eb3d6147079411c071fcf46f8d79094f9cb2a5",
+  "frames": 2401,
+  "decisions": 240,
+  "events": 1386,
+  "passesFrames": 0,
+  "stream": "321c3dad50189917db3041fbe2bd1357e633c03f74caf5cb38209670d1135aef",
+  "personSteps": 111893,
+  "commands": 11229,
+  "oldOrders": 11129,
+  "exits": 88,
+  "clears": 61,
+  "firstClears": 15,
+  "issued": {
+    "absent": 10238,
+    "true": 991,
+    "false": 0,
+    "noOrder": 0
+  },
+  "endSteps": {
+    "absent": 101996,
+    "true": 9518,
+    "false": 379,
+    "noOrder": 0
+  },
+  "arrows": 463,
+  "readMs": 6700.2405,
+  "peakKiB": 451504,
+  "sourceAfter": "80a23bbdc1db6882ce2ded3c032970e77011cf52baed448ef5830880e87c2e55",
+  "matchBytes": 461269,
+  "matchDigest": "d5e164ad93302093f5b0b364a014f6c09d8c53d79d422a817a0b4cf282c8d61a",
+  "repeatDigest": "d5e164ad93302093f5b0b364a014f6c09d8c53d79d422a817a0b4cf282c8d61a",
+  "simultaneousDamageGroups": 36,
+  "unresolvedArrivals": 0
+}
