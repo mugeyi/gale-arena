@@ -1,0 +1,254 @@
+[
+  {
+    "synthetic": true,
+    "name": "重复人员",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/1",
+    "issue": "人员编号或编制矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "人马错配",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/4/mount",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "事件越界",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/events/0",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "决策越界",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "名单冲突",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/1/ids",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "终局冲突",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/result/reason",
+    "issue": "终局字段矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "缺失字段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/memory",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "未知移动",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/movementVersion",
+    "issue": "未知移动版本",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "未知战报",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/version",
+    "issue": "只接受正式 v10、ruleset 63",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "伪伤害",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/7/hp",
+    "issue": "人员生命与已识别伤害不符",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/80/dead",
+    "issue": "/events/1383 首次归零步 2214，dead=2215，death=2215",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/mounts/10/dead",
+    "issue": "/events/231 首次归零步 326，dead=327，mount-down=327",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/mounts/10/exit",
+    "issue": "坐骑退出步、活马离场或骑手死亡步矛盾，owner=46",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/46/fall",
+    "issue": "仅失马生还者同一步落马，预期 327",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/46/up",
+    "issue": "起身记录与落马步矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/units/4/fall",
+    "issue": "仅失马生还者同一步落马，预期 0",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/mounts/13/exit",
+    "issue": "坐骑退出步、活马离场或骑手死亡步矛盾，owner=49",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/events/1",
+    "issue": "死亡记录早于人员生命归零",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/events/232",
+    "issue": "须先记录同步倒马且骑手生还",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/events/3",
+    "issue": "同一步伤害不能晚于受害者退出记录",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/events/5/2",
+    "issue": "缺少必要字段、值域错误或关联矛盾",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/26/groups/1/blocked",
+    "issue": "受阻与到位或接战互斥",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/0/blocked",
+    "issue": "受阻与到位或接战互斥",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/0/blocked",
+    "issue": "受阻与到位或接战互斥",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/0/status",
+    "issue": "反馈与模式不符，预期 arrived",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/1/status",
+    "issue": "反馈与模式不符，预期 moving",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "合成片段",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/0/groups/2/status",
+    "issue": "反馈与模式不符，预期 blocked",
+    "resimulated": false
+  },
+  {
+    "synthetic": true,
+    "name": "原件内存变体",
+    "quality": "failed",
+    "access": "internal-review",
+    "path": "/decisions/26/groups/1/status",
+    "issue": "反馈与模式不符，预期 engaged",
+    "resimulated": false
+  }
+]
