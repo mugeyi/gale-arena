@@ -389,7 +389,7 @@ await test('反馈 · 接战优先、守位到位、进攻到位仍 moving、受
   await rejectCopy(raw[3],x=>x.decisions[26].groups[1].status='arrived','/decisions/26/groups/1/status',/engaged/)
 })
 await test('覆盖 · 真实零值、无匹配、不适用',()=>{
-  const r=example(1,'events',{attacker:46,type:'fire'},'有发射记录，命中为零')
+  const r=example(1,'events',{attacker:46,type:'fire'},'仅筛选发射事件时，所选记录的命中统计为零')
   eq([r.coverage.extent,r.coverage.quality,r.coverage.count,r.hits.person.loss],['full','observed',2,0])
   const a=oo.query('unit',{unit:0,tick:0})
   eq(a.exitEvidence.quality,'notApplicable')

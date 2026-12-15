@@ -61,6 +61,7 @@
 
 | 入口 | 检查对象与可能写入的位置 |
 | --- | --- |
+| `node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs` | [静态分析器](replay-analysis/README.md)专用 S0–S2 检查，读取五份固定输入，不启动战斗或复算。默认仅输出到终端。追加未存在的目录参数时，全部通过后才写入新证据。保留 `evidence/` 与 `evidence-fix/` 原件。 |
 | `npm.cmd test`、`npm.cmd run test:core` | 在副本运行 `coreChecks`，覆盖模拟、策略、赛事、动作、人马与自选对照。 |
 | `npm.cmd run test:m42` | 隔离运行 [转向](turn-check.js)、[并队](passage-check.js)、[回正](rank-check.mjs)、[绕行](bypass-check.mjs)、[续演](resume-check.mjs)。子脚本会生成结果 JSON，转向还会写截图。执行器在每项后恢复副本中的原结果供下游读取。转向检查使用本机 Edge 和本地服务。 |
 | `npm.cmd run test:history`、`npm.cmd run mount-kit` | 分别核对封存数据与旧开发包。在副本校验封存文件，取 `m42-accepted` 中四个实验脚本。前者含 [mount-check.js](mount-check.js) 等历史检查，后者运行 [mount-kit.js](mount-kit.js)。需保留标签、历史输入和相应媒体实体。 |
