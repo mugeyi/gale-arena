@@ -56,6 +56,7 @@ export function impacts(b, t = b.tick, settle = 0) {
     if (total > 0) a.lateral = (a.lateral * a.weight + strength * lateral) / total
     a.weight = total
     if (block) {
+      if (recoil > a.guard) a.guardTick = tick
       a.guard = Math.max(a.guard, recoil)
       a.block = true
     }

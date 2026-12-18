@@ -84,19 +84,23 @@ def keys(t,*pairs):
 def gait(t,r):
     return curve((t*2)%1,[(0,.842 if r else .815,-.07),(.29,.749 if r else .789,.02),
         (.66,.822 if r else .838,.097),(.87,.863 if r else .832,.02),(1,.842 if r else .815,-.07)])
+strikes=out/'strikes.py'
+exec(compile(strikes.read_text(encoding='utf-8-sig'),str(strikes),'exec'))
 def pose(name,t):
     ride=name.startswith('Ride')
     walk=name.endswith('Walk')
     run=name.endswith('Run')
     step=walk or run
-    attack=name in ['Thrust','Repeat','RideLance','RideCut','Loose','RideLoose','Slash']
+    attack=name in paths or name in ['Thrust','Repeat','LowThrust','RideLance','Loose','RideLoose','Slash']
+    brace=name=='RideBrace'
     bow=name.startswith('Bow') or name in ('Loose','RideLoose','RideBow')
-    spear=name.startswith('Pike') or name in ('Thrust','Repeat')
+    spear=name.startswith('Pike') or name in ('Thrust','Repeat','LowThrust')
     draw=name in ('Loose','RideLoose')
-    shot=soft((t-.32)/.32)*(1-soft((t-.68)/.23)) if draw else 0
+    shot=soft((t-.29)/.26)*(1-soft((t-.69)/.205)) if draw else 0
     load=soft(t/.32)*(1-soft((t-.32)/.21)) if attack else 0
     drive=soft((t-.31)/.25)*(1-soft((t-.62)/.38)) if attack else 0
-    guard=soft(t/.28)*(1-soft((t-.64)/.36)) if name=='Block' else 0
+    guard=soft(t/.28)*(1-soft((t-.64)/.36)) if name in blocks else 0
+    bank=0
     hit=soft(t/.19)*(1-soft((t-.19)/.81)) if name=='Hit' else 0
     dead=soft((t-.09)/.83) if name=='Death' else 0
     breath=keys(t,(0,0),(.43,1),(1,0))
@@ -119,12 +123,30 @@ def pose(name,t):
         lean+=.19*drive
     if bow:
         yaw-=.12+.195*shot
-        turn-=.26+.56*shot
-        lean-=.074*shot
-    if name in ('RideCut','Slash','RideLance'):
+        turn-=.26+.79*shot
+        lean-=.056*shot
+    if name in ('Slash','RideLance'):
         yaw+=-.23*load+.18*drive
         turn+=-.75*load+.69*drive
         lean+=.24*drive
+    if name in paths:
+        yaw,turn,delta,shift,drop,bank=windup(name,t)
+        height+=drop
+        lean+=delta
+    if brace:
+        # The force passes from the tucked arm into the trunk. There is
+        # no elbow extension at the instant of contact.
+        lean=.34+.019*sit
+        yaw=-.083
+        turn=-.178
+        height=.814+.009*sit
+    if name=='HighBlock':
+        height-=.04*guard
+        lean+=.09*guard
+    elif name=='Parry':
+        turn-=.87*guard
+        bank=-.18*guard
+        yaw=-.29*guard
     height-=.063*guard+.08*hit+.691*dead
     turn+=.34*guard-.47*hit
     lean+=.08*guard-.36*hit-1.67*dead
@@ -134,7 +156,7 @@ def pose(name,t):
     for n,w in [('Lumbar',.22),('Spine',.59),('Thorax',1),('Neck',.68),('Atlas',.33),('Head',.10)]:
         p=spec[n][0]
         upper=n in ('Neck','Atlas','Head')
-        r=Z(turn*w if upper else yaw+(turn-yaw)*w)@Y(lean*(.24+.76*w) if not dead else lean)@X(.043*side*w+.17*hit)
+        r=Z(turn*w if upper else yaw+(turn-yaw)*w)@Y(lean*(.24+.76*w) if not dead else lean)@X((bank+.043*side)*w+.17*hit)
         prev=m[n]=T(prev@p)@r@T(-p)
     # All targets are relative to a common pelvis-height reference plane.
     A=V((shift,0,height))
@@ -144,6 +166,9 @@ def pose(name,t):
         if name=='Repeat':
             rear.z+=.098*load+.061*drive
             elev-=.081*drive
+        if name=='LowThrust':
+            rear+=V((-.075*load+.045*drive,-.063*load,-.13*load-.103*drive))
+            elev+=.133*drive-.197*load
         shaft=Z(.35-.17*drive)@Y(pi/2-elev)
     for s,d in sides:
         left=d==1
@@ -152,6 +177,12 @@ def pose(name,t):
         x,lift,pitch=stride((t+(0 if d<0 else .5))%1,run) if step else (.155*d,0,0)
         if spear and left:
             x+=.13*drive;lift+=.07*sin(pi*drive)
+        if name in paths and not ride:
+            strideOut=soft((t-.21)/.29)*(1-soft((t-.762)/.22))
+            if left:
+                x+=.142*strideOut
+                lift=.062*sin(pi*strideOut)
+            else:pitch=.28*drive
         if ride:
             x,lift,pitch=.04,.151+.014*speed*sit,-.045
         if dead:x+=(.45 if left else .641)*dead
@@ -164,7 +195,7 @@ def pose(name,t):
         put('Foot',shoe@T(-spec['Foot.'+s][0]))
         put('Toe',m['Foot.'+s]@pivot(spec['Toe.'+s][0],Y(-max(0,pitch)*.73*(1-soft(lift/.06)))))
         pro=.05+.27*drive if not bow else (.12+.32*shot if left else -.13*shot)
-        shrug=.055+.11*guard+.13*shot
+        shrug=.055+.11*guard+(.015 if left else .075)*shot
         scap=m['Thorax']@pivot(spec['Scapula.'+s][0],Z(-d*pro*.45)@X(d*shrug*.34))
         clav=scap@pivot(spec['Clavicle.'+s][0],Z(-d*pro*.55)@X(d*shrug*.66))
         put('Scapula',scap);put('Clavicle',clav)
@@ -179,39 +210,66 @@ def pose(name,t):
             wrist=rear+(shaft@V((0,0,.424)) if left else V((0,0,0)))-A
             grip=shaft
             pole=V((-.9 if not left else -.23,.18 if left else -.16,-1.25))
+        if left and name=='HighBlock':
+            wrist+=V((-.077,-.058,.178))*guard
+            grip=Y(-.12-.58*guard)
+        if left and name=='Parry':
+            wrist+=V((-.156,.196,-.105))*guard
+            grip=Z(.86*guard)@Y(-.06)
         if ride and not bow:
             if left:wrist=V((.377,.144,.163+.04*speed*sit))
             elif name not in ('RideCut','RideSword'):
                 wrist=V((.163+.244*drive-.082*load,-.376,.231+.062*drive))
                 grip=Y(.53+speed*.78+.99*drive-.09*load)
                 if name=='RideLance':
-                    wrist=V((.163+.207*drive,-.377,.216+.026*drive))
-                    grip=Y(1.30+.277*drive-.025*load)
-        if name in ('RideCut','Slash') and not left:
+                    wrist=V((.174+.341*drive-.218*load,-.37-.067*load,.199+.078*drive+.117*load))
+                    grip=Y(.62+1.087*drive+.517*load)
+                if brace:
+                    wrist=V((.131,-.416,.205))
+                    grip=Y(pi/2+.103)
+        if name=='Slash' and not left:
             wrist=curve(t,[(0,.267,-.36,.238),(.315,-.083,-.502,.768),(.448,.293,-.523,.71),
                       (.56,.686,-.32,.44),(.69,.49,-.153,.092),(1,.267,-.36,.238)])
             grip=Z(-.39*load+.33*drive)@Y(keys(t,(0,.34),(.32,-.75),(.56,1.36),(.69,2.16),(1,.34)))
+        if name in paths:
+            sword,edge=slash(name,t)
+            if not left:
+                wrist,grip=sword,edge
+                pole=V((-.54,-.71,-1.02+.39*load))
+            elif name.startswith('Great'):
+                wrist=sword+edge@V((0,0,-.166))
+                grip=edge
+                pole=V((-.38,.69,-1.14))
+            else:
+                wrist=V((.314-.14*drive,.259+.154*drive,.314+.068*load-.13*drive))
+                grip=Z(.21+.53*drive)@Y(-.14-.19*load)
         if bow:
             if left:
                 wrist=V((.345+.056*swing,.313,.201+.055*side))
                 if draw:wrist=curve(t,[(0,.345,.313,.201),(.25,.376,.166,.308),(.39,.489,.13,.507),
-                   (.61,.742,-.061,.596),(.72,.746,-.061,.584),(1,.345,.313,.201)])
-                grip=Y(-.35*(1-shot))@X(.22*(1-shot))
+                    (.565,.772,-.088,.582),(.69,.775,-.088,.579),(.8,.671,.064,.505),(1,.345,.313,.201)])
+                grip=Y(-.35*(1-shot))@X(.22*(1-shot)+.085*shot)
             else:
                 wrist=V((.199-.126*swing,-.303,.112))
                 if draw:
                     wrist=curve(t,[(0,.199,-.303,.112),(.137,-.14,-.316,.741),(.205,.034,-.335,.68),
-                     (.295,.199,.027,.31),(.44,.231,.024,.514),(.586,.071,-.103,.587),
-                     (.66,.071,-.103,.587),(.73,-.065,-.154,.543),(.86,.048,-.31,.239),(1,.199,-.303,.112)])
-                    pole=V((-.59,-.78,-1.13)).lerp(V((-1,-.83,-.19)),shot)
+                     (.295,.199,.027,.31),(.44,.231,.024,.514),(.558,.081,-.104,.563),
+                     (.66,.073,-.104,.564),(.73,-.057,-.154,.543),(.86,.048,-.31,.239),(1,.199,-.303,.112)])
+                    pole=V((-.59,-.78,-1.13)).lerp(V((-1,-.55,-.29)),shot)
                     grip=Y(-.37)@X(.45)
         if name=='Idle':
             wrist.z-=.065
             wrist.x-=.083
             grip=grip@Y(.34 if not left else .08)
         if name=='RideLoose':
-            wrist.z+=.055*shot
-            wrist.y+=.027*shot
+            wrist.z+=(.039 if left else .009)*shot
+            wrist.y-=.018*shot
+        if draw and left:
+            # Straighten the bow arm against the expanding back without
+            # locking the elbow, then keep it up after the string departs.
+            line=A+wrist-shoulder
+            wrist+=line.normalized()*(.624-line.length)*shot
+            pole=V((-.17,.93,-.81))
         if hit or dead:
             wrist=V((.21,d*.39,.21)).lerp(V((-.315,d*.536,.017)),dead)
             if dead:grip=Z(d*.54*dead)@Y(.34+1.18*dead)
@@ -234,7 +292,7 @@ rig.select_set(True)
 rig.animation_data_create()
 clips=['Idle','Walk','Run','Guard','Block','Cut','Slash','PikeWalk','PikeRun','PikeGuard','Thrust','Repeat',
        'BowWalk','BowRun','BowGuard','Loose','RideWalk','RideTrot','RideCanter','RideGallop','RideLance',
-       'RideSword','RideCut','RideBow','RideLoose','Hit','Death']
+       'RideSword','RideBow','RideLoose','Hit','Death','LowThrust','RideBrace','HighBlock','Parry',*paths]
 for name in clips:
     last={}
     action=bpy.data.actions.new(name)

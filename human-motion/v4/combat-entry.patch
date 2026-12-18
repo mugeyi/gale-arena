@@ -1,0 +1,12 @@
+diff --git a/art.js b/art.js
+index 961c113..ebe32f3 100644
+--- a/art.js
++++ b/art.js
+@@ -778,6 +778,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
+         collapse,
+         fold,
+         guard,
++        guardTick: impact?.guardTick,
+         pre,
+         endTick,
+         breath,

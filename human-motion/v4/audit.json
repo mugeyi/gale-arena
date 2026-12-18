@@ -2,10 +2,10 @@
   "node": "v26.14.0",
   "files": {
     "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
-    "art.js": "aa2308b8e1ce78a771a874902cfcf1fadf86db0c85b978eec811446ee5279746",
-    "company.js": "0e4c29d5493ac49e98148a4857349d92921b82704f09dae4daa764307d98495b",
-    "human-motion/v4/company.glb": "d4cf2970c99ccce3449c0b373ff77682d627798d6f74a0f321b0e17cee416f08",
-    "human-motion/v4/company.blend": "bb7a59a9f530ddc8bb24f6a565f60e2e45e40357c7d9f6b820ce1b1af5f566bc"
+    "art.js": "601f7edaa3684577ef50bd79e7bf7204689d3d5fb89d8495ce33c0d5cd3ca39d",
+    "company.js": "149c8a75d3a69e6ed7c932b6f8ec932c19562a1dbf05c6fe90322fd3d91ca43e",
+    "human-motion/v4/company.glb": "cfb5b0d19acb64ad48f02ab1245e5a36e9fb5256a9664cad6421396005a1ab5a",
+    "human-motion/v4/company.blend": "874e496265e7dbbdcadba4abc7f905da96229ad3c02d97495b71fbb4cdc344de"
   },
   "cases": {
     "ride": {
@@ -13,7 +13,7 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.05359737551122263,
+      "maxHandStep": 0.05329957837032322,
       "low": 1,
       "maxLegError": 1.772117841358778e-7,
       "minTail": 99,
@@ -73,13 +73,13 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.12299150947522146,
-      "low": 0.001999671462783126,
-      "maxLegError": 7.860434059758781e-7,
+      "maxHandStep": 0.08460596373770984,
+      "low": 0.001999580128140055,
+      "maxLegError": 5.280085610404051e-7,
       "minTail": 99,
       "at": [
         236,
-        5,
+        4,
         "R"
       ]
     },
@@ -88,13 +88,13 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.12299150947522146,
-      "low": 0.001999671462783126,
-      "maxLegError": 7.860434059758781e-7,
+      "maxHandStep": 0.08460596373770984,
+      "low": 0.001999580128140055,
+      "maxLegError": 5.280085610404051e-7,
       "minTail": 99,
       "at": [
         236,
-        5,
+        4,
         "R"
       ]
     },
@@ -118,14 +118,14 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.119052659210072,
+      "maxHandStep": 0.07744242277785313,
       "low": 1,
-      "maxLegError": 2.860569564555604e-7,
+      "maxLegError": 1.7750030656404903e-7,
       "minTail": 99,
       "at": [
-        271,
-        4,
-        "R"
+        268,
+        1,
+        "L"
       ]
     },
     "walk": {
@@ -148,13 +148,13 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.08250174903748614,
+      "maxHandStep": 0.06651894850848603,
       "low": 1,
-      "maxLegError": 4.3348090250638904e-7,
+      "maxLegError": 2.221114479006303e-7,
       "minTail": 99,
       "at": [
         320,
-        2,
+        4,
         "R"
       ]
     },
@@ -178,13 +178,13 @@
       "flatSamples": 0,
       "flatDrift": 0,
       "maxGrip": 0,
-      "maxHandStep": 0.042681615406625635,
+      "maxHandStep": 0.05701765140397929,
       "low": 0.0019994611706062315,
       "maxLegError": 5.371847153767817e-7,
       "minTail": 99,
       "at": [
-        427,
-        2,
+        424,
+        5,
         "L"
       ]
     }
@@ -233,6 +233,6 @@
       4
     ]
   ],
-  "replay": 6.661338147750939e-15,
+  "replay": 6.106226635438361e-16,
   "visible": 96
 }

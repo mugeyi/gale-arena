@@ -36,5 +36,5 @@ for (const c of animations) {
 }
 console.log(report)
 fs.writeFileSync('human-motion/v4/parity.json', JSON.stringify(report, null, 2) + '\n')
-assert.equal(report.clips, 27)
+assert.equal(report.clips, 38)
 assert(report.error < 0.0001)

@@ -1,0 +1,408 @@
+{
+  "bow": {
+    "id": 43,
+    "samples": 150,
+    "maxStep": 0.0777306868215533,
+    "maxGap": 0,
+    "action": "RideLoose",
+    "tick": 209,
+    "event": "fire"
+  },
+  "draw": {
+    "id": 26,
+    "samples": 150,
+    "maxStep": 0.06436462978186709,
+    "maxGap": 0,
+    "action": "Loose",
+    "tick": 224,
+    "event": "fire"
+  },
+  "guardB": {
+    "id": 0,
+    "samples": 96,
+    "maxStep": 0.0557305483895536,
+    "maxGap": 0,
+    "action": "HighBlock",
+    "tick": 223
+  },
+  "cutA": {
+    "id": 0,
+    "samples": 132,
+    "maxStep": 0.08460596373770984,
+    "maxGap": 0,
+    "action": "CrossCut",
+    "tick": 236,
+    "event": "strike-mount"
+  },
+  "pikeA": {
+    "id": 14,
+    "samples": 144,
+    "maxStep": 0.03805639224562089,
+    "maxGap": 0.00003120341170259391,
+    "action": "Thrust",
+    "tick": 238,
+    "event": "strike-block"
+  },
+  "charge": {
+    "id": 39,
+    "samples": 240,
+    "maxStep": 0.07312768104755958,
+    "maxGap": 0.0000012642497374561207,
+    "line": [
+      [
+        244,
+        25.11,
+        0.1212
+      ],
+      [
+        245,
+        23.65,
+        0.1457
+      ],
+      [
+        246,
+        19.14,
+        0.1667
+      ],
+      [
+        247,
+        12.77,
+        0.1768
+      ],
+      [
+        248,
+        5.26,
+        0.1756
+      ],
+      [
+        249,
+        -1.16,
+        0.1639
+      ],
+      [
+        250,
+        -5.14,
+        0.1456
+      ],
+      [
+        251,
+        -6.63,
+        0.1292
+      ],
+      [
+        252,
+        -6.69,
+        0.1218
+      ],
+      [
+        253,
+        -6.22,
+        0.1236
+      ],
+      [
+        254,
+        -5.6,
+        0.1287
+      ],
+      [
+        255,
+        -4.94,
+        0.131
+      ],
+      [
+        256,
+        -4.23,
+        0.131
+      ],
+      [
+        257,
+        -3.51,
+        0.131
+      ],
+      [
+        258,
+        -3.29,
+        0.131
+      ],
+      [
+        259,
+        -3.29,
+        0.131
+      ],
+      [
+        260,
+        -3.3,
+        0.131
+      ],
+      [
+        261,
+        -3.31,
+        0.131
+      ],
+      [
+        262,
+        -3.31,
+        0.131
+      ],
+      [
+        263,
+        -3.31,
+        0.131
+      ],
+      [
+        264,
+        -3.31,
+        0.131
+      ],
+      [
+        265,
+        -3.31,
+        0.131
+      ],
+      [
+        266,
+        -3.31,
+        0.131
+      ],
+      [
+        267,
+        -3.31,
+        0.131
+      ],
+      [
+        268,
+        -3.32,
+        0.131
+      ],
+      [
+        269,
+        -3.32,
+        0.131
+      ],
+      [
+        270,
+        -3.32,
+        0.131
+      ],
+      [
+        271,
+        -3.32,
+        0.131
+      ],
+      [
+        272,
+        -2.34,
+        0.1064
+      ],
+      [
+        273,
+        -1.9,
+        0.096
+      ],
+      [
+        274,
+        -2.19,
+        0.1051
+      ],
+      [
+        275,
+        -2.56,
+        0.1173
+      ],
+      [
+        276,
+        -2.28,
+        0.1252
+      ],
+      [
+        277,
+        -1.15,
+        0.1316
+      ],
+      [
+        278,
+        1.4,
+        0.1444
+      ],
+      [
+        279,
+        8.87,
+        0.1466
+      ],
+      [
+        280,
+        20.51,
+        0.1452
+      ],
+      [
+        281,
+        32.23,
+        0.1538
+      ],
+      [
+        282,
+        43.44,
+        0.1562
+      ],
+      [
+        283,
+        50.19,
+        0.1402
+      ]
+    ],
+    "minPitch": -4.230363755360547,
+    "maxPitch": -3.2868875470209535,
+    "minX": 0.13099913093691387,
+    "maxX": 0.1309992218941627,
+    "action": "RideBrace",
+    "tick": 271,
+    "event": "charge-mount",
+    "tipHorizontal": 0.21428457091494482
+  },
+  "cutB": {
+    "id": 0,
+    "samples": 132,
+    "maxStep": 0.12548130473521313,
+    "maxGap": 0,
+    "action": "Cut",
+    "tick": 279,
+    "event": "strike-mount"
+  },
+  "point": {
+    "id": 42,
+    "samples": 150,
+    "maxStep": 0.042544734972217974,
+    "maxGap": 0.0000010554808356147415,
+    "minPitch": -0.43861266022227235,
+    "maxPitch": 18.013201035242282,
+    "minX": 0.03478404410366842,
+    "maxX": 0.47008378419311203,
+    "action": "RideLance",
+    "tick": 287,
+    "event": "strike-mount"
+  },
+  "cutC": {
+    "id": 1,
+    "samples": 132,
+    "maxStep": 0.0906704557116238,
+    "maxGap": 0,
+    "action": "RisingCut",
+    "tick": 296,
+    "event": "strike-mount"
+  },
+  "guardA": {
+    "id": 0,
+    "samples": 96,
+    "maxStep": 0.011561912856566575,
+    "maxGap": 0,
+    "action": "Block",
+    "tick": 301
+  },
+  "archA": {
+    "id": 43,
+    "samples": 138,
+    "maxStep": 0.07264636409838078,
+    "maxGap": 0,
+    "action": "RideSweep",
+    "tick": 314,
+    "event": "cut-mount"
+  },
+  "mountedA": {
+    "id": 39,
+    "samples": 138,
+    "maxStep": 0.06651894850848603,
+    "maxGap": 0,
+    "action": "RideChop",
+    "tick": 320,
+    "event": "cut-mount"
+  },
+  "guardC": {
+    "id": 1,
+    "samples": 96,
+    "maxStep": 0.025107942951354042,
+    "maxGap": 0,
+    "action": "Parry",
+    "tick": 345
+  },
+  "archB": {
+    "id": 43,
+    "samples": 138,
+    "maxStep": 0.052217870134831264,
+    "maxGap": 0,
+    "action": "RideBack",
+    "tick": 357,
+    "event": "cut-block"
+  },
+  "mountedB": {
+    "id": 39,
+    "samples": 138,
+    "maxStep": 0.07301069095317916,
+    "maxGap": 0,
+    "action": "RideSweep",
+    "tick": 358,
+    "event": "cut-mount"
+  },
+  "pikeC": {
+    "id": 19,
+    "samples": 144,
+    "maxStep": 0.04770545828750317,
+    "maxGap": 0.00001907270695463017,
+    "action": "LowThrust",
+    "tick": 370,
+    "event": "brace-block"
+  },
+  "mountedC": {
+    "id": 39,
+    "samples": 138,
+    "maxStep": 0.05258972586859152,
+    "maxGap": 0,
+    "action": "RideBack",
+    "tick": 396,
+    "event": "cut-mount"
+  },
+  "pikeB": {
+    "id": 14,
+    "samples": 144,
+    "maxStep": 0.037810150167498946,
+    "maxGap": 0.000029133410809711515,
+    "action": "Repeat",
+    "tick": 409,
+    "event": "strike-block"
+  },
+  "archC": {
+    "id": 43,
+    "samples": 138,
+    "maxStep": 0.07401211035653563,
+    "maxGap": 0,
+    "action": "RideChop",
+    "tick": 420,
+    "event": "cut"
+  },
+  "greatC": {
+    "id": 34,
+    "samples": 144,
+    "maxStep": 0.060423843967999755,
+    "maxGap": 0.000012119091839639186,
+    "action": "GreatRise",
+    "tick": 658,
+    "event": "cut-block"
+  },
+  "greatA": {
+    "id": 26,
+    "samples": 144,
+    "maxStep": 0.08397941639566706,
+    "maxGap": 0.00005250672419143445,
+    "action": "GreatDrop",
+    "tick": 670,
+    "event": "cut-block"
+  },
+  "greatB": {
+    "id": 32,
+    "samples": 144,
+    "maxStep": 0.050818237892678766,
+    "maxGap": 0.0000034355870864772977,
+    "action": "GreatSweep",
+    "tick": 683,
+    "event": "cut-block"
+  }
+}

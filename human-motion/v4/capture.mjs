@@ -2,7 +2,9 @@ import { chromium } from 'playwright'
 import fs from 'node:fs'
 import { serve } from '../../server.js'
 import { once } from 'node:events'
-const dir = '.work/human4/'
+import { exchanges } from './exchanges.mjs'
+const combat = process.argv.includes('--combat')
+const dir = combat ? '.work/combat/' : '.work/human4/'
 fs.mkdirSync(dir, { recursive: true })
 const before = process.argv.includes('--before')
 const film = process.argv.includes('--film')
@@ -25,7 +27,15 @@ try {
       body: '<style>*{margin:0}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><canvas style="width:960px;height:640px"></canvas>',
     }),
   )
-  if (before)
+  if (before && combat) {
+    for (const item of ['company.js', 'motion.js', 'art.js', 'human-motion/v4/company.glb'])
+      await page.route(url + '/' + item, (r) =>
+        r.fulfill({
+          path: dir + item.split('/').pop(),
+          contentType: item.endsWith('.glb') ? 'model/gltf-binary' : 'text/javascript',
+        }),
+      )
+  } else if (before)
     for (const name of ['art.js'])
       await page.route(url + '/' + name, (r) =>
         r.fulfill({ path: dir + name, contentType: 'text/javascript' }),
@@ -40,7 +50,7 @@ try {
     const gl = w.renderer.getContext(),
       ext = gl.getExtension('WEBGL_debug_renderer_info')
     let b = init(17)
-    window.shot = (t, id = 36, angle = 0, solo = false) => {
+    window.shot = (t, id = 36, angle = 0, solo = false, opponent = -1, combat = false) => {
       if (b.tick > Math.ceil(t)) b = init(17)
       while (b.tick < Math.ceil(t)) stepView(b)
       const u = b.units[id],
@@ -50,8 +60,23 @@ try {
         y = ground(x, z) + (u.mounted ? 1.43 : 1.05)
       const dir =
         angle === 9 ? 0 : u.a + Math.atan2(Math.sin(u.pa - u.a), Math.cos(u.pa - u.a)) * (1 - f) + angle
-      const distance = !solo ? 8.2 : u.mounted ? 4.9 : u.k === 1 ? 4.65 : 3.9
-      const offset = u.k === 1 ? 0.53 : 0.12
+      const distance =
+        opponent >= 0
+          ? 6.35
+          : combat
+            ? u.mounted
+              ? 5.18
+              : u.k === 1
+                ? 4.55
+                : 3.98
+            : !solo
+              ? 8.2
+              : u.mounted
+                ? 4.9
+                : u.k === 1
+                  ? 4.65
+                  : 3.9
+      const offset = opponent >= 0 ? 1.41 : u.k === 1 ? 0.53 : 0.12
       w.controls.target.set(x + offset * Math.cos(u.a), y, z + offset * Math.sin(u.a))
       w.camera.position.set(
         x + offset * Math.cos(u.a) - distance * Math.sin(dir),
@@ -60,13 +85,17 @@ try {
       )
 
       motionSample(b, u, f)
-      const units = solo ? b.units.map((other) => (other === u ? u : { ...other, dead: -200 })) : b.units
+      const units = solo
+        ? b.units.map((other) =>
+            other === u || other.id === opponent ? other : { ...other, dead: -200 },
+          )
+        : b.units
       w.draw(
         solo
           ? {
               ...b,
               units,
-              mounts: b.mounts.map((h) => (h.owner === id ? h : null)),
+              mounts: b.mounts.map((h) => (h.owner === id || h.owner === opponent ? h : null)),
               arrows: b.arrows.filter((a) => a.id === id),
             }
           : b,
@@ -88,29 +117,43 @@ try {
       await capture('field-' + String(i).padStart(3, '0'), 210 + i / 2, 0, -0.5, false)
     console.log(await page.evaluate(() => window.stats()))
   }
-  const clips = [
-    ['walk', 5, 289],
-    ['run', 18, 326],
-    ['cut', 0, 226],
-    ['pike', 14, 226],
-    ['shoot', 26, 205],
-    ['lance', 39, 259],
-    ['sabre', 39, 309],
-    ['horsebow', 43, 192],
-    ['ride', 36, 49],
-    ['guard', 0, 213],
-    ['captain', 49, 70],
-    ['fall', 4, 419],
-  ]
-  for (const [name, id, t] of clips) {
+  const clips = combat
+    ? exchanges
+    : [
+        ['walk', 5, 289],
+        ['run', 18, 326],
+        ['cut', 0, 226],
+        ['pike', 14, 226],
+        ['shoot', 26, 205],
+        ['lance', 39, 259],
+        ['sabre', 39, 309],
+        ['horsebow', 43, 192],
+        ['ride', 36, 49],
+        ['guard', 0, 213],
+        ['captain', 49, 70],
+        ['fall', 4, 419],
+      ]
+  for (const [name, id, t, azimuth, frames] of clips) {
     if (process.argv.includes('--field')) break
     const only = process.argv.find((a) => a.startsWith('--only='))
     if (only && !only.slice(7).split(',').includes(name)) continue
-    const angles = process.argv.includes('--all') ? [0, -Math.PI / 4, -Math.PI / 2, Math.PI / 2] : [0]
+    const angles = combat
+      ? [azimuth]
+      : process.argv.includes('--all')
+        ? [0, -Math.PI / 4, -Math.PI / 2, Math.PI / 2]
+        : [0]
     for (const [j, a] of angles.entries()) {
       if (before && j) continue
-      for (const i of film ? Array.from({ length: 100 }, (_, j) => j) : [0, 20, 40, 48, 60, 80])
-        await capture(prefix + name + j + '-' + String(i).padStart(3, '0'), t + i / 4, id, a, true)
+      for (const i of film ? Array.from({ length: frames ?? 100 }, (_, j) => j) : [0, 20, 40, 48, 60, 80])
+        await capture(
+          prefix + name + j + '-' + String(i).padStart(3, '0'),
+          t + i / 4,
+          id,
+          a,
+          true,
+          name === 'charge' ? 94 : -1,
+          combat,
+        )
     }
   }
 } finally {

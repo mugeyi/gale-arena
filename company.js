@@ -129,34 +129,31 @@ function reach(a, n, j, end, matrix, pole) {
   b[end].quaternion.copy(q)
   b[end].updateWorldMatrix(false, true)
 }
-function plan(s, t) {
+export function plan(s, t) {
   const { k, u, acting, phase, m, velocity, pre, endTick } = s
   const sword = !!acting?.swordPose || k === 5
   const bow = s.bow && !sword
   const age = t - endTick
-  const shot = bow ? 0.66 : k === 0 ? 0.375 : 0.56
+  // Choose once per simulation event. Seeking cannot advance a random generator.
+  const pick = (period, names) => names[(u.id + Math.floor(Math.max(0, endTick) / period)) % names.length]
+  const lance = m && k === 3 && !sword
+  const brace = lance ? (acting?.aligned ?? 0) * (acting?.primaryGrip === false ? 0 : 1) : 0
+  const charge = lance && u.charge
+  let action
+  if (bow) action = m ? 'RideLoose' : 'Loose'
+  else if (k === 0) action = pick(43, ['Cut', 'RisingCut', 'CrossCut'])
+  else if (k === 1) action = pick(48, ['Thrust', 'Repeat', 'LowThrust'])
+  else if (lance) action = charge ? 'RideBrace' : 'RideLance'
+  else if (m) action = pick(k === 3 ? 38 : 39, ['RideSweep', 'RideBack', 'RideChop'])
+  else if (k === 2) action = pick(40, ['GreatDrop', 'GreatSweep', 'GreatRise'])
+  else action = sword ? 'Slash' : 'Thrust'
+  const block = ['Block', 'HighBlock', 'Parry'][(u.id + Math.floor((s.guardTick ?? 0) / 10)) % 3]
+  const shot = bow ? 0.66 : action === 'Cut' ? 0.375 : 0.56
   const p = age < 0 ? shot * (1 + age / Math.max(1, pre)) : shot + ((1 - shot) * age) / (bow ? 7 : 10)
   const attack =
-    age >= -pre && age <= (bow ? 7 : 10)
+    !charge && age >= -pre && age <= (bow ? 7 : 10)
       ? ease(p / 0.16) * ease((1 - p) / 0.24) * (acting?.release ?? 1)
       : 0
-  const action = bow
-    ? m
-      ? 'RideLoose'
-      : 'Loose'
-    : k === 0
-      ? 'Cut'
-      : k === 1
-        ? (endTick + u.id) % 2
-          ? 'Repeat'
-          : 'Thrust'
-        : sword
-          ? m
-            ? 'RideCut'
-            : 'Slash'
-          : m
-            ? 'RideLance'
-            : 'Thrust'
   const move = ease((velocity - 0.06) / 0.64)
   const run = s.march?.run ?? ease((velocity - 1.5) / 1.1)
   const step = cycle(phase / (2 * Math.PI))
@@ -172,8 +169,10 @@ function plan(s, t) {
       w *= 1 - alpha
     }
     if (!m && s.fall) blend('Death', s.fall, ease(s.fall / 0.24))
+    if (brace) blend('RideBrace', step, brace)
     if (s.hit && top) blend('Hit', 0.19, 0.63 * s.hit * (1 - attack))
-    if (s.guard && k === 0) blend('Block', 0.38, s.guard * (1 - attack))
+    if (s.guard && k === 0)
+      blend(block, 0.3 + Math.max(0, t - (s.guardTick ?? t)) * 0.037, s.guard * (1 - attack))
     if (attack && (!bow || top || !m)) blend(action, p, attack * (bow && !top ? 1 - move : 1))
     if (m) {
       if (top && (bow || sword)) blend(bow ? 'RideBow' : 'RideSword', step, 1)
@@ -191,7 +190,17 @@ function plan(s, t) {
       )
     }
   }
-  return { list, attack, action, p, bow, shot }
+  return {
+    list,
+    attack,
+    action,
+    p,
+    bow,
+    shot,
+    brace,
+    block,
+    shock: charge ? ease(age / 1.6) * (1 - ease((age - 1.6) / 4)) : 0,
+  }
 }
 export function companyPool(scene, source) {
   const actors = new Map()
@@ -316,6 +325,25 @@ export function companyPool(scene, source) {
           shoes.push([side, socket('Foot' + id)])
         }
       }
+      if (state.brace > 0 && actor) {
+        // Keep the butt under the armpit in saddle space. Direction is
+        // stabilized against the horse's pitch. Impact only pushes back.
+        const grip = socket('HandR')
+        const line = new V(0.131 - 0.036 * state.shock, 1.835, 0.413).applyMatrix4(actor.seat)
+        const grade = Math.asin(T.MathUtils.clamp(base.elements[1], -1, 1))
+        const angle =
+          -Math.PI / 2 - grade - 0.104 + T.MathUtils.clamp(grade, -0.045, 0.047) + 0.024 * state.shock
+        const level = base
+          .clone()
+          .multiply(new M().makeRotationY(0.108))
+          .multiply(new M().makeRotationZ(angle))
+        const target = new M().compose(
+          pos(grip).lerp(line, state.brace),
+          rot(grip).slerp(rot(level), state.brace),
+          unit,
+        )
+        reach(a, 'UpperR', 'ForearmR', 'HandR', target, new V(-1, -0.92, 0.23).transformDirection(base))
+      }
       const linked = k === 1 || (k === 2 && s.acting?.linked)
       function solveGrip(rear) {
         // Project the two sockets as a rigid pair onto the intersection of the
@@ -369,6 +397,12 @@ export function companyPool(scene, source) {
         // Feed adjustments from the game's shield contact pass back through
         // the same chain, so the visible weapon never leaves its glove.
         human.contact = () => {
+          // Shield avoidance may rotate a free weapon. A couched lance must
+          // stay on its line even when the contact target enters range.
+          if (state.brace > 0.001) {
+            sync()
+            return
+          }
           let changed = false
           for (const key of linked ? ['right'] : ['right', 'left']) {
             const {
