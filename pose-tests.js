@@ -9,7 +9,7 @@ import { restore } from './replay.js'
 import { renderFraction, stepView, seekView } from './view-motion.js'
 import { gesture, impacts, sweepVariant } from './motion.js'
 import { clips, duel, advance } from './pose-scenes.js'
-import { actionFeedback } from './contact-pose.js'
+import { actionFeedback, contactPose } from './contact-pose.js'
 
 const read = (file) => JSON.parse(readFileSync(file))
 const metrics = await audit()
@@ -43,6 +43,38 @@ for (const x of guarded) {
 const ids = ['shield', 'second', 'third'].map((name) => find(name).event[0])
 assert.equal(new Set(ids.map((t) => sweepVariant(0, t))).size, 3)
 assert.equal(new Set(ids.map((t) => gesture(0, 0, t, 6, t - 2).join())).size, 3)
+// Isolate body timing from the approach and the opponent's recoil.
+for (const variantTick of ids) {
+  const poseAt = (age, cancelWeight = 1) =>
+    contactPose({ id: 0, k: 0 }, gesture(0, 0, variantTick, 6, variantTick + age, cancelWeight), {
+      variantTick,
+      age,
+      pre: 6,
+      cancelWeight,
+      gap: 1.25,
+      phase: 0,
+      power: 0,
+      braced: 0,
+      breath: 0,
+      guard: 0,
+      high: 0,
+      collapse: 0,
+    })
+  const rest = poseAt(-6),
+    load = poseAt(-4),
+    push = poseAt(-2),
+    contact = poseAt(0)
+  assert(load.sink < rest.sink && load.shift < rest.shift)
+  assert(push.foot > load.foot && push.hipYaw > rest.hipYaw && push.turn < rest.turn)
+  assert(contact.turn > push.turn && contact.right.p[0] > push.right.p[0])
+  assert(poseAt(2).hipYaw < contact.hipYaw && poseAt(2).turn > contact.turn)
+  assert.equal(poseAt(-2, 0.5).foot, push.foot / 2)
+  assert.equal(poseAt(-2, 0).hipYaw, rest.hipYaw)
+  assert.equal(poseAt(-2, 0).foot, 0)
+  assert.equal(poseAt(13).foot, 0)
+}
+assert(find('third').maxTip < 0.18, 'rising cut tip travel per 1/120 s')
+console.log('PASS shield load, heel drive, hip lead, shoulder follow-through and rising cut')
 assert.equal(find('open').event[1], 'strike')
 assert.equal(find('open').selfCrossings, 0)
 console.log('PASS 7 blocked clips, shield-plane check, feet, 3 distinct sweeps and unblocked clip')

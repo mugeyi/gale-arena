@@ -852,12 +852,19 @@ export function soldiers(scene) {
           cancel?.end ??
           u.animEnd ??
           (u.secondary ? -100 : u.ready - stats[k][4] - 1 + pre)
+      const gestureTime = air
+        ? Math.min(t, air.h.exit)
+        : cancel
+          ? cancel.tick
+          : u.dead
+            ? Math.min(t, u.dead)
+            : t
       const keys = gesture(
         k,
         u.id,
         endTick,
         pre,
-        air ? Math.min(t, air.h.exit) : cancel ? cancel.tick : u.dead ? Math.min(t, u.dead) : t,
+        gestureTime,
         (1 - collapse) * (air ? 1 - ease(air.age / 6) : cancel ? 1 - ease(cancel.age / 4) : 1),
       )
       const breath = Math.sin((u.dead ? u.dead : t) * 0.125 + u.id)
@@ -922,7 +929,7 @@ export function soldiers(scene) {
             gallop,
             braced,
             breath,
-            age: (air ? Math.min(t, air.h.exit) : armedBow && cancel ? cancel.tick : t) - endTick,
+            age: (k === 0 || air || (armedBow && cancel) ? gestureTime : t) - endTick,
             guard,
             high: k === 0 && gap < 4.8 ? highGuard(b, u, x, z, yaw, f, t) : 0,
             collapse,

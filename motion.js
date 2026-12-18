@@ -14,11 +14,20 @@ export function gesture(k, id, end, pre, t, fade = 1) {
     recovery = [13, 12, 16, 10, 15, 14][k]
   if (!(dt > -pre && dt < recovery) || !fade) return rest
   let phase = dt / (dt < 0 ? pre : recovery)
-  if (k === 0 && dt < 0) phase -= 0.36 * phase * (phase + 1)
-  if (k === 0 && dt > 0) phase *= 0.68 + 0.32 * phase
+  const variant = k === 0 ? sweepVariant(id, end) : (id + Math.floor(end / 7)) & 1
+  if (k === 0) {
+    // Start the low cut earlier. Its tip has the longest way to travel
+    // through the guard. All three cuts still pass key 30 at contact.
+    if (dt < 0) {
+      const lead = [0.43, 0.39, 0.58][variant]
+      phase -= lead * phase * (phase + 1)
+    } else {
+      const carry = variant === 2 ? 0.69 : 0.9
+      phase *= carry + (1 - carry) * phase
+    }
+  }
   const frame = 30 + 30 * phase
   const key = Math.floor(frame)
-  const variant = k === 0 ? sweepVariant(id, end) : (id + Math.floor(end / 7)) & 1
   const clip = variant === 2 ? 12 : k * 2 + variant
   const base = (clip * 61 + key) * 12
   const out = []

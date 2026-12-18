@@ -85,6 +85,15 @@ export function contactPose(u, pose, s) {
   if (u.k === 0) {
     const variant = sweepVariant(u.id, variantTick)
     const close = ease((1.68 - gap) / 0.77)
+    // Load the back leg, drive the hips, then let the shoulder overtake
+    // them. Sample the same attack clock as the wrist, including cancels.
+    const wind = age / s.pre
+    const strength = (1 - collapse) * s.cancelWeight
+    const load = ease((wind + 1) / 0.36) * (1 - ease((wind + 0.64) / 0.62)) * strength
+    const drive = ease((wind + 0.68) / 0.5) * (1 - ease((age + 0.9) / 4.5)) * strength
+    const shoulder = ease((wind + 0.51) / 0.51) * (1 - ease(age / 6)) * strength
+    const brake = ease(age / 2) * (1 - ease((age - 2) / 6)) * strength
+    const planted = 1 - 0.72 * power
     const raise = ready * 0.19,
       compressed = close * action
     const catchWeight = close * ease(action) * ease((age + 3.25) / 3.25)
@@ -108,6 +117,13 @@ export function contactPose(u, pose, s) {
     // contact result choose a deflected recovery or the full follow-through.
     r.r[0] += catchWeight * [0.3, 0.27, 0.38][variant]
     r.r[1] += catchWeight * [0.23, 0.95, 0.73][variant]
+    // High diagonal, outside sweep and rising cut. Open the elbow on
+    // the backswing and converge on the original grip at impact.
+    r.p[0] -= 0.047 * load
+    r.p[1] += [0.085, 0.022, -0.045][variant] * load
+    r.p[2] += [0.014, 0.071, 0.038][variant] * load
+    r.r[0] += [0.16, -0.12, -0.17][variant] * load
+    r.r[1] += [-0.08, 0.045, 0.09][variant] * load
     if (held) {
       const spring = Math.sin(Math.PI * recover)
       r.r[0] = mix(
@@ -142,15 +158,27 @@ export function contactPose(u, pose, s) {
       ...common,
       right: r,
       left: l,
-      shift: dx * (1 - 0.41 * close) - 0.127 * close - 0.023 * rebound + 0.018 * watch,
-      sink: dy - 0.046 * ready - 0.039 * guard + 0.012 * balance,
-      sway: common.sway + 0.048 * rx + 0.028 * action,
+      shift:
+        (dx - 0.061 * load * planted + 0.024 * brake) * (1 - 0.41 * close) -
+        0.127 * close -
+        0.023 * rebound +
+        0.018 * watch,
+      sink:
+        dy - 0.046 * ready - 0.039 * guard + 0.012 * balance - planted * (0.042 * load + 0.025 * brake),
+      sway: common.sway + 0.048 * rx + 0.028 * action + 0.026 * (load - brake),
       roll: rx * 0.85 + 0.047 * guard,
-      lean: pitch * (1 - 0.33 * close) + 0.084 * rebound,
-      hipYaw: -0.102 * ready + twist * 0.284,
-      turn: -0.212 * ready + twist * 0.735 - 0.158 * rebound + 0.092 * watch + 0.042 * guard,
+      lean: (pitch - 0.095 * shoulder - 0.045 * load) * (1 - 0.33 * close) + 0.084 * rebound,
+      hipYaw: -0.102 * ready + twist * 0.284 + 0.18 * drive - 0.105 * load,
+      turn:
+        -0.212 * ready +
+        twist * 0.735 -
+        0.158 * rebound +
+        0.092 * watch +
+        0.042 * guard +
+        0.18 * (shoulder - drive) -
+        0.13 * load,
       lift: action * 0.052,
-      foot: ease((age + 5.3) / 4) * (1 - ease((age - 1.2) / 6)) * action * settled,
+      foot: drive * planted * 1.28,
       elbow: clamp(0.46 * ready + action * 0.5 + 0.152 * rebound, 0, 1),
     }
   }
