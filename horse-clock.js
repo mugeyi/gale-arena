@@ -1,3 +1,4 @@
+import { recordMarch, copyMarch } from './locomotion.js'
 // Visual history lives outside the match and the serialized replay.
 const cycles = new WeakMap()
 export const strides = { Idle: 0, Walk: 1.48, Trot: 2.19, Canter: 3.07, Gallop: 3.81 }
@@ -25,6 +26,7 @@ export function gaitWeights(speed) {
 }
 export function sampleStride(b) {
   for (const u of b.units) {
+    if (u.k < 3 && !u.dead) recordMarch(u, b.tick)
     if (u.k < 3 || u.dead || u.mounted === false) continue
     const prev = cycles.get(u)
     if (prev?.tick === b.tick) continue
@@ -46,6 +48,7 @@ export function sampleStride(b) {
 }
 export function copyStride(from, to) {
   for (let i = 0; i < from.units.length; i++) {
+    copyMarch(from.units[i], to.units[i])
     const state = cycles.get(from.units[i])
     if (state) cycles.set(to.units[i], state)
   }

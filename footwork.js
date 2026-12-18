@@ -29,10 +29,59 @@ const footCycle = (phase, side) => (phase / (2 * Math.PI) + (side === 1 ? 0 : 0.
 // One half-cycle of linear stance cancels exactly the forward path travelled.
 const strideX = (cycle) =>
   (Math.PI / (2 * 3.9)) * (cycle < 0.5 ? 1 - 4 * cycle : -Math.cos((cycle * 2 - 1) * Math.PI))
+// Fit both hip sockets above the projected soles before posing the torso.
+export function fitSupport(pelvis, frame, gait) {
+  const root = pelvis.clone().multiply(frame)
+  let drop = 0
+  for (const [j, v] of gait.feet.entries()) {
+    const hip = new V(0, 0, j ? 0.121 : -0.121).applyMatrix4(root)
+    const pivot = v.roll < 0 ? 0.174 : -0.075
+    const dx = pivot * (1 - Math.cos(v.roll)) - 0.083 * Math.sin(v.roll)
+    const y = ground(v.x, v.z) + v.lift + 0.002 + 0.083 * Math.cos(v.roll) - pivot * Math.sin(v.roll)
+    const span = (v.x + dx * Math.cos(v.yaw) - hip.x) ** 2 + (v.z + dx * Math.sin(v.yaw) - hip.z) ** 2
+    const excess = hip.y - y - Math.sqrt(Math.max(0.42, 0.813 ** 2 - span))
+    drop = Math.max(drop, excess)
+  }
+  pelvis.elements[13] -= Math.min(0.114, drop) * gait.freedom
+}
+// Seat and stirrup are in the same animated saddle space. Absorb the
+// difference between pelvis and boot with knee flexion, not shin scaling.
+function rideLeg(s, side) {
+  const frame = s.actor.seat
+  const q = new Q().setFromRotationMatrix(frame)
+  const hip = new V(0, 0, 0.121 * side).applyMatrix4(s.seat)
+  const ankle = new V(
+    0.046 - 0.32 * s.rider.drive,
+    1.046 + 0.12 * s.rider.rise,
+    0.462 * side,
+  ).applyMatrix4(frame)
+  const axis = ankle.clone().sub(hip),
+    length = Math.min(0.823, axis.length())
+  axis.normalize()
+  ankle.copy(hip).addScaledVector(axis, length)
+  const pole = new V(1, 0, 0.6 * side).applyQuaternion(q)
+  pole.addScaledVector(axis, -pole.dot(axis)).normalize()
+  const x = (length * length + 0.438 ** 2 - 0.389 ** 2) / (2 * length)
+  const knee = hip
+    .clone()
+    .addScaledVector(axis, x)
+    .addScaledVector(pole, Math.sqrt(Math.max(0, 0.438 ** 2 - x * x)))
+  const shoe = new M().compose(
+    ankle,
+    q
+      .clone()
+      .multiply(new Q().setFromAxisAngle(up, -side * 0.15))
+      .multiply(new Q().setFromAxisAngle(new V(0, 0, 1), 0.045 + 0.39 * s.rider.tilt)),
+    unit,
+  )
+  return { thigh: link(hip, knee, 0.438, q), shin: link(knee, ankle, 0.366, q), shoe }
+}
 // Separate the boot sole from the shin. The toe is the pivot when the rear
 // heel lifts; stationary support points do not drift with the torso animation.
 export function plantFeet(s, side, leg, boot) {
-  const { seat, base, phase, acting, fall, m, air } = s
+  const phase = s.march?.approachPhase ?? s.phase
+  const { seat, base, acting, fall, m, air } = s
+  if (m && s.rider && !air) return rideLeg(s, side)
   let shoe = boot.clone().multiply(new M().makeTranslation(0, -0.366, 0))
   if (m || fall >= 0.55 || (air && !air.feet)) return { thigh: leg, shin: boot, shoe }
   const cycle = footCycle(phase, side)
@@ -115,6 +164,15 @@ export function plantFeet(s, side, leg, boot) {
     origin.slerp(orient.clone().multiply(new Q().setFromAxisAngle(up, flatYaw)), amount)
     heading.slerp(origin, strength)
   }
+  if (s.march) {
+    const gait = s.march,
+      foot = gait.feet[side === 1 ? 1 : 0]
+    const w = gait.freedom
+    landing.lerp(new V(foot.x, 0, foot.z), w)
+    lift += (foot.lift - lift) * w
+    roll += (foot.roll - roll) * w
+    heading.slerp(new Q().setFromAxisAngle(up, -foot.yaw), w)
+  }
   if (air) {
     const low = side === air.side
     const foot = new V(
@@ -132,7 +190,11 @@ export function plantFeet(s, side, leg, boot) {
   const normal = new V(-gx, 0.2, -gz).normalize()
   landing.y = ground(x, z) + 0.002 + lift
   const flat = new Q().setFromUnitVectors(up, normal).multiply(heading)
-  roll -= 0.27 * (acting?.foot ?? 0) * (0.5 - 0.5 * side * lead)
+  roll -=
+    (1 - (s.march ? s.march.active * s.march.freedom : 0)) *
+    0.27 *
+    (acting?.foot ?? 0) *
+    (0.5 - 0.5 * side * lead)
   const q = flat.clone().multiply(new Q().setFromAxisAngle(new V(0, 0, 1), roll))
   const pivot = roll < 0 ? 0.174 : -0.075
   const ankle = landing
@@ -143,6 +205,18 @@ export function plantFeet(s, side, leg, boot) {
   if (air && air.feet < 1) {
     ankle.lerp(new V().setFromMatrixPosition(shoe), 1 - air.feet)
     q.slerp(new Q().setFromRotationMatrix(shoe), 1 - air.feet)
+  }
+  // When a sudden displacement outruns the available leg span, shorten
+  // the step in the ground plane instead of stretching the thigh.
+  if (s.march?.blend > 0.99) {
+    const horizontal = Math.hypot(ankle.x - hip.x, ankle.z - hip.z)
+    const reach = Math.sqrt(Math.max(0, 0.826 ** 2 - (ankle.y - hip.y) ** 2))
+    if (horizontal > reach) {
+      const floor = ground(ankle.x, ankle.z)
+      ankle.x = hip.x + ((ankle.x - hip.x) * reach) / horizontal
+      ankle.z = hip.z + ((ankle.z - hip.z) * reach) / horizontal
+      ankle.y += ground(ankle.x, ankle.z) - floor
+    }
   }
   const sole = new M().compose(ankle, q, unit)
   const dir = ankle.clone().sub(hip),

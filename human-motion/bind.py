@@ -6,10 +6,10 @@ from mathutils import Matrix as M, Vector as V
 
 
 base=Path(__file__).resolve().parents[1]
-out=base/'.work/human-r1'
-inputs=json.loads((out/'input.json').read_text(encoding='utf8'))
 mode=sys.argv[-1]
-assert bpy.app.background and mode in ['old','transfer','cut']
+out=base/('.work/motion3' if mode=='march' else '.work/human-r1')
+inputs=json.loads((out/'input.json').read_text(encoding='utf8'))
+assert bpy.app.background and mode in ['old','transfer','cut','march']
 assert hashlib.sha256((base/'soldier.blend').read_bytes()).hexdigest()==inputs['hashes']['soldier.blend']
 bpy.ops.wm.open_mainfile(filepath=str(base/'soldier.blend'),load_ui=False)
 bpy.context.preferences.filepaths.save_version=0
@@ -315,7 +315,11 @@ for i,f in enumerate(inputs['frames']):
         for channel in ['location','rotation_quaternion','scale']:
             b.keyframe_insert(data_path=channel,frame=i,group=n)
 rig.animation_data.action.name='Infantry.'+mode
-for frame,name in [(0,'Guard'),(30,'Load'),(43,'Drive'),(54,'Strike'),(69,'Brake'),(109,'Recover')]:
+markers=[(0,'Guard'),(30,'Load'),(43,'Drive'),(54,'Strike'),(69,'Brake'),(109,'Recover')]
+if mode=='march':
+    markers=[(i,'Plant '+str(j)) for i,f in enumerate(inputs['frames'])
+             for j,on in enumerate(f['contact']) if on and (i==0 or not inputs['frames'][i-1]['contact'][j])]
+for frame,name in markers:
     scene.timeline_markers.new(name,frame=frame)
 scene.frame_set(0)
 bpy.context.view_layer.update()
@@ -326,6 +330,7 @@ for area in bpy.context.screen.areas:
         area.spaces.active.region_3d.view_location=(.25,0,1.17)
         area.spaces.active.region_3d.view_rotation=V((-1.7,4.45,-.36)).to_track_quat('-Z','Y')
         area.spaces.active.overlay.show_bones=True
+if mode=='march':bpy.ops.wm.save_as_mainfile(filepath=str(out/'march.blend'),compress=True)
 if mode=='cut':bpy.ops.wm.save_as_mainfile(filepath=str(out/'infantry.blend'),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(out/(mode+'.glb')),export_format='GLB',
     export_animations=True,export_force_sampling=True,export_skins=True,export_vertex_color='ACTIVE',

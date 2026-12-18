@@ -1,0 +1,102 @@
+diff --git a/art.js b/art.js
+index c10a064..1ee6cf5 100644
+--- a/art.js
++++ b/art.js
+@@ -1,6 +1,7 @@
+ import { horse, horsePart, bitPosition } from './warhorse.js'
+ import { prepareHorses, horsePool } from './horse-runtime.js'
+ import {strideAt} from './horse-clock.js'
++import {marchAt,riderMotion} from './locomotion.js'
+ import { dress } from './soldier.js'
+ import { departure, releasedHorse, riderPhase, foldHoof, groundHands } from './dismount-motion.js'
+ import { propFloor, shieldFloor } from './prop-grounding.js'
+@@ -10,7 +11,7 @@ import { bowPose, bladeAtRest, bowsAtRest, backShield, turnBow, settleDraw } fro
+ import { bowMesh, tipOfBow, greatBlade, swordHanger, nocked } from './bow-mesh.js'
+ import { gesture, impacts, ease } from './motion.js'
+ import { shieldSurface, resolveOverlaps, bowGuards } from './pose-contact.js'
+-import { plantFeet } from './footwork.js'
++import { plantFeet, fitSupport } from './footwork.js'
+ import { motionSample, renderFraction, riderAim, saddleYaw, followThrough } from './view-motion.js'
+ import { contactPose, highGuard, actionFeedback, offhandSocket } from './contact-pose.js'
+ import { upperBody, elbow as solveElbow } from './body-ik.js'
+@@ -600,6 +601,14 @@ export function soldiers(scene, horseSource = horseAsset) {
+       const riding = m && !!b.ruleset
+       const gaitTime = Math.max(0, Math.min(u.dead || Infinity, b.tick - 1 + f)) / hz
+       let phase = (riding ? mountedPhase(metres, gaitTime) : metres * (m ? 1.94 : 3.9)) + u.id * 2.31
++      const freedom = ease((gap-4.5)/2)
++      const march = freedom && !m && !air && !u.dead ? marchAt(u,b.tick,f) : null
++      const cycle = m && mounts ? strideAt(u,b.tick,f) : undefined
++      if(cycle!==undefined)phase=(cycle+u.id*.3677)*Math.PI*2
++      if (march) {
++        march.approachPhase = phase
++        phase += wrap(march.phase-phase)*freedom
++      }
+       if (air && !m) phase = riderPhase(air, phase, u.id)
+       let hit = impact?.weight ?? 0,
+         bob =
+@@ -676,35 +685,42 @@ export function soldiers(scene, horseSource = horseAsset) {
+         )
+       }
+       const actor = mounts && m && (!sun || !outsideCamera(bounds.center, 4.5, sun))
+-        ? mounts.pose(u,base,velocity,metres,gaitTime,fall,1,near,strideAt(u,b.tick,f)) : null
++        ? mounts.pose(u,base,velocity,metres,gaitTime,fall,1,near,cycle) : null
++      const rider = actor && !fall ? riderMotion(actor,velocity,bend) : null
++      const travel = march ? freedom*(1-ease((draw-.04)/.47)) : 0
++      if (march) { march.blend=travel; march.freedom=freedom }
+       const pelvis = (actor?.seat ?? base)
+         .clone()
+         .multiply(
+           local(
+-            shift * (1 - (air?.weight ?? 0)) + (air?.tx ?? 0) - (m ? 0.36 : 0.14) * collapse - 0.045 * hit,
++            shift * (1 - (air?.weight ?? 0)) + (air?.tx ?? 0) - (m ? 0.36 : 0.14) * collapse - 0.045 * hit + (rider ? .59*rider.drive-.018 : 0),
+             (air?.y ?? (m ? 1.642 : 0.884)) +
+-              (actor ? 0 : bob * (0.036 + 0.025 * seatWeight)) +
++              (actor ? (rider?.rise??0) : (march?.drop??0)*travel + bob * (0.036 + 0.025 * seatWeight)*(1-travel)) +
+               breath * 0.007 +
+               sink * (1 - (air?.weight ?? 0)) -
+               fold * (m ? 0.08 : 0.25) -
+               (m ? 0.32 : 0.13) * collapse +
+               (actor ? 0 : 0.032 * seatWeight * power * Math.sin(phase * 2 - 1.2)),
+-            (acting?.sway ?? 0) + (air?.tz ?? 0),
++            (acting?.sway ?? 0) + (air?.tz ?? 0) + (march?.sway??0)*travel,
+             air && !m ? air.bend : 0,
+             air?.roll ?? 0,
++            (march?.yaw??0)*travel,
+           ),
+         )
+       const frame = local(
+         0,
+         0,
+         0,
+-        lean + hit * 0.23 - 0.52 * fold - power * 0.091 - gallop * (0.135 + 0.036 * Math.sin(phase - 0.45)),
++        lean + hit * 0.23 - 0.52 * fold - power * 0.091*(1-travel) - gallop * .135 +
++        (march?.lean??0)*travel + (rider ? -1.48*rider.tilt-.35*rider.rise : -.036*gallop*Math.sin(phase-.45)),
+         roll +
+           hit * (impact?.lateral ?? 0) * 0.24 +
+           bank * 0.48 +
++          (march?.bank??0)*travel + (rider?.bank??0) +
+           (m ? 0.12 * collapse * (u.idx % 2 ? 1 : -1) : 0),
+         acting?.hipYaw ?? 0,
+       ).clone()
++      if (march && travel) fitSupport(pelvis,frame,march)
+       let root = pelvis.clone().multiply(frame)
+       const seat = root
+       if (k === 4 && u.look !== undefined && (m || air)) {
+@@ -717,7 +733,7 @@ export function soldiers(scene, horseSource = horseAsset) {
+         root = seat.clone().multiply(local(0, 0, 0, 0, 0, -turnInSeat))
+       }
+       const twist =
+-        turn + 0.12 * hit * (impact?.lateral ?? 0) + 0.106 * Math.sin(phase) * power + 0.025 * breath
++        turn + 0.12 * hit * (impact?.lateral ?? 0) + 0.106 * Math.sin(phase) * power + 0.025 * breath - 1.56*(march?.yaw??0)*travel
+       const pole = k === 1 || (k === 3 && !acting.swordPose)
+       const hands = fighting && !armedBow ? pelvis : root
+       let chest
+@@ -763,7 +779,7 @@ export function soldiers(scene, horseSource = horseAsset) {
+         hit,
+         bob,
+         base,
+-        actor, metres,
++        actor, metres, march, rider,
+         gallop,
+         velocity,
+         near,
