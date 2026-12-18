@@ -1,0 +1,126 @@
+{
+  "glb": "9c7acb4a8e612c941f3f2a3cc4ee6eae31b0ff9a9d441b601c981234bb02549b",
+  "sim": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+  "node": "v26.14.0",
+  "bones": 52,
+  "actions": {
+    "Canter": {
+      "drift": 0.0000010325247903853852,
+      "min": 0.0019982908803448662,
+      "scale": 0.0000013113021850585938,
+      "loop": 2.087282116036704e-7,
+      "parity": 0.000021093400093876682,
+      "angle": 8.446253299765784,
+      "peak": "ElbowFR 50",
+      "air": 8,
+      "join": 7.347357290909962e-7,
+      "wrong": 0,
+      "visibility": {
+        "UpperFL": 1761,
+        "UpperHL": 2194,
+        "ElbowFL": 1349,
+        "StifleHL": 1050,
+        "UpperFR": 1766,
+        "UpperHR": 2192,
+        "ElbowFR": 1080,
+        "StifleHR": 1314
+      }
+    },
+    "Gallop": {
+      "drift": 0.0000014286301028255648,
+      "min": 0.001998368754185742,
+      "scale": 0.0000013113021850585938,
+      "loop": 2.0800979333435166e-7,
+      "parity": 0.000020725714520226584,
+      "angle": 9.406608553646882,
+      "peak": "HoofHL 23",
+      "air": 11,
+      "join": 6.396250618601051e-7,
+      "wrong": 0,
+      "visibility": {
+        "UpperFL": 1763,
+        "UpperHL": 2175,
+        "ElbowFL": 1172,
+        "StifleHL": 394,
+        "UpperFR": 1770,
+        "UpperHR": 2185,
+        "ElbowFR": 873,
+        "StifleHR": 771
+      }
+    },
+    "Idle": {
+      "drift": 0.0000011850851879397416,
+      "min": 0.0019992921783321127,
+      "scale": 0.0000013113021850585938,
+      "loop": 3.114441978757654e-7,
+      "parity": 0.00002156831711018281,
+      "angle": 0.885886679414813,
+      "peak": "IronL 56",
+      "air": 0,
+      "join": 2.835743438400762e-7,
+      "wrong": 0,
+      "visibility": {
+        "UpperFL": 1865,
+        "UpperHL": 2223,
+        "ElbowFL": 1590,
+        "StifleHL": 1808,
+        "UpperFR": 1923,
+        "UpperHR": 2225,
+        "ElbowFR": 1571,
+        "StifleHR": 1847
+      }
+    },
+    "Trot": {
+      "drift": 0.0000011489349181477365,
+      "min": 0.0019984078609132094,
+      "scale": 0.0000011920928955078125,
+      "loop": 2.1330832666865973e-7,
+      "parity": 0.000022421569436769372,
+      "angle": 7.2528592651081825,
+      "peak": "HoofFL 1",
+      "air": 4,
+      "join": 6.634010807360369e-7,
+      "wrong": 0,
+      "visibility": {
+        "UpperFL": 1677,
+        "UpperHL": 2134,
+        "ElbowFL": 1196,
+        "StifleHL": 1185,
+        "UpperFR": 1677,
+        "UpperHR": 2049,
+        "ElbowFR": 1232,
+        "StifleHR": 1491
+      }
+    },
+    "Walk": {
+      "drift": 0.000001197606144478998,
+      "min": 0.001998274578859427,
+      "scale": 0.0000011920928955078125,
+      "loop": 3.5830983557971763e-7,
+      "parity": 0.000021106998479369173,
+      "angle": 11.158060328291349,
+      "peak": "HoofFL 56",
+      "air": 0,
+      "join": 5.097028002998272e-7,
+      "wrong": 0,
+      "visibility": {
+        "UpperFL": 1801,
+        "UpperHL": 2202,
+        "ElbowFL": 1436,
+        "StifleHL": 1582,
+        "UpperFR": 1778,
+        "UpperHR": 2184,
+        "ElbowFR": 1426,
+        "StifleHR": 1664
+      }
+    }
+  },
+  "field": "c6424bd0c17c0dd5e92d7feebe03bd4af05d58826ca6e2531b2fbe89409e5119",
+  "runtime": {
+    "floorError": 0.0003121115512387529,
+    "rewind": 4.440892098500626e-16,
+    "peakAngle": 9.982178703841404,
+    "near": 16866,
+    "far": 3802
+  }
+}

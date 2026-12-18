@@ -1,4 +1,5 @@
 import { bowRules, mountRules, lanceRules } from './cavalry.js'
+import {sampleStride,copyStride} from './horse-clock.js'
 import { rankTurn } from './orders.js'
 import { step, init, report, limit } from './sim.js'
 
@@ -24,11 +25,13 @@ export function recording(start) {
   function save(b) {
     if (b.tick <= last && checkpoints.length) return
     last = b.tick
+    sampleStride(b)
     events = b.events
     decisions = b.decisions
     if (last % 20 === 0) {
       const { events, decisions, plans, ...state } = b
       checkpoints.push({ state: structuredClone(state), ne: events.length, nd: decisions.length })
+      copyStride(b,checkpoints.at(-1).state)
     }
   }
   function seek(t) {
@@ -40,7 +43,8 @@ export function recording(start) {
       events: events.slice(0, ne),
       decisions: decisions.slice(0, nd),
     }
-    while (b.tick < t) step(b)
+    copyStride(state,b)
+    while (b.tick < t) {step(b);sampleStride(b)}
     return b
   }
   save(start)

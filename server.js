@@ -6,6 +6,8 @@ export function serve(port = 5173) {
     let url = req.url.split('?')[0].slice(1) || 'index.html'
     try {
       if (
+        url !== 'horse-motion/horse.glb' && url !== 'horse-motion/field.glb' &&
+        !/^node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/.test(url) &&
         !/^(?:baseline-v18\/|m3-)(?:guard|valley|captain|run|impact|fall|pike|ranks|wide|late|end)\.jpg$/.test(
           url,
         ) &&
@@ -16,7 +18,7 @@ export function serve(port = 5173) {
         throw Error()
       let data = await readFile(new URL(url, import.meta.url))
       res.writeHead(200, {
-        'Content-Type': url.endsWith('.jpg')
+        'Content-Type': url.endsWith('.glb') ? 'model/gltf-binary' : url.endsWith('.jpg')
           ? 'image/jpeg'
           : { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css' }[extname(url)] +
             ';charset=utf-8',

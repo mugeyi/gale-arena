@@ -164,7 +164,7 @@ export function releasedHorse(b, u, h, t, settle) {
     roll,
   )
   base.multiply(new Matrix4().makeTranslation(0, -1.13 * (1 - anchor), 0))
-  return { u, k: u.k, base, x, z, velocity, gallop, fall, bob, hit, phase, power, alpha, loose }
+  return { u, k: u.k, base, x, z, metres: h.path + lead, velocity, gallop, fall, bob, hit, phase, power, alpha, loose }
 }
 export function foldHoof(path, side, end, fall) {
   const fold = ease((fall - 0.035) / 0.8)

@@ -1,0 +1,140 @@
+diff --git a/art.js b/art.js
+index 5bd5b5e..c10a064 100644
+--- a/art.js
++++ b/art.js
+@@ -1,4 +1,6 @@
+ import { horse, horsePart, bitPosition } from './warhorse.js'
++import { prepareHorses, horsePool } from './horse-runtime.js'
++import {strideAt} from './horse-clock.js'
+ import { dress } from './soldier.js'
+ import { departure, releasedHorse, riderPhase, foldHoof, groundHands } from './dismount-motion.js'
+ import { propFloor, shieldFloor } from './prop-grounding.js'
+@@ -253,7 +255,11 @@ function local(x, y, z, a = 0, rx = 0, ry = 0) {
+   temp.updateMatrix()
+   return temp.matrix
+ }
+-export function soldiers(scene) {
++// Browser battles load the animated asset before presenting the first frame.
++// Node callers can inject it or exercise the archived V2 geometry probes.
++const horseAsset = typeof window === 'undefined' ? null : await prepareHorses()
++export function soldiers(scene, horseSource = horseAsset) {
++  const mounts = horseSource && horsePool(scene, horseSource, ground)
+   const parts = new Map(),
+     mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.53, metalness: 0.17 })
+   const time = { value: 0 }
+@@ -426,7 +432,7 @@ export function soldiers(scene) {
+         ? new V(...acting.left.p).add(new V(-0.015, -0.037, 0)).applyMatrix4(hands)
+         : new V(0.08, 1.692 + 0.034 * bob, 0).applyMatrix4(base)
+     for (const f of [-1, 1]) {
+-      const head = bitPosition(rig, f)
++      const head = rig.bit ? rig.bit(f) : bitPosition(rig, f)
+       const loose = new V(0.73, 1.717 + 0.012 * bob, 0.264 * f).applyMatrix4(base)
+       const withers = new V(0.341, 1.724 + 0.022 * bob, f * 0.151).applyMatrix4(base)
+       reinLink(head, loose, col)
+@@ -438,6 +444,15 @@ export function soldiers(scene) {
+   // Both mounted and unmounted horses use this same articulated leg chain.
+   function drawHorse(state, col, t, usingGait, detached = false) {
+     const { u, k, base, near, bob, power, phase, hit, fall, gallop, velocity, acting } = state
++    if (mounts) {
++      const actor = state.actor ?? mounts.pose(u, base, velocity, state.metres, t/hz, fall, state.alpha,near)
++      reins(actor, actor.seat, state.hands, acting, col, 0)
++      if(detached) for(const side of [-1,1]){
++        const loose=actor.seat.clone().multiply(local(-.11,1.01,side*.432))
++        stirrup(actor.seat,loose,side,0,col)
++      }
++      return
++    }
+     if (near) {
+       const rig = detailRig(
+         u,
+@@ -530,6 +545,7 @@ export function soldiers(scene) {
+       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+     )
+     rigs.begin()
++    mounts?.begin()
+     if (high && pending.length) pending.shift()()
+     time.value = t
+     for (let m of parts.values()) m.count = 0
+@@ -612,7 +628,7 @@ export function soldiers(scene) {
+       const bank = seatWeight * clamp(bendRate * ridingSpeed * 0.46, -0.19, 0.19) * (1 - fall)
+       const armedBow = bow && u.secondary
+       const fighting = k === 1 || k === 3 || k === 0 || armedBow
+-      const actor = air
++      const gestureActor = air
+         ? {
+             ...u,
+             level: lost.level * air.seat,
+@@ -622,7 +638,7 @@ export function soldiers(scene) {
+           }
+         : u
+       const acting = fighting
+-        ? (armedBow ? bowPose : contactPose)(actor, keys, {
++        ? (armedBow ? bowPose : contactPose)(gestureActor, keys, {
+             air,
+             pre,
+             cancelled: air ? air.age > 0 : !!cancel,
+@@ -656,21 +672,23 @@ export function soldiers(scene) {
+           dz = 0.69 * Math.sin(yaw) * u.sign
+         const pitch = Math.atan2(ground(x + dx, z + dz) - ground(x - dx, z - dz), 1.38)
+         base.multiply(
+-          local(0, 0, 0, seatWeight * pitch * (1 - fall) + 0.032 * gallop * Math.sin(phase), bank * 0.52),
++          local(0, 0, 0, seatWeight * pitch * (1 - fall) + (mounts ? 0 : 0.032 * gallop * Math.sin(phase)), bank * 0.52),
+         )
+       }
+-      const pelvis = base
++      const actor = mounts && m && (!sun || !outsideCamera(bounds.center, 4.5, sun))
++        ? mounts.pose(u,base,velocity,metres,gaitTime,fall,1,near,strideAt(u,b.tick,f)) : null
++      const pelvis = (actor?.seat ?? base)
+         .clone()
+         .multiply(
+           local(
+             shift * (1 - (air?.weight ?? 0)) + (air?.tx ?? 0) - (m ? 0.36 : 0.14) * collapse - 0.045 * hit,
+             (air?.y ?? (m ? 1.642 : 0.884)) +
+-              bob * (0.036 + 0.025 * seatWeight) +
++              (actor ? 0 : bob * (0.036 + 0.025 * seatWeight)) +
+               breath * 0.007 +
+               sink * (1 - (air?.weight ?? 0)) -
+               fold * (m ? 0.08 : 0.25) -
+               (m ? 0.32 : 0.13) * collapse +
+-              0.032 * seatWeight * power * Math.sin(phase * 2 - 1.2),
++              (actor ? 0 : 0.032 * seatWeight * power * Math.sin(phase * 2 - 1.2)),
+             (acting?.sway ?? 0) + (air?.tz ?? 0),
+             air && !m ? air.bend : 0,
+             air?.roll ?? 0,
+@@ -745,6 +763,7 @@ export function soldiers(scene) {
+         hit,
+         bob,
+         base,
++        actor, metres,
+         gallop,
+         velocity,
+         near,
+@@ -966,7 +985,7 @@ export function soldiers(scene) {
+         part('leg', (s) => dress(s, 'thigh', true), leg, col)
+         part('boot', (s) => dress(s, 'shin', true), boot, col)
+         part('shoe', (s) => dress(s, 'shoe', true), grounded.shoe, col)
+-        if (m && near) stirrup(base, grounded.shoe, side, bob, col)
++        if (m && (near || state.actor)) stirrup(state.actor?.seat ?? base, grounded.shoe, side, state.actor ? 0 : bob, col)
+         let sw = side === 1,
+           shield = !sw && (k === 0 || u.buckler || (air && k === 3))
+         let [ax, ay, az] = [0.28 - 0.136 * step, 0.085, side * 0.286]
+diff --git a/view-motion.js b/view-motion.js
+index 4e58eec..5207dfc 100644
+--- a/view-motion.js
++++ b/view-motion.js
+@@ -1,6 +1,7 @@
+ // A short, read-only history for interpolation. No fields are added to simulation state.
+ // The keys are unit identities, so abandoned matches and replay cursors are collectible.
+ import { step, wrap, clamp } from './sim.js'
++import {sampleStride} from './horse-clock.js'
+ const history = new WeakMap()
+ // Include a short lead-in for the turning and fall animation when scrubbing.
+ const windowSize = 32
+@@ -140,6 +141,7 @@ export function stepView(b, advance = step) {
+     s.end = u.animEnd
+   }
+   advance(b)
++  sampleStride(b)
+ }
+ export function seekView(tape, t) {
+   const tick = clamp(Math.trunc(t), 0, tape.last)
