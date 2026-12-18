@@ -8,15 +8,16 @@ from mathutils import Matrix as M, Vector as V
 base=Path(__file__).resolve().parents[1]
 mode=sys.argv[-1]
 out=base/('.work/motion3' if mode=='march' else '.work/human-r1')
-inputs=json.loads((out/'input.json').read_text(encoding='utf8'))
-assert bpy.app.background and mode in ['old','transfer','cut','march']
-assert hashlib.sha256((base/'soldier.blend').read_bytes()).hexdigest()==inputs['hashes']['soldier.blend']
+company=mode=='company'
+inputs={} if company else json.loads((out/'input.json').read_text(encoding='utf8'))
+assert bpy.app.background and mode in ['old','transfer','cut','march','company']
+assert company or hashlib.sha256((base/'soldier.blend').read_bytes()).hexdigest()==inputs['hashes']['soldier.blend']
 bpy.ops.wm.open_mainfile(filepath=str(base/'soldier.blend'),load_ui=False)
 bpy.context.preferences.filepaths.save_version=0
 scene=bpy.context.scene
 scene.render.fps=120
 scene.frame_start=0
-scene.frame_end=len(inputs['frames'])-1
+scene.frame_end=30 if company else len(inputs['frames'])-1
 T=M.Translation
 I=M.Identity(4)
 X=lambda a:M.Rotation(a,4,'X')
@@ -69,6 +70,23 @@ for s,d in sides:
     bone('Calf.'+s,leg(-.438),leg(-.827),'Thigh.'+s)
     bone('Foot.'+s,leg(-.827),(.135,d*.121,-.909),'Calf.'+s)
     bone('Toe.'+s,(.135,d*.121,-.909),(.205,d*.121,-.909),'Foot.'+s)
+if company:
+    for s,d in sides:
+        for label,parent in [('Wrist','Forearm'),('Ankle','Calf')]:
+            child=('Hand' if label=='Wrist' else 'Foot')+'.'+s
+            h,t,_=spec.pop(child)
+            bone(label+'.'+s,h,h+V((.032,0,0)),parent+'.'+s)
+            bone(child,h,t,label+'.'+s)
+        h=spec['Hand.'+s][0]
+        bone('Weapon.'+s,h,h+V((0,0,.11)),'Hand.'+s)
+    bone('Shield',(0,.245,-.217),(.10,.245,-.217),'Hand.L')
+    bone('Sheath',(0,.213,.042),(-.18,.213,-.035),'Pelvis')
+    bone('Quiver',(-.16,0,.28),(-.21,-.12,.61),'Thorax')
+    ordered={}
+    while len(ordered)<len(spec):
+        for key,value in spec.items():
+            if not value[2] or value[2] in ordered:ordered[key]=value
+    spec=ordered
 bpy.ops.object.select_all(action='DESELECT')
 arm=bpy.data.armatures.new('Infantry')
 rig=bpy.data.objects.new('JiangYi.Infantry',arm)
@@ -107,6 +125,8 @@ def mix(a,b,w):return {a:1-w,b:w}
 def torso(v,i):
     x,y,z=v
     if mode=='old':return mix('Pelvis','Thorax',soft((z-.02)/.32))
+    if company and z<.02:
+        return mix('Pelvis','Thigh.'+('L' if y>0 else 'R'),.63*soft((.025-z)/.12)*soft(abs(y)/.13))
     # The belt remains rigid. Shoulder fabric follows the collar, not the whole arm.
     if .033<=z<=.092 and x>.145:return {'Pelvis':1}
     for a,b,l,h in [('Pelvis','Lumbar',.09,.16),('Lumbar','Spine',.16,.27),
@@ -127,6 +147,7 @@ for name in ['sallet1','head01']:
 for s,d in sides:
     for key,n,length in [('upper','Upper',.311),('lower','Forearm',.318),('thigh','Thigh',1),
                          ('shin','Calf',1),('shoe','Foot',1),('left' if d>0 else 'right','Hand',1)]:
+        if company and n not in ('Foot','Hand'):continue
         name=n+'.'+s
         obj=bpy.data.objects[key+'1'+('.001' if d<0 and n!='Hand' else '')]
         pos=spec[name][0]
@@ -152,6 +173,7 @@ for s,d in sides:
                 row['Clavicle.'+s]=a
             return row
         bind(obj,mat,influence)
+    if company:continue
     g=inputs['gear']['gear01' if d<0 else 'gear0-1fine']
     mesh=bpy.data.meshes.new('Dao' if d<0 else 'Shield')
     mesh.from_pydata([C@V(g['p'][j:j+3]) for j in range(0,len(g['p']),3)],[],
@@ -164,6 +186,8 @@ for s,d in sides:
     obj=bpy.data.objects.new(mesh.name,mesh)
     scene.collection.objects.link(obj)
     bind(obj,T(spec['Hand.'+s][0]),lambda v,i:{'Grip.'+s:1})
+if company:
+    bind(bpy.data.objects['hood1'],I,lambda v,i:{'Head':1})
 for obj in list(scene.objects):
     if obj not in parts and obj!=rig:bpy.data.objects.remove(obj,do_unlink=True)
 
@@ -298,6 +322,10 @@ def swing(t):
             m[n]=m[spec[n][2]]@pivot(spec[n][0],Z(d*.048*(load+reach)))
     return m
 
+if company:
+    program=base/'human-motion/v4/company.py'
+    exec(compile(program.read_text(encoding='utf-8-sig'),str(program),'exec'))
+    sys.exit(0)
 last={}
 for i,f in enumerate(inputs['frames']):
     mats=swing(i) if mode=='cut' else original(f)

@@ -1,0 +1,164 @@
+diff --git a/art.js b/art.js
+index 1ee6cf5..961c113 100644
+--- a/art.js
++++ b/art.js
+@@ -1,3 +1,4 @@
++import { prepareCompany, companyPool } from './company.js'
+ import { horse, horsePart, bitPosition } from './warhorse.js'
+ import { prepareHorses, horsePool } from './horse-runtime.js'
+ import {strideAt} from './horse-clock.js'
+@@ -178,6 +179,9 @@ function torso(s, k, detail = false, variant = k % 3) {
+   dress(s, 'doublet', detail)
+   dress(s, 'head' + variant, detail)
+   dress(s, bow ? 'hood' : 'sallet', detail)
++  backKit(s,bow,boss)
++}
++function backKit(s,bow,boss) {
+   if (bow) {
+     s.line(strap, 0.09, [-0.15, 0.01, -0.14], [-0.198, 0.61, 0.169])
+     for (let i = -2; i <= 2; i++) {
+@@ -209,7 +213,7 @@ function torso(s, k, detail = false, variant = k % 3) {
+     for (let i = banner + 1; i < s.c.length; i += 3) s.c[i] += 2
+   }
+ }
+-function gear(s, k, f, detail = false) {
++export function gear(s, k, f, detail = false) {
+   if (f === -1 && k === 0) shieldFace(s, detail)
+   if (f === -1 && k === 3) riderShield(s, detail)
+   if (f === 1 && [0, 5].includes(k)) {
+@@ -259,7 +263,9 @@ function local(x, y, z, a = 0, rx = 0, ry = 0) {
+ // Browser battles load the animated asset before presenting the first frame.
+ // Node callers can inject it or exercise the archived V2 geometry probes.
+ const horseAsset = typeof window === 'undefined' ? null : await prepareHorses()
+-export function soldiers(scene, horseSource = horseAsset) {
++const companyAsset = typeof window === 'undefined' ? null : await prepareCompany()
++export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
++  const company = people && companyPool(scene,people)
+   const mounts = horseSource && horsePool(scene, horseSource, ground)
+   const parts = new Map(),
+     mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.53, metalness: 0.17 })
+@@ -547,6 +553,7 @@ export function soldiers(scene, horseSource = horseAsset) {
+     )
+     rigs.begin()
+     mounts?.begin()
++    company?.begin()
+     if (high && pending.length) pending.shift()()
+     time.value = t
+     for (let m of parts.values()) m.count = 0
+@@ -802,6 +809,8 @@ export function soldiers(scene, horseSource = horseAsset) {
+         slashWeight,
+         bowHand,
+       }
++      if (company && !air && (!sun || !outsideCamera(bounds.center, m ? 4.5 : pole ? 3.8 : 2.9, sun)))
++        state.human = company.pose(state,t)
+       poses[u.id] = state
+       if ((k === 0 || u.buckler) && fall < 0.72) guards.push(state)
+     }
+@@ -884,6 +893,8 @@ export function soldiers(scene, horseSource = horseAsset) {
+       }
+       if (acting && fall < 0.7 && (!acting.archery || acting.contactBlend))
+         resolveOverlaps(state, shields[u.team], poses[u.aim], t)
++      const human = state.human
++      human?.contact?.()
+       if (m) {
+         if (recent.get(u.id)?.mount) state.hit = Math.max(state.hit, recent.get(u.id).mount)
+         drawHorse(state, col, t, !!b.ruleset)
+@@ -912,18 +923,18 @@ export function soldiers(scene, horseSource = horseAsset) {
+       }
+       if (acting?.archery) {
+         const bowSlot = acting.primaryGrip ? acting.left : restSlot(bowsAtRest(k), 'bow')
+-        const loop = restSlot(bladeAtRest(k), 'blade', seat)
++        const loop = human && k===2 ? {p:[.018,.06,.261],r:[2.04,.04,0]} : restSlot(bladeAtRest(k), 'blade', seat)
+         const bladeSlot = acting.swordPose ? acting.right : loop
+         const place = (name, make, space, slot) => part(name, make, space, col, ...slot.p, ...slot.r)
+         const quality = near ? 'fine' : ''
+-        place('arc' + k + quality, (s) => bowMesh(s, k, near), hands, bowSlot)
++        if(!human)place('arc' + k + quality, (s) => bowMesh(s, k, near), hands, bowSlot)
+         place(
+           k === 2 ? 'great' + quality : 'sabre3',
+           k === 2 ? (s) => greatBlade(s, near) : cavalryBlade,
+-          acting.swordPose ? hands : seat,
++          acting.swordPose ? hands : human?.body ?? seat,
+           bladeSlot,
+         )
+-        place('bladeLoop' + k, (s) => swordHanger(s, k), seat, loop)
++        place('bladeLoop' + k, (s) => swordHanger(s, k), human?.body ?? seat, loop)
+         if (k === 4) {
+           place(
+             'round4' + quality,
+@@ -933,7 +944,7 @@ export function soldiers(scene, horseSource = horseAsset) {
+           )
+         }
+         const bowFrame = hands.clone().multiply(local(...bowSlot.p, ...bowSlot.r))
+-        const [bx, by] = tipOfBow(k)
++        let [bx, by] = tipOfBow(k)
+         const pullTo = new V(...acting.right.p).applyMatrix4(hands)
+         const taut =
+           acting.primaryGrip && !acting.passing
+@@ -942,13 +953,41 @@ export function soldiers(scene, horseSource = horseAsset) {
+               (1 - collapse) *
+               acting.release
+             : 0
++        if(human){
++          // Preserve the handle and concentrate curvature towards the tips.
++          const spring = acting.age>0 && acting.age<3 ? -.08*Math.sin(acting.age*Math.PI)*(1-acting.age/3) : 0
++          const level=Math.round(20*(taut*ease((acting.age+pre*.55)/(pre*.45))+spring))
++          const flex=level/20
++          const length=by
++          part('arc'+k+quality+'-'+level,s=>{
++            bowMesh(s,k,near)
++            for(let i=0;i<s.p.length;i+=3){
++              const r=Math.max(0,(Math.abs(s.p[i+1])-.113)/(length-.113))
++              s.p[i]-=.143*flex*r*r
++              s.p[i+1]-=Math.sign(s.p[i+1])*.078*flex*r*r*r
++            }
++          },bowFrame,col)
++          bx-=.143*flex
++          by-=.078*flex
++        }
+         const middle = new V(bx, 0, 0).applyMatrix4(bowFrame).lerp(pullTo, taut)
+         for (const edge of [-1, 1]) {
+           new V(bx, edge * by, 0).applyMatrix4(bowFrame).toArray(coords, si)
+           middle.toArray(coords, si + 3)
+           si += 6
+         }
+-        if (acting.loaded && taut > 0.62) {
++        const fetchArrow = human?.state.bow && acting.primaryGrip && !acting.passing &&
++          human.state.attack > .15 && human.state.p >= .14 && acting.age < 0
++        if (fetchArrow && taut <= .62) {
++          const aim = new V(0,.017,-.025).applyMatrix4(bowFrame).sub(pullTo).normalize()
++          const shaft = new V(.09,-1,-.39).transformDirection(human.back)
++          const lift = ease((human.state.p-.14)/.155)
++          const hand = pullTo.clone().lerp(middle,ease(taut/.62))
++          const q = new T.Quaternion().setFromUnitVectors(new V(1,0,0),shaft.lerp(aim,lift).normalize())
++          const mat = new M().makeRotationFromQuaternion(q)
++          mat.setPosition(hand.addScaledVector(new V(1,0,0).applyQuaternion(q),.689))
++          part('looseArrow', nocked, mat, col)
++        } else if ((acting.loaded || fetchArrow) && taut > 0.62) {
+           const mid = new V(0, 0.017, -0.025).applyMatrix4(bowFrame)
+           const toward = mid.sub(middle).normalize()
+           const q = new T.Quaternion().setFromUnitVectors(new V(1, 0, 0), toward)
+@@ -963,6 +1002,23 @@ export function soldiers(scene, horseSource = horseAsset) {
+         pin.point.set(0, 0.98, 0).applyMatrix4(root)
+         pin.drawn = true
+       }
++      if(human){
++        if(bow||k===5)part('backKit'+k,s=>backKit(s,bow,k===5),human.back.clone().multiply(local(0,-.29,0)),col)
++        if(m&&state.actor)for(const [side,shoe] of human.shoes)stirrup(state.actor.seat,shoe,side,0,col)
++        if(!acting?.archery){
++          if(!bow&&!(k===3&&u.secondary))part('gear'+k+'1',s=>gear(s,k,1),human.right,col)
++          if(k===0||u.buckler)part('gear'+k+'-1'+(near?'fine':''),s=>gear(s,k,-1,near),human.left,col)
++          if(bow){
++            part('gear'+k+'-1',s=>gear(s,k,-1),human.left,col)
++            const center=new V(-.168,0,0).applyMatrix4(human.left).lerp(new V().setFromMatrixPosition(human.right),ease(draw))
++            for(const sign of [-1,1]){
++              new V(-.168,.76*sign,0).applyMatrix4(human.left).toArray(coords,si)
++              center.toArray(coords,si+3);si+=6
++            }
++          }
++        }
++        continue
++      }
+       if (near) detailRig(u, false, col, root, t, phase, power, hit, twist, chest, acting)
+       else part('body' + k, (s) => torso(s, k), root, col, 0, 0, 0, 0, 0, fighting ? 0.79 * twist : 0)
+       for (let side of [-1, 1]) {

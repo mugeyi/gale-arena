@@ -6,6 +6,7 @@ export function serve(port = 5173) {
     let url = req.url.split('?')[0].slice(1) || 'index.html'
     try {
       if (
+        url !== 'human-motion/v4/company.glb' &&
         url !== 'horse-motion/horse.glb' && url !== 'horse-motion/field.glb' &&
         !/^node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/.test(url) &&
         !/^(?:baseline-v18\/|m3-)(?:guard|valley|captain|run|impact|fall|pike|ranks|wide|late|end)\.jpg$/.test(

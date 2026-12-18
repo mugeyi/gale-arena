@@ -1,0 +1,238 @@
+{
+  "node": "v26.14.0",
+  "files": {
+    "sim.js": "573d0d3ea1bea1a316e5efae38764b1ad251757702f951c24d0a6de0dae4bead",
+    "art.js": "aa2308b8e1ce78a771a874902cfcf1fadf86db0c85b978eec811446ee5279746",
+    "company.js": "0e4c29d5493ac49e98148a4857349d92921b82704f09dae4daa764307d98495b",
+    "human-motion/v4/company.glb": "d4cf2970c99ccce3449c0b373ff77682d627798d6f74a0f321b0e17cee416f08",
+    "human-motion/v4/company.blend": "bb7a59a9f530ddc8bb24f6a565f60e2e45e40357c7d9f6b820ce1b1af5f566bc"
+  },
+  "cases": {
+    "ride": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.05359737551122263,
+      "low": 1,
+      "maxLegError": 1.772117841358778e-7,
+      "minTail": 99,
+      "at": [
+        61,
+        1,
+        "L"
+      ]
+    },
+    "captain": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.031020034433401334,
+      "low": 1,
+      "maxLegError": 1.8082445141232029e-7,
+      "minTail": 99,
+      "at": [
+        76,
+        1,
+        "R"
+      ]
+    },
+    "horsebow": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.0777306868215533,
+      "low": 1,
+      "maxLegError": 1.7955765263533152e-7,
+      "minTail": 99,
+      "at": [
+        199,
+        2,
+        "R"
+      ]
+    },
+    "shoot": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.06436462978186709,
+      "low": 0.002909165505304845,
+      "maxLegError": 3.129487634589978e-7,
+      "minTail": 99,
+      "at": [
+        212,
+        2,
+        "R"
+      ]
+    },
+    "guard": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.12299150947522146,
+      "low": 0.001999671462783126,
+      "maxLegError": 7.860434059758781e-7,
+      "minTail": 99,
+      "at": [
+        236,
+        5,
+        "R"
+      ]
+    },
+    "cut": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.12299150947522146,
+      "low": 0.001999671462783126,
+      "maxLegError": 7.860434059758781e-7,
+      "minTail": 99,
+      "at": [
+        236,
+        5,
+        "R"
+      ]
+    },
+    "pike": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0.00003120341170259391,
+      "maxHandStep": 0.03959743017152816,
+      "low": 0.0019999651664040496,
+      "maxLegError": 6.445275923527838e-7,
+      "minTail": 0.5096305683674726,
+      "at": [
+        236,
+        6,
+        "L"
+      ]
+    },
+    "lance": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.119052659210072,
+      "low": 1,
+      "maxLegError": 2.860569564555604e-7,
+      "minTail": 99,
+      "at": [
+        271,
+        4,
+        "R"
+      ]
+    },
+    "walk": {
+      "count": 150,
+      "flatSamples": 84,
+      "flatDrift": 0.0000023066069107932243,
+      "maxGrip": 0,
+      "maxHandStep": 0.01988933736182914,
+      "low": 0.002737592446342474,
+      "maxLegError": 3.1599959360306684e-7,
+      "minTail": 99,
+      "at": [
+        292,
+        4,
+        "R"
+      ]
+    },
+    "sabre": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.08250174903748614,
+      "low": 1,
+      "maxLegError": 4.3348090250638904e-7,
+      "minTail": 99,
+      "at": [
+        320,
+        2,
+        "R"
+      ]
+    },
+    "run": {
+      "count": 150,
+      "flatSamples": 40,
+      "flatDrift": 0.0000620723545250468,
+      "maxGrip": 0.000019819917015426133,
+      "maxHandStep": 0.039327274930129205,
+      "low": 0.002634917619720123,
+      "maxLegError": 3.567305581486657e-7,
+      "minTail": 0.5227702053303548,
+      "at": [
+        351,
+        1,
+        "L"
+      ]
+    },
+    "fall": {
+      "count": 150,
+      "flatSamples": 0,
+      "flatDrift": 0,
+      "maxGrip": 0,
+      "maxHandStep": 0.042681615406625635,
+      "low": 0.0019994611706062315,
+      "maxLegError": 5.371847153767817e-7,
+      "minTail": 99,
+      "at": [
+        427,
+        2,
+        "L"
+      ]
+    }
+  },
+  "weights": 17922,
+  "events": [
+    [
+      209,
+      "fire",
+      43,
+      87
+    ],
+    [
+      224,
+      "fire",
+      26,
+      86
+    ],
+    [
+      236,
+      "strike-mount",
+      0,
+      86
+    ],
+    [
+      238,
+      "strike-block",
+      14,
+      86
+    ],
+    [
+      271,
+      "charge-mount",
+      39,
+      94
+    ],
+    [
+      320,
+      "cut-mount",
+      39,
+      93
+    ],
+    [
+      425,
+      "death",
+      4
+    ]
+  ],
+  "replay": 6.661338147750939e-15,
+  "visible": 96
+}
