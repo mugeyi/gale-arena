@@ -1,17 +1,27 @@
-"""Blender 5.3 background. Work only on the local audition copy."""
+"""Blender 5.3. --game builds the multi-role work file, omitting Power."""
 import bpy,sys,math,json,hashlib
 from pathlib import Path
 from mathutils import Matrix as M,Vector as V
 assert bpy.app.background
 base=Path(__file__).resolve().parents[2]
-out=base/'.work/mix'
+game='--game' in sys.argv
+out=base/('.work/mix/live' if game else '.work/mix')
 out.mkdir(exist_ok=True,parents=True)
-src=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path.home()/'Downloads'
+args=[a for a in sys.argv[sys.argv.index('--')+1:] if a not in ('--game','--trace')] if '--' in sys.argv else []
+src=Path(args[0]) if args else Path.home()/'Downloads'
 clips={}
 meta={}
 C=M.Rotation(math.pi/2,3,'Z')
-for name,file in zip(['Walk','Run','Cross','Down','Power','Block'],['Walk','Run','Slash','Slash (1)','Slash (2)','Impact']):
-    f=src/('Sword And Shield '+file+'.fbx')
+inputs={n:'Sword And Shield '+f for n,f in zip(['Walk','Run','Cross','Down','Block'],['Walk','Run','Slash','Slash (1)','Impact'])}
+if game:
+    inputs.update(Guard='Sword And Shield Idle',Hit='Sword And Shield Impact (1)',Pike='Bayonet Stab',
+                  BowWalk='Standing Walk Forward',BowRun='Standing Run Forward',BowIdle='Standing Idle 01',
+                  Nock='Standing Draw Arrow',Loose='Standing Aim Recoil',GreatDown='Great Sword Slash',
+                  GreatLow='Great Sword Slash (1)',GreatIdle='Great Sword Idle',GreatWalk='Great Sword Walk',
+                  GreatRun='Great Sword Run')
+else:inputs['Power']='Sword And Shield Slash (2)'
+for name,file in inputs.items():
+    f=src/(file+'.fbx')
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene
     sc.render.fps=60
@@ -27,12 +37,13 @@ for name,file in zip(['Walk','Run','Cross','Down','Power','Block'],['Walk','Run'
         P={n:C@(obj.matrix_world@b.head) for n,b in bones.items()}
         Q={n:(C@((obj.matrix_world@b.matrix).to_quaternion()@inv[n]).to_matrix()@C.transposed()).to_quaternion() for n,b in bones.items()}
         rows.append((P,Q))
-        if i%10==1:
+        if '--trace' in sys.argv and i%10==1:
             def fmt(v):return ' '.join('%+.2f'%x for x in v)
             print(name,i,fmt(P['RightHand']-P['Hips']),fmt(Q['RightHand']@V((1,0,0))),fmt(Q['LeftHand']@V((0,0,1))),fmt(P['RightFoot']))
     clips[name]=rows
+    if name=='Pike':clips[name]=rows[14:121]
     meta[name]=dict(file=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),frames=last)
-assert len(set(m['sha256'] for m in meta.values()))==6
+assert len(set(m['sha256'] for m in meta.values()))==len(inputs)
 
 bpy.ops.wm.open_mainfile(filepath=str(base/'human-motion/v4/company.blend'),load_ui=False)
 rig=bpy.data.objects['Company']
@@ -58,11 +69,16 @@ def build(name,rows):
     last={}
     N=len(rows)-1
     scale=.827/(.1+0.85)
-    move=name in ('Walk','Run')
+    move=name.endswith(('Walk','Run'))
     start=rows[0][0]['Hips'].copy()
     start.z=0
     travel=rows[-1][0]['Hips']-rows[0][0]['Hips']
     meta[name]['travel']=travel.x*scale
+    if game and move:
+        # Align heel contact, then fit all six takes to one distance clock.
+        # Solve the knee only after computing the stance pivot.
+        strike=dict(Walk=47,Run=33,BowWalk=54,BowRun=36,GreatWalk=61,GreatRun=26)[name]
+        meta[name]['phase']=strike/N
     for i,(p,q) in enumerate(rows):
         if move and i==N:p,q=rows[0]
         origin=start+(travel*(i/N) if move and i<N else V())
@@ -71,6 +87,24 @@ def build(name,rows):
         for s,d,k in [('L',1,'Left'),('R',-1,'Right')]:
             foot=q[k+'Foot']
             ankle=(p[k+'Foot']-origin)*scale+Y*(.032*d)+Z*(.009-.909)
+            if game and move:
+                phase=((i-strike)/N+(.5 if d==1 else 0))%1
+                duty=.34 if name.endswith('Run') else .55
+                # Linear during support, cubic return through swing with C1 joins.
+                u=max(0,(phase-duty)/(1-duty))
+                ankle.x+=(1.66-travel.x*scale)*(duty/2-phase+u*u*(3-2*u))
+                # Anchor the current ground pivot, crossfading through foot flat.
+                phase=phase-1 if phase>.8 else phase
+                def smooth(t):
+                    t=max(0,min(1,t))
+                    return t*t*(3-2*t)
+                plant=smooth((phase+.09)/.115)*smooth((duty+.09-phase)/.115)
+                flat_weight=smooth((phase-.015)/.09)*smooth((duty-.015-phase)/.13)
+                foot=foot.slerp(M.Rotation(.045*d,3,'Z').to_quaternion(),flat_weight)
+                pivot=-.074+.248*smooth((phase-.08)/.24)
+                flat=V((pivot,0,-.082))
+                anchor=V((1.66*(duty*.48-phase),.115*d,-.909))+flat-foot@flat
+                ankle=ankle.lerp(anchor,plant)
             sole=min((foot@V((x,0,-.082))).z for x in [-.074,.174])
             gap=ankle.z+sole+.909
             ankle.z-=min(gap,max(0,.042-gap)*.5)
@@ -86,20 +120,38 @@ def build(name,rows):
         for s,d,k,ankle,foot in legs:
             def setbone(n,r):put(n+'.'+s,r)
             shoulder=q[k+'Shoulder']
+            lift=M.Identity(3).to_quaternion()
+            if game and name=='Cross' and d<0:
+                # The original backhand passes through the larger shield rim.
+                # Raise the arm as a chain, keeping elbow flexion intact.
+                clearing=math.exp(-((i-40)/6.6)**2)
+                axis=(p['RightHand']-p['RightArm']).cross(Z).normalized()
+                lift=M.Rotation(.64*clearing,3,axis).to_quaternion()
             setbone('Scapula',q['Spine2'].slerp(shoulder,.45))
             setbone('Clavicle',shoulder)
             for dst,src,aux in [('Upper','Arm','Biceps'),('Forearm','ForeArm','Radius')]:
-                r=q[k+src]@M.Rotation(d*math.pi/2,3,'X').to_quaternion()
+                r=lift@q[k+src]@M.Rotation(d*math.pi/2,3,'X').to_quaternion()
                 setbone(dst,r)
                 setbone(aux,r)
             setbone('Wrist',r)
             hand=q[k+'Hand']
             # Thumb side defines the blade axis. Left knuckles define shield normal.
             grip=frame(hand@(-Y),hand@(X-.24*Y)) if d<0 else frame(hand@Z,hand@X)
-            if d<0:
+            if name=='Pike':
+                axis=(p['LeftHand']-p['RightHand']).normalized()
+                grip=frame(-Z,V((max(.68,axis.x),axis.y*.48,axis.z*.58-.045)))
+            elif name.startswith('Bow') or name in ('Nock','Loose'):
+                if d>0:
+                    # Cant the lower limb away from the thigh during carry.
+                    carry=max(0,min(1,(.36-(p['LeftHand']-p['Hips']).z)/.38))
+                    grip=frame(X,Z-Y*(.18+carry*.68)+hand@X*.12)
+            elif d<0:
+                if game and name=='Cross':
+                    axis=(grip@Z).cross(Z).normalized()
+                    grip=M.Rotation(.47*clearing,3,axis).to_quaternion()@grip
                 # The existing curved dao extends farther than the source prop.
                 # Soft clearance for its actual tip, in target metre coordinates.
-                tip=grip@V((.152,0,.933))
+                tip=grip@(V((0,0,1.19)) if name.startswith('Great') else V((.152,0,.933)))
                 wrist=m['Wrist.R']@h['Hand.R']
                 gap=wrist.z+tip.z-.032
                 raise_by=.5*(math.hypot(gap,.044)-gap)
@@ -121,7 +173,9 @@ def build(name,rows):
                 setbone(dst,rot)
                 setbone('Quad' if dst=='Thigh' else 'Ankle',rot)
             setbone('Foot',foot)
-            setbone('Toe',q[k+'ToeBase'])
+            toe=q[k+'ToeBase']
+            if game and move:toe=toe.slerp(foot,flat_weight)
+            setbone('Toe',toe)
         for b in rig.pose.bones:
             n=b.name
             parent=m[b.parent.name] if b.parent else M.Identity(4)
@@ -135,6 +189,7 @@ def build(name,rows):
             b.keyframe_insert(data_path='rotation_quaternion',frame=i,group=n)
             if n=='Pelvis':b.keyframe_insert(data_path='location',frame=i,group=n)
 for name,rows in clips.items():build(name,rows)
+if game:rig.animation_data.action=bpy.data.actions['MixGuard']
 (out/'manifest.json').write_text(json.dumps(meta,indent=2))
 scene.frame_end=max(len(rows) for rows in clips.values())-1
 bpy.ops.object.select_all(action='DESELECT')
@@ -151,5 +206,3 @@ bpy.ops.export_scene.gltf(filepath=str(out/'mix.glb'),export_format='GLB',use_se
     export_skins=True,export_vertex_color='ACTIVE',export_frame_range=True,export_optimize_animation_size=True)
 bpy.context.preferences.filepaths.save_version=0
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'mix.blend'),compress=True)
-
-

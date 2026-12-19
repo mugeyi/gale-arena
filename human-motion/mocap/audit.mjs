@@ -8,7 +8,8 @@ import { stepView } from '../../view-motion.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const read = (p) => new Uint8Array(fs.readFileSync(p + '.glb')).buffer
-const people = await prepareCompany(read('human-motion/v4/company'), read('human-motion/mocap/sword'))
+const mix = process.argv.includes('--mixamo')
+const people = await prepareCompany(read('human-motion/v4/company'), read(mix ? 'human-motion/mixamo/company' : 'human-motion/mocap/sword'))
 const scene = new T.Scene(),
   cam = new T.PerspectiveCamera(45, 1.5, 0.01, 300)
 const draw = soldiers(
@@ -17,7 +18,10 @@ const draw = soldiers(
   people,
 )
 const report = {}
-for (const row of Object.values(timing.clips)) {
+const cycles = ['Walk', 'Run', 'BowWalk', 'BowRun', 'GreatWalk', 'GreatRun']
+const frames = [65, 42, 71, 52, 81, 36]
+const rows = mix ? cycles.map((name, i) => ({ name: 'Mix' + name, right: true, duration: frames[i] / 60 })) : Object.values(timing.clips)
+for (const row of rows) {
   const clip = people.clips[row.name + '/base']
   assert(Math.abs(clip.duration - row.duration) < 1e-6)
   if (!row.right) continue
@@ -125,7 +129,7 @@ for (const speed of [1.35, 2.12, 0]) {
     }
     for (const side of ['L', 'R']) {
       const foot = socket('Foot' + side)
-      const phase = ((t * speed) / 20 / timing.stride + (side === 'L' ? 0.5 : 0)) % 1
+      const phase = ((t * speed) / 20 / (mix ? 1.66 : timing.stride) + (side === 'L' ? 0.5 : 0)) % 1
       const points = [-0.074, 0.174].map((x) => v(x, -0.082, 0).applyMatrix4(foot))
       const gap = Math.min(...points.map((p) => p.y - ground(p.x, p.z)))
       state.minGround = Math.min(state.minGround, gap)
@@ -144,4 +148,5 @@ for (const speed of [1.35, 2.12, 0]) {
   assert(state.minGround > -0.002 && state.maxStanceGap < 0.014 && state.maxSlide < 0.015)
   assert(state.maxGrip < 0.001 && !bad.length)
 }
-fs.writeFileSync('human-motion/mocap/audit.json', JSON.stringify(report, null, 2) + '\n')
+if (mix) fs.mkdirSync('.work/mix/live', { recursive: true })
+fs.writeFileSync(mix ? '.work/mix/live/feet.json' : 'human-motion/mocap/audit.json', JSON.stringify(report, null, 2) + '\n')

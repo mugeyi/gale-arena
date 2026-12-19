@@ -53,6 +53,10 @@ export function impacts(b, t = b.tick, settle = 0) {
     const strength = recoil * Math.min(1.25, 0.42 + (horse || n) / 50) * (block ? 0.36 : horse ? 0.24 : 1)
     const lateral = Math.sin(Math.atan2(u.z - v.z, u.x - v.x) - v.a) * v.sign
     const total = a.weight + strength
+    if (!block && strength > (a.peak ?? 0)) {
+      a.peak = strength
+      a.hitTick = tick
+    }
     if (total > 0) a.lateral = (a.lateral * a.weight + strength * lateral) / total
     a.weight = total
     if (block) {

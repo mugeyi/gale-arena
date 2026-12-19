@@ -1039,6 +1039,7 @@ export function soldiers(scene) {
         collapse,
         fold,
         guard,
+        hitTick: impact?.hitTick,
         pre,
         endTick,
         breath,
@@ -1201,7 +1202,9 @@ export function soldiers(scene) {
           )
           if (near && m) reins(base, hands, acting, col, bob)
         }
-        const bowFrame = hands.clone().multiply(local(...bowSlot.p, ...bowSlot.r))
+        const rack = state.human && k === 2 && !acting.primaryGrip
+          ? state.human.back.clone().multiply(local(.067,-.29,0)) : hands
+        const bowFrame = rack.clone().multiply(local(...bowSlot.p, ...bowSlot.r))
         const [bx, by] = tipOfBow(k)
         const pullTo = new V(...acting.right.p).applyMatrix4(hands)
         const taut =

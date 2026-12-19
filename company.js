@@ -19,13 +19,16 @@ const cycle = (x) => x - Math.floor(x)
 const lower = /^(Pelvis|Root|Thigh|Calf|Foot|Toe|Ankle|Quad)/
 export async function prepareCompany(bytes, motionBytes) {
   const loader = new GLTFLoader()
+  const query = !bytes && new URLSearchParams(location.search)
+  const library =
+    query && query.has('cmuMotion') ? './human-motion/mocap/sword.glb' : './human-motion/mixamo/company.glb'
   const gltf = bytes
     ? await loader.parseAsync(bytes, '')
     : await loader.loadAsync(new URL('./human-motion/v4/company.glb', import.meta.url).href)
   const motion = motionBytes
     ? await loader.parseAsync(motionBytes, '')
-    : !bytes && !new URLSearchParams(location.search).has('legacyMotion')
-      ? await loader.loadAsync(new URL('./human-motion/mocap/sword.glb', import.meta.url).href)
+    : query && !query.has('legacyMotion')
+      ? await loader.loadAsync(new URL(library, import.meta.url).href)
       : null
   const root = gltf.scene
   const meshes = []
@@ -95,8 +98,7 @@ function create(source, scene, u) {
   const mixer = new T.AnimationMixer(root)
   const actions = new Map()
   scene.add(root)
-  const socket = (n) =>
-    bones[n].matrixWorld.clone().multiply(inv[n]).setPosition(pos(bones[n].matrixWorld))
+  const socket = (n) => bones[n].matrixWorld.clone().multiply(inv[n]).setPosition(pos(bones[n].matrixWorld))
   return { root, mixer, actions, bones, socket, restore: [] }
 }
 // Analytic two-link solve using the baked bend plane. Preserve the hand or
@@ -146,6 +148,33 @@ export function sweepPhase(age, pre, recovery, shot) {
   const remaining = Math.max(0, 1 - Math.abs(age) / Math.max(width, 0.001))
   return shot + age * (rate + (slope - rate) * remaining ** 2)
 }
+// Right-foot contact in each baked cycle. The ankle solve uses the same
+// stride for all of them so changing speed cannot jump the distance clock.
+const contacts = {
+  Walk: 47 / 65,
+  Run: 33 / 42,
+  BowWalk: 54 / 71,
+  BowRun: 36 / 52,
+  GreatWalk: 61 / 81,
+  GreatRun: 26 / 36,
+}
+const contactFrame = {
+  MixCross: 50 / 100,
+  MixDown: 37 / 90,
+  MixPike: 60 / 106,
+  MixGreatDown: 40 / 76,
+  MixGreatLow: 55 / 109,
+}
+// The cross cut accelerates sharply in the take. Compress anticipation more
+// than the actual swing, matching the derivative across the impact tick.
+function strikeTime(age, pre, recovery, contact) {
+  const before = age < 0
+  const span = before ? Math.max(1, pre) : recovery
+  const u = Math.min(1, Math.abs(age) / span)
+  const rate = (before ? contact : 1 - contact) / span
+  const hitRate = Math.min(0.039, rate * 2)
+  return contact + age * (rate + (hitRate - rate) * (1 - u) ** 2)
+}
 export function plan(s, t, captured = false) {
   const { k, u, acting, phase, m, velocity, pre, endTick } = s
   const sword = !!acting?.swordPose || k === 5
@@ -164,23 +193,32 @@ export function plan(s, t, captured = false) {
   else if (m) action = pick(k === 3 ? 38 : 39, ['RideSweep', 'RideBack', 'RideChop'])
   else if (k === 2) action = pick(40, ['GreatDrop', 'GreatSweep', 'GreatRise'])
   else action = sword ? 'Slash' : 'Thrust'
-  const block = ['Block', 'HighBlock', 'Parry'][(u.id + Math.floor((s.guardTick ?? 0) / 10)) % 3]
-  const mocap = captured && k === 0 && !m
-  if (mocap && action === 'CrossCut') action = 'CMUCut'
+  const mix = captured === 'mix' && k < 5 && !(k === 3 && !sword)
+  const variant = action
+  const shield = mix && (k === 0 || (k >= 3 && sword))
+  const great = mix && k === 2 && sword
+  const block = shield
+    ? 'MixBlock'
+    : ['Block', 'HighBlock', 'Parry'][(u.id + Math.floor((s.guardTick ?? 0) / 10)) % 3]
+  const mocap = mix ? !m && k !== 1 : captured === true && k === 0 && !m
+  if (shield) action = pick(40, ['MixDown', 'MixCross'])
+  else if (great) action = pick(40, ['MixGreatDown', 'MixGreatLow'])
+  else if (mix && k === 1) action = 'MixPike'
+  else if (mix && bow) action = age < 0 ? 'MixNock' : 'MixLoose'
+  else if (mocap && action === 'CrossCut') action = 'CMUCut'
   const shot = bow
     ? 0.66
-    : action === 'CMUCut'
-      ? timing.clips.CMUCut.phase
-      : action === 'Cut'
-        ? 0.375
-        : 0.56
-  const sweep = action === 'CMUCut'
+    : (contactFrame[action] ??
+      (action === 'CMUCut' ? timing.clips.CMUCut.phase : action === 'Cut' ? 0.375 : 0.56))
+  const sweep = action === 'CMUCut' || !!contactFrame[action]
   const recovery = sweep ? 13 : bow ? 7 : 10
-  const p = sweep
-    ? sweepPhase(age, pre, recovery, shot)
-    : age < 0
-      ? shot * (1 + age / Math.max(1, pre))
-      : shot + ((1 - shot) * age) / recovery
+  const p = contactFrame[action]
+    ? strikeTime(age, pre, recovery, shot)
+    : sweep
+      ? sweepPhase(age, pre, recovery, shot)
+      : age < 0
+        ? shot * (1 + age / Math.max(1, pre))
+        : shot + ((1 - shot) * age) / recovery
   const attack =
     !charge && age >= -pre && age <= recovery
       ? ease(p / (sweep ? 0.22 : 0.16)) * ease((1 - p) / (sweep ? 0.29 : 0.24)) * (acting?.release ?? 1)
@@ -201,17 +239,73 @@ export function plan(s, t, captured = false) {
     }
     if (!m && s.fall) blend('Death', s.fall, ease(s.fall / 0.24))
     if (brace) blend('RideBrace', step, brace)
-    if (s.hit && top) blend('Hit', 0.19, 0.63 * s.hit * (1 - attack))
-    if (s.guard && k === 0)
-      blend(block, 0.3 + Math.max(0, t - (s.guardTick ?? t)) * 0.037, s.guard * (1 - attack))
-    if (attack && (!bow || top || !m)) blend(action, p, attack * (bow && !top ? 1 - move : 1))
+    if (s.hit && top && !(shield && s.guard))
+      blend(
+        shield ? 'MixHit' : 'Hit',
+        shield ? Math.min(1, (t - (s.hitTick ?? t)) / 9) : 0.19,
+        0.63 * s.hit * (1 - attack),
+      )
+    if (s.guard && (k === 0 || (shield && top))) {
+      const elapsed = Math.max(0, t - (s.guardTick ?? t))
+      blend(block, shield ? elapsed / 9 : 0.3 + elapsed * 0.037, s.guard * (1 - attack))
+    }
+    if (attack && (!bow || top || !m) && !(mix && m && !top)) {
+      const time = mix && bow ? (age < 0 ? p / shot : (p - shot) / (1 - shot)) : p
+      const weight = attack * (bow && !top ? 1 - move : 1)
+      if (action === 'MixPike' && variant !== 'Thrust') {
+        // Keep the height and recovery of the low and repeat variants.
+        const share = variant === 'Repeat' ? 0.48 : 0.56
+        add(action, time, w * weight * share, layer)
+        add(variant, strikeTime(age, pre, recovery, 0.56), w * weight * (1 - share), layer)
+        w *= 1 - weight
+      } else if (mix && m) {
+        // Keep the saddle and the outside arm clear of the horse's neck.
+        const share = bow ? 0.46 : 0.52
+        add(action, time, w * weight * share, layer)
+        add(
+          variant,
+          bow ? p : age < 0 ? 0.56 * (1 + age / pre) : 0.56 + (0.44 * age) / recovery,
+          w * weight * (1 - share),
+          layer,
+        )
+        w *= 1 - weight
+      } else blend(action, time, weight)
+    }
     if (m) {
-      if (top && (bow || sword)) blend(bow ? 'RideBow' : 'RideSword', step, 1)
+      if (top && mix && k === 4 && acting?.passing) {
+        blend('RideSword', step, ease((acting.portion - 0.1) / 0.8))
+        blend('RideBow', step, 1)
+      } else if (top && (bow || sword)) blend(bow ? 'RideBow' : 'RideSword', step, 1)
       if (velocity < 0.68) add('RideWalk', step, w, layer)
       else for (const [g, v] of gaitWeights(velocity)) add('Ride' + g, step, w * v, layer)
     } else {
       const prefix = bow ? 'Bow' : k === 1 ? 'Pike' : ''
-      if (mocap) {
+      if (mix && mocap) {
+        const q = s.metres / 1.66 + u.id * 0.3677
+        const locomotion = (set, fraction) => {
+          if (!fraction) return
+          for (const gait of ['Walk', 'Run']) {
+            const key = set + gait
+            add(
+              'Mix' + key,
+              cycle(q + contacts[key]),
+              fraction * w * move * (gait === 'Walk' ? 1 - run : run),
+              layer,
+            )
+          }
+          const idle = set ? set + 'Idle' : 'Guard'
+          const frames = set === 'Great' ? 120 : set ? 305 : 152
+          add('Mix' + idle, cycle((t * 3) / frames + u.id * 0.17), fraction * w * (1 - move), layer)
+        }
+        if (s.bow) {
+          const swap = ease(((acting?.portion ?? +sword) - 0.05) / 0.86)
+          locomotion('Bow', 1 - swap)
+          locomotion(k === 2 ? 'Great' : '', swap)
+        } else {
+          locomotion('', 1)
+        }
+        continue
+      } else if (mocap) {
         // One distance clock. Both takes begin at right contact after phase alignment.
         const q = s.metres / timing.stride + u.id * 0.3677
         add('CMUWalk', cycle(q + timing.clips.CMUWalk.phase), w * move * (1 - run), layer)
@@ -261,7 +355,7 @@ export function companyPool(scene, source) {
       // Undo post-animation IK before the mixer's unchanged-value shortcut.
       for (const [bone, q] of a.restore) bone.quaternion.copy(q)
       a.restore.length = 0
-      const state = plan(s, t, !!source.clips['CMUWalk/base'])
+      const state = plan(s, t, source.clips['MixWalk/base'] ? 'mix' : !!source.clips['CMUWalk/base'])
       // Quaternion blending is order dependent. Canonicalize activation order after seeks.
       const signature = state.list.map((row) => row[0]).join('|')
       if (signature !== a.signature) {
@@ -337,9 +431,12 @@ export function companyPool(scene, source) {
         ]) {
           const foot = socket('Foot' + id)
           const strikeFoot = state.attack * (1 - ease((s.velocity - 0.15) / 1.7))
-          const captureWeight = state.mocap
-            ? state.move * (1 - state.attack) + (state.action === 'CMUCut' ? state.attack : strikeFoot)
-            : 0
+          const captureWeight =
+            state.mocap && source.clips['MixWalk/base']
+              ? 1
+              : state.mocap
+                ? state.move * (1 - state.attack) + (state.action === 'CMUCut' ? state.attack : strikeFoot)
+                : 0
           const target = captureWeight === 1 ? foot.clone() : plantFeet(s, side, s.seat, s.seat).shoe
           if (captureWeight || (!m && state.attack && !state.bow && k !== 3)) {
             const blend = captureWeight || strikeFoot
@@ -352,10 +449,7 @@ export function companyPool(scene, source) {
               height = Math.max(height, ground(v.x, v.z) - v.y)
             }
             target.elements[13] += captureWeight
-              ? Math.max(
-                  height + 0.003,
-                  ground(target.elements[12], target.elements[14]) - base.elements[13],
-                )
+              ? Math.max(height + 0.003, ground(target.elements[12], target.elements[14]) - base.elements[13])
               : Math.max(0, height + 0.002)
           }
           goals.push([side, id, target])
@@ -393,6 +487,43 @@ export function companyPool(scene, source) {
           unit,
         )
         reach(a, 'UpperR', 'ForearmR', 'HandR', target, new V(-1, -0.92, 0.23).transformDirection(base))
+      }
+      if (state.bow && state.attack && source.clips['MixNock/upper']) {
+        // Bring the string to the cheek only near full draw. Release the
+        // constraint immediately after the event to keep the captured recoil.
+        const age = t - s.endTick
+        const weight = state.attack * ease((age + s.pre * 0.36) / (s.pre * 0.31)) * (1 - ease(age / 1.7))
+        if (weight > 0) {
+          const sight = k === 4 && u.look !== undefined ? riderAim(u, Math.ceil(t), t - Math.ceil(t) + 1) : 0
+          const forward = new V(Math.cos(sight), 0, Math.sin(sight)).transformDirection(base)
+          const across = forward.clone().cross(restY)
+          const anchor = pos(b.Head.matrixWorld).addScaledVector(across, 0.117).addScaledVector(forward, 0.07)
+          const grip = anchor.clone().addScaledVector(forward, 0.73).addScaledVector(across, 0.025)
+          grip.y -= 0.035
+          for (const side of ['L', 'R']) {
+            const goal = socket('Hand' + side)
+            goal.setPosition(pos(goal).lerp(side === 'L' ? grip : anchor, weight))
+            if (side === 'L') {
+              const frame = new M().makeBasis(forward, restY, across)
+              goal.compose(pos(goal), rot(goal).slerp(rot(frame), weight), unit)
+            }
+            reach(a, 'Upper' + side, 'Forearm' + side, 'Hand' + side, goal)
+          }
+        }
+      }
+      if (m && s.acting?.swordPose && state.attack && source.clips['MixCross/upper']) {
+        // The grounded follow-through can cross the mane. Keep the weapon
+        // on the sword side in saddle space, without changing the seat.
+        const grip = socket('HandR').premultiply(root.matrixWorld.clone().invert())
+        const point = pos(grip)
+        const weight = state.attack * ease((point.x - 0.12) / 0.27)
+        point.z += weight * Math.max(0, 0.36 - point.z)
+        const axis = restY.clone().transformDirection(grip)
+        const safe = axis.clone()
+        safe.z += weight * Math.max(0, (0.26 - point.z) / 0.826 - axis.z)
+        const turn = new Q().setFromUnitVectors(axis, safe.normalize())
+        grip.compose(point, turn.multiply(rot(grip)), unit).premultiply(root.matrixWorld)
+        reach(a, 'UpperR', 'ForearmR', 'HandR', grip)
       }
       const linked = k === 1 || (k === 2 && s.acting?.linked)
       function solveGrip(rear) {

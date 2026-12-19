@@ -3,8 +3,9 @@ import fs from 'node:fs'
 import { serve } from '../../server.js'
 import { once } from 'node:events'
 import { exchanges } from './exchanges.mjs'
-const combat = process.argv.includes('--combat')
-const dir = combat ? '.work/combat/' : '.work/human4/'
+const mix = process.argv.includes('--mixamo')
+const combat = mix || process.argv.includes('--combat')
+const dir = mix ? '.work/mix/live/' : combat ? '.work/combat/' : '.work/human4/'
 fs.mkdirSync(dir, { recursive: true })
 const before = process.argv.includes('--before')
 const film = process.argv.includes('--film')
@@ -50,8 +51,20 @@ try {
     const gl = w.renderer.getContext(),
       ext = gl.getExtension('WEBGL_debug_renderer_info')
     let b = init(17)
-    window.shot = (t, id = 36, angle = 0, solo = false, opponent = -1, combat = false) => {
-      if (b.tick > Math.ceil(t)) b = init(17)
+    let wasWalking = false
+    window.shot = (t, id = 36, angle = 0, solo = false, opponent = -1, combat = false, mix = false, walking = false) => {
+      if (b.tick > Math.ceil(t) || wasWalking !== walking) b = init(17)
+      wasWalking = walking
+      if (walking) {
+        while (b.tick < Math.ceil(t)) stepView(b, state => {
+          const x = -34 + 1.35 * state.tick / 20
+          state.tick++
+          Object.assign(state.units[id], {
+            px: x, x: x + 1.35 / 20, pz: -7.5, z: -7.5, pa: 0, a: 0,
+            vx: 1.35, vz: 0, path: 1.35 * state.tick / 20,
+          })
+        })
+      }
       while (b.tick < Math.ceil(t)) stepView(b)
       const u = b.units[id],
         f = renderFraction(u, b, t)
@@ -63,7 +76,7 @@ try {
       const distance =
         opponent >= 0
           ? 6.35
-          : combat
+          : mix ? (u.mounted ? 5.6 : u.k === 1 ? 5.4 : 4.7) : combat
             ? u.mounted
               ? 5.18
               : u.k === 1
@@ -76,18 +89,18 @@ try {
                 : u.k === 1
                   ? 4.65
                   : 3.9
-      const offset = opponent >= 0 ? 1.41 : u.k === 1 ? 0.53 : 0.12
+      const offset = opponent >= 0 ? 1.41 : mix ? (u.k === 1 ? 0.7 : 0.27) : u.k === 1 ? 0.53 : 0.12
       w.controls.target.set(x + offset * Math.cos(u.a), y, z + offset * Math.sin(u.a))
       w.camera.position.set(
         x + offset * Math.cos(u.a) - distance * Math.sin(dir),
-        y + (solo ? 0.14 : 2.14),
+        y + (solo ? (mix && u.mounted && opponent < 0 && angle !== -0.34 ? 0.88 : 0.14) : 2.14),
         z + offset * Math.sin(u.a) + distance * Math.cos(dir),
       )
 
       motionSample(b, u, f)
       const units = solo
         ? b.units.map((other) =>
-            other === u || other.id === opponent ? other : { ...other, dead: -200 },
+            other === u || other.id === opponent ? other : { ...other, ...(mix && { hp: 0 }), dead: -200 },
           )
         : b.units
       w.draw(
@@ -117,7 +130,9 @@ try {
       await capture('field-' + String(i).padStart(3, '0'), 210 + i / 2, 0, -0.5, false)
     console.log(await page.evaluate(() => window.stats()))
   }
-  const clips = combat
+  const clips = mix
+    ? [...exchanges, ['walk',0,12,-0.7,108], ['run',0,95,0,100], ['bowRun',26,95,-0.8,80]]
+    : combat
     ? exchanges
     : [
         ['walk', 5, 289],
@@ -138,7 +153,7 @@ try {
     const only = process.argv.find((a) => a.startsWith('--only='))
     if (only && !only.slice(7).split(',').includes(name)) continue
     const angles = combat
-      ? [azimuth]
+      ? [mix ? ({ bow: -3.32, archA: 0.36, mountedA: 0.34 }[name] ?? azimuth) : azimuth]
       : process.argv.includes('--all')
         ? [0, -Math.PI / 4, -Math.PI / 2, Math.PI / 2]
         : [0]
@@ -153,6 +168,8 @@ try {
           true,
           name === 'charge' ? 94 : -1,
           combat,
+          mix,
+          mix && name === 'walk',
         )
     }
   }

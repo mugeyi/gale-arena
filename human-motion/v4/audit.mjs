@@ -10,7 +10,8 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 const read = (p) => new Uint8Array(fs.readFileSync(p + '.glb')).buffer
-const source = await prepareCompany(read('human-motion/v4/company'))
+const mix = process.argv.includes('--mixamo')
+const source = await prepareCompany(read('human-motion/v4/company'), mix ? read('human-motion/mixamo/company') : undefined)
 const horse = await prepareHorses(read('horse-motion/horse'), read('horse-motion/field'))
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(40, 1.5, 0.01, 300)
@@ -24,6 +25,7 @@ for (const file of [
   'company.js',
   'human-motion/v4/company.glb',
   'human-motion/v4/company.blend',
+  ...(mix ? ['human-motion/mixamo/company.glb', 'motion.js', 'view-motion.js'] : []),
 ])
   report.files[file] = createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 for (const n of source.meshes) {
@@ -161,7 +163,8 @@ report.visible = visible.length
 assert(new Set(visible.map((o) => o.getObjectByName('Uniform').skeleton)).size === visible.length)
 console.table(report.cases)
 console.log(report.replay, report.visible, report.events)
-fs.writeFileSync('human-motion/v4/audit.json', JSON.stringify(report, null, 2) + '\n')
+if (mix) fs.mkdirSync('.work/mix/live', { recursive: true })
+fs.writeFileSync(mix ? '.work/mix/live/audit.json' : 'human-motion/v4/audit.json', JSON.stringify(report, null, 2) + '\n')
 assert(report.replay < 0.00001)
 for (const v of Object.values(report.cases)) {
   assert(v.maxLegError < 0.0001)
