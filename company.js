@@ -135,6 +135,17 @@ function reach(a, n, j, end, matrix, pole) {
   b[end].quaternion.copy(q)
   b[end].updateWorldMatrix(false, true)
 }
+// Match the two playback rates at impact while keeping the exact simulation
+// contact frame. The first and last parts retain their unwarped timing.
+export function sweepPhase(age, pre, recovery, shot) {
+  const a = shot / Math.max(1, pre)
+  const b = (1 - shot) / recovery
+  const slope = (a + b) / 2
+  const rate = age < 0 ? a : b
+  const width = age < 0 ? Math.min(pre, 2) : 3
+  const remaining = Math.max(0, 1 - Math.abs(age) / Math.max(width, 0.001))
+  return shot + age * (rate + (slope - rate) * remaining ** 2)
+}
 export function plan(s, t, captured = false) {
   const { k, u, acting, phase, m, velocity, pre, endTick } = s
   const sword = !!acting?.swordPose || k === 5
@@ -163,10 +174,16 @@ export function plan(s, t, captured = false) {
       : action === 'Cut'
         ? 0.375
         : 0.56
-  const p = age < 0 ? shot * (1 + age / Math.max(1, pre)) : shot + ((1 - shot) * age) / (bow ? 7 : 10)
+  const sweep = action === 'CMUCut'
+  const recovery = sweep ? 13 : bow ? 7 : 10
+  const p = sweep
+    ? sweepPhase(age, pre, recovery, shot)
+    : age < 0
+      ? shot * (1 + age / Math.max(1, pre))
+      : shot + ((1 - shot) * age) / recovery
   const attack =
-    !charge && age >= -pre && age <= (bow ? 7 : 10)
-      ? ease(p / 0.16) * ease((1 - p) / 0.24) * (acting?.release ?? 1)
+    !charge && age >= -pre && age <= recovery
+      ? ease(p / (sweep ? 0.22 : 0.16)) * ease((1 - p) / (sweep ? 0.29 : 0.24)) * (acting?.release ?? 1)
       : 0
   const move = ease((velocity - 0.06) / 0.64)
   const run = mocap ? ease((velocity - 1.48) / 0.61) : (s.march?.run ?? ease((velocity - 1.5) / 1.1))
@@ -257,7 +274,8 @@ export function companyPool(scene, source) {
           action = mixer.clipAction(source.clips[name])
           actions.set(name, action)
         }
-        action.play().setEffectiveWeight(w)
+        if (!action.isScheduled()) action.play()
+        action.setEffectiveWeight(w)
         action.time = time * action.getClip().duration
       }
       mixer.update(0)

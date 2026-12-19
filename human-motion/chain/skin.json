@@ -1,0 +1,65 @@
+{
+  "error": 2.980232139959682e-7,
+  "regions": {
+    "shoulderR": {
+      "bone": "UpperR",
+      "count": 110,
+      "minRadius": 0.07956025590663952,
+      "maxRadius": 0.09212939586428226,
+      "worst": [
+        "CMUCut",
+        109
+      ]
+    },
+    "shoulderL": {
+      "bone": "UpperL",
+      "count": 110,
+      "minRadius": 0.08556870565374086,
+      "maxRadius": 0.09227426795903311,
+      "worst": [
+        "CMUCut",
+        0
+      ]
+    },
+    "elbowR": {
+      "bone": "ForearmR",
+      "count": 140,
+      "minRadius": 0.06617724459513871,
+      "maxRadius": 0.07596405334682085,
+      "worst": [
+        "CMUCut",
+        27
+      ]
+    },
+    "elbowL": {
+      "bone": "ForearmL",
+      "count": 140,
+      "minRadius": 0.06740432943779806,
+      "maxRadius": 0.07540204073328546,
+      "worst": [
+        "CMUCut",
+        72
+      ]
+    },
+    "kneeR": {
+      "bone": "CalfR",
+      "count": 140,
+      "minRadius": 0.07514100817561675,
+      "maxRadius": 0.08379104437164836,
+      "worst": [
+        "CMURun",
+        42
+      ]
+    },
+    "kneeL": {
+      "bone": "CalfL",
+      "count": 140,
+      "minRadius": 0.07506632652102703,
+      "maxRadius": 0.08380686482020741,
+      "worst": [
+        "CMURun",
+        89
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>将弈 · 刀盾兵动捕复检</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f1921;color:#eee;font:15px system-ui}main{margin:auto;padding:2vw;max-width:1750px}h1{font-size:22px;font-weight:600}header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}select,button{padding:8px 12px;border:1px solid #536579;background:#1b2c39;color:inherit;border-radius:6px;font:inherit}button{cursor:pointer}button:hover{border-color:gold}section{display:grid;grid-template-columns:3fr 2fr;gap:20px}video{width:100%;max-height:76vh;background:#0c1115}article{padding:12px 20px;background:#172631;border-radius:8px}canvas{width:100%}p{color:#aabeca;line-height:1.8}#legend{display:flex;gap:12px;flex-wrap:wrap}input{width:100%;accent-color:#ffc867}@media(max-width:950px){section{display:block}}
+</style>
+<main><header><h1>将弈　/　刀盾兵动捕复检</h1><select id="mode"><option value="four">四路同步</option><option value="pair">上轮与本轮</option></select><select id="shot"></select><select id="rate"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></header>
+<section><div><video src="four.mp4" muted playsinline></video><nav><button id="prev">上一帧</button><button id="play">播放 / 暂停</button><button id="next">下一帧</button><span id="stamp"></span></nav><input type="range" min="0" value="0" id="scrub"></div>
+<article><h2>关节曲线</h2><nav><select id="joint"></select><select id="axis"><option value="1">高度 · cm</option><option value="0">前后 · cm</option><option value="2">左右 · cm</option><option value="4">偏航 · °</option><option value="3">俯仰 · °</option><option value="5">滚转 · °</option></select></nav><canvas width="760" height="380"></canvas><div id="legend"></div>
+<p>白线标记当前帧。曲线取同一时刻的斜前跟随样本，位置为角色局部坐标，旋转是相对参考姿势的 YXZ 欧拉角。跨过 ±180° 时读数会换号。骨架比例和关节定义不同，主要比较变化趋势。</p>
+<p>A 为去掉整体行进的 CMU 骨架，蓝色是左侧，橙色是右侧。B 为无武器重定向，C 为加入持械和负重修正的烘焙动画。D 为游戏最终姿势，包含地形、攻击和移动混合。上轮为 51070bb 的 CMU 试绑版本。</p><p>时间按游戏时钟对齐。挥刀在本段第 19 帧命中。走跑使用受控直行，挥刀来自种子 17 的真实战局。</p></article></section></main>
+<script>
+const shots=/*SHOTS*/,curves=/*CURVES*/
+const $=id=>document.getElementById(id),v=document.querySelector('video'),ctx=document.querySelector('canvas').getContext('2d')
+let count=0
+shots.forEach((s,i)=>{s.startFrame=count;count+=s.frames;$('shot').add(new Option(s.label,i))})
+$('scrub').max=count-1
+for(const [k,n] of Object.entries({Pelvis:'骨盆',Lumbar:'腰椎',Spine:'脊柱',Thorax:'胸腔',Head:'头部',ClavicleR:'右锁骨',ClavicleL:'左锁骨',UpperR:'右上臂',ForearmR:'右前臂',HandR:'刀手',HandL:'盾手'}))$('joint').add(new Option(n,k))
+const frame=()=>Math.min(count-1,Math.floor(v.currentTime*60+.001))
+function jump(f){v.currentTime=(Math.min(count-1,Math.max(f,0))+.1)/60;update()}
+$('shot').onchange=()=>jump(shots[$('shot').value].startFrame)
+$('rate').onchange=()=>v.playbackRate=+$('rate').value
+$('mode').onchange=()=>{const i=frame();v.src=$('mode').value+'.mp4';v.onloadedmetadata=()=>{jump(i);$('rate').onchange()}}
+$('scrub').oninput=()=>{v.pause();jump(+$('scrub').value)}
+v.onclick=$('play').onclick=()=>v.paused?v.play():v.pause()
+for(const [key,d]of [['prev',-1],['next',1]])$(key).onclick=()=>{v.pause();jump(frame()+d)}
+function update(){
+ const i=frame(),idx=shots.findLastIndex(s=>s.startFrame<=i),s=shots[idx],j=i-s.startFrame
+ $('shot').value=idx;$('scrub').value=i;$('stamp').textContent=(j+1)+' / '+s.frames+' 帧'
+ const a=curves[s.move].slice(0,s.frames),keys=['A','B','C','D','previous'],colors=['#9cdbff','#83ddac','#ffbb64','#f692af','#b4a3de']
+ const data=keys.map(k=>a.map(r=>r[k][$('joint').value][+$('axis').value]))
+ const lo=Math.min(...data.flat()),hi=Math.max(...data.flat()),x=k=>36+692*k/(a.length-1)
+ ctx.clearRect(0,0,760,380);ctx.font='20px system-ui';ctx.fillStyle='#adbcc6';ctx.fillText(hi.toFixed(1),5,22);ctx.fillText(lo.toFixed(1),5,377)
+ const line=(color,pts)=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=3;for(const [x,y]of pts)ctx.lineTo(x,y);ctx.stroke()}
+ $('legend').replaceChildren()
+ data.forEach((d,k)=>{line(colors[k],d.map((v,n)=>[x(n),348-310*(v-lo)/Math.max(.001,hi-lo)]));let b=document.createElement('span');b.style.color=colors[k];b.textContent=(k===4?'上轮':keys[k])+' '+d[j].toFixed(1);$('legend').append(b)})
+ line('white',[[x(j),25],[x(j),350]])
+}
+$('joint').onchange=$('axis').onchange=v.onseeked=v.onpause=update
+function loop(){if(!v.paused)update();requestAnimationFrame(loop)}
+update();loop()
+</script></html>
