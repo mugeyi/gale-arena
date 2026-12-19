@@ -1,0 +1,42 @@
+{
+  "walk": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "walk45": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "run": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "run45": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "closeWalk": {
+    "maxStep": 0.01693588108436646,
+    "maxStepChange": 3.233193677336377e-7
+  },
+  "closeRun": {
+    "maxStep": 0.026600418375856253,
+    "maxStepChange": 7.973160317566175e-7
+  },
+  "cut": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "cut45": {
+    "maxStep": 0,
+    "maxStepChange": 0
+  },
+  "follow": {
+    "maxStep": 0.1445134124264626,
+    "maxStepChange": 0.010869412922582006
+  },
+  "beforeDamping": {
+    "maxStep": 0.21920491507064618,
+    "maxStepChange": 0.02345610157952431
+  }
+}

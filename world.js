@@ -669,8 +669,10 @@ export function world(surface = null, roster = null) {
           z = T.MathUtils.lerp(u.pz ?? u.z, u.z, f)
         const aim = new T.Vector3(x, ground(x, z) + followHeight(u, t, focusHeight(u)), z)
         if (angleMode) {
-          const c = u.sign * Math.cos(u.a),
-            s = u.sign * Math.sin(u.a)
+          const delta = (u.pa ?? u.a) - u.a
+          const yaw = u.a + Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - f)
+          const c = u.sign * Math.cos(yaw),
+            s = u.sign * Math.sin(yaw)
           let crowd = 0
           for (const v of b.units) if (v.hp && v !== u && (v.x - x) ** 2 + (v.z - z) ** 2 < 13) crowd++
           const lift = 1.06 + Math.min(3.35, 0.32 * crowd)
@@ -679,7 +681,10 @@ export function world(surface = null, roster = null) {
               ? new T.Vector3(-5 * c - 1.9 * s, lift, -5 * s + 1.9 * c)
               : new T.Vector3(0, 13, 8)
           const dt = t - lastFollow
-          const weight = lastFollow < 0 || dt < 0 || dt > 8 ? 1 : 1 - Math.exp(-dt * 0.21)
+          const resetView = lastFollow < 0 || dt < 0 || dt > 8
+          const track = angleMode === 1 && u.k === 0
+          if (track && !resetView) aim.lerp(controls.target, Math.exp(-dt * 0.56))
+          const weight = resetView ? 1 : 1 - Math.exp(-dt * (track ? 0.105 : 0.21))
           camera.position.sub(controls.target).lerp(offset, weight).add(aim)
         } else if (riderTrack) {
           const shot = riderTrack(b, t, u, lastFollow < 0 ? 0 : t - lastFollow)

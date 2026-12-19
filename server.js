@@ -7,6 +7,7 @@ export function serve(port = 5173) {
     try {
       if (
         url !== 'human-motion/v4/company.glb' &&
+        url !== 'human-motion/mocap/sword.glb' &&
         url !== 'horse-motion/horse.glb' && url !== 'horse-motion/field.glb' &&
         !/^node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/.test(url) &&
         !/^(?:baseline-v18\/|m3-)(?:guard|valley|captain|run|impact|fall|pike|ranks|wide|late|end)\.jpg$/.test(

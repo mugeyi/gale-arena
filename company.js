@@ -7,6 +7,7 @@ import { riderAim } from './view-motion.js'
 import { ease } from './motion.js'
 import { ground } from './sim.js'
 import { offhandSocket } from './contact-pose.js'
+import { timing } from './mocap-timing.js'
 const V = T.Vector3,
   M = T.Matrix4,
   Q = T.Quaternion
@@ -16,11 +17,16 @@ const restY = new V(0, 1, 0)
 const unit = new V(1, 1, 1)
 const cycle = (x) => x - Math.floor(x)
 const lower = /^(Pelvis|Root|Thigh|Calf|Foot|Toe|Ankle|Quad)/
-export async function prepareCompany(bytes) {
+export async function prepareCompany(bytes, motionBytes) {
   const loader = new GLTFLoader()
   const gltf = bytes
     ? await loader.parseAsync(bytes, '')
     : await loader.loadAsync(new URL('./human-motion/v4/company.glb', import.meta.url).href)
+  const motion = motionBytes
+    ? await loader.parseAsync(motionBytes, '')
+    : !bytes && !new URLSearchParams(location.search).has('legacyMotion')
+      ? await loader.loadAsync(new URL('./human-motion/mocap/sword.glb', import.meta.url).href)
+      : null
   const root = gltf.scene
   const meshes = []
   root.traverse((o) => {
@@ -55,7 +61,7 @@ export async function prepareCompany(bytes) {
     palettes[n] = [g, blue]
   }
   const clips = {}
-  for (const c of gltf.animations) {
+  for (const c of gltf.animations.concat(motion?.animations ?? [])) {
     // Keep the bind offsets of the limbs. The only animated translation
     // is the pelvis, so there is no second source of root motion.
     const use = c.tracks.filter((tr) => tr.name.endsWith('.quaternion') || tr.name === 'Pelvis.position')
@@ -129,7 +135,7 @@ function reach(a, n, j, end, matrix, pole) {
   b[end].quaternion.copy(q)
   b[end].updateWorldMatrix(false, true)
 }
-export function plan(s, t) {
+export function plan(s, t, captured = false) {
   const { k, u, acting, phase, m, velocity, pre, endTick } = s
   const sword = !!acting?.swordPose || k === 5
   const bow = s.bow && !sword
@@ -148,14 +154,22 @@ export function plan(s, t) {
   else if (k === 2) action = pick(40, ['GreatDrop', 'GreatSweep', 'GreatRise'])
   else action = sword ? 'Slash' : 'Thrust'
   const block = ['Block', 'HighBlock', 'Parry'][(u.id + Math.floor((s.guardTick ?? 0) / 10)) % 3]
-  const shot = bow ? 0.66 : action === 'Cut' ? 0.375 : 0.56
+  const mocap = captured && k === 0 && !m
+  if (mocap && action === 'CrossCut') action = 'CMUCut'
+  const shot = bow
+    ? 0.66
+    : action === 'CMUCut'
+      ? timing.clips.CMUCut.phase
+      : action === 'Cut'
+        ? 0.375
+        : 0.56
   const p = age < 0 ? shot * (1 + age / Math.max(1, pre)) : shot + ((1 - shot) * age) / (bow ? 7 : 10)
   const attack =
     !charge && age >= -pre && age <= (bow ? 7 : 10)
       ? ease(p / 0.16) * ease((1 - p) / 0.24) * (acting?.release ?? 1)
       : 0
   const move = ease((velocity - 0.06) / 0.64)
-  const run = s.march?.run ?? ease((velocity - 1.5) / 1.1)
+  const run = mocap ? ease((velocity - 1.48) / 0.61) : (s.march?.run ?? ease((velocity - 1.5) / 1.1))
   const step = cycle(phase / (2 * Math.PI))
   const list = []
   const add = (name, time, w, layer) => {
@@ -180,8 +194,15 @@ export function plan(s, t) {
       else for (const [g, v] of gaitWeights(velocity)) add('Ride' + g, step, w * v, layer)
     } else {
       const prefix = bow ? 'Bow' : k === 1 ? 'Pike' : ''
-      add(prefix + 'Walk', step, w * move * (1 - run), layer)
-      add(prefix + 'Run', step, w * move * run, layer)
+      if (mocap) {
+        // One distance clock. Both takes begin at right contact after phase alignment.
+        const q = s.metres / timing.stride + u.id * 0.3677
+        add('CMUWalk', cycle(q + timing.clips.CMUWalk.phase), w * move * (1 - run), layer)
+        add('CMURun', cycle(q + timing.clips.CMURun.phase), w * move * run, layer)
+      } else {
+        add(prefix + 'Walk', step, w * move * (1 - run), layer)
+        add(prefix + 'Run', step, w * move * run, layer)
+      }
       add(
         !prefix && !acting?.ready ? 'Idle' : prefix + 'Guard',
         cycle(t / 70 + u.id * 0.17),
@@ -192,6 +213,8 @@ export function plan(s, t) {
   }
   return {
     list,
+    mocap,
+    move,
     attack,
     action,
     p,
@@ -221,7 +244,7 @@ export function companyPool(scene, source) {
       // Undo post-animation IK before the mixer's unchanged-value shortcut.
       for (const [bone, q] of a.restore) bone.quaternion.copy(q)
       a.restore.length = 0
-      const state = plan(s, t)
+      const state = plan(s, t, !!source.clips['CMUWalk/base'])
       // Quaternion blending is order dependent. Canonicalize activation order after seeks.
       const signature = state.list.map((row) => row[0]).join('|')
       if (signature !== a.signature) {
@@ -235,7 +258,7 @@ export function companyPool(scene, source) {
           actions.set(name, action)
         }
         action.play().setEffectiveWeight(w)
-        action.time = time
+        action.time = time * action.getClip().duration
       }
       mixer.update(0)
       for (const n of [
@@ -294,10 +317,14 @@ export function companyPool(scene, source) {
           [-1, 'L'],
           [1, 'R'],
         ]) {
-          const target = plantFeet(s, side, s.seat, s.seat).shoe
           const foot = socket('Foot' + id)
-          if (!m && state.attack && !state.bow && k !== 3) {
-            const blend = state.attack * (1 - ease((s.velocity - 0.15) / 1.7))
+          const strikeFoot = state.attack * (1 - ease((s.velocity - 0.15) / 1.7))
+          const captureWeight = state.mocap
+            ? state.move * (1 - state.attack) + (state.action === 'CMUCut' ? state.attack : strikeFoot)
+            : 0
+          const target = captureWeight === 1 ? foot.clone() : plantFeet(s, side, s.seat, s.seat).shoe
+          if (captureWeight || (!m && state.attack && !state.bow && k !== 3)) {
+            const blend = captureWeight || strikeFoot
             const p = pos(target).lerp(pos(foot), blend)
             const q = rot(target).slerp(rot(foot), blend)
             target.compose(p, q, unit)
@@ -306,7 +333,12 @@ export function companyPool(scene, source) {
               const v = new V(x, -0.082, 0).applyMatrix4(target)
               height = Math.max(height, ground(v.x, v.z) - v.y)
             }
-            target.elements[13] += Math.max(0, height + 0.002)
+            target.elements[13] += captureWeight
+              ? Math.max(
+                  height + 0.003,
+                  ground(target.elements[12], target.elements[14]) - base.elements[13],
+                )
+              : Math.max(0, height + 0.002)
           }
           goals.push([side, id, target])
         }
@@ -321,7 +353,7 @@ export function companyPool(scene, source) {
         }
         for (const [side, id, target] of goals) {
           const pole = new V(1, 0, side * (m ? 0.64 : 0.09)).transformDirection(root.matrix)
-          reach(a, 'Thigh' + id, 'Calf' + id, 'Foot' + id, target, pole)
+          reach(a, 'Thigh' + id, 'Calf' + id, 'Foot' + id, target, state.mocap ? undefined : pole)
           shoes.push([side, socket('Foot' + id)])
         }
       }
