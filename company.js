@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { plantFeet } from './footwork.js'
 import { gaitWeights } from './horse-clock.js'
-import { riderAim } from './view-motion.js'
+import { riderAim, trailSample } from './view-motion.js'
 import { ease } from './motion.js'
 import { ground } from './sim.js'
 import { offhandSocket } from './contact-pose.js'
@@ -154,9 +154,22 @@ const contacts = {
   Walk: 47 / 65,
   Run: 33 / 42,
   BowWalk: 54 / 71,
-  BowRun: 36 / 52,
+  BowRun: 33 / 42,
   GreatWalk: 61 / 81,
   GreatRun: 26 / 36,
+}
+// A hard stop can traverse the walk/run band in one tick. Ease the archer's
+// arms across four fixed steps, independent of render cadence and replay seeks.
+function bowCarry(u, t, run) {
+  const tick = Math.ceil(t)
+  const f = t - tick + 1
+  let total = run
+  for (let i = 1; i <= 4; i++) {
+    const speed = trailSample(u, tick - i)?.speed
+    const weight = i === 1 ? f : i === 4 ? 1 - f : 1
+    total += weight * (speed === undefined ? run : ease((speed - 1.48) / 0.61))
+  }
+  return total / 4
 }
 const contactFrame = {
   MixCross: 50 / 100,
@@ -284,12 +297,13 @@ export function plan(s, t, captured = false) {
         const q = s.metres / 1.66 + u.id * 0.3677
         const locomotion = (set, fraction) => {
           if (!fraction) return
+          const pace = top && k === 2 && set === 'Bow' ? bowCarry(u, t, run) : run
           for (const gait of ['Walk', 'Run']) {
             const key = set + gait
             add(
               'Mix' + key,
               cycle(q + contacts[key]),
-              fraction * w * move * (gait === 'Walk' ? 1 - run : run),
+              fraction * w * move * (gait === 'Walk' ? 1 - pace : pace),
               layer,
             )
           }

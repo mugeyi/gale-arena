@@ -19,7 +19,7 @@ const draw = soldiers(
 )
 const report = {}
 const cycles = ['Walk', 'Run', 'BowWalk', 'BowRun', 'GreatWalk', 'GreatRun']
-const frames = [65, 42, 71, 52, 81, 36]
+const frames = [65, 42, 71, 42, 81, 36]
 const rows = mix ? cycles.map((name, i) => ({ name: 'Mix' + name, right: true, duration: frames[i] / 60 })) : Object.values(timing.clips)
 for (const row of rows) {
   const clip = people.clips[row.name + '/base']

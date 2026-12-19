@@ -2,6 +2,8 @@
 
 ## 游戏版
 
+弓兵持弓奔跑使用已选定的 C 方案。MixBowRun 和刀盾兵 MixRun 共用 Sword And Shield Run 源数据，分别烘焙。弓兵单独校正躯干、左臂和握弓角度。两者右脚接地相位均为 33/42。持弓行走、换大剑后的跑步和骑射各自使用原有动作。
+
 本轮基于 3f97ff2 及现场工作树。游戏使用现场 art.js 中的 prepareCompany 和 company.pose 渲染入口。该入口和相关场景改动在本轮开始前已存在于未提交文件，单独检出本次提交缺少这部分前置条件。默认加载 human-motion/mixamo/company.glb。网址参数 ?cmuMotion 选择旧动捕，?legacyMotion 保留更早的基础动作。重启已运行的 Node 服务使 server.js 的资源白名单生效。
 
 用 Blender 5.3 运行下列命令。源文件名见 bake.py 的 inputs，来源为 Mixamo。原来的五段沿用试片输入，新增使用 X Bot、60 fps、FBX Binary、无蒙皮和无抽帧。Impact (1) 是未格挡受击，Great Sword Slash 及 (1) 依次为下劈、低扫。--game 不读取腾空重斩。生成的本地 Blender 工程在 .work/mix/live/mix.blend，挂件仅为初始剑盾预览，实际各兵种装备由游戏生成。Bayonet Stab 截取从第 15 到 121 帧的突刺，去掉第二段等待。manifest.json 的 frames 为输入帧数。

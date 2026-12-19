@@ -45,6 +45,16 @@ for (const k of [0, 1, 2, 3, 4]) {
   }
 }
 const used = (result, key) => result.list.some(([name]) => name === key + '/upper')
+// C shares the stride clock but must use the separately baked bow grip on both layers.
+for (const metres of [0, 0.79, 3.91]) {
+  const travel = { velocity: 2.12, metres }
+  const runner = sample(0, -20, travel)
+  const archer = sample(2, -20, travel)
+  assert.deepEqual(archer.list, runner.list.map(([key, time, weight]) => [
+    key.replace('MixRun/', 'MixBowRun/'), time, weight,
+  ]))
+  assert(used(archer, 'MixBowRun'))
+}
 for (const [age, props, key] of [
   [-20, { velocity: 1.35 }, 'MixWalk'],
   [-20, { velocity: 2.12 }, 'MixRun'],

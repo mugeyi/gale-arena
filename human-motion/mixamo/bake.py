@@ -15,7 +15,7 @@ C=M.Rotation(math.pi/2,3,'Z')
 inputs={n:'Sword And Shield '+f for n,f in zip(['Walk','Run','Cross','Down','Block'],['Walk','Run','Slash','Slash (1)','Impact'])}
 if game:
     inputs.update(Guard='Sword And Shield Idle',Hit='Sword And Shield Impact (1)',Pike='Bayonet Stab',
-                  BowWalk='Standing Walk Forward',BowRun='Standing Run Forward',BowIdle='Standing Idle 01',
+                  BowWalk='Standing Walk Forward',BowIdle='Standing Idle 01',
                   Nock='Standing Draw Arrow',Loose='Standing Aim Recoil',GreatDown='Great Sword Slash',
                   GreatLow='Great Sword Slash (1)',GreatIdle='Great Sword Idle',GreatWalk='Great Sword Walk',
                   GreatRun='Great Sword Run')
@@ -44,6 +44,10 @@ for name,file in inputs.items():
     if name=='Pike':clips[name]=rows[14:121]
     meta[name]=dict(file=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),frames=last)
 assert len(set(m['sha256'] for m in meta.values()))==len(inputs)
+if game:
+    # C uses the same take as the shield runner with an independent upper-body solve.
+    clips['BowRun']=clips['Run']
+    meta['BowRun']=dict(meta['Run'],variant='archer-c')
 
 bpy.ops.wm.open_mainfile(filepath=str(base/'human-motion/v4/company.blend'),load_ui=False)
 rig=bpy.data.objects['Company']
@@ -77,12 +81,18 @@ def build(name,rows):
     if game and move:
         # Align heel contact, then fit all six takes to one distance clock.
         # Solve the knee only after computing the stance pivot.
-        strike=dict(Walk=47,Run=33,BowWalk=54,BowRun=36,GreatWalk=61,GreatRun=26)[name]
+        strike=dict(Walk=47,Run=33,BowWalk=54,BowRun=33,GreatWalk=61,GreatRun=26)[name]
         meta[name]['phase']=strike/N
     for i,(p,q) in enumerate(rows):
         if move and i==N:p,q=rows[0]
         origin=start+(travel*(i/N) if move and i<N else V())
         hip=(p['Hips']-origin)*scale+Z*(.909*-1+.009)
+        if name=='BowRun':
+            # Preserve recorded yaw and roll, unpitch torso and shoulders around pelvis.
+            q=q.copy()
+            for key in ['Hips','Spine','Spine1','Spine2','Neck','Head','LeftShoulder','RightShoulder','RightArm','RightForeArm','RightHand']:
+                ang={'Hips':-.22,'Spine':-.32,'Spine1':-.39,'Spine2':-.42,'Head':-.10,'Neck':-.22}.get(key,-.42)
+                q[key]=M.Rotation(ang,3,'Y').to_quaternion()@q[key]
         legs=[]
         for s,d,k in [('L',1,'Left'),('R',-1,'Right')]:
             foot=q[k+'Foot']
@@ -160,6 +170,23 @@ def build(name,rows):
                     z=min(tip.length,tip.z+raise_by)
                     goal=flat*math.sqrt(max(0,tip.length_squared-z*z))+Z*z
                     grip=tip.rotation_difference(goal)@grip
+            if name=='BowRun' and d>0:
+                arm=m['Clavicle.L']@h['Upper.L']
+                swing=p['LeftHand']-p['Hips']
+                end=hip+Z*.909+V((.35+.36*swing.x,.392+.36*(swing.y-.28),.09+.34*swing.z))
+                line=end-arm
+                axis=line.normalized()
+                span=min(.626,line.length)
+                proj=(span**2+.311**2-.318**2)/(2*span)
+                pole=V((-.74,.33,-1))
+                mid=axis*proj+(pole-axis*pole.dot(axis)).normalized()*math.sqrt(max(0,.311**2-proj**2))
+                for a,b,v in [('Upper','Biceps',mid),('Forearm','Radius',axis*span-mid)]:
+                    old=m[a+'.L'].to_quaternion()
+                    new=(old@(-Z)).rotation_difference(v.normalized())@old
+                    setbone(a,new)
+                    setbone(b,new)
+                setbone('Wrist',new)
+                grip=frame(X,Z*(1+.28*swing.z)-Y*.32+X*(.24+.44*swing.x))
             setbone('Hand',grip)
             a=m['Pelvis']@h['Thigh.'+s]-Z*.909
             line=ankle-a
