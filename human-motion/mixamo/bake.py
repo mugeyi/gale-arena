@@ -1,0 +1,155 @@
+"""Blender 5.3 background. Work only on the local audition copy."""
+import bpy,sys,math,json,hashlib
+from pathlib import Path
+from mathutils import Matrix as M,Vector as V
+assert bpy.app.background
+base=Path(__file__).resolve().parents[2]
+out=base/'.work/mix'
+out.mkdir(exist_ok=True,parents=True)
+src=Path(sys.argv[sys.argv.index('--')+1]) if '--' in sys.argv else Path.home()/'Downloads'
+clips={}
+meta={}
+C=M.Rotation(math.pi/2,3,'Z')
+for name,file in zip(['Walk','Run','Cross','Down','Power','Block'],['Walk','Run','Slash','Slash (1)','Slash (2)','Impact']):
+    f=src/('Sword And Shield '+file+'.fbx')
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc=bpy.context.scene
+    sc.render.fps=60
+    bpy.ops.import_scene.fbx(filepath=str(f))
+    obj=next(x for x in sc.objects if x.type=='ARMATURE')
+    first,last=map(round,obj.animation_data.action.frame_range)
+    assert sc.render.fps==60 and first==1
+    bones={b.name.split(':')[-1]:b for b in obj.pose.bones}
+    inv={n:(obj.matrix_world@b.bone.matrix_local).to_quaternion().inverted() for n,b in bones.items()}
+    rows=[]
+    for i in range(first,last+1):
+        sc.frame_set(i)
+        P={n:C@(obj.matrix_world@b.head) for n,b in bones.items()}
+        Q={n:(C@((obj.matrix_world@b.matrix).to_quaternion()@inv[n]).to_matrix()@C.transposed()).to_quaternion() for n,b in bones.items()}
+        rows.append((P,Q))
+        if i%10==1:
+            def fmt(v):return ' '.join('%+.2f'%x for x in v)
+            print(name,i,fmt(P['RightHand']-P['Hips']),fmt(Q['RightHand']@V((1,0,0))),fmt(Q['LeftHand']@V((0,0,1))),fmt(P['RightFoot']))
+    clips[name]=rows
+    meta[name]=dict(file=f.name,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),frames=last)
+assert len(set(m['sha256'] for m in meta.values()))==6
+
+bpy.ops.wm.open_mainfile(filepath=str(base/'human-motion/v4/company.blend'),load_ui=False)
+rig=bpy.data.objects['Company']
+scene=bpy.context.scene
+scene.render.fps=60
+scene.render.fps_base=1
+scene.frame_start=0
+rig.animation_data_clear()
+for action in list(bpy.data.actions): bpy.data.actions.remove(action)
+rig.animation_data_create()
+bones=rig.data.bones
+rest={b.name:b.matrix_local.copy() for b in bones}
+h={b.name:b.head_local.copy() for b in bones}
+T=M.Translation
+X,Y,Z=map(V,[(1,0,0),(0,1,0),(0,0,1)])
+def frame(x,z):
+    y=z.cross(x).normalized()
+    return M((y.cross(z).normalized(),y,z.normalized())).transposed().to_quaternion()
+def build(name,rows):
+    action=bpy.data.actions.new('Mix'+name)
+    action.use_fake_user=True
+    rig.animation_data.action=action
+    last={}
+    N=len(rows)-1
+    scale=.827/(.1+0.85)
+    move=name in ('Walk','Run')
+    start=rows[0][0]['Hips'].copy()
+    start.z=0
+    travel=rows[-1][0]['Hips']-rows[0][0]['Hips']
+    meta[name]['travel']=travel.x*scale
+    for i,(p,q) in enumerate(rows):
+        if move and i==N:p,q=rows[0]
+        origin=start+(travel*(i/N) if move and i<N else V())
+        hip=(p['Hips']-origin)*scale+Z*(.909*-1+.009)
+        legs=[]
+        for s,d,k in [('L',1,'Left'),('R',-1,'Right')]:
+            foot=q[k+'Foot']
+            ankle=(p[k+'Foot']-origin)*scale+Y*(.032*d)+Z*(.009-.909)
+            sole=min((foot@V((x,0,-.082))).z for x in [-.074,.174])
+            gap=ankle.z+sole+.909
+            ankle.z-=min(gap,max(0,.042-gap)*.5)
+            offset=q['Hips']@h['Thigh.'+s]
+            v=hip+offset-ankle
+            hip.z-=max(0,v.z-math.sqrt(max(.03,.825**2-v.x*v.x-v.y*v.y)))
+            legs.append((s,d,k,ankle,foot))
+        m={'Root':M.Identity(4)}
+        def put(n,r):
+            pt=hip+Z*.909 if n=='Pelvis' else m[bones[n].parent.name]@h[n]
+            m[n]=T(pt)@r.to_matrix().to_4x4()@T(-h[n])
+        for n,k in zip('Pelvis Lumbar Spine Thorax Neck Atlas Head'.split(),'Hips Spine Spine1 Spine2 Neck Neck Head'.split()):put(n,q[k])
+        for s,d,k,ankle,foot in legs:
+            def setbone(n,r):put(n+'.'+s,r)
+            shoulder=q[k+'Shoulder']
+            setbone('Scapula',q['Spine2'].slerp(shoulder,.45))
+            setbone('Clavicle',shoulder)
+            for dst,src,aux in [('Upper','Arm','Biceps'),('Forearm','ForeArm','Radius')]:
+                r=q[k+src]@M.Rotation(d*math.pi/2,3,'X').to_quaternion()
+                setbone(dst,r)
+                setbone(aux,r)
+            setbone('Wrist',r)
+            hand=q[k+'Hand']
+            # Thumb side defines the blade axis. Left knuckles define shield normal.
+            grip=frame(hand@(-Y),hand@(X-.24*Y)) if d<0 else frame(hand@Z,hand@X)
+            if d<0:
+                # The existing curved dao extends farther than the source prop.
+                # Soft clearance for its actual tip, in target metre coordinates.
+                tip=grip@V((.152,0,.933))
+                wrist=m['Wrist.R']@h['Hand.R']
+                gap=wrist.z+tip.z-.032
+                raise_by=.5*(math.hypot(gap,.044)-gap)
+                if raise_by>.001:
+                    flat=V((tip.x,tip.y,0)).normalized()
+                    z=min(tip.length,tip.z+raise_by)
+                    goal=flat*math.sqrt(max(0,tip.length_squared-z*z))+Z*z
+                    grip=tip.rotation_difference(goal)@grip
+            setbone('Hand',grip)
+            a=m['Pelvis']@h['Thigh.'+s]-Z*.909
+            line=ankle-a
+            u=line.normalized()
+            length=min(.8268,line.length)
+            proj=(length**2+.438**2-.389**2)/(2*length)
+            pole=q[k+'UpLeg']@X
+            mid=u*proj+(pole-u*pole.dot(u)).normalized()*math.sqrt(max(0,.438**2-proj**2))
+            for dst,v in [('Thigh',mid),('Calf',u*length-mid)]:
+                rot=frame(v.cross(pole.cross(u)),-v)
+                setbone(dst,rot)
+                setbone('Quad' if dst=='Thigh' else 'Ankle',rot)
+            setbone('Foot',foot)
+            setbone('Toe',q[k+'ToeBase'])
+        for b in rig.pose.bones:
+            n=b.name
+            parent=m[b.parent.name] if b.parent else M.Identity(4)
+            if n not in m:m[n]=parent
+            local=rest[n].inverted()@parent.inverted()@m[n]@rest[n]
+            r=local.to_quaternion()
+            if n in last and r.dot(last[n])<0:r.negate()
+            last[n]=r.copy()
+            b.rotation_quaternion=r
+            b.location=local.translation if n=='Pelvis' else (0,0,0)
+            b.keyframe_insert(data_path='rotation_quaternion',frame=i,group=n)
+            if n=='Pelvis':b.keyframe_insert(data_path='location',frame=i,group=n)
+for name,rows in clips.items():build(name,rows)
+(out/'manifest.json').write_text(json.dumps(meta,indent=2))
+scene.frame_end=max(len(rows) for rows in clips.values())-1
+bpy.ops.object.select_all(action='DESELECT')
+for obj in bpy.data.objects:
+    if obj.parent_type=='BONE':
+        obj.hide_set(obj.name not in ['Dao','Shield'])
+        obj.hide_render=obj.hide_get()
+    if obj==rig or (obj.type=='MESH' and obj.find_armature()==rig and obj.parent_type!='BONE'):
+        obj.hide_set(False);obj.select_set(True)
+bpy.context.view_layer.objects.active=rig
+scene.frame_set(9)
+bpy.ops.export_scene.gltf(filepath=str(out/'mix.glb'),export_format='GLB',use_selection=True,
+    export_animations=True,export_animation_mode='ACTIONS',export_force_sampling=True,
+    export_skins=True,export_vertex_color='ACTIVE',export_frame_range=True,export_optimize_animation_size=True)
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'mix.blend'),compress=True)
+
+
