@@ -1,4 +1,4 @@
-import { begin, runBlock } from './planner.js'
+import { begin, runBlock, commitPublications } from './planner.js'
 import { signals } from './tactics.js'
 import { profile, columnStride, formationFields, personalFields } from './plan-limits.js'
 import { policies } from './cavalry.js'
@@ -684,7 +684,7 @@ export function decide(
     ctx.claims = new Map()
     if (trace) trace.signals = Object.fromEntries(ctx.signals)
   }
-  const vm = plan.planner ? begin(plan.planner, tables, trace) : null
+  const vm = plan.planner ? begin(plan.planner, tables, trace, plan.rules.length) : null
   if (vm) ctx.vm = vm
   const previous = Map.groupBy(
     allies.filter((u) => u.cmd),
@@ -721,6 +721,9 @@ export function decide(
         row.planner ??= {}
         row.planner.unit = Object.fromEntries(vm.actor.vars)
         row.planner.order = vm.actor.order
+        if (vm.actor.choices) row.planner.choices = vm.actor.choices
+        if (vm.actor.prefer !== undefined) row.planner.prefer = vm.actor.prefer
+        if (vm.actor.published) row.planner.published = Object.fromEntries(vm.actor.published)
       }
     }
   const param = (expr, min, max) => Math.max(min, Math.min(max, value(expr, ctx)))
@@ -729,28 +732,35 @@ export function decide(
     out = []
   const assigned = new Map(),
     allocations = new Map()
-  for (const [i, r] of plan.rules.entries()) {
-    if (assigned.size === allies.length) break
-    const quota = 'quota' in r ? Math.min(50, Math.floor(value(r.quota, ctx))) : 50
+  const remaining = vm?.pending ? new Map() : null
+  function offer(i, r, roster, quota, round) {
+    const stage = round ? { round: round + 1 } : {}
     if (quota <= 0) {
+      remaining?.set(i, 0)
       if (watches)
-        for (const row of watches.values())
-          if (row.winner === undefined) row.rules.push({ rule: i, rejected: 'quota', quota })
-      continue
+        for (const u of roster)
+          if (!assigned.has(u))
+            watches.get(u.id)?.rules.push({ rule: i, ...stage, rejected: 'quota', quota })
+      return
     }
     const candidates = []
-    for (const u of allies) {
+    for (const u of roster) {
       if (assigned.has(u)) continue
       enter(u)
       const selected = vm?.actor.order
-      const rejected = selected !== undefined && selected !== i ? 'order' : rejection(r, u, ctx)
+      const rejected =
+        !round && selected !== undefined && selected !== i ? 'order' : rejection(r, u, ctx)
       if (rejected) {
-        watches?.get(u.id)?.rules.push({ rule: i, rejected })
+        watches?.get(u.id)?.rules.push({ rule: i, ...stage, rejected })
         continue
       }
       candidates.push({ u, rank: 'priority' in r ? value(r.priority, ctx) : 0 })
     }
-    if ('quota' in r) allocations.set(i, { quota, candidates: candidates.length })
+    if ('quota' in r) {
+      if (round) allocations.get(i).candidates += candidates.length
+      else allocations.set(i, { quota, candidates: candidates.length })
+    }
+    remaining?.set(i, quota - Math.min(quota, candidates.length))
     if (candidates.length > quota) candidates.sort((a, b) => b.rank - a.rank)
     for (const { u } of candidates.slice(0, quota)) assigned.set(u, i)
     if (watches)
@@ -760,6 +770,7 @@ export function decide(
         const accepted = position < quota
         row.rules.push({
           rule: i,
+          ...stage,
           candidates: candidates.length,
           quota,
           priority: rank,
@@ -768,6 +779,33 @@ export function decide(
         })
         if (accepted) row.winner = i
       }
+  }
+  // Ordinary matching, legacy single orders and all first choices compete
+  // together. Quotas are evaluated once and never reset between rounds.
+  for (const [i, r] of plan.rules.entries()) {
+    if (assigned.size === allies.length) break
+    const quota = 'quota' in r ? Math.min(50, Math.floor(value(r.quota, ctx))) : 50
+    offer(i, r, allies, quota, 0)
+  }
+  if (remaining && assigned.size < allies.length) {
+    let pending = allies.filter((u) => !assigned.has(u) && vm.units.get(u).choices)
+    for (let round = 1; pending.length; round++) {
+      const proposals = new Map()
+      const next = []
+      for (const u of pending) {
+        if (assigned.has(u)) continue
+        const choices = vm.units.get(u).choices
+        const i = choices[round]
+        if (i === undefined || i === -1) continue
+        if (!proposals.has(i)) proposals.set(i, [])
+        proposals.get(i).push(u)
+        if (round + 1 < choices.length) next.push(u)
+      }
+      // Disjoint, roster-ordered groups. No candidate is evaluated twice
+      // for the same rule, even if a computed list contains duplicates.
+      for (const [i, roster] of proposals) offer(i, plan.rules[i], roster, remaining.get(i), round)
+      pending = next
+    }
   }
   // Preserve original roster order for formation geometry and replay histories.
   for (const u of allies) {
@@ -845,6 +883,8 @@ export function decide(
         c = Math.cos(a),
         s = Math.sin(a)
       const limit = 'targetLimit' in r ? Math.floor(param(r.targetLimit, 1, 50)) : 0
+      const requested = vm?.actor.prefer
+      let bestMatch = false
       let best = Infinity,
         bestTier = Infinity,
         target
@@ -869,10 +909,29 @@ export function decide(
         const claims = ctx.claims?.get(e.id) ?? 0
         const tier = limit && claims >= limit ? claims - limit + 1 : 0
         if (watched) watched.pool.push({ id: e.id, score: n, ...(state ? { claims, tier } : {}) })
-        if (tier < bestTier || (tier === bestTier && n < best)) {
+        const match = requested !== undefined && requested === e.slot
+        if (tier < bestTier || (tier === bestTier && (match !== bestMatch ? match : n < best))) {
+          bestMatch = match
           bestTier = tier
           best = n
           target = e
+        }
+      }
+      if (watched && requested !== undefined) {
+        watched.preference = {
+          slot: requested,
+          selected: target.slot,
+          reason: bestMatch
+            ? 'matched'
+            : requested === -1
+              ? 'disabled'
+              : requested < 0 || requested >= 50
+                ? 'invalid-slot'
+                : !enemies.some((e) => e.slot === requested)
+                  ? 'absent'
+                  : !pool.some((e) => e.slot === requested)
+                    ? 'outside-pool'
+                    : 'higher-tier',
         }
       }
       if (limit) ctx.claims.set(target.id, (ctx.claims.get(target.id) ?? 0) + 1)
@@ -915,5 +974,6 @@ export function decide(
       const row = watches?.get(u.id)
       if (row) row.personalAfter = structuredClone(entry)
     }
+  if (vm?.pending) commitPublications(vm)
   return out
 }

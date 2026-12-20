@@ -14,7 +14,7 @@ import {
   tournament,
   replayMatch,
 } from '../arena.js'
-import { previousCup, capacityCup, tacticalCup, currentCup } from '../combat-v2/version.js'
+import { previousCup, capacityCup, tacticalCup, plannerCup, currentCup } from '../combat-v2/version.js'
 import { startBattle, step, report, observe } from '../sim.js'
 import { archive, restore, recording } from '../replay.js'
 import { openObject } from '../replay-analysis/index.js'
@@ -382,7 +382,7 @@ async function records() {
   )
   assert.deepEqual(archive(tape.seek(105)), stop)
   assert.equal(stop.version, 14)
-  assert.equal(stop.api, currentCup.api)
+  assert.equal(stop.api, plannerCup.api)
   const rebuilt = restore(stop).b
   while (rebuilt.tick < b.tick) step(rebuilt)
   assert.deepEqual(report(rebuilt), report(b))

@@ -48,15 +48,15 @@ node @runner export $oo --out (Join-Path $dest 'index.json')
 
 ## 能读到什么
 
-- **L0** 支持完整 gale-cup/8、gale-plan/8、gale-m4/4 及 gale-cup/7、gale-plan/7、gale-m4/4 及 gale-cup/6、gale-plan/6、gale-m4/4 和 gale-cup/5、gale-plan/5、gale-m4/4 赛事及历史 gale-cup/4、gale-plan/5、gale-m4/3 赛事。不同组合不得混用。每行是一组计分结果，方向 0、1 各有状态和事件戳。方向 1 只有戳。--row、--groupId、--directionId 均定位原计分行，结果及 standingsAll 仍按正向和全表口径。--player 和 --opponent 用参赛表下标。--team 为正向阵营，0 左、1 右。胜负按所选参赛者，其次指定阵营，缺省左侧。--reason 支持 commander、both、timeout。时间按终局步筛选。不取出或生成单场。
-- **L1** 支持正式 v11、算法 v14（gale-plan/8，最多 512 条规则）、战术 v13（gale-plan/7、含个人战术存档）和扩展 v12（gale-plan/6、64 格记忆、最多 128 条规则）、combatVersion 2、ruleset 63、movementVersion 1，仍可读取历史 v10，包括初态、中途和终局。未声明移动版的 v10 仅按已有同结构字段读，显示 legacy，不能由此恢复后续规则。拒绝其他版本、实验或轨迹专用结构。summary 和 team 显示至保存步的整段资源及主帅节点。
+- **L0** 支持完整 gale-cup/9、gale-plan/9、gale-m4/4 及 gale-cup/8、gale-plan/8、gale-m4/4 及 gale-cup/7、gale-plan/7、gale-m4/4 及 gale-cup/6、gale-plan/6、gale-m4/4 和 gale-cup/5、gale-plan/5、gale-m4/4 赛事及历史 gale-cup/4、gale-plan/5、gale-m4/3 赛事。不同组合不得混用。每行是一组计分结果，方向 0、1 各有状态和事件戳。方向 1 只有戳。--row、--groupId、--directionId 均定位原计分行，结果及 standingsAll 仍按正向和全表口径。--player 和 --opponent 用参赛表下标。--team 为正向阵营，0 左、1 右。胜负按所选参赛者，其次指定阵营，缺省左侧。--reason 支持 commander、both、timeout。时间按终局步筛选。不取出或生成单场。
+- **L1** 支持正式 v11、协同 v15（gale-plan/9，含协同表声明）、算法 v14（gale-plan/8，最多 512 条规则）、战术 v13（gale-plan/7、含个人战术存档）和扩展 v12（gale-plan/6、64 格记忆、最多 128 条规则）、combatVersion 2、ruleset 63、movementVersion 1，仍可读取历史 v10，包括初态、中途和终局。未声明移动版的 v10 仅按已有同结构字段读，显示 legacy，不能由此恢复后续规则。拒绝其他版本、实验或轨迹专用结构。summary 和 team 显示至保存步的整段资源及主帅节点。
 - **L2** group 按决策时点查询。direct.ids 为原序，members 为按编号排序的集合。incoming/outgoing 给相邻拍共同人。following 看下一拍，change 看同号前一拍，窗口边界仍引用已存的相邻拍。rules 合并同规则列，筛中一个分列也返回其完整规则层。人数变化不等于位移，达到组到位条件不保证人人到位。
 - **L3** unit 使用全局成员号，保留出生身份、保存步状态与最后残留命令，事件与获配历史按窗过滤。events 的 --team 和 --unit 包含参与两侧，--attacker 包括命中及发射，--victim 限命中的受害人或坐骑 owner。fire 中 designated 是射击指定对象。--index 是原事件数组下标。未知事件按原序保留且警告，不猜成员。
 - **L4** inspect 返回原件身份、输入概要、支持范围。指针相对原件，例 /decisions/26/groups/1。所有编号从零开始，单场保存方向不暗配赛事行。编组指令 t 最早在 t+1 执行，事件取自身步号。时间窗是闭区间，连续分窗下一段从上段末步加一开始。窗口不重置生命池，保存后没有观察值。
 
 ## 如何读取局部窗口
 
-分析器输出标识为 `replay-static/1.4`。只读识别战斗 V2 的 v11 至 v14 和 cup/5 至 cup/8。v14 的 export.saved.tables 按阵营和声明次序给出保存步的持久数组，无法还原局部变量或未被选中的路径。v13、v14 的 export.saved.tactics 按阵营、兵种和序号给出保存步标签与寄存器，不推算每拍信号和选敌登记。策略身份含可选的 unitProgram 和 planner。V2 在途箭须含飞行轨迹。此工具不运行模拟，不验证战果的可复现性。使用旧版结果的调用者需检查分析器标识，再取成员字段和统计值。单场 unit、events、group 共用以下规则。
+分析器输出标识为 `replay-static/1.5`。只读识别战斗 V2 的 v11 至 v15 和 cup/5 至 cup/9。v14、v15 的 export.saved.tables 按阵营和声明次序给出保存步的持久数组，无法还原局部变量或未被选中的路径。v13 至 v15 的 export.saved.tactics 按阵营、兵种和序号给出保存步标签与寄存器，不推算每拍信号和选敌登记。策略身份含可选的 unitProgram 和 planner。V2 在途箭须含飞行轨迹。此工具不运行模拟，不验证战果的可复现性。使用旧版结果的调用者需检查分析器标识，再取成员字段和统计值。单场 unit、events、group 共用以下规则。
 
 - `coverage.requested` 为请求闭区间，`coverage.observed` 为实际统计闭区间。无筛选时取 0 至保存步。只给起点时，终点默认为保存步，起点已越界则按该单步处理。`tick` 指定单步，若同时给出范围则该步须在范围内。组按 G 拍、事件按实际步筛选。
 - `extent=full` 时，`quality=observed` 表示有匹配。发射记录的命中数可真实为 0。`quality=none` 表示这段没有匹配记录，即使汇总数同为 0，也不能推论其他范围或未采集动作。步兵没有坐骑，离鞍证据为 `notApplicable`。

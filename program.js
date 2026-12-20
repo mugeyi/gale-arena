@@ -274,6 +274,13 @@ export function meterProgram(p, current = true, archery = current, horses = arch
   }
   phase = 'unit'
   if (model) weigh(p.planner, phase, model, statementCost, items, p.rules.length)
+  if (model?.coordinated) {
+    // One zero-fill and one commit per channel. One preference comparison
+    // per possible actor/target pair, independent of the number of rules.
+    if (model.channels.size)
+      items.push({ path: 'planner.coordination', cost: 100 * model.channels.size })
+    if (model.preference) items.push({ path: 'planner.prefer', cost: 50 * 50 })
+  }
   phase = 'rules'
   for (const [i, r] of p.rules.entries()) {
     const prefix = 'rules[' + i + '].'
@@ -333,6 +340,7 @@ export function meterProgram(p, current = true, archery = current, horses = arch
         unit: [...model.unit],
         writes: [...model.writes],
         dispatch: model.dispatch,
+        ...(model.coordinated ? { coordination: [...model.channels] } : {}),
       }
     : undefined
   return {

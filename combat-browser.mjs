@@ -70,6 +70,19 @@ try {
   assert.match(await page.textContent('#phase'), /战斗 V2/)
   await page.click('#settings')
   await page.waitForSelector('#panel #identity1:not(:empty)')
+  const coordinated = await compile(read('strategy/coordination.source.json'))
+  await page.setInputFiles('#file', upload(coordinated.plan))
+  await page.waitForFunction(() =>
+    document.querySelector('#bill0').textContent.includes('错锋互援'),
+  )
+  await page.click('.plan-bill summary')
+  assert.match(await page.textContent('#bill0'), /协同表 1 张/)
+  assert.equal(
+    await page.locator('#bill0 meter').getAttribute('value'),
+    String(coordinated.info.cost),
+  )
+  await record('coordination-bill', coordinated.info)
+  await page.click('.plan-bill summary')
   const search = await compile(read('strategy/search.source.json'))
   const sourceBytes = upload(search.plan)
   await page.setInputFiles('#file', {
@@ -169,6 +182,24 @@ try {
   await record('continue-v14', hash(report(programmed)))
   await page.click('#settings')
   await page.waitForSelector('#panel #identity1:not(:empty)')
+  const team = startBattle(17, coordinated.plan)
+  while (team.tick < 120) step(team)
+  const file15 = archive(team)
+  assert.equal(file15.version, 15)
+  await page.setInputFiles('#file', upload(file15))
+  await page.waitForFunction(
+    () => document.querySelector('#panel .primary').textContent === '复算战报',
+  )
+  await page.click('#panel .primary')
+  await page.locator('#panel').waitFor({ state: 'hidden' })
+  await page.click('#latest')
+  assert.equal(hash(await state()), hash(report(team)))
+  await page.click('#next')
+  step(team)
+  assert.equal(hash(await state()), hash(report(team)))
+  await record('continue-v15', hash(report(team)))
+  await page.click('#settings')
+  await page.waitForSelector('#panel #identity1:not(:empty)')
   const tactical = startBattle(17, relief.plan)
   while (tactical.tick < 120) step(tactical)
   const checkpoint = archive(tactical)
@@ -232,6 +263,16 @@ try {
   )
   assert(await page.isEnabled('#saveCup'))
   await record('verify-cup', hash(cup))
+  const contest = await tournament({ ...read('cup-v2.json'), entries: [coordinated.plan, 1] })
+  await page.setInputFiles('#cupFile', upload(contest))
+  await page.waitForFunction(
+    () =>
+      document.querySelector('#notice').textContent.includes('全部换边') &&
+      document.querySelector('#entrants').textContent.includes('错锋互援') &&
+      !document.querySelector('#setup').disabled,
+  )
+  assert(await page.isEnabled('#saveCup'))
+  await record('verify-coordination-cup', hash(contest))
 
   await page.goto(base + 'moves.html#groundbow')
   await page.click('#impact')

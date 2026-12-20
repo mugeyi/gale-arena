@@ -1,3 +1,4 @@
+import { plannerCup } from '../combat-v2/version.js'
 import { prepare, currentCup } from '../arena.js'
 import { presets, roles } from '../orders.js'
 import { startBattle, step, finish, report, limit } from '../sim.js'
@@ -76,6 +77,12 @@ function dispatch(row, ruleCount, totals) {
         : (rule?.rejected ?? (row.rules.length === 1 ? row.rules[0].rejected : 'unmatched'))
   const command = row.issued
   row.dispatch = { request: order, winner: row.winner ?? null, reason: command ? null : failed }
+  if (row.planner?.choices) {
+    const choices = row.planner.choices
+    row.dispatch.choices = choices
+    if (!command) row.dispatch.reason = choices.at(-1) === -1 ? 'wait' : 'exhausted'
+    else row.dispatch.round = choices.indexOf(row.winner) + 1
+  }
   if (!command) return
   const picked = row.pool.find((e) => e.id === command.target)
   const cap = row.layout?.targetLimit || null
@@ -84,6 +91,7 @@ function dispatch(row, ruleCount, totals) {
     preferred: row.preferred,
     candidates: row.pool.length,
     target: command.target,
+    ...(row.preference ? { preference: row.preference } : {}),
     score: picked.score,
     limit: cap,
     before: cap ? picked.claims : null,
@@ -167,7 +175,10 @@ async function stored(path, n) {
   if (statSync(path).isDirectory()) return recorded(path, n)
   check(statSync(path).size <= 33554432, '赛事大于 32 MiB')
   const cup = read(path)
-  check(cup.spec?.format === currentCup.format, '仅支持当前 cup/8 赛事')
+  check(
+    [currentCup.format, plannerCup.format].includes(cup.spec?.format),
+    '仅支持 cup/8 或 cup/9 赛事',
+  )
   const { spec, jobs, players } = await prepare(cup.spec)
   const number = integer(n, 1, jobs.length)
   const { i, j, field, seed } = jobs[number - 1],
@@ -185,6 +196,7 @@ async function stored(path, n) {
     slopes: spec.slopes,
     number,
     key: digest(spec),
+    protocol: { format: spec.format, api: spec.api, rules: spec.rules },
     entries: [i, j].map((index) => ({ plan: spec.entries[index], meta: players[index] })),
   }
 }
@@ -200,7 +212,11 @@ export async function trace(args, options, review, emit) {
     ;({ seed, field } = saved.row)
     expected = saved.row.hashes[Number(swap)]
     check(expected?.state && expected?.events, '缺少方向指纹')
-    source = { key: saved.key, group: saved.number }
+    source = {
+      key: saved.key,
+      group: saved.number,
+      ...(saved.protocol ? { protocol: saved.protocol } : {}),
+    }
   } else {
     seed = integer(args.shift(), 0, 4294967295)
     entries = await Promise.all([entry(args.shift()), entry(args.shift())])

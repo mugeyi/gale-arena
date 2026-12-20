@@ -8,6 +8,8 @@ import {
   isUnitRegister,
 } from '../plan-limits.js'
 import { inspectPlan } from '../arena.js'
+import { expandTactics } from './tactics.js'
+import { cacheRules } from './cache.js'
 import { lifetime } from './diagnose.js'
 
 const variable = (x) => typeof x === 'string' && x.startsWith('$')
@@ -99,9 +101,20 @@ function shareConditions(plan) {
 }
 
 export async function compile(source, { optimize = true } = {}) {
+  if (source && Object.hasOwn(source, 'tactics')) source = expandTactics(source)
   keys(
     source,
-    ['source', 'name', 'program', 'unitProgram', 'planner', 'functions', 'modules', 'rules'],
+    [
+      'source',
+      'name',
+      'program',
+      'unitProgram',
+      'planner',
+      'cache',
+      'functions',
+      'modules',
+      'rules',
+    ],
     '源码',
   )
   const advanced = source.source === 'gale-source/2'
@@ -109,8 +122,11 @@ export async function compile(source, { optimize = true } = {}) {
     advanced || (source.source === 'gale-source/1' && !('planner' in source)),
     '算法请用 gale-source/2，普通源码使用 gale-source/1',
   )
+  if ('cache' in source)
+    check(advanced && typeof source.cache === 'boolean', 'cache 仅限算法源码且应为布尔值')
   const limits = advanced ? profile({ planner: {} }) : profile()
-  if (advanced && 'planner' in source) keys(source.planner, ['team', 'unit', 'tables'], 'planner')
+  if (advanced && 'planner' in source)
+    keys(source.planner, ['team', 'unit', 'tables', 'coordination'], 'planner')
   const { functions = {}, modules = {}, program = [], rules } = source
   check(
     object(functions) && object(modules) && Array.isArray(rules) && Array.isArray(program),
@@ -239,6 +255,7 @@ export async function compile(source, { optimize = true } = {}) {
   if (advanced) {
     const code = source.planner ?? {}
     plan.planner = {}
+    if ('coordination' in code) plan.planner.coordination = structuredClone(code.coordination)
     if ('tables' in code) plan.planner.tables = structuredClone(code.tables)
     for (const part of ['team', 'unit'])
       if (part in code) {
@@ -258,9 +275,10 @@ export async function compile(source, { optimize = true } = {}) {
         if (plan.planner[part]) plan.planner[part] = lower(plan.planner[part])
     for (const r of plan.rules) expressions(r, lower)
     if (!plan.program.length) delete plan.program
-    const info = await inspectPlan(plan)
+    const result = optimize && source.cache ? cacheRules(plan, expressions) : { plan }
+    const info = await inspectPlan(result.plan)
     return {
-      plan,
+      ...result,
       info,
       variables: Object.fromEntries(map),
       labels: Object.fromEntries(labels),

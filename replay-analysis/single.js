@@ -57,12 +57,13 @@ function background(range,u,rows,events){
 }
 export async function single(f){
   const {version,movementVersion,ruleset,plans,units,mounts,tick,result,seed,slopes,counts,memory,arrows}=f
-  const advanced=version===14
+  const coordinated=version===15
+  const advanced=coordinated||version===14
   const tactical=advanced||version===13
   const extended=version===12||tactical
   const current=version===11||extended
-  check(advanced?f.api==='gale-plan/8':tactical?f.api==='gale-plan/7':extended?f.api==='gale-plan/6':!Object.hasOwn(f,'api'),'/api','策略版本不符')
-  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 至 v14 或历史 v10、ruleset 63')
+  check(coordinated?f.api==='gale-plan/9':advanced?f.api==='gale-plan/8':tactical?f.api==='gale-plan/7':extended?f.api==='gale-plan/6':!Object.hasOwn(f,'api'),'/api','策略版本不符')
+  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 至 v15 或历史 v10、ruleset 63')
   check(current ? f.combatVersion===2 : !Object.hasOwn(f,'combatVersion'),'/combatVersion','战斗版本不符')
   check(!Object.hasOwn(f,'trial')&&!Object.hasOwn(f,'notes'),'/version','不接受实验或轨迹文件')
   check(movementVersion===1||(!current&&movementVersion===undefined),'/movementVersion','未知移动版本')
@@ -74,7 +75,8 @@ export async function single(f){
   }
   check(!flags.rankReturn||flags.rankTurns,'/rankReturn')
   check(array(plans,2),'/plans')
-  const players=await identities(plans,'/plans',advanced?512:extended?128:32,tactical,advanced)
+  const players=await identities(plans,'/plans',advanced?512:extended?128:32,tactical,advanced,coordinated)
+  check(coordinated===plans.some(p=>!!p.planner?.coordination),'/plans','协同策略版本不符')
   roster(f)
   check(array(memory,2)&&memory.every(r=>array(r,extended?64:16)&&r.every(numeric)),'/memory')
   check(tactical===Object.hasOwn(f,'tactics'),'/tactics')

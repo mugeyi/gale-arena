@@ -114,10 +114,15 @@ function parse(text, part, functions, one) {
       } else {
         const dest = identifier()
         if (dest === 'break' || dest === 'continue') rows.push([dest])
-        else if (dest === 'order') {
+        else if (
+          dest === 'order' ||
+          (['orders', 'prefer', 'publish'].includes(dest) && token === '(')
+        ) {
           need('(')
-          rows.push(['order', expression()])
+          const args = [expression()]
+          while (take(',')) args.push(expression())
           need(')')
+          rows.push([dest, ...args])
         } else if (take('[')) {
           const index = expression()
           need(']')

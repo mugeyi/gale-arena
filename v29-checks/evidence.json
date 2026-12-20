@@ -1,0 +1,607 @@
+{
+  "baseline": "1b02b5106a62274b0501a516cdeeacb83b3ad059",
+  "kit": "Gale-Strategy-Kit-v29-CombatV2-r1.zip",
+  "browser": "159.0.4402.72",
+  "inputs": [
+    {
+      "file": "v29-checks/controls.mjs",
+      "sha256": "ea509f4e0757f6be24cf8f632af7aa310dd0a6f53ca04641109169db944ed871"
+    },
+    {
+      "file": "v29-checks/library.mjs",
+      "sha256": "4808f03d08fc588695fa6c8ebcb3d903d77c30855d92a153396a92f1cd9b3ecf"
+    },
+    {
+      "file": "v29-checks/test.mjs",
+      "sha256": "6e878d66c3a7e6c7420a8f43c505fe62b512377bddb0ba349254900abd29557d"
+    },
+    {
+      "file": "v29-checks/previous.mjs",
+      "sha256": "41f5158daf8be72c7d846f7a14f1af7e8fc05ec8e602a6451b1b7b69df06dcb9"
+    },
+    {
+      "file": "v29-checks/field.mjs",
+      "sha256": "9ed9684e66256e25547c7a93c6c5d7557bb50068967329a15310cf1cb81ca2db"
+    },
+    {
+      "file": "v29-checks/crosscheck.mjs",
+      "sha256": "27ba238ff309d1023ce315265a0ebef900614ce8f079efbf002d1e67e2d9060e"
+    },
+    {
+      "file": "v28-checks/test.mjs",
+      "sha256": "0a1b1dbfe9b7f25446c9df58440324278a678acf39255b34abf0d79dc1fe4e41"
+    },
+    {
+      "file": "v28-checks/evidence.json",
+      "sha256": "3cd44827b5eaf500187d3a7ac40a80b183c08bc989875c1e8783043b7c44b5b5"
+    },
+    {
+      "file": "kit-check.mjs",
+      "sha256": "42a1ebd458d0ddbaec6572e4de88101ed67c77a40ec5767aa5ca7d1a647ede56"
+    },
+    {
+      "file": "combat-browser.mjs",
+      "sha256": "bc547570d8bf4a82f712344f1dd3daff0deae53c8fb48e4960e1a3ce013657f2"
+    },
+    {
+      "file": "combat-acceptance/watch.mjs",
+      "sha256": "7b3a2bb11849efe514a10396f53e3b83a5136632854ab24ca68e7b5b37c54e8e"
+    },
+    {
+      "file": "match-panel.js",
+      "sha256": "f60d3acf7771144bc544bfcabced68e299f958faa03df78f886105f372c3e7f8"
+    },
+    {
+      "file": "index.html",
+      "sha256": "1b88f91a6c51c31bfcab700fce443007846d2d24828c074ba62c76f02f9d4665"
+    },
+    {
+      "file": "replay-analysis/competition.js",
+      "sha256": "639439499748977e1fd7676882d999cdce97d5d898fd324e58885ac575f29992"
+    },
+    {
+      "file": "replay-analysis/single.js",
+      "sha256": "77aca04b00466fe048a9b8606392970fec868e7bd38ff1adc330658681c4bff2"
+    },
+    {
+      "file": "replay-analysis/facts.js",
+      "sha256": "0e5ea8692c1ee22eeddf75d7a835cb266b1121389ac25fca029f5abcd693d27b"
+    },
+    {
+      "file": "replay-analysis/index.js",
+      "sha256": "91300c10c3a9ec61c847624bff2afe6303a9f51b4e6e5ab5ab2c275fad69cd23"
+    }
+  ],
+  "logs": [
+    {
+      "file": ".experiments/v29-accept/final-core.log",
+      "sha256": "f24f4f7f81bb05a5b90514246dc0721f269837862e441a31080943f4a3cea6e4"
+    },
+    {
+      "file": ".experiments/v29-accept/final-planner.log",
+      "sha256": "a093027fb869089e6f1212e44935fa93ecae6e665f5b8a83fe5d0c27e5eb1b6e"
+    },
+    {
+      "file": ".experiments/v29-accept/final-strategy.log",
+      "sha256": "f50c8726d3dec2a78581129282a384faf9c7ff42f8fa4bc3d356dc0b44a4a483"
+    },
+    {
+      "file": ".experiments/v29-accept/final-tactics.log",
+      "sha256": "5613d90558f20b77b21288643c34bcf81e22caa33e1fa46f7f73d8b147fe22b4"
+    },
+    {
+      "file": ".experiments/v29-accept/final-static.log",
+      "sha256": "e3bd88016465c1921b8cc3f3702427513c0c98480f64a12a60db45ce686d4f29"
+    },
+    {
+      "file": ".experiments/v29-accept/m42.log",
+      "sha256": "ec119b9903692da2bf39d530b41f525eceb137b153347ebec5a1f2c407ba0eba"
+    },
+    {
+      "file": ".experiments/v29-accept/inputs.log",
+      "sha256": "8cd182f83611eb76a654d668ee3025cc570daed1be43088a7251ae4c651cdfd7"
+    },
+    {
+      "file": ".experiments/v29-accept/evidence.log",
+      "sha256": "b5a84e94a2074eec406b0626aa2fa23db39010e3367a42eccc6fe955700329ba"
+    },
+    {
+      "file": ".experiments/v29-accept/v28.log",
+      "sha256": "3d0ed674127e9a8da74dcbeb349c058e34b7958dc8e99af80d96f78a9064084a"
+    },
+    {
+      "file": ".experiments/v29-accept/kit-v28.log",
+      "sha256": "5ec4ba28fdf962a4ae35fbc7b1f37f688813b01692facd913b3e962b92e73d12"
+    },
+    {
+      "file": ".experiments/v29-accept/v29.log",
+      "sha256": "055e9d5cb0a463b50dec1499456bd8619b07fe7c49303b5204f7708d371c4b18"
+    },
+    {
+      "file": ".experiments/v29-accept/kit-v29.log",
+      "sha256": "d56cd070476c994957cb86a0a50117dbddd15774cfd48ee1177aceb31c31492b"
+    },
+    {
+      "file": ".experiments/v29-accept/kit.log",
+      "sha256": "833bced26fbac9030a01ba1be6b78c760bb5c3549fe2a4a10c9717cdedbeb412"
+    },
+    {
+      "file": ".experiments/v29-accept/crosscheck.log",
+      "sha256": "57871868ffff0ea01c70a666cc2284b5c3deb7ec7d002e9c6f86b9bf7db1e651"
+    },
+    {
+      "file": ".experiments/v29-accept/field-full.log",
+      "sha256": "c48226c27fa24a05e5d69a7140854d530ed90b9992b0c3000adac6d602ba4965"
+    }
+  ],
+  "outputs": {
+    "root": {
+      "file": ".experiments/coordination-v29-XmJR2s/results.json",
+      "sha256": "6904c6e3155ebd958096fce2fca7db6ec29cdb1aab698ecb0bcc7ff0e05bdda0"
+    },
+    "kit": {
+      "file": ".experiments/coordination-v29-yJy8ow/results.json",
+      "sha256": "0a76850e187a1ddd1484e7306ad32a82251d05915ed277f463cd4a8a6aafccf0"
+    },
+    "author": {
+      "file": ".experiments/author-v28-QA5ADf/results.json",
+      "sha256": "48771f0391854f9563946c9c67e8b5f9a7f8c81c34736f795ac30028ceffd76c"
+    },
+    "authorKit": {
+      "file": ".experiments/author-v28-lG05YH/results.json",
+      "sha256": "553905d1f85c782b046f979451ef753eebed593e404ef8616a26e0128e14871c"
+    },
+    "browser": {
+      "file": ".experiments/formal-v2-browser-only-1797783409166/results.json",
+      "sha256": "e08010a9702e58fbc99d8bf126025aba9e9eb94d95a276af6cf68f34105a7e43"
+    },
+    "duo": {
+      "file": ".experiments/formal-v2-watch-duo-1797783562476/results.json",
+      "sha256": "92afc3e7d980cc9c88ed3badf8f026d8ed3259f402d7fcf3d538ef02473c9d79"
+    },
+    "cup": {
+      "file": ".experiments/formal-v2-watch-cup-1797783590091/results.json",
+      "sha256": "45621e904d2d70400de68eb0e18a6e2463e49c4f46ea07afe01cf4a8ef793ac9"
+    }
+  },
+  "run": {
+    "env": {
+      "version": "29.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/9",
+        "api": "gale-plan/9",
+        "rules": "gale-m4/4"
+      },
+      "engine": "15ed3f2dcb291914ae9e7112a163a419def4f0d7fc4ddd3929e210226f667cef",
+      "tools": "4f1cbd45b1369b7d406fdbd1fc3f0a83f1186361df0630988db560f37657dd0d",
+      "manifest": "2cfd49a5859b5f0d823d78ab9e4802de627033dc7750931d2b645b11f48c7dcb",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "zip": "fc9efcf3765df92680ea00d5ad0cf24ae50706b4444276fe5f3ac3d83edb5d9b",
+    "controls": {
+      "first": [
+        {
+          "assigned": 1,
+          "winner": null,
+          "reason": "priority/quota",
+          "cost": 1201
+        },
+        {
+          "assigned": 50,
+          "winner": 1,
+          "reason": "priority/quota",
+          "cost": 1101
+        },
+        {
+          "assigned": 50,
+          "winner": 1,
+          "reason": "priority/quota",
+          "cost": 1451
+        }
+      ],
+      "rounds": [
+        2,
+        1,
+        0,
+        -1
+      ],
+      "classic": [
+        1,
+        2,
+        0,
+        -1
+      ],
+      "mixed": [
+        2,
+        0,
+        0,
+        -1
+      ],
+      "tie": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "maxRound": 512,
+      "fallback": [
+        {
+          "slot": 2,
+          "selected": 1,
+          "reason": "higher-tier"
+        },
+        {
+          "slot": 2,
+          "selected": 3,
+          "reason": "higher-tier"
+        },
+        {
+          "slot": 2,
+          "selected": 2,
+          "reason": "matched"
+        },
+        {
+          "slot": 2,
+          "selected": 0,
+          "reason": "higher-tier"
+        }
+      ],
+      "soft": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "costs": [
+        16100,
+        6200
+      ],
+      "mailbox": [
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          1,
+          1
+        ]
+      ],
+      "invalid": 16,
+      "bill": 4250
+    },
+    "library": {
+      "cases": [
+        {
+          "field": "standard",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "standard",
+          "slopes": true,
+          "commands": 100
+        },
+        {
+          "field": "infantry",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "infantry",
+          "slopes": true,
+          "commands": 100
+        },
+        {
+          "field": "mounted",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "mounted",
+          "slopes": true,
+          "commands": 100
+        },
+        {
+          "field": "bows",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "bows",
+          "slopes": true,
+          "commands": 100
+        },
+        {
+          "field": "line",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "line",
+          "slopes": true,
+          "commands": 100
+        },
+        {
+          "field": "mixed",
+          "slopes": false,
+          "commands": 100
+        },
+        {
+          "field": "mixed",
+          "slopes": true,
+          "commands": 100
+        }
+      ],
+      "warning": [
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          999,
+          5
+        ],
+        [
+          999,
+          4
+        ],
+        [
+          999,
+          3
+        ],
+        [
+          999,
+          2
+        ],
+        [
+          999,
+          1
+        ],
+        [
+          999,
+          0
+        ]
+      ],
+      "cache": {
+        "before": 201304,
+        "after": 196904,
+        "saved": 4400,
+        "entries": [
+          {
+            "name": "@cache0",
+            "path": "planner.unit[3]",
+            "op": "hypot",
+            "uses": 3,
+            "rules": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "@cache1",
+            "path": "planner.unit[4]",
+            "op": "pace",
+            "uses": 3,
+            "rules": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "groups": {
+        "shared": 1100,
+        "team": 159637,
+        "unit": 4150,
+        "coordination": 2600,
+        "rules": 1917,
+        "targeting": 27500
+      },
+      "ids": [
+        "ea84f44f691cebf888f899a8d7124d6d5c8a8ffbf6579b5a6e368031c946561d",
+        "837b30177cb788899c3286ddbe11af7523e96fea56190fb08a18e5735bc2a5e1",
+        "f82a99c04c75ffb923059b061aa74aa134b1624fed41ff6cdebbff9613c741e7"
+      ]
+    },
+    "trace": [
+      {
+        "slot": 0,
+        "tick": 0,
+        "round": 3,
+        "selection": {
+          "slot": 39,
+          "selected": 39,
+          "reason": "matched"
+        }
+      },
+      {
+        "slot": 1,
+        "tick": 0,
+        "round": 3,
+        "selection": {
+          "slot": 38,
+          "selected": 38,
+          "reason": "matched"
+        }
+      },
+      {
+        "slot": 29,
+        "tick": 0,
+        "round": 2,
+        "selection": {
+          "slot": 21,
+          "selected": 21,
+          "reason": "matched"
+        }
+      },
+      {
+        "slot": 0,
+        "tick": 10,
+        "round": 3,
+        "selection": {
+          "slot": 39,
+          "selected": 39,
+          "reason": "matched"
+        }
+      },
+      {
+        "slot": 1,
+        "tick": 10,
+        "round": 3,
+        "selection": {
+          "slot": 38,
+          "selected": 38,
+          "reason": "matched"
+        }
+      },
+      {
+        "slot": 29,
+        "tick": 10,
+        "round": 2,
+        "selection": {
+          "slot": 24,
+          "selected": 24,
+          "reason": "matched"
+        }
+      }
+    ],
+    "resume": {
+      "save": "d8e98d8aec499f688b398d8676a67a4453e539b8807f9f51fe297b2f828afda6",
+      "at135": "b65d1b6dc0fb5650b2cf29eb77add6360fde6a5a5034582e3f8976d97b8d858a",
+      "static": "replay-static/1.5"
+    },
+    "previous": {
+      "engine": "15133ae4863d1e46788ffcfc62854f131e2ed34f8a5807817229e4f10356746d",
+      "zip": "088d38399ce349228016cf048ee5e3cf784aaa806cf678e92bc37e7363e89397",
+      "v14": "1245fbf3b5d23e0af6d15fb2fba4d9f5929e7477878ad9d22cd6b019f2462847",
+      "hashes": [
+        {
+          "state": "b68273708199a776af900f6708246b544608c8f1fb42cd9b03215a47163742c1",
+          "events": "9485a83d36c6eecca5e7974972d77ce3180991a0d6850cf9e9db9cb38cd0abb5"
+        },
+        {
+          "state": "41ba2e372b9048e61c673733ae2010e5fa348a5929eac0fbedf7a15ef991418f",
+          "events": "4a9c1f714f905701803c54b70015b6292541b3be8f285cc9012297334bed3307"
+        }
+      ]
+    },
+    "pairs": [
+      {
+        "field": "standard",
+        "seed": 17,
+        "hashes": [
+          {
+            "state": "ad988efeb88ea259e83c9d3499e64c6c0c09ed27682f965c95ce8b2f990afeb1",
+            "events": "520663929b712f64a777645df7ff7e5bb3dfd33d4de16f9ca6ce8e71a2edb5bf"
+          },
+          {
+            "state": "daf7bf2730c995540fc0f7223925800e83be0b3e864f9dcd4bfcf509aaabd79f",
+            "events": "74ecf731669be2ab79fe5f33f5f11df47b7d5153f0099c695a154373e9096122"
+          }
+        ]
+      },
+      {
+        "field": "mixed",
+        "seed": 17,
+        "hashes": [
+          {
+            "state": "9e1f9e67b7593efa7b850fb1b4f34bd6b0a73172cdb5feecd3c1e894e84ffae7",
+            "events": "081503bf9f1189ede3e006c11b9c0ee986954ecdb8cc3121c53c73847552a400"
+          },
+          {
+            "state": "85870854cb847c4e3a76532f90f2f0b8ab2de44b4d98536b6f7a4e9275094a37",
+            "events": "68eaefd00f6f76f86f4418e11f47153c69b27f211a871702601b0ad451c035f3"
+          }
+        ]
+      }
+    ],
+    "unoptimized": {
+      "tick": 1679,
+      "beats": 168,
+      "commands": "f426443462804a60116309a6a21db95bf507d55de0fac5f26694320e542ad2e6",
+      "hashes": [
+        {
+          "state": "ad988efeb88ea259e83c9d3499e64c6c0c09ed27682f965c95ce8b2f990afeb1",
+          "events": "520663929b712f64a777645df7ff7e5bb3dfd33d4de16f9ca6ce8e71a2edb5bf"
+        },
+        {
+          "state": "daf7bf2730c995540fc0f7223925800e83be0b3e864f9dcd4bfcf509aaabd79f",
+          "events": "74ecf731669be2ab79fe5f33f5f11df47b7d5153f0099c695a154373e9096122"
+        }
+      ]
+    }
+  },
+  "crosscheck": {
+    "env": {
+      "version": "29.0.0",
+      "protocol": {
+        "format": "gale-cup/9",
+        "api": "gale-plan/9",
+        "rules": "gale-m4/4"
+      },
+      "engine": "15ed3f2dcb291914ae9e7112a163a419def4f0d7fc4ddd3929e210226f667cef",
+      "tools": "4f1cbd45b1369b7d406fdbd1fc3f0a83f1186361df0630988db560f37657dd0d",
+      "manifest": null,
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "seed": 29017,
+    "samples": 120,
+    "orders": 3715,
+    "waiting": 2285,
+    "lastRound": 7,
+    "expected": "06fab51ac21e15472839203c0b573a6a8fa42b9cdde90d7d711d09878a3918ea",
+    "accepted": 1048576,
+    "refused": 1048577
+  },
+  "field": {
+    "dir": ".experiments/v29-field-8Ly3ze",
+    "zip": "fc9efcf3765df92680ea00d5ad0cf24ae50706b4444276fe5f3ac3d83edb5d9b",
+    "engine": "15ed3f2dcb291914ae9e7112a163a419def4f0d7fc4ddd3929e210226f667cef",
+    "node": "v26.14.0",
+    "cases": [
+      {
+        "swap": false,
+        "issued": 87,
+        "actual": 86,
+        "notes": [
+          "lane",
+          "prepare",
+          "aim",
+          "release",
+          "wide"
+        ],
+        "at31": "b6a8839207eb94b664e3818fe006e18094e0e02084e0be37f10c36476e326798",
+        "at41": "de94bc8ed786fabd3c5b7847275872e33954e9a41de0b899e45ca5df85c68994",
+        "terminal": "23001e50b8a861334bec2eae12fe6b1e8930672de2ec2f55873d11018e4ff37a"
+      },
+      {
+        "swap": true,
+        "issued": 37,
+        "actual": 36,
+        "notes": [
+          "lane",
+          "prepare",
+          "aim",
+          "release",
+          "wide"
+        ],
+        "at31": "40a4b583ec431893037f229b8c4611d3a88c5555cc97a9bdc0cf018c9add2c0d",
+        "at41": "181a3411fae05f93f7608a983638704b321c96693a06b5cd9887c7e02979afb0",
+        "terminal": "113aaa111283e86ef1cf1ef2bff24e259f0d24b40959fcea0fb0df1a45e5b9b9"
+      }
+    ]
+  }
+}

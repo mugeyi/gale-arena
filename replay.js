@@ -10,6 +10,8 @@ import {
   tacticalReportVersion,
   tacticalCup,
   plannerReportVersion,
+  plannerCup,
+  coordinationReportVersion,
 } from './combat-v2/version.js'
 import { sampleStride, copyStride } from './horse-clock.js'
 import { rankTurn } from './orders.js'
@@ -67,7 +69,9 @@ export function recording(start) {
 }
 
 function wireVersion(b) {
-  if (b.tables) return { version: plannerReportVersion, api: currentCup.api }
+  if (b.plans.some((p) => p.planner?.coordination))
+    return { version: coordinationReportVersion, api: currentCup.api }
+  if (b.tables) return { version: plannerReportVersion, api: plannerCup.api }
   if (b.tactics) return { version: tacticalReportVersion, api: tacticalCup.api }
   if (b.memory[0].length > previous.registers)
     return { version: extendedReportVersion, api: capacityCup.api }
@@ -104,16 +108,17 @@ export function archive(b) {
 export function checkReportVersion(file) {
   if (Number.isInteger(file?.version) && file.version >= 2 && file.version < reportVersion)
     throw Error(
-      '历史战报 v' + file.version + ' 请在原版环境复算。本版仅支持战斗 V2 的 v11 至 v14 战报。',
+      '历史战报 v' + file.version + ' 请在原版环境复算。本版仅支持战斗 V2 的 v11 至 v15 战报。',
     )
   if (
     !(
       (file?.version === reportVersion && !Object.hasOwn(file, 'api')) ||
       (file?.version === extendedReportVersion && file.api === capacityCup.api) ||
       (file?.version === tacticalReportVersion && file.api === tacticalCup.api) ||
-      (file?.version === plannerReportVersion && file.api === currentCup.api)
+      (file?.version === plannerReportVersion && file.api === plannerCup.api) ||
+      (file?.version === coordinationReportVersion && file.api === currentCup.api)
     ) ||
-    (file.version === plannerReportVersion) !== Object.hasOwn(file, 'tables') ||
+    file.version >= plannerReportVersion !== Object.hasOwn(file, 'tables') ||
     file.version >= tacticalReportVersion !== Object.hasOwn(file, 'tactics') ||
     file.combatVersion !== combatVersion ||
     file.movementVersion !== movementVersion ||
@@ -129,7 +134,7 @@ export function checkReportVersion(file) {
       'legacyBypass',
     ].some((key) => Object.hasOwn(file, key))
   )
-    throw Error('战报格式或版本不符，需 v11 至 v14、战斗 V2、移动版本 1 和规则 63')
+    throw Error('战报格式或版本不符，需 v11 至 v15、战斗 V2、移动版本 1 和规则 63')
 }
 // Never trust saved world state. Rebuild from the inputs, then compare.
 export function restore(file) {

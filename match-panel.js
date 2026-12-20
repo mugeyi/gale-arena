@@ -80,7 +80,10 @@ function displayBill(panel, team, info) {
         '算法 · ' +
           info.planner.cells +
           ' 格数组 · ' +
-          (info.planner.dispatch ? '自主选令' : '顺序选令'),
+          (info.planner.dispatch ? '自主选令' : '顺序选令') +
+          (info.planner.coordination
+            ? ' · 协同表 ' + info.planner.coordination.length + ' 张'
+            : ''),
       ),
     )
   const ranked = [

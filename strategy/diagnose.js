@@ -30,12 +30,15 @@ export function lifetime({ program = [], unitProgram = [], planner, rules }, isV
   })
   for (const [, expr] of unitProgram) references(expr, isVariable, reads)
   function block(list) {
-    for (const [op, a, b, c] of list) {
+    for (const line of list) {
+      const [op, a, b, c] = line
       if (op === 'set') references(b, isVariable, reads)
       else if (op === 'put') {
         references(b, isVariable, reads)
         references(c, isVariable, reads)
-      } else if (op === 'order') references(a, isVariable, reads)
+      } else if (op === 'order' || op === 'prefer') references(a, isVariable, reads)
+      else if (op === 'orders') for (const e of line.slice(1)) references(e, isVariable, reads)
+      else if (op === 'publish') references(b, isVariable, reads)
       else if (op === 'if') {
         references(a, isVariable, reads)
         block(b)
@@ -94,12 +97,45 @@ function shadowed(rules) {
   return paths
 }
 
+// A disjoint breakdown of the charged cost, not the sum of every possible
+// 50-by-50 score. Column capacities are already applied in bill.items.
+export function costs(bill) {
+  const groups = {
+    shared: Object.values(bill.shared).reduce((s, n) => s + n, 0),
+    team: 0,
+    unit: 0,
+    coordination: 0,
+    rules: 0,
+    targeting: 0,
+  }
+  for (const row of bill.items) {
+    const key =
+      row.perActor !== undefined
+        ? 'targeting'
+        : /^(program|planner\.team)\[/.test(row.path)
+          ? 'team'
+          : /^(unitProgram|planner\.unit)\[/.test(row.path)
+            ? 'unit'
+            : row.path.startsWith('planner.')
+              ? 'coordination'
+              : 'rules'
+    groups[key] += row.cost
+  }
+  const hotspots = [...bill.items].sort((a, b) => b.cost - a.cost).slice(0, 8)
+  return { groups, hotspots }
+}
+
 export async function diagnose(plan) {
   let official
   try {
     official = await inspectPlan(plan)
   } catch (err) {
-    return { accepted: false, error: err.message, ...err.bill }
+    return {
+      accepted: false,
+      error: err.message,
+      ...err.bill,
+      ...(err.bill ? { costs: costs(err.bill) } : {}),
+    }
   }
   const bill = meterProgram(plan)
   const { info: memory } = lifetime(plan, isRegister)
@@ -107,6 +143,7 @@ export async function diagnose(plan) {
     accepted: true,
     ...official,
     ...bill,
+    costs: costs(bill),
     remaining: bill.budget - bill.cost,
     compactBytes: planBytes(plan),
     rules: plan.rules.length,

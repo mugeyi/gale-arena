@@ -54,12 +54,13 @@ try {
   )
   assert.deepEqual(
     [manifest.format, manifest.api, manifest.rules],
-    ['gale-cup/8', 'gale-plan/8', 'gale-m4/4'],
+    ['gale-cup/9', 'gale-plan/9', 'gale-m4/4'],
   )
   for (const [f, digest] of Object.entries(manifest.files))
     assert.equal(sha(readFileSync(join(dir, f))), digest, f)
   assert.deepEqual([manifest.extendedReportVersion, manifest.tacticalReportVersion], [12, 13])
   assert.equal(manifest.plannerReportVersion, 14)
+  assert.equal(manifest.coordinationReportVersion, 15)
   const schedules = []
   for (const f of Object.keys(manifest.files)) {
     assert(!/^(classic\.js|mount-contact\.js|history\/|combat-lab\/|baseline-)/.test(f), f)
@@ -123,6 +124,22 @@ try {
     .map((s) => JSON.parse(s))
   assert.equal(rows[1].issued.id, 0)
   assert.equal(rows.at(-1).tick, 10)
+  const template = JSON.parse(
+    run('strategy.js', 'expand', 'strategy/coordination.source.json', 'mine.source.json'),
+  )
+  const coordination = JSON.parse(run('strategy.js', 'build', 'mine.source.json', 'team.json'))
+  assert.deepEqual(template.info, coordination.info)
+  assert(coordination.cache.saved > 0)
+  const channels = JSON.parse(run('strategy.js', 'check', 'team.json'))
+  assert.deepEqual(channels.planner.coordination, ['求援'])
+  assert.equal(channels.costs.groups.coordination, 2600)
+  const traced = run('strategy.js', 'trace', '17', 'team.json', '1', 'a:0,a:1', '0', '0')
+    .trim()
+    .split(/\r?\n/)
+    .map(JSON.parse)
+  assert(traced.some((r) => r.dispatch?.round > 1 && r.selection.preference.reason === 'matched'))
+  run('league.js', '17', 'team.json', '1', 'team-match.json')
+  assert.equal(local('team-match.json').version, 15)
   const search = JSON.parse(
     run('strategy.js', 'build', 'strategy/search.source.json', 'my-search.json'),
   )
@@ -188,6 +205,8 @@ try {
   const { restore } = await import('./replay.js')
   assert.deepEqual(archive(restore(local('single.json')).b), local('single.json'))
   assert.deepEqual(archive(restore(tactical).b), tactical)
+  assert.deepEqual(archive(restore(local('team-match.json')).b), local('team-match.json'))
+  console.log('PASS coordination expand, compile, cache, trace and v15', coordination.info.id)
   assert.deepEqual(archive(restore(local('planner-match.json')).b), local('planner-match.json'))
   console.log('PASS planner build, trace, cup and v14', search.info.id)
   console.log('PASS tactics build, trace, v13 match', relief.info.id)

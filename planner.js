@@ -32,9 +32,9 @@ export function declarations(code) {
     code &&
       typeof code === 'object' &&
       !Array.isArray(code) &&
-      Object.keys(code).every((k) => ['tables', 'team', 'unit'].includes(k)),
+      Object.keys(code).every((k) => ['tables', 'team', 'unit', 'coordination'].includes(k)),
     'planner',
-    '只允许 tables、team、unit',
+    '只允许 tables、team、unit、coordination',
   )
   const tables = new Set()
   let cells = 0
@@ -60,7 +60,24 @@ export function declarations(code) {
       tables.add(name)
     }
   }
+  // Each publication buffer reuses an existing 50-cell array in the save.
+  const coordinated = Object.hasOwn(code, 'coordination')
+  const channels = new Set()
+  if (coordinated) {
+    valid(Array.isArray(code.coordination), 'planner.coordination', '需要协同表名列表')
+    const sizes = new Map(code.tables)
+    for (const name of code.coordination) {
+      valid(
+        sizes.get(name) === 50 && !channels.has(name),
+        'planner.coordination',
+        '协同表须互异且声明为 50 格零初值数组',
+      )
+      channels.add(name)
+    }
+  }
   return {
+    coordinated,
+    channels,
     tables,
     cells,
     definitions: new Map(),
@@ -127,14 +144,36 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
       } else if (op === 'put') {
         size(4)
         valid(!self && model.tables.has(a), at, '仅全军段可写已声明的数组')
+        valid(!model.channels.has(a), at, '协同表只能用 publish 写入本人槽位')
         cost += expr(2) + expr(3)
-      } else if (op === 'order') {
-        size(2)
+      } else if (op === 'order' || op === 'orders') {
         valid(self, at, '仅单兵段可选令')
-        if (typeof a === 'number')
-          valid(Number.isInteger(a) && a >= -1 && a < ruleCount, at, '命令下标越界')
+        if (op === 'order') size(2)
+        else {
+          valid(model.coordinated, at, 'orders 需要 planner.coordination')
+          valid(line.length > 1 && line.length <= limits.rules + 1, at, '候选数量必须为 1 至 512')
+        }
+        for (let i = 1; i < line.length; i++) {
+          const n = line[i]
+          if (typeof n === 'number')
+            valid(Number.isInteger(n) && n >= -1 && n < ruleCount, at, '命令下标越界')
+          // Normalization and at most one proposal per distinct choice.
+          cost += expr(i) + (op === 'orders' ? 2 : 0)
+        }
         model.dispatch = true
-        cost += expr(1)
+      } else if (op === 'prefer' || op === 'publish') {
+        valid(self && model.coordinated, at, op + ' 仅限启用 planner.coordination 的单兵段')
+        if (op === 'prefer') {
+          size(2)
+          if (typeof a === 'number')
+            valid(Number.isInteger(a) && a >= -1 && a < 50, at, '敌方槽位越界')
+          model.preference = true
+          cost += expr(1)
+        } else {
+          size(3)
+          valid(model.channels.has(a), at, 'publish 需要已声明的协同表')
+          cost += expr(2)
+        }
       } else if (op === 'if') {
         valid(line.length === 3 || line.length === 4, at, '分支需要条件和语句块')
         cost +=
@@ -178,12 +217,23 @@ export function tableState(code) {
     Array.isArray(init) ? init.slice() : Array(init).fill(0),
   )
 }
-export function begin(code, arrays, trace) {
+export function begin(code, arrays, trace, ruleCount) {
   const tables = new Map((code.tables ?? []).map(([name], i) => [name, arrays[i]]))
   const vm = { tables, team: new Map(), units: new Map(), loops: new Map() }
+  if (code.coordination) {
+    vm.ruleCount = ruleCount
+    vm.pending = new Map(code.coordination.map((name) => [name, Array(50).fill(0)]))
+  }
   if (trace)
     vm.log = trace.planner = { writes: 0, outOfBounds: 0, invalidReads: 0, bounds: [], sample: [] }
   return vm
+}
+export function commitPublications(vm) {
+  // Readers (including priority, score and formation) used only the old buffers.
+  for (const [name, values] of vm.pending) {
+    const table = vm.tables.get(name)
+    for (let i = 0; i < 50; i++) table[i] = values[i]
+  }
 }
 export function lookup(vm, name) {
   const dot = name.indexOf('.')
@@ -197,7 +247,8 @@ export function runBlock(lines, ctx, value, bounded) {
   const vm = ctx.vm
   const val = (e) => bounded(value(e, ctx))
   function run(list) {
-    for (const [op, a, b, c] of list) {
+    for (const line of list) {
+      const [op, a, b, c] = line
       switch (op) {
         case 'set': {
           const x = val(b)
@@ -224,7 +275,31 @@ export function runBlock(lines, ctx, value, bounded) {
         }
         case 'order':
           vm.actor.order = Math.floor(val(a))
+          vm.actor.choices = undefined
           break
+        case 'orders': {
+          const choices = new Set()
+          for (let i = 1; i < line.length; i++) {
+            const n = Math.floor(val(line[i]))
+            if (n === -1) {
+              choices.add(n)
+              break
+            }
+            if (n >= 0 && n < vm.ruleCount) choices.add(n)
+          }
+          vm.actor.choices = [...choices]
+          vm.actor.order = vm.actor.choices[0] ?? -1
+          break
+        }
+        case 'prefer':
+          vm.actor.prefer = Math.floor(val(a))
+          break
+        case 'publish': {
+          const x = val(b)
+          vm.pending.get(a)[ctx.me.slot] = x
+          if (vm.log) (vm.actor.published ??= new Map()).set(a, x)
+          break
+        }
         case 'if': {
           const flow = run(value(a, ctx) ? b : (c ?? []))
           if (flow) return flow

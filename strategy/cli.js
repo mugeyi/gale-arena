@@ -5,8 +5,10 @@ import { parseArgs } from 'node:util'
 import { trace } from './trace.js'
 import { evaluate } from './evaluate.js'
 import { environment } from './session.js'
+import { expandTactics } from './tactics.js'
 import { compile } from './compiler.js'
-import { diagnose } from './diagnose.js'
+import { meterProgram } from '../program.js'
+import { costs, diagnose } from './diagnose.js'
 
 const emit = (row) => console.log(JSON.stringify(row))
 function read(file) {
@@ -14,7 +16,7 @@ function read(file) {
   return parsePlan(readFileSync(file))
 }
 const usage =
-  '用法  node strategy.js\n  check 策略... | build 源码 新文件 | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  两种跟踪都支持 --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
+  '用法  node strategy.js\n  check 策略... | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  两种跟踪都支持 --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
 export async function main([cmd, ...args]) {
   if (cmd === 'check' && args.length) {
     for (const file of args) {
@@ -29,15 +31,27 @@ export async function main([cmd, ...args]) {
     }
     return
   }
-  if (cmd === 'build' && args.length === 2) {
+  if (
+    (cmd === 'expand' && args.length === 2) ||
+    (cmd === 'build' && (args.length === 2 || (args.length === 3 && args[2] === '--no-optimize')))
+  ) {
     const [src, out] = args
     if (statSync(src).size > 1048576) throw Error('源码超过 1 MiB')
     const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(src)))
-    const { plan, ...map } = await compile(data)
+    if (cmd === 'expand') {
+      const expanded = expandTactics(data)
+      const bytes = Buffer.from(JSON.stringify(expanded, null, 2) + '\n')
+      if (bytes.length > 1048576) throw Error('展开源码超过 1 MiB')
+      const { info } = await compile(expanded)
+      writeFileSync(out, bytes, { flag: 'wx' })
+      emit({ file: out, bytes: bytes.length, info })
+      return
+    }
+    const { plan, ...map } = await compile(data, { optimize: args.length === 2 })
     const bytes = Buffer.from(JSON.stringify(plan))
     await inspectPlan(parsePlan(bytes))
     writeFileSync(out, bytes, { flag: 'wx' })
-    emit({ file: out, api, bytes: bytes.length, ...map })
+    emit({ file: out, api, bytes: bytes.length, ...map, costs: costs(meterProgram(plan)) })
     return
   }
 

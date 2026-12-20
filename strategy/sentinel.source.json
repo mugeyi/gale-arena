@@ -1,0 +1,19 @@
+{
+  "source": "gale-source/2",
+  "name": "守望归阵",
+  "tactics": ["terrain", "phase"],
+  "planner": {
+    "team": [
+      "@间距 = if(高差(lord.x,lord.z,lord.x + 6,lord.z) > 0.2,1.45,1.25);"
+    ],
+    "unit": [
+      "@赶到 = 分段用时(me.x,me.z,lord.x,lord.z,me.top) + abs(角差(me.face,0)) / 180;"
+    ]
+  },
+  "rules": [
+    {"group":"lord","mode":"hold","at":[-25,0]},
+    {"group":["pike","guard"],"mode":"hold","anchor":"lord","at":[4,0],"gap":"=@间距",
+      "quota":"=if(@回援,min(开局[1],5),1)","priority":"= -@赶到"},
+    {"group":"*","mode":"attack","targetLimit":3}
+  ]
+}

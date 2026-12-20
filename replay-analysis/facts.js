@@ -1,4 +1,4 @@
-export const version = 'replay-static/1.4'
+export const version = 'replay-static/1.5'
 export const roles = ['guard','pike','bow','lance','rider','lord']
 export const missing = (quality, reason) => ({ quality, reason })
 export const na = missing('notApplicable', '无对应对象或分母')
@@ -59,7 +59,7 @@ function ordered(value) {
   if (!obj(value)) return value
   return Object.fromEntries(Object.keys(value).sort().map(k=>[k,ordered(value[k])]))
 }
-export async function identities(plans,path,maxRules=32,tactical=false,advanced=false) {
+export async function identities(plans,path,maxRules=32,tactical=false,advanced=false,coordinated=false) {
   check(array(plans),path)
   return Promise.all(plans.map(async(p,i)=>{
     const ref=path+'/'+i
@@ -67,6 +67,12 @@ export async function identities(plans,path,maxRules=32,tactical=false,advanced=
       p.rules.length<=maxRules && p.rules.every(obj) && (p.program===undefined || array(p.program)),ref)
     check(!Object.hasOwn(p,'unitProgram') || (tactical && array(p.unitProgram) && p.unitProgram.length>0 && p.unitProgram.length<=(p.planner?256:64)),ref+'/unitProgram')
     check(!Object.hasOwn(p,'planner')||(advanced&&obj(p.planner)),ref+'/planner')
+    if(p.planner && Object.hasOwn(p.planner,'coordination')) {
+      const names=p.planner.coordination
+      check(coordinated && array(names) && unique(names) &&
+        names.every(n=>typeof n==='string' && array(p.planner.tables) &&
+          p.planner.tables.some(t=>array(t,2)&&t[0]===n&&t[1]===50)),ref+'/planner/coordination')
+    }
     if(!p.planner) check(p.rules.length<=128,ref+'/rules')
     const bytes=new TextEncoder().encode(JSON.stringify(ordered([p.program??[],p.rules,...(p.unitProgram?[p.unitProgram]:[]),...(p.planner?[p.planner]:[])])))
     return {i,ref,name:p.name,id:await sha(bytes),authorFile:unknown}

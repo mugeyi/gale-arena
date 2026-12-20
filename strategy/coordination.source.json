@@ -1,0 +1,37 @@
+{
+  "source": "gale-source/2",
+  "name": "错锋互援",
+  "tactics": ["terrain", "phase", "match"],
+  "cache": true,
+  "planner": {
+    "tables": [["求援", 50]],
+    "coordination": ["求援"],
+    "team": [
+      "@求援数 = 0;",
+      "each @友 in allies { @求援数 = @求援数 + 求援[@友.slot]; }",
+      "@防线横 = clamp(lord.x + 9, -37, 24);",
+      "@前坡 = 高差(lord.x,lord.z,@防线横,lord.z);"
+    ],
+    "unit": [
+      "publish(求援, near < 6 && me.hp < 40);",
+      "prefer(指派[me.slot]);",
+      "if (me.role == 5) { order(ref(中军)); } else {",
+      "  if (me.role == 2 || me.role == 4) { orders(ref(策应),ref(合射)); } else {",
+      "    orders(ref(近卫),ref(拦截),ref(推进));",
+      "  }",
+      "}"
+    ]
+  },
+  "rules": [
+    {"label":"中军","group":"lord","mode":"hold","at":[-24,0],"ignore":4},
+    {"label":"近卫","group":["guard","pike"],"mode":"hold","anchor":"lord","at":[4,0],"cols":4,
+      "quota":"=if(@回援,4,1)","priority":"= -分段用时(me.x,me.z,lord.x,lord.z,me.top)"},
+    {"label":"拦截","group":["pike","lance"],"mode":"move","at":["=@防线横","=lord.z"],"gap":"=if(@前坡 > 0.2,1.45,1.25)",
+      "quota":"=if(@回援,3,0)","priority":"= -分段用时(me.x,me.z,lord.x,lord.z,me.top) + me.braced"},
+    {"label":"策应","group":"rider","mode":"kite","range":10,"quota":"=min(3,@求援数)",
+      "priority":"= -分段用时(me.x,me.z,lord.x,lord.z,me.top)","targetLimit":1},
+    {"label":"合射","group":["bow","rider"],"mode":"kite","range":12,"targetLimit":2,
+      "score":"=it.hp + it.claims * 12 - 友血[it.slot] / 100"},
+    {"label":"推进","group":"*","mode":"attack","targetLimit":2}
+  ]
+}

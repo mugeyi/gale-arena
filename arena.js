@@ -1,5 +1,11 @@
 import { limits, profile, previous, sizeError, planBytes } from './plan-limits.js'
-import { currentCup, tacticalCup, capacityCup, previousCup } from './combat-v2/version.js'
+import {
+  currentCup,
+  plannerCup,
+  tacticalCup,
+  capacityCup,
+  previousCup,
+} from './combat-v2/version.js'
 import { plans, validate, presets } from './orders.js'
 import { meterProgram } from './program.js'
 import { startBattle, finish, report, assertBattle } from './sim.js'
@@ -13,7 +19,7 @@ export const { format, api, rules } = currentCup
 function checkVersion(spec) {
   if (/^gale-cup\/[1-4]$/.test(spec?.format))
     throw Error('历史赛事请在原版环境复算。本版仅支持战斗 V2。')
-  const profile = [currentCup, tacticalCup, capacityCup, previousCup].find(
+  const profile = [currentCup, plannerCup, tacticalCup, capacityCup, previousCup].find(
     (x) => x.format === spec?.format,
   )
   check(
@@ -93,10 +99,13 @@ async function inspect(p, api) {
   }
   check(!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(p.name), '名称含控制字符')
   const bill = meterProgram(p)
-  if (api !== currentCup.api) check(!bill.planner, 'planner 需要 gale-plan/8 与 gale-cup/8')
-  if (prior) check(bill.v5, '策略超出 gale-plan/5 的范围，请使用 gale-cup/8')
+  if (api !== currentCup.api)
+    check(!bill.planner?.coordination, '协同指令需要 gale-plan/9 与 gale-cup/9')
+  if (api !== currentCup.api && api !== plannerCup.api)
+    check(!bill.planner, 'planner 需要 gale-plan/8 与 gale-cup/8 或以上')
+  if (prior) check(bill.v5, '策略超出 gale-plan/5 的范围，请使用 gale-cup/9')
   if (api === capacityCup.api)
-    check(!bill.tactical, '策略超出 gale-plan/6 的范围，请使用 gale-cup/8')
+    check(!bill.tactical, '策略超出 gale-plan/6 的范围，请使用 gale-cup/9')
   return {
     name: p.name,
     cost: prior ? bill.v5Cost : bill.cost,
@@ -171,9 +180,11 @@ function run(spec, { i, j, field, seed }, swap) {
     for (const k of [i, j]) {
       const bill = meterProgram(spec.entries[k])
       check(
-        !bill.planner &&
-          (spec.api === tacticalCup.api ||
-            (spec.api === previousCup.api ? bill.v5 : !bill.tactical)),
+        spec.api === plannerCup.api
+          ? !bill.planner?.coordination
+          : !bill.planner &&
+              (spec.api === tacticalCup.api ||
+                (spec.api === previousCup.api ? bill.v5 : !bill.tactical)),
         '策略与赛事版本不符',
       )
     }
