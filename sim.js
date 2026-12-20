@@ -1,3 +1,7 @@
+import { tableState } from './planner.js'
+import { tacticalState } from './tactics.js'
+import { meterProgram } from './program.js'
+import { limits, previous } from './plan-limits.js'
 import { combatVersion } from './combat-v2/version.js'
 import { waiting } from './combat-v2/obstruction.js'
 import { giveWay, obstructed } from './combat-v2/spacing.js'
@@ -27,7 +31,16 @@ import {
 } from './cavalry.js'
 import { attach, down, recoveryLeft, unseat, recover, slide } from './mounts.js'
 import { bypass } from './bypass.js'
-import { actual, formed, lane, fronts, melee, nearestPenalty, armor, shotPoint } from './conditions.js'
+import {
+  actual,
+  formed,
+  lane,
+  fronts,
+  melee,
+  nearestPenalty,
+  armor,
+  shotPoint,
+} from './conditions.js'
 import { roster, decide, feedback, plans, validate, rankTurn, retainRanks } from './orders.js'
 export const hz = 20,
   limit = 120 * hz
@@ -79,6 +92,9 @@ export function init(
     typeof slopes !== 'boolean'
   )
     throw Error('仅支持战斗 V2 和现行移动规则，旧档请使用原版环境复算')
+  const accepted = [red, blue].map((p) => validate(p))
+  const bills = accepted.map((p) => meterProgram(p))
+  const slots = bills.every((bill) => bill.v5) ? previous.registers : limits.registers
   const b = {
     combatVersion,
     notes: [],
@@ -86,8 +102,8 @@ export function init(
     slopes,
     tick: 0,
     seed: seed >>> 0,
-    plans: [red, blue].map((p) => validate(p)),
-    memory: [Array(16).fill(0), Array(16).fill(0)],
+    plans: accepted,
+    memory: [Array(slots).fill(0), Array(slots).fill(0)],
     groups: [[], []],
     decisions: [],
     units: [],
@@ -149,6 +165,10 @@ export function init(
       }
     })
   }
+  if (bills.some((x) => x.tactical))
+    b.tactics = bills.map((bill, t) => (bill.tactical ? tacticalState(t ? other : counts) : null))
+  if (bills.some((x) => x.planner))
+    b.tables = accepted.map((p) => (p.planner ? tableState(p.planner) : null))
   attach(b)
   if (b.plans.some((p) => p.rules.some(rankTurn))) b.rankTurns = true
   return b
@@ -187,7 +207,9 @@ export function observe(live, team, tight = true, tick = 0, mounts = undefined) 
         ...(t !== team
           ? {}
           : {
-              ...(mounts ? { horse: mounts[u.mount]?.hp ?? 0, recover: recoveryLeft(u, tick) } : {}),
+              ...(mounts
+                ? { horse: mounts[u.mount]?.hp ?? 0, recover: recoveryLeft(u, tick) }
+                : {}),
               ready: Math.max(0, u.ready - tick),
               top: maxPace(u, stats[u.k][1]),
               ...(u.fast ? { fast: true, straight: u.straight } : {}),
@@ -218,10 +240,17 @@ export function observe(live, team, tight = true, tick = 0, mounts = undefined) 
 }
 const X = 72,
   Z = 48
-function orders(b, live) {
-  const snapshots = [observe(live, 0, true, b.tick, b.mounts), observe(live, 1, true, b.tick, b.mounts)]
+function orders(b, live, trace) {
+  const snapshots = [
+    observe(live, 0, true, b.tick, b.mounts),
+    observe(live, 1, true, b.tick, b.mounts),
+  ]
   for (let team of [0, 1]) {
     let [own, enemies] = snapshots[team]
+    if (b.tables?.[team])
+      for (const roster of snapshots[team]) for (const u of roster) u.slot = b.units[u.id].idx
+    const watch = trace && own.some((u) => u.id === trace.id) ? trace : undefined
+    if (watch) watch.before = b.memory[team].slice()
     let commands = decide(
       b.plans[team],
       own,
@@ -231,13 +260,18 @@ function orders(b, live) {
       b.slopes,
       !!b.rankTurns,
       !b.legacyReturn,
+      watch,
+      b.tactics?.[team],
+      b.tables?.[team],
     )
+    if (watch) watch.after = b.memory[team].slice()
     let map = new Map(own.map((u) => [u.id, u]))
     for (let u of own) b.units[u.id].cmd = null
     let groups = []
     for (let [id, cs] of Map.groupBy(commands, (c) => c.column ?? c.group)) {
       if (cs[0].rankReturn) b.rankReturn = true
-      if (!b.legacyRanks && retainRanks(cs, map, b.plans[team].rules[cs[0].group])) b.rankMerge = true
+      if (!b.legacyRanks && retainRanks(cs, map, b.plans[team].rules[cs[0].group]))
+        b.rankMerge = true
       const members = cs.map((c) => map.get(c.id)),
         sign = team ? -1 : 1
       const mean = (fn) => cs.reduce((sum, c) => sum + fn(c), 0) / cs.length
@@ -273,7 +307,8 @@ function orders(b, live) {
       for (let c of cs) {
         const u = b.units[c.id]
         // Limit the lead of the front rank. Stragglers keep their full speed.
-        let ahead = len < 0.1 ? 0 : ((c.x - u.x * sign - dx) * dx + (c.z - u.z * sign - dz) * dz) / len
+        let ahead =
+          len < 0.1 ? 0 : ((c.x - u.x * sign - dx) * dx + (c.z - u.z * sign - dz) * dz) / len
         c.pace =
           formed && len > 1.4 && cs.length > 1
             ? fixed(
@@ -288,11 +323,16 @@ function orders(b, live) {
         c.z = fixed(clamp(c.z * sign, -Z, Z))
         c.face = fixed(c.face)
         const prev = map.get(c.id).cmd
-        if (prev && c.mode === 'hold' && (prev.group === c.group ? prev.transit : distance(u, c) > 3)) {
+        if (
+          prev &&
+          c.mode === 'hold' &&
+          (prev.group === c.group ? prev.transit : distance(u, c) > 3)
+        ) {
           c.transit = true
           c.pace = maxPace(u, stats[u.k][1])
         }
         u.cmd = c
+        if (watch && watch.id === u.id) watch.issued = { ...c }
       }
     }
     b.groups[team] = groups
@@ -351,7 +391,7 @@ function detour(u, live, face, left, top, tick, close) {
   const clearance = u.r + obstacle.r + 0.22 + offset * u.passSide
   return face + u.passSide * Math.min(1.24, Math.atan2(clearance, nearest * 0.72))
 }
-function move(b, u, live, choices) {
+function move(b, u, live, choices, trace) {
   const [, , , , cycle, wind] = profile(u, stats[u.k]),
     baseSpeed = stats[u.k][1],
     top = maxPace(u, baseSpeed),
@@ -378,13 +418,20 @@ function move(b, u, live, choices) {
   const arch = bowRole && !defending
   const reach = defending ? blade(u)[2] : bowRole ? stats[u.k][2] : profile(u, stats[u.k])[2]
   let target = b.units[c?.target]
-  if (
-    defending ||
-    !target?.hp ||
-    dmin < (c?.ignore ?? 0) ||
-    (c?.mode === 'hold' && dmin <= reach && distance(u, target) > reach)
-  )
-    target = closest
+  const override = defending
+    ? 'self-defense'
+    : !target?.hp
+      ? c
+        ? 'target-down'
+        : 'no-command'
+      : dmin < (c?.ignore ?? 0)
+        ? 'ignore'
+        : c?.mode === 'hold' && dmin <= reach && distance(u, target) > reach
+          ? 'hold-reach'
+          : null
+  if (override) target = closest
+  if (trace && trace.id === u.id)
+    trace.execution = { ordered: c?.target ?? null, target: target.id, override }
   let d = distance(u, target),
     goal = c || u,
     face = c?.face ?? u.a
@@ -397,13 +444,20 @@ function move(b, u, live, choices) {
   // No pursuit and no new order: the old radius is recovered immediately.
   if (bowRole && u.secondary) {
     if (!defendingKite || !aim || !equipped(u) || changing(u)) u.turnBack = 0
-    else if (u.turnBack <= b.tick && !u.wind && b.tick >= u.ready && (u.jam >= 5 || u.pinned >= 28)) {
+    else if (
+      u.turnBack <= b.tick &&
+      !u.wind &&
+      b.tick >= u.ready &&
+      (u.jam >= 5 || u.pinned >= 28)
+    ) {
       u.turnBack = b.tick + 22
       u.pinned = 0
     }
   }
   const counter = defendingKite && u.turnBack > b.tick
-  u.contact = !!(combat && dmin <= (bowRole ? (changing(u) ? 0 : profile(u, stats[u.k])[2]) : reach))
+  u.contact = !!(
+    combat && dmin <= (bowRole ? (changing(u) ? 0 : profile(u, stats[u.k])[2]) : reach)
+  )
   if (combat) {
     if (counter) goal = u
     else if (c.mode === 'kite' && d < c.range - 1) {
@@ -470,7 +524,8 @@ function move(b, u, live, choices) {
     goal === target &&
     (u.jam >= 3 || (u.passUntil ?? 0) >= b.tick)
   if (!u.wind && left > 1.4 && (c?.transit || c?.mode === 'move' || pass)) {
-    const waypoint = !b.legacyBypass && !m && c?.mode === 'move' && dmin > 6 && bypass(b, u, live, c)
+    const waypoint =
+      !b.legacyBypass && !m && c?.mode === 'move' && dmin > 6 && bypass(b, u, live, c)
     face = waypoint
       ? towards(u, waypoint)
       : detour(u, live, face, left, top, b.tick, pass && u.nearContact)
@@ -510,7 +565,8 @@ function move(b, u, live, choices) {
     Math.abs(da) < 0.24 &&
     (left > 4 || (lance && (goal === target || (u.wind && u.charge))))
   if (u.fast && (!longRun || u.straight < 7)) speed = Math.min(speed, baseSpeed)
-  if (b.slopes && speed > 0) speed *= uphill(u.x, u.z, u.sign * Math.cos(u.a), u.sign * Math.sin(u.a))
+  if (b.slopes && speed > 0)
+    speed *= uphill(u.x, u.z, u.sign * Math.cos(u.a), u.sign * Math.sin(u.a))
   u.wanted = speed
   u.speed += clamp(
     speed - u.speed,
@@ -582,10 +638,13 @@ function move(b, u, live, choices) {
     d < reach + 1.9 &&
     goal === target
   ) {
-    const closing = ((u.vx - target.vx) * (target.x - u.x) + (u.vz - target.vz) * (target.z - u.z)) / d
+    const closing =
+      ((u.vx - target.vx) * (target.x - u.x) + (u.vz - target.vz) * (target.z - u.z)) / d
     const delta = Math.min(16.4, closing) / hz
-    const forwardMount = target.mounted && Math.abs(Math.cos(towards(target, u) - target.before)) >= 0.62
-    if (closing > 0 && (d - delta * 2 <= reach + 0.07 || (forwardMount && d - delta <= 4.05))) aim = true
+    const forwardMount =
+      target.mounted && Math.abs(Math.cos(towards(target, u) - target.before)) >= 0.62
+    if (closing > 0 && (d - delta * 2 <= reach + 0.07 || (forwardMount && d - delta <= 4.05)))
+      aim = true
   }
   if (
     !changing(u) &&
@@ -694,11 +753,11 @@ export function assertBattle(b) {
   )
     throw Error('仅支持正式战斗 V2 对局')
 }
-export function step(b) {
+export function step(b, trace) {
   assertBattle(b)
   if (b.result) return
   const live = b.units.filter((u) => u.hp > 0)
-  if (b.tick % 10 === 0) orders(b, live)
+  if (b.tick % 10 === 0) orders(b, live, trace)
   b.tick++
   b.notes = []
   for (const u of live) u.braced = formed(u, live)
@@ -710,7 +769,7 @@ export function step(b) {
   const choices = balance.allocation(b, live)
   for (let u of live)
     if (down(u)) slide(b, u)
-    else move(b, u, live, choices)
+    else move(b, u, live, choices, trace)
   for (let u of live) {
     u.px = u.x
     u.pz = u.z
@@ -749,7 +808,8 @@ export function step(b) {
   for (const u of live) {
     // Only swept contacts can deal damage. Never resolve a missing action
     // by target distance, or a missing trajectory by the arrow's endpoint.
-    if (!verdicts.has(u.id) && u.wind) throw Error('缺少战斗轨迹 ' + [b.tick, u.id, u.k, u.aim, u.kit])
+    if (!verdicts.has(u.id) && u.wind)
+      throw Error('缺少战斗轨迹 ' + [b.tick, u.id, u.k, u.aim, u.kit])
     const hit = verdicts.get(u.id)
     if (!hit) continue
     const { v, factor, surface } = hit
@@ -781,7 +841,9 @@ export function step(b) {
     }
     let n = Math.round(raw * (1 - armor[v.k]))
     if (part === 'shield') {
-      n = Math.ceil(n * (v.buckler ? (kind === 'arrow' ? 0.68 : 0.84) : kind === 'arrow' ? 0.23 : 0.56))
+      n = Math.ceil(
+        n * (v.buckler ? (kind === 'arrow' ? 0.68 : 0.84) : kind === 'arrow' ? 0.23 : 0.56),
+      )
       kind += '-block'
     }
     v.hit = b.tick
@@ -833,6 +895,8 @@ export function report(b) {
       ruleset: b.ruleset,
       tick: b.tick,
       memory: b.memory,
+      ...(b.tactics ? { tactics: b.tactics } : {}),
+      ...(b.tables ? { tables: b.tables } : {}),
       decisions: b.decisions,
       units: b.units,
       mounts: b.mounts,

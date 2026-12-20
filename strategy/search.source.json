@@ -1,0 +1,67 @@
+{
+  "source": "gale-source/2",
+  "name": "巡隙合击",
+  "program": [
+    ["警戒", "=countIn(enemies, lord.x, lord.z, 12)"]
+  ],
+  "functions": {
+    "间距": {
+      "params": ["x", "z", "tx", "tz"],
+      "body": "=hypot($tx - $x, $tz - $z)"
+    }
+  },
+  "planner": {
+    "tables": [
+      ["热度", 256],
+      ["接应数", 50],
+      ["阵宽", [7, 10, 12]]
+    ],
+    "team": [
+      "// 比较 16 × 16 个集结点。保留近期敌情，避免单拍波动。",
+      "@最优 = -1000000;",
+      "for @点 in 256 {",
+      "  @横 = (@点 % 16) * 3 - 27;",
+      "  @侧 = floor(@点 / 16) * 3 - 22.5;",
+      "  @敌 = countIn(enemies, @横, @侧, 9);",
+      "  热度[@点] = 0.65 * 热度[@点] + 0.35 * @敌;",
+      "  if (@横 > lord.x + 38) { continue; }",
+      "  @友 = countIn(allies, @横, @侧, 12);",
+      "  @分 = 0.4 * @横 - 0.2 * abs(@侧) + min(@友, 6) - 1.4 * 热度[@点];",
+      "  if (@分 > @最优) {",
+      "    @最优 = @分;",
+      "    @集结横 = @横;",
+      "    @集结侧 = @侧;",
+      "    @选点 = @点;",
+      "  }",
+      "}",
+      "// 对每个敌人统计射程附近的友方，达到六人就停止。",
+      "each @敌人 in enemies {",
+      "  @人数 = 0;",
+      "  each @友军 in allies {",
+      "    if (间距(@敌人.x, @敌人.z, @友军.x, @友军.z) < 20) { @人数 = @人数 + 1; }",
+      "    if (@人数 >= 6) { break; }",
+      "  }",
+      "  接应数[@敌人.slot] = @人数;",
+      "}"
+    ],
+    "unit": [
+      "u0 = if(near < 7, min(u0 + 1, 8), 0);",
+      "@退距 = clamp(12 + u0, 12, 17);",
+      "if (me.role == 5) { order(ref(中军)); } else {",
+      "  if (me.role == 2 || me.role == 4) { order(ref(合射)); } else {",
+      "    if ($警戒 > 0 && me.role == 0) { order(ref(回防)); } else {",
+      "      if (time < 12 && near > 5) { order(ref(集结)); } else { order(ref(突击)); }",
+      "    }",
+      "  }",
+      "}"
+    ]
+  },
+  "rules": [
+    {"label":"突击","group":"*","mode":"attack","targetLimit":3},
+    {"label":"中军","group":"lord","mode":"hold","at":[-23,0]},
+    {"label":"合射","group":["bow","rider"],"mode":"kite","range":"=@退距","targetLimit":3,
+     "score":"=间距(me.x, me.z, it.x, it.z) + it.hp * 0.05 - 接应数[it.slot] * 0.5 + it.claims"},
+    {"label":"回防","group":"guard","mode":"hold","anchor":"lord","at":[3,0],"cols":7},
+    {"label":"集结","group":"*","mode":"move","at":["=@集结横","=@集结侧"],"cols":"=阵宽[if(foes > 40, 2, 1)]"}
+  ]
+}

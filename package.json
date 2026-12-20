@@ -1,6 +1,6 @@
 {
   "name": "gale-pass",
-  "version": "24.0.0",
+  "version": "27.0.0",
   "description": "将弈 · AI 战术竞技场 | Gale Arena · AI Tactical Arena",
   "scripts": {
     "start": "node server.js",
@@ -12,10 +12,14 @@
     "test:combat": "node combat-tests.mjs",
     "test:m42": "node audit-run.mjs m42",
     "test:kit": "node kit-check.mjs",
+    "strategy": "node strategy.js",
+    "test:strategy": "node strategy-checks/test.mjs",
+    "test:tactics": "node p2-checks/test.mjs",
+    "test:planner": "node p3-checks/test.mjs",
     "test:inputs": "node inputs-check.mjs",
     "test:reference": "node combat-acceptance/baseline.mjs && node combat-acceptance/playback.mjs",
     "test:static": "node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs",
-    "test:evidence": "node combat-checks/verify.mjs",
+    "test:evidence": "node strategy-checks/previous.mjs && node p3-checks/compatibility.mjs && node p3-checks/verify.mjs",
     "test:history": "node audit-run.mjs history",
     "test:legacy": "node audit-run.mjs legacy",
     "test:legacy:m42": "node audit-run.mjs legacy-m42",

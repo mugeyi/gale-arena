@@ -1,3 +1,4 @@
+import { limits, sizeError } from './plan-limits.js'
 // UI owned by the viewer. Use the cup validator, not a second policy language.
 import { names, inspectPlan, parsePlan, builtin } from './arena.js'
 import { peel } from './wheel-plan.js'
@@ -62,11 +63,12 @@ export function comparisonPanel(panel, launch) {
       setBusy(true)
       file.value = ''
       try {
-        if (f.size > 32768) throw Error('文件超过 32 KB')
+        if (f.size > limits.bytes) throw Error(sizeError)
         let plan
         try {
           plan = parsePlan(await f.arrayBuffer())
-        } catch {
+        } catch (error) {
+          if(error.message===sizeError)throw error
           throw Error('无法读取 UTF-8 JSON 文件')
         }
         await inspectPlan(plan)

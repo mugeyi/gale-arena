@@ -362,11 +362,11 @@ try {
       '预算',
       JSON.stringify({
         name: '开销',
-        rules: [{ group: '*', mode: 'attack', score: ['pace', 0, 0, 1, 0] }],
+        rules: [{ group: '*', mode: 'attack', score: ['+', ['pace',0,0,1,0], ['+', ['pace',0,0,1,0], ['pace',0,0,1,0]]] }],
       }),
     ],
     ['控制字符', JSON.stringify({ ...plans[1], name: '红\u202e蓝' })],
-    ['32 KB', ' '.repeat(32769)],
+    ['128 KiB', ' '.repeat(131073)],
     [
       '拒绝',
       JSON.stringify({ name: '拒绝', rules: [{ group: '*', mode: 'attack', if: ['>', 'it.horse', 0] }] }),
@@ -430,7 +430,7 @@ try {
   await p.selectOption('[name=slopes]', '1')
   await p.fill('[name=seed]', String(twin.seed))
   const sameNameFile = Buffer.from(JSON.stringify(twin.entries[1]))
-  const padded = Buffer.concat([sameNameFile, Buffer.alloc(32768 - sameNameFile.length, 32)])
+  const padded = Buffer.concat([sameNameFile, Buffer.alloc(131072 - sameNameFile.length, 32)])
   for (let i = 0; i < 2; i++) {
     await p.setInputFiles('#planFile1', {
       name: 'exact.json',

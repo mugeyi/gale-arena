@@ -1,4 +1,4 @@
-export const version = 'replay-static/1.1'
+export const version = 'replay-static/1.4'
 export const roles = ['guard','pike','bow','lance','rider','lord']
 export const missing = (quality, reason) => ({ quality, reason })
 export const na = missing('notApplicable', '无对应对象或分母')
@@ -28,7 +28,7 @@ export const facts = {
     firstZero:'保存前缀内首次归零步及账面耗尽引用。按人员或坐骑编号索引，不判定同步致死归属。',
     life:'步兵初始生命依 v10 sim.js stats [110,86,67]，骑手及马依 capacity。普通兵按 death 扣减，剩余秒=(2400-tick)/20',
     gesture:'离鞍时保存的预定动作，候选起手=animEnd-pre+1，不证明释放或命中',
-    plan:'内容 ID=SHA256(JSON 递归键排序 [program或空数组,rules])。不代表作者原始文件哈希'
+    plan:'内容 ID=SHA256(JSON 递归键排序 [program或空数组,rules,有unitProgram时追加该数组,有planner时追加该对象])。不代表作者原始文件哈希'
   },
   unavailable:{ individualHistory:unseen, executor:unseen, geometry:unseen, intent:unknown, causalBenefit:unknown },
 }
@@ -59,13 +59,16 @@ function ordered(value) {
   if (!obj(value)) return value
   return Object.fromEntries(Object.keys(value).sort().map(k=>[k,ordered(value[k])]))
 }
-export async function identities(plans,path) {
+export async function identities(plans,path,maxRules=32,tactical=false,advanced=false) {
   check(array(plans),path)
   return Promise.all(plans.map(async(p,i)=>{
     const ref=path+'/'+i
     check(obj(p) && typeof p.name==='string' && array(p.rules) && p.rules.length>0 &&
-      p.rules.length<=32 && p.rules.every(obj) && (p.program===undefined || array(p.program)),ref)
-    const bytes=new TextEncoder().encode(JSON.stringify(ordered([p.program??[],p.rules])))
+      p.rules.length<=maxRules && p.rules.every(obj) && (p.program===undefined || array(p.program)),ref)
+    check(!Object.hasOwn(p,'unitProgram') || (tactical && array(p.unitProgram) && p.unitProgram.length>0 && p.unitProgram.length<=(p.planner?256:64)),ref+'/unitProgram')
+    check(!Object.hasOwn(p,'planner')||(advanced&&obj(p.planner)),ref+'/planner')
+    if(!p.planner) check(p.rules.length<=128,ref+'/rules')
+    const bytes=new TextEncoder().encode(JSON.stringify(ordered([p.program??[],p.rules,...(p.unitProgram?[p.unitProgram]:[]),...(p.planner?[p.planner]:[])])))
     return {i,ref,name:p.name,id:await sha(bytes),authorFile:unknown}
   }))
 }

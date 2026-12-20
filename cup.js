@@ -1,12 +1,13 @@
+import { limits } from './plan-limits.js'
 import { readFileSync, writeFileSync, statSync } from 'node:fs'
 import { parsePlan, inspectPlan, tournament, replayMatch, prepare } from './arena.js'
 const [cmd, file, ...args] = process.argv.slice(2)
-function read(f, limit = 16777216) {
+function read(f, limit = 33554432) {
   if (statSync(f).size > limit) throw Error(f + ' 超过文件大小上限')
   return readFileSync(f)
 }
 function plan(f) {
-  return parsePlan(read(f, 32768))
+  return parsePlan(read(f, limits.bytes))
 }
 function save(path, data) {
   writeFileSync(path, JSON.stringify(data), { flag: 'wx' })

@@ -34,12 +34,14 @@ await reject(
   },
   /2048/,
 )
-assert.throws(() => parsePlan(new Uint8Array(32769)), /32 KB/)
+assert.throws(() => parsePlan(new Uint8Array(131073)), /128 KiB/)
 assert.throws(() => parsePlan(new Uint8Array([255])))
 const rule = { group: '*', mode: 'attack' }
 await assert.rejects(inspectPlan({ name: '越权', rules: [{ ...rule, score: 'it.cmd' }] }), /规则 1/)
+const routeCost = ['pace', 0, 0, 1, 0]
+assert.equal((await inspectPlan({ name: '坡度', rules: [{ ...rule, score: routeCost }] })).cost, 92500)
 await assert.rejects(
-  inspectPlan({ name: '预算', rules: [{ ...rule, score: ['pace', 0, 0, 1, 0] }] }),
+  inspectPlan({ name: '预算', rules: [{ ...rule, score: ['+', routeCost, ['+', routeCost, routeCost]] }] }),
   /预算/,
 )
 const changed = structuredClone(p)

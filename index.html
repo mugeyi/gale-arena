@@ -156,6 +156,14 @@
               </section>
             </section>
           </fieldset>
+          <details class="plan-bill">
+            <summary>策略检查　·　计算预算与规则覆盖</summary>
+            <section>
+              <article id="bill0"></article>
+              <article id="bill1"></article>
+            </section>
+            <small>显示开销最高的三个字段。选敌按最多 50 人分摊，规则序号从 1 开始。</small>
+          </details>
           <section class="files">
             <label
               >策略导入方<select id="fileTeam">
@@ -171,7 +179,7 @@
               accept=".json,application/json"
               aria-label="选择策略或战报 JSON"
             />
-            <span id="pickedFile">本地 JSON　·　策略 ≤ 32 KB　·　战斗 V2 战报 v11</span>
+            <span id="pickedFile">本地 JSON　·　策略 128 / 512 KiB　·　战斗 V2 战报 v11 至 v14</span>
             <button type="button" id="discard" hidden>取消导入</button>
           </section>
           <output id="err" role="status"></output>

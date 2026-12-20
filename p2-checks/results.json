@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "engine": "9b9952f845eeb17bb0de9cc3bdea2dd0aedcffddaecd191b6fc51cb8733c8241",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "format": "gale-cup/7",
+    "api": "gale-plan/7",
+    "rules": "gale-m4/4",
+    "tools": "6c8745e245cca4f784bdf782685c0bd01aa508295855bcc551b2cafbb6ab37b5"
+  },
+  "control": {
+    "wings": [
+      [
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "targets": [
+      4,
+      4,
+      4
+    ]
+  },
+  "changed": {
+    "wings": [
+      [
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "targets": [
+      4,
+      5,
+      6
+    ]
+  },
+  "compiled": {
+    "name": "前哨接应",
+    "cost": 34647,
+    "budget": 262144,
+    "id": "4698067bcf9e2ad54b92f08b16b7a9c6e01bf71920991dbacb1290ac4e063b8d"
+  },
+  "admission": {
+    "maxAssignments": 64,
+    "maxCost": 10750,
+    "invalid": 28,
+    "over": 484300,
+    "firstOver": "unitProgram[34][1]",
+    "tenScores": 6600
+  },
+  "memory": {
+    "survivors": 3,
+    "sums": [
+      6,
+      198
+    ],
+    "member": [
+      6,
+      9
+    ]
+  },
+  "dynamics": {
+    "mixed": {
+      "cols": 1,
+      "gap": 5,
+      "trail": 12.05,
+      "targetLimit": 1
+    },
+    "targets": [
+      6,
+      7,
+      6,
+      7,
+      6,
+      6
+    ],
+    "acrossGroups": [
+      {
+        "id": 6,
+        "score": 111,
+        "claims": 1,
+        "tier": 1
+      },
+      {
+        "id": 7,
+        "score": 147,
+        "claims": 1,
+        "tier": 1
+      }
+    ]
+  },
+  "records": {
+    "stages": [
+      {
+        "tick": 0,
+        "phase": 0,
+        "signal": 0,
+        "cols": 7
+      },
+      {
+        "tick": 120,
+        "phase": 1,
+        "signal": 4,
+        "cols": 11
+      },
+      {
+        "tick": 290,
+        "phase": 2,
+        "signal": 4,
+        "cols": 22
+      }
+    ],
+    "versions": [
+      11,
+      12,
+      13
+    ],
+    "checkpoint": "42d2fb32563a219518c636d3dd3da5e7951df39a5269629c1aafb3a766d973a1",
+    "continued": "62a0e81888fd09bcce0bb5a9502c66fa66bbd270871df0e07b26236c3dabc38d",
+    "cup": "dc7e22c5e4e37e6086a4fe05d7799fefab3c8ea22d4502b3a71e23439cf41548",
+    "swap": "009b03c2d7b71f0153b03199f2645ae79daac582f5c742296bd6f790154f1039",
+    "result": {
+      "winner": 0,
+      "reason": "commander",
+      "tick": 2194
+    }
+  }
+}

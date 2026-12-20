@@ -59,11 +59,12 @@ export function history({units,decisions,tick,plans}) {
     const slots=new Map(),tasks=new Map(),assigned=new Map()
     for(const [i,g] of beat.groups.entries()){
       const ref=base+'/groups/'+i
-      check(obj(g)&&int(g.team,1)&&int(g.id,63),ref)
+      check(obj(g)&&int(g.team,1)&&int(g.id,1023),ref)
       const {team,id:column,ids,mode,size,quota,candidates}=g
       check(g.detached===undefined || typeof g.detached==='boolean',ref+'/detached')
       const rule=g.rule??column, slot=key(team,column), job=key(team,rule)
-      check(int(rule,31)&&column===rule+(g.detached===true?32:0)&&!slots.has(slot),ref+'/id')
+      const stride=plans[team].rules.length>128?512:plans[team].rules.length>32?128:32
+      check(int(rule,plans[team].rules.length-1)&&column===rule+(g.detached===true?stride:0)&&!slots.has(slot),ref+'/id')
       check(['hold','attack','move','kite'].includes(mode)&&plans[team].rules[rule]?.mode===mode,ref+'/mode')
       check(int(size,50)&&size>0&&array(ids,size)&&unique(ids),ref+'/ids')
       for(const k of ['cx','cz','x','z','face','width','cohesion']) check(numeric(g[k]),ref+'/'+k)

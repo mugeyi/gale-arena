@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "engine": "4326ee63631943785819811136392acc556b110dba22a68cde9574e4facfa310",
+    "tools": "34631771316717b927806a57ba58141dc3a97d94dd2a985ab2af12cd44b66c69",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "format": "gale-cup/6",
+    "api": "gale-plan/6",
+    "rules": "gale-m4/4"
+  },
+  "boundaries": {
+    "bytes": 131072,
+    "max": 262144,
+    "refused": 262145,
+    "limitedPace": 1851,
+    "threeScores": [
+      82500,
+      27500
+    ],
+    "rotation": [
+      72972,
+      45472
+    ],
+    "mixed": 7901
+  },
+  "author": {
+    "id": "85bbe5878fb915ce9d9147cef4a3e71d8873c2a03ad94efae0053d43823d1b44",
+    "source": "11d98bf64ad050c68653907962892f2b22f13aec9405b59dea5375dbb908bfff",
+    "cost": 28712,
+    "unoptimized": 53659,
+    "shared": [
+      {
+        "name": "$#0",
+        "uses": 2
+      }
+    ],
+    "namedSlots": {
+      "$护卫截止": "m0",
+      "$#0": "m1"
+    },
+    "chainVariables": 100,
+    "conflict": {
+      "$prior": "m0",
+      "$future": "m1"
+    },
+    "trace": "7500c51a94014d15c85595c1d8d7035c0f806579ec1b88ade5fd53ddd61ce8ca",
+    "override": {
+      "ordered": 99,
+      "target": 50,
+      "override": "ignore"
+    }
+  },
+  "samples": {
+    "inputs": 39,
+    "unique": 26
+  },
+  "timing": {
+    "cost": 260000,
+    "samples": 15,
+    "medianMs": 4.820400000000063,
+    "maxMs": 6.505300000000261
+  },
+  "records": {
+    "ids": [
+      0,
+      128,
+      32,
+      127,
+      255
+    ],
+    "step": 32,
+    "continued": "a7c3d95d19ed09fbcc2ed60ff8ef866301b18aa2f545567ea72babd3558ade82",
+    "cup": "fa77a5b290f17631fe78c2cfd16d790f1181a538e82306380142a9afd6068362",
+    "swap": "84c643d301fd1cde337a241c972cb8d741de9e3521e3bf41d28e044790eadc73",
+    "result": {
+      "winner": 0,
+      "reason": "commander",
+      "tick": 2265
+    }
+  }
+}

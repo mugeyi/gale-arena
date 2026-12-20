@@ -1,6 +1,7 @@
-import { currentCup } from './combat-v2/version.js'
+import { limits, profile, previous, sizeError, planBytes } from './plan-limits.js'
+import { currentCup, tacticalCup, capacityCup, previousCup } from './combat-v2/version.js'
 import { plans, validate, presets } from './orders.js'
-import { verifyProgram, budget } from './program.js'
+import { meterProgram } from './program.js'
 import { startBattle, finish, report, assertBattle } from './sim.js'
 import { summary } from './debrief.js'
 import { mergeMounts } from './mount-summary.js'
@@ -11,9 +12,12 @@ export const { format, api, rules } = currentCup
 
 function checkVersion(spec) {
   if (/^gale-cup\/[1-4]$/.test(spec?.format))
-    throw Error('历史赛事请在原版环境复算。本版仅支持战斗 V2 的 gale-cup/5。')
+    throw Error('历史赛事请在原版环境复算。本版仅支持战斗 V2。')
+  const profile = [currentCup, tacticalCup, capacityCup, previousCup].find(
+    (x) => x.format === spec?.format,
+  )
   check(
-    spec?.format === format && spec.api === api && spec.rules === rules,
+    profile && spec.api === profile.api && spec.rules === profile.rules,
     '赛事格式、策略接口或规则版本不符',
   )
 }
@@ -45,34 +49,66 @@ function canonical(x) {
   return x
 }
 export function parsePlan(bytes) {
-  check(bytes.byteLength <= 32768, '策略文件超过 32 KB')
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  check(bytes.byteLength <= limits.bytes, sizeError)
+  let plan
+  try {
+    plan = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+  } catch (err) {
+    if (bytes.byteLength > profile().bytes) throw Error(sizeError)
+    throw err
+  }
+  check(bytes.byteLength <= profile(plan).bytes, sizeError)
+  return plan
 }
-export async function inspectPlan(p) {
+export const inspectPlan = (p) => inspect(p, currentCup.api)
+async function inspect(p, api) {
+  const prior = api === previousCup.api
   check(
-    p && Object.keys(p).every((k) => ['name', 'program', 'rules'].includes(k)),
-    '策略仅接受 name、program、rules',
+    p &&
+      Object.keys(p).every((k) =>
+        ['name', 'program', 'unitProgram', 'planner', 'rules'].includes(k),
+      ),
+    '策略仅接受 name、program、unitProgram、planner、rules',
   )
-  check(encode(p).length <= 32768, '策略超过 32 KB')
+  check(planBytes(p) <= profile(p).bytes, sizeError)
   try {
     validate(p)
   } catch (err) {
-    if (Array.isArray(p.rules)) {
-      for (const [i, r] of p.rules.entries())
-        try {
-          validate({ ...p, rules: [r] })
-        } catch (e) {
-          throw Error('检查规则 ' + (i + 1) + ' 或公共程序 · ' + e.message)
-        }
+    if (
+      p.planner !== undefined ||
+      err.bill ||
+      !Array.isArray(p.rules) ||
+      p.rules.length > limits.rules
+    )
+      throw err
+    for (const [i, r] of p.rules.entries()) {
+      try {
+        validate({ ...p, rules: [r] })
+      } catch (e) {
+        const message = e.message.replace('rules[0]', 'rules[' + i + ']')
+        throw Error('检查规则 ' + (i + 1) + ' 或公共程序 · ' + message)
+      }
     }
     throw err
   }
   check(!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(p.name), '名称含控制字符')
+  const bill = meterProgram(p)
+  if (api !== currentCup.api) check(!bill.planner, 'planner 需要 gale-plan/8 与 gale-cup/8')
+  if (prior) check(bill.v5, '策略超出 gale-plan/5 的范围，请使用 gale-cup/8')
+  if (api === capacityCup.api)
+    check(!bill.tactical, '策略超出 gale-plan/6 的范围，请使用 gale-cup/8')
   return {
     name: p.name,
-    cost: verifyProgram(p),
-    budget,
-    id: await hash(canonical([p.program ?? [], p.rules])),
+    cost: prior ? bill.v5Cost : bill.cost,
+    budget: prior ? previous.budget : bill.budget,
+    id: await hash(
+      canonical([
+        p.program ?? [],
+        p.rules,
+        ...(p.unitProgram ? [p.unitProgram] : []),
+        ...(p.planner ? [p.planner] : []),
+      ]),
+    ),
   }
 }
 function unique(xs, max, label) {
@@ -92,7 +128,10 @@ export async function prepare(input) {
   const spec = structuredClone(input)
   const { entries, seeds, fields, slopes } = spec
   check(typeof slopes === 'boolean', 'slopes 必须为布尔值')
-  check(Array.isArray(entries) && entries.length >= 2 && entries.length <= 16, '请选 2 至 16 套策略')
+  check(
+    Array.isArray(entries) && entries.length >= 2 && entries.length <= 16,
+    '请选 2 至 16 套策略',
+  )
   unique(seeds, 64, '种子')
   check(
     seeds.every((n) => Number.isInteger(n) && n >= 0 && n <= 4294967295),
@@ -107,9 +146,12 @@ export async function prepare(input) {
   for (const [i, item] of entries.entries()) {
     const p = Number.isInteger(item) ? builtin[item] : item
     try {
-      const info = await inspectPlan(p)
+      const info = await inspect(p, spec.api)
       check(!players.some((v) => v.id === info.id), '重复策略，改名不算新版本')
-      check(!players.some((v) => v.name.trim().normalize() === info.name.trim().normalize()), '策略重名')
+      check(
+        !players.some((v) => v.name.trim().normalize() === info.name.trim().normalize()),
+        '策略重名',
+      )
       players.push(info)
       entries[i] = structuredClone(p)
     } catch (e) {
@@ -125,6 +167,16 @@ export async function prepare(input) {
 }
 function run(spec, { i, j, field, seed }, swap) {
   checkVersion(spec)
+  if (spec.api !== currentCup.api)
+    for (const k of [i, j]) {
+      const bill = meterProgram(spec.entries[k])
+      check(
+        !bill.planner &&
+          (spec.api === tacticalCup.api ||
+            (spec.api === previousCup.api ? bill.v5 : !bill.tactical)),
+        '策略与赛事版本不符',
+      )
+    }
   const counts = presets[field]
   return finish(
     startBattle(
@@ -185,7 +237,18 @@ export function mirror(a, b) {
         v.id === rider.mount,
       '换边人马绑定不符',
     )
-    for (const key of ['capacity', 'hp', 'dead', 'hit', 'loose', 'exit', 'path', 'speed', 'a', 'side'])
+    for (const key of [
+      'capacity',
+      'hp',
+      'dead',
+      'hit',
+      'loose',
+      'exit',
+      'path',
+      'speed',
+      'a',
+      'side',
+    ])
       check(v[key] === m[key], '换边坐骑不符 #' + m.id + ' ' + key)
     if (m.exit)
       check(
@@ -210,6 +273,14 @@ export function mirror(a, b) {
   const arrows = (s, swap) => s.arrows.map((p) => JSON.stringify(swap ? flipArrow(p) : p)).sort()
   check(JSON.stringify(arrows(a, true)) === JSON.stringify(arrows(b, false)), '换边在途箭不符')
   check(JSON.stringify(a.memory) === JSON.stringify(b.memory.slice().reverse()), '换边记忆不符')
+  check(
+    JSON.stringify(a.tactics) === JSON.stringify(b.tactics?.slice().reverse()),
+    '换边战术状态不符',
+  )
+  check(
+    JSON.stringify(a.tables) === JSON.stringify(b.tables?.slice().reverse()),
+    '换边策略数组不符',
+  )
   for (const u of a.units) {
     const v = b.units[other(u.id)]
     check(
@@ -262,7 +333,8 @@ export async function pair(spec, job) {
     kits: s.kits,
     bows: s.bows,
     mounts: s.mounts,
-    charges: a.events.filter((e) => e[1].startsWith('charge') && a.units[e[2]].team === team).length,
+    charges: a.events.filter((e) => e[1].startsWith('charge') && a.units[e[2]].team === team)
+      .length,
     shots: s.ranged.reduce((n, r) => n + r.fired, 0),
     hits: s.ranged.reduce((n, r) => n + r.hits, 0),
   }))
@@ -312,7 +384,9 @@ export function standings(players, rows) {
       for (const key of ['byRole', 'sources']) d[key].forEach((v, k) => (s[key][k] += v))
     }
   table.sort((a, b) => b.points - a.points)
-  table.forEach((p, i) => (p.rank = i && table[i - 1].points === p.points ? table[i - 1].rank : i + 1))
+  table.forEach(
+    (p, i) => (p.rank = i && table[i - 1].points === p.points ? table[i - 1].rank : i + 1),
+  )
   return table
 }
 export async function tournament(input, onProgress = () => {}) {

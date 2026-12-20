@@ -11,14 +11,15 @@ const options={
   unit:['unit','team','tick',...windowKeys]
 }
 const strings=['type','groupId','directionId','reason','field','outcome','ref','fileId']
-function filters(view,input,source) {
+function filters(view,input,source,version) {
+  const max=version===14?512:version===12||version===13?128:32
   check(Object.hasOwn(options,view),'view','未知查询')
   const q={}
   for(const k of Object.keys(input).sort()){
     check(k==='fileId'||options[view].includes(k),'filters','该视图不支持此筛选条件')
     const v=input[k]
     if(strings.includes(k)) check(typeof v==='string' && !!v,k)
-    else check(int(v,({team:1,column:63,rule:31,tick:2400,from:2400,to:2400})[k]),k)
+    else check(int(v,({team:1,column:2*max-1,rule:max-1,tick:2400,from:2400,to:2400})[k]),k)
     q[k]=v
   }
   if(q.fileId) check(q.fileId===source.sha256,'fileId','原件 SHA-256 不匹配')
@@ -48,7 +49,7 @@ export async function openBytes(bytes) {
       'roster, bindings, decision membership and flags, event times, HP balance and first zero, result',
     strategyInterpreter:false,environmentVerified:false,anomaly:!!data.info.warnings?.length}
   function query(view='inspect',input={}){
-    const q=filters(view,input,source)
+    const q=filters(view,input,source,file.version)
     const output=view==='inspect'?{level:'L4',views:data.kind==='cup'?['tournament','export']:['team','summary','group','unit','events','export']}:
       data.read(view==='export'&&data.kind==='cup'?'tournament':view,q)
     const hits=output.matches??output.columns??output.events

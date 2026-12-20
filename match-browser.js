@@ -265,11 +265,11 @@ try {
   for (const [kind, bytes, re] of [
     ['encoding', Buffer.from([255]), /UTF-8/],
     ['syntax', Buffer.from('{'), /JSON/],
-    ['size', Buffer.from(JSON.stringify(a) + ' '.repeat(32768)), /32 KB/],
+    ['size', Buffer.from(JSON.stringify(a) + ' '.repeat(131072)), /128 KiB/],
     ['private', { name: '越权', rules: [{ ...passive.rules[0], score: 'it.cmd' }] }, /观测/],
     [
       'cost',
-      { name: '过多', rules: [{ ...passive.rules[0], score: ['pace', 0, 0, 1, 0] }] },
+      { name: '过多', rules: [{ ...passive.rules[0], score: ['+', ['pace',0,0,1,0], ['+', ['pace',0,0,1,0], ['pace',0,0,1,0]]] }] },
       /预算/,
     ],
     ['extra', { ...a, unit: 4 }, /仅接受/],

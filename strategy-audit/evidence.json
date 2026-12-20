@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "head": "1a219db47dac25970d49053cdbccc67cfa897dbb",
+    "runtime": [
+      "v26.14.0",
+      "win32",
+      "x64"
+    ],
+    "engine": "d631796824e0d8054d12271f75e3439879840a65cadd2c86d0efdaf2ecbfcba2",
+    "kit": "Gale-Strategy-Kit-v24-CombatV2-r2.zip",
+    "manifest": "44b62ca60abf8ab0f0777a4be1971a48ba7c70d03a8bc6362ea9b525522e2542",
+    "api": "gale-plan/5",
+    "rules": "gale-m4/4",
+    "combat": 2,
+    "check": "8252a71eeb8788c94230cf5eb37f26657e910fe1bdc862cd0f7a2905045062ad",
+    "inspect": "752b2463d6608b16a377756d132d532b6b80b4b5641407995e0561a123dabd7b"
+  },
+  "census": {
+    "inputs": 39,
+    "unique": 26,
+    "medianCost": 8963,
+    "fullRegisters": 4,
+    "customScore": 9,
+    "withShadowed": 9,
+    "shadowedRules": 15,
+    "plans": [
+      {
+        "name": "铁壁推进",
+        "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+        "sources": [
+          "builtin/0",
+          "ironwall.json"
+        ],
+        "rules": 12,
+        "assignments": 6,
+        "written": 6,
+        "carry": 2,
+        "live": 5,
+        "compactBytes": 1231,
+        "cost": 3480,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "双翼奔袭",
+        "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+        "sources": [
+          "builtin/1"
+        ],
+        "rules": 12,
+        "assignments": 1,
+        "written": 1,
+        "carry": 1,
+        "live": 1,
+        "compactBytes": 842,
+        "cost": 1058,
+        "scores": [],
+        "shadowed": [
+          "rules[9]"
+        ]
+      },
+      {
+        "name": "诱敌回射",
+        "id": "6ee9c45b854ec05316de8306344bdb484eb94a7fe05f7a1567eaad14c7f893c3",
+        "sources": [
+          "builtin/2"
+        ],
+        "rules": 13,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 769,
+        "cost": 850,
+        "scores": [],
+        "shadowed": [
+          "rules[10]",
+          "rules[11]"
+        ]
+      },
+      {
+        "name": "游阵应变",
+        "id": "46ce65b1c4c76df9c2d0d7e6f203d085b04f18928940b9d18ef2c129c951374f",
+        "sources": [
+          "builtin/3",
+          "adaptive.json"
+        ],
+        "rules": 12,
+        "assignments": 7,
+        "written": 7,
+        "carry": 2,
+        "live": 4,
+        "compactBytes": 1216,
+        "cost": 2483,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "纵深反击",
+        "id": "d1833185b73a2957b83303adb29a9a4fc009a4a336e9a24c2384d138663fcd1e",
+        "sources": [
+          "builtin/4",
+          "reserve.json"
+        ],
+        "rules": 12,
+        "assignments": 12,
+        "written": 12,
+        "carry": 7,
+        "live": 11,
+        "compactBytes": 1734,
+        "cost": 31326,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "机动补位",
+        "id": "c9df88d718c2e24881c5e879ffbb690f489760a9c4eca89a610881ed1db1af68",
+        "sources": [
+          "builtin/5",
+          "response.json"
+        ],
+        "rules": 15,
+        "assignments": 15,
+        "written": 15,
+        "carry": 10,
+        "live": 14,
+        "compactBytes": 2484,
+        "cost": 39104,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "择机增援",
+        "id": "1944e0541ba083ea105b87976285aa658d17d7e78ac3e9683f23f2db2ba4d2bf",
+        "sources": [
+          "builtin/6",
+          "relief.json"
+        ],
+        "rules": 15,
+        "assignments": 15,
+        "written": 15,
+        "carry": 10,
+        "live": 14,
+        "compactBytes": 2742,
+        "cost": 42004,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "侧翼重整",
+        "id": "1d39f3bebb75d1c0fdda91481e0ae5ea2208c8714a262bd8d04bf02bc3c614f7",
+        "sources": [
+          "builtin/7",
+          "regroup.json"
+        ],
+        "rules": 15,
+        "assignments": 16,
+        "written": 16,
+        "carry": 11,
+        "live": 15,
+        "compactBytes": 3002,
+        "cost": 43267,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "步骑轮换",
+        "id": "5671ad4f3fc8ef4f150a794fe263b1387768c407dab1f38483431a798d0889c2",
+        "sources": [
+          "builtin/8",
+          "rotation.json"
+        ],
+        "rules": 15,
+        "assignments": 16,
+        "written": 16,
+        "carry": 11,
+        "live": 15,
+        "compactBytes": 3351,
+        "cost": 45472,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "依阵回射",
+        "id": "e6af76b1f992726c1942856b9ae70759205e2edfe764d4d42aa2ec7d53000571",
+        "sources": [
+          "builtin/9",
+          "anchored.json"
+        ],
+        "rules": 14,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 857,
+        "cost": 6200,
+        "scores": [],
+        "shadowed": [
+          "rules[11]",
+          "rules[12]"
+        ]
+      },
+      {
+        "name": "盾枪合阵",
+        "id": "82d2b00692c618f3ed28e7919360d9cf049288718d95557f58039b73ac57d4e6",
+        "sources": [
+          "builtin/10",
+          "paired.json"
+        ],
+        "rules": 16,
+        "assignments": 1,
+        "written": 1,
+        "carry": 1,
+        "live": 1,
+        "compactBytes": 1214,
+        "cost": 9525,
+        "scores": [],
+        "shadowed": [
+          "rules[13]",
+          "rules[14]"
+        ]
+      },
+      {
+        "name": "审势合阵",
+        "id": "409c555d11a178f23c95bb348f77e27e5460ea29a8bef5f091d6083f0fa87fd6",
+        "sources": [
+          "builtin/11",
+          "trend.json"
+        ],
+        "rules": 16,
+        "assignments": 7,
+        "written": 7,
+        "carry": 5,
+        "live": 6,
+        "compactBytes": 1542,
+        "cost": 9576,
+        "scores": [],
+        "shadowed": [
+          "rules[13]",
+          "rules[14]"
+        ]
+      },
+      {
+        "name": "归弦",
+        "id": "d5c565c52009603c0118b31ac7877dad85eecc66d0af853fc7eb59b8bbc54564",
+        "sources": [
+          "bow-plan.json",
+          "STRATEGY.md/json/2"
+        ],
+        "rules": 8,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 729,
+        "cost": 1300,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "短程回援",
+        "id": "a40945c8d3c58adf0c80f5f5576d7ac523bb1e83ab56706ca369a6175388e237",
+        "sources": [
+          "early.json"
+        ],
+        "rules": 15,
+        "assignments": 16,
+        "written": 16,
+        "carry": 11,
+        "live": 15,
+        "compactBytes": 3283,
+        "cost": 45022,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "近卫斜阵",
+        "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+        "sources": [
+          "example.json",
+          "STRATEGY.md/json/0"
+        ],
+        "rules": 8,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 527,
+        "cost": 550,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "观阵换翼",
+        "id": "a5edc1de78d630e92f26135add122a024ea26d1962e7e7bc78cd52f34feb8bf8",
+        "sources": [
+          "formation.json"
+        ],
+        "rules": 8,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 630,
+        "cost": 55850,
+        "scores": [
+          27500,
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "离鞍归列",
+        "id": "b8943fd49f25a89776d41119d4cc9372304cc5b6d9cd7a42e9419d1e23a558df",
+        "sources": [
+          "mount-plan.json"
+        ],
+        "rules": 14,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 1232,
+        "cost": 1652,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "半队重整",
+        "id": "eafada3be0f81dc0e55cca4a92363af0415aa1e987bc1e49e49418e12f19803b",
+        "sources": [
+          "partial.json"
+        ],
+        "rules": 15,
+        "assignments": 16,
+        "written": 16,
+        "carry": 11,
+        "live": 15,
+        "compactBytes": 3064,
+        "cost": 43767,
+        "scores": [
+          27500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "越线接敌",
+        "id": "8d6f30ebd8d8fbbc52d7d47d4289ed65e0dd3ada62bed9c8f6c8277c43c7116f",
+        "sources": [
+          "ride-initiative.json"
+        ],
+        "rules": 12,
+        "assignments": 1,
+        "written": 1,
+        "carry": 1,
+        "live": 1,
+        "compactBytes": 945,
+        "cost": 1808,
+        "scores": [],
+        "shadowed": [
+          "rules[9]"
+        ]
+      },
+      {
+        "name": "驰援短接",
+        "id": "03a316df5e53503181939fd39f352471316cccc1851af8663955872047f0a21d",
+        "sources": [
+          "ride-plan.json",
+          "STRATEGY.md/json/3"
+        ],
+        "rules": 7,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 509,
+        "cost": 900,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "择坡回旋",
+        "id": "f70d0219c9dbc7fe87ee98e92eaac09746daea56d33f9df0c0fa7e94f8537642",
+        "sources": [
+          "route.json"
+        ],
+        "rules": 17,
+        "assignments": 8,
+        "written": 8,
+        "carry": 5,
+        "live": 6,
+        "compactBytes": 1739,
+        "cost": 9880,
+        "scores": [],
+        "shadowed": [
+          "rules[14]",
+          "rules[15]"
+        ]
+      },
+      {
+        "name": "双翼·斜退",
+        "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b",
+        "sources": [
+          "wheel-plan.json"
+        ],
+        "rules": 20,
+        "assignments": 1,
+        "written": 1,
+        "carry": 1,
+        "live": 1,
+        "compactBytes": 2387,
+        "cost": 9058,
+        "scores": [],
+        "shadowed": [
+          "rules[17]"
+        ]
+      },
+      {
+        "name": "护翼回射",
+        "id": "355c34c9ddb06d5546f4fe6b4bb41b9dae51f5d1fced7dc0cdca0ee3a688ad84",
+        "sources": [
+          "wing.json"
+        ],
+        "rules": 15,
+        "assignments": 4,
+        "written": 4,
+        "carry": 2,
+        "live": 4,
+        "compactBytes": 1435,
+        "cost": 8868,
+        "scores": [],
+        "shadowed": [
+          "rules[12]",
+          "rules[13]"
+        ]
+      },
+      {
+        "name": "步行护卫",
+        "id": "1d312f5a69eef8666f92699cc90216a48cf3a8fb60ad2f47169f5ba9038f2a33",
+        "sources": [
+          "STRATEGY.md/json/1"
+        ],
+        "rules": 5,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 474,
+        "cost": 550,
+        "scores": [],
+        "shadowed": []
+      },
+      {
+        "name": "机动近卫",
+        "id": "add291c2bee7ccb5ae31410d5ce2b4ebf8af45c3012e133629147612f98edb90",
+        "sources": [
+          "STRATEGY.md/json/7"
+        ],
+        "rules": 4,
+        "assignments": 2,
+        "written": 2,
+        "carry": 1,
+        "live": 2,
+        "compactBytes": 427,
+        "cost": 23259,
+        "scores": [
+          22500
+        ],
+        "shadowed": []
+      },
+      {
+        "name": "轮换示例",
+        "id": "43dc520e3bb85103eb311409f51a4cedcb0b767601c5b2b7c7d4129c94fa79be",
+        "sources": [
+          "STRATEGY.md/json/9"
+        ],
+        "rules": 2,
+        "assignments": 0,
+        "written": 0,
+        "carry": 0,
+        "live": 0,
+        "compactBytes": 186,
+        "cost": 5401,
+        "scores": [],
+        "shadowed": []
+      }
+    ]
+  },
+  "limits": {
+    "largestAccepted": {
+      "rules": 32,
+      "assignments": 32,
+      "register": "m15",
+      "depth": 14,
+      "bytes": 32768,
+      "cost": 65536
+    },
+    "overByOneRejected": true,
+    "paceWithQuota": 92501,
+    "threeScores": 82500,
+    "extendedRotation": 72972,
+    "extraKey": {
+      "validate": true,
+      "inspectPlan": false
+    }
+  },
+  "wallAhead": [
+    {
+      "unhorsed": 0,
+      "ahead": 3,
+      "m0": 0,
+      "group": 10,
+      "leash": 3.3
+    },
+    {
+      "unhorsed": 1,
+      "ahead": 2,
+      "m0": 1,
+      "group": 3,
+      "leash": 1
+    }
+  ],
+  "hoist": {
+    "direct": 22950,
+    "cached": 303,
+    "tests": [
+      {
+        "lances": 0,
+        "matched": 0
+      },
+      {
+        "lances": 1,
+        "matched": 0
+      },
+      {
+        "lances": 2,
+        "matched": 0
+      },
+      {
+        "lances": 3,
+        "matched": 3
+      },
+      {
+        "lances": 4,
+        "matched": 3
+      }
+    ]
+  },
+  "reuse": {
+    "seed": 20261220,
+    "roster": [
+      14,
+      12,
+      10,
+      7,
+      6
+    ],
+    "slopes": false,
+    "original": "5671ad4f3fc8ef4f150a794fe263b1387768c407dab1f38483431a798d0889c2",
+    "compact": "7180822c4ef1388e29e81ac37d394f2ba96ae0177d7593f0e706f2bf330e0270",
+    "opponent": "a5edc1de78d630e92f26135add122a024ea26d1962e7e7bc78cd52f34feb8bf8",
+    "registers": [
+      16,
+      15
+    ],
+    "cost": 45472,
+    "runs": [
+      {
+        "side": 0,
+        "decisions": 216,
+        "tick": 2160,
+        "events": 1466,
+        "reportWithoutMemory": "de2410e9dc590cf331eb0fe28667515e2b94b3bd8cc640cd9c6cc3b785c0183a",
+        "scoring": [
+          {
+            "name": "步骑轮换",
+            "peak": 350,
+            "total": 26350,
+            "staticPairs": 2500
+          },
+          {
+            "name": "观阵换翼",
+            "peak": 850,
+            "total": 94170,
+            "staticPairs": 5000
+          }
+        ]
+      },
+      {
+        "side": 1,
+        "decisions": 216,
+        "tick": 2160,
+        "events": 1466,
+        "reportWithoutMemory": "5e45ad714306b775c72467fef6b6ab58dfa97e698e2a71609b0be2d2f695cf82",
+        "scoring": [
+          {
+            "name": "观阵换翼",
+            "peak": 850,
+            "total": 94170,
+            "staticPairs": 5000
+          },
+          {
+            "name": "步骑轮换",
+            "peak": 350,
+            "total": 26350,
+            "staticPairs": 2500
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -47,13 +47,14 @@ for (const change of [
   ...[
     { ...plans[0], name: '\u202e隐蔽' },
     { ...plans[0], role: 'red' },
-    { ...plans[1], rules: new Array(35).fill(plans[1].rules[0]) },
+    { ...plans[1], rules: new Array(129).fill(plans[1].rules[0]) },
     { name: '拒绝', rules: [{ group: '*', mode: 'attack', if: ['>', 'it.horse', 0] }] },
     { name: '拒绝', rules: [{ group: '*', mode: 'attack', score: 'it.cmd' }] },
   ].map((p) => ({ entries: [p, plans[1], plans[4]] })),
 ])
   await assert.rejects(() => prepareComparison({ ...base, ...change }))
 console.log('PASS setup validation, no hidden inputs or arbitrary programs')
+await prepareComparison({...base,entries:[{...plans[1],rules:new Array(35).fill(plans[1].rules[0])},plans[1],plans[4]]})
 const fresh = JSON.stringify(base)
 const variants = [
   {},

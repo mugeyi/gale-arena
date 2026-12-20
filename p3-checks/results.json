@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "engine": "2c5b482c66b6f468357da408736cd8b1963433ca5b729f53a1007e684a160b94",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64",
+    "format": "gale-cup/8",
+    "api": "gale-plan/8",
+    "rules": "gale-m4/4",
+    "tools": "0341c05651eacf77899a7b2adb38d2c47366af3e03f99ab5061545a70c833d15"
+  },
+  "compiled": {
+    "name": "巡隙合击",
+    "cost": 146665,
+    "budget": 1048576,
+    "id": "387ea83c5131a774684b8da4309e46491a4c783fb045837c998d7d484019de1a"
+  },
+  "controls": [
+    {
+      "name": "搜索对照",
+      "cost": 4556,
+      "budget": 262144,
+      "id": "be04728fceee1a8c81280e37436a0d2c986f6ca81592f60b183f7026cf1b9b91"
+    },
+    "检查规则 1 或公共程序 · program 最多 128 次赋值",
+    "检查规则 1 或公共程序 · program[0][1] · 不支持的表达式或观测字段"
+  ],
+  "limits": {
+    "max": 1048576,
+    "refused": 1048577,
+    "branch": 1105,
+    "bytes": 524288,
+    "column": 1023,
+    "cells": 8192,
+    "decisionMs": [
+      30.44290000000001,
+      22.621200000000016,
+      30.479899999999986
+    ]
+  },
+  "refused": {
+    "invalid": 48,
+    "oldOnly": 4,
+    "syntax": 9
+  },
+  "behavior": {
+    "loops": {
+      "@a": 5,
+      "@b": 10,
+      "@c": 1,
+      "@d": 5,
+      "@越界": 0
+    },
+    "order": 1,
+    "slotsAfterLoss": [
+      1,
+      4,
+      6,
+      8,
+      10
+    ],
+    "unrelated": [
+      2,
+      4,
+      0,
+      0
+    ]
+  },
+  "games": {
+    "checkpoints": [
+      {
+        "tick": 0,
+        "id": 0,
+        "point": 116,
+        "order": 4,
+        "group": 4,
+        "writes": 306
+      },
+      {
+        "tick": 120,
+        "id": 27,
+        "point": 152,
+        "order": 2,
+        "group": 2,
+        "writes": 306
+      },
+      {
+        "tick": 240,
+        "id": 0,
+        "point": 122,
+        "order": 0,
+        "group": 0,
+        "writes": 306
+      }
+    ],
+    "versions": [
+      14,
+      14
+    ],
+    "checkpoint": "78e6785e98c3cbe0db3d8a52a4f813ccfc286fa52d1c339ac51e3b88fea1ac6b",
+    "continued": "e76ceb888505c41ae8ae9b222ffeee46210c79bd5dc499a0749c270fadb25e66",
+    "cup": "95f357b0557cf0cc1ea83e71c718b7f5688ac4d0eb7da24faad1193af815bd4d",
+    "files": [
+      "8054a6df494a19ad63ddf5ebbb24e7f36d59e586b6c871d7dd525925061a9049",
+      "db6c8e0beaefaf207e65d48e8a59991b2d7bab92bb70659492ca696b0dba2025"
+    ],
+    "result": {
+      "winner": -1,
+      "reason": "timeout",
+      "tick": 2400
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "source": "gale-source/1",
+  "name": "前哨接应",
+  "functions": {
+    "距目标": {
+      "params": ["x","z"],
+      "body": ["hypot",["-","me.x","$x"],["-","me.z","$z"]]
+    }
+  },
+  "program": [
+    ["前哨人数",["signal","前哨","size"]],
+    ["已就位",["signal","前哨","u0"]],
+    ["近帅敌数",["countIn","enemies","lord.x","lord.z",14]],
+    ["接应",["and",[">","$前哨人数",0],[">",["*","$已就位",2],"$前哨人数"]]],
+    ["阶段",["max","$阶段",["if",["or","$近帅敌数",[">","time",14]],2,["if",["or","$接应",[">","time",8]],1,0]]]]
+  ],
+  "unitProgram": [
+    ["u0",["and",["member","前哨"],[">","me.x",-29]]],
+    ["u1",["if",["<","near",9],["min",20,["+","u1",1]],0]]
+  ],
+  "modules": {
+    "分兵": [
+      {"label":"选前哨","group":"guard","quota":4,"priority":["-",0,["call","距目标",-21,5]],"until":0.5,"assign":"前哨","mode":"move","at":[-21,5],"cols":4},
+      {"group":"guard","member":"前哨","if":["=","$阶段",0],"mode":"move","at":[-21,5],"cols":4},
+      {"group":"guard","member":"前哨","if":["=","$阶段",1],"mode":"hold","at":[-11,4],"cols":["max",1,"$前哨人数"],"leash":["if","u1",4,1]},
+      {"group":"guard","member":"前哨","assign":"","mode":"attack","targetLimit":2}
+    ],
+    "接应阵": [
+      {"group":["guard","pike"],"mode":"move","if":["<","$阶段",2],"at":[["if","$阶段",-12,-30],0],"cols":["if","$阶段",11,7],"gap":["if","$阶段",1.25,1.05]},
+      {"group":["bow","rider"],"mode":"kite","range":["if",[">","u1",2],16,13],"ignore":["if","$近帅敌数",0,2],"targetLimit":2,"score":["+",["call","距目标","it.x","it.z"],["*","it.claims",2]]}
+    ]
+  },
+  "rules": [
+    {"group":"lord","mode":"hold","at":[-26,0]},
+    {"use":"分兵"},
+    {"use":"接应阵"},
+    {"group":"lance","mode":"move","at":[-17,-13],"if":["=","$阶段",0]},
+    {"group":"*","mode":"attack","targetLimit":3}
+  ]
+}

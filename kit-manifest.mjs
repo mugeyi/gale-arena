@@ -2,21 +2,30 @@ import { readFileSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { sources } from './source-inputs.js'
+import {
+  extendedReportVersion,
+  tacticalReportVersion,
+  plannerReportVersion,
+} from './combat-v2/version.js'
 import { currentCup } from './arena.js'
 import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 
-export const name = 'Gale-Strategy-Kit-v24-CombatV2-r2.zip'
+export const name = 'Gale-Strategy-Kit-v27-CombatV2-r1.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '24.0.0+combat.2.2',
+  version: '27.0.0+combat.2.1',
   engines: { node: '>=24.2.0' },
 }
-const docs = ['STRATEGY.md', 'ARENA.md', 'KIT.md']
+const docs = ['STRATEGY.md', 'ARENA.md', 'KIT.md', 'AUTHORING.md']
 const files = new Set([
   ...docs,
+  'strategy/flank.source.json',
+  'strategy/relief.source.json',
+  'strategy/search.source.json',
+  ...Object.keys(sources(['strategy.js'])),
   'cup-v2.json',
   'cup-v2-small.json',
   'cup-small.json',
@@ -37,6 +46,9 @@ export const manifest = {
   version: spec.version,
   ...currentCup,
   reportVersion: demo.version,
+  extendedReportVersion,
+  tacticalReportVersion,
+  plannerReportVersion,
   movementVersion: demo.movementVersion,
   combatVersion: demo.combatVersion,
   engine: sha(JSON.stringify(engine)),

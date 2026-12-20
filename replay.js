@@ -1,5 +1,16 @@
+import { profile, previous, planBytes } from './plan-limits.js'
 import { currentRules } from './cavalry.js'
-import { combatVersion, movementVersion, reportVersion } from './combat-v2/version.js'
+import {
+  combatVersion,
+  movementVersion,
+  reportVersion,
+  extendedReportVersion,
+  currentCup,
+  capacityCup,
+  tacticalReportVersion,
+  tacticalCup,
+  plannerReportVersion,
+} from './combat-v2/version.js'
 import { sampleStride, copyStride } from './horse-clock.js'
 import { rankTurn } from './orders.js'
 import { step, startBattle, assertBattle, report, limit } from './sim.js'
@@ -55,6 +66,14 @@ export function recording(start) {
   }
 }
 
+function wireVersion(b) {
+  if (b.tables) return { version: plannerReportVersion, api: currentCup.api }
+  if (b.tactics) return { version: tacticalReportVersion, api: tacticalCup.api }
+  if (b.memory[0].length > previous.registers)
+    return { version: extendedReportVersion, api: capacityCup.api }
+  return { version: reportVersion }
+}
+
 export function archive(b) {
   assertBattle(b)
   if (
@@ -75,7 +94,7 @@ export function archive(b) {
     ...(b.rankReturn ? { rankReturn: true } : {}),
     ...(b.rankMerge ? { rankMerge: true } : {}),
     ...(b.bypass ? { bypass: true } : {}),
-    version: reportVersion,
+    ...wireVersion(b),
     seed: b.seed,
     counts,
     plans: b.plans,
@@ -84,9 +103,18 @@ export function archive(b) {
 }
 export function checkReportVersion(file) {
   if (Number.isInteger(file?.version) && file.version >= 2 && file.version < reportVersion)
-    throw Error('历史战报 v' + file.version + ' 请在原版环境复算。本版仅支持战斗 V2 的 v11 战报。')
+    throw Error(
+      '历史战报 v' + file.version + ' 请在原版环境复算。本版仅支持战斗 V2 的 v11 至 v14 战报。',
+    )
   if (
-    file?.version !== reportVersion ||
+    !(
+      (file?.version === reportVersion && !Object.hasOwn(file, 'api')) ||
+      (file?.version === extendedReportVersion && file.api === capacityCup.api) ||
+      (file?.version === tacticalReportVersion && file.api === tacticalCup.api) ||
+      (file?.version === plannerReportVersion && file.api === currentCup.api)
+    ) ||
+    (file.version === plannerReportVersion) !== Object.hasOwn(file, 'tables') ||
+    file.version >= tacticalReportVersion !== Object.hasOwn(file, 'tactics') ||
     file.combatVersion !== combatVersion ||
     file.movementVersion !== movementVersion ||
     file.ruleset !== currentRules ||
@@ -101,7 +129,7 @@ export function checkReportVersion(file) {
       'legacyBypass',
     ].some((key) => Object.hasOwn(file, key))
   )
-    throw Error('战报格式或版本不符，需 v11、战斗 V2、移动版本 1 和规则 63')
+    throw Error('战报格式或版本不符，需 v11 至 v14、战斗 V2、移动版本 1 和规则 63')
 }
 // Never trust saved world state. Rebuild from the inputs, then compare.
 export function restore(file) {
@@ -120,13 +148,14 @@ export function restore(file) {
     file.seed > 4294967295 ||
     !Array.isArray(file.plans) ||
     file.plans.length !== 2 ||
-    file.plans.some((p) => new TextEncoder().encode(JSON.stringify(p)).length > 32768) ||
+    file.plans.some((p) => planBytes(p) > profile(p).bytes) ||
     !Array.isArray(file.counts) ||
     file.counts.length !== 2 ||
     !file.counts.every(Array.isArray)
   )
     throw Error('战报格式或版本不符')
   const b = startBattle(file.seed, ...file.plans, ...file.counts, file.slopes)
+  if (file.version !== wireVersion(b).version) throw Error('策略与战报容量版本不符')
   if (!!file.rankTurns !== !!b.rankTurns) throw Error('战报换排标记与命令不符')
   const tape = recording(b)
   while (b.tick < file.tick && !b.result) {
@@ -138,7 +167,8 @@ export function restore(file) {
   if (!!file.rankReturn !== !!b.rankReturn) throw Error('战报回正标记与命令不符')
   const clean = report(b)
   for (let k of Object.keys(clean))
-    if (JSON.stringify(clean[k]) !== JSON.stringify(file[k])) throw Error('战报与本地复算不一致 · ' + k)
+    if (JSON.stringify(clean[k]) !== JSON.stringify(file[k]))
+      throw Error('战报与本地复算不一致 · ' + k)
   return { b, tape }
 }
 

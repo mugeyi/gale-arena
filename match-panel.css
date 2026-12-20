@@ -713,3 +713,31 @@ body:has(#result:not([hidden])) #phase {
     padding-inline: 5px;
   }
 }
+
+.match .plan-bill {
+  margin-top: 12px;
+  border-block: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.match .plan-bill summary { cursor: pointer; color: var(--gold); }
+.match .plan-bill section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 8px;
+}
+.match .plan-bill article {
+  padding: 10px 14px;
+  border-left: 2px solid #df9678;
+  background: #0e191e85;
+  overflow-wrap: anywhere;
+}
+.match #bill1 { border-color: #76b6cc; }
+.match .plan-bill article > span { display: block; color: #c9d6d2; }
+.match .plan-bill meter { width: 100%; accent-color: #a3c3ac; }
+.match .plan-bill meter::-webkit-meter-bar { background: #314143; border: 0; }
+.match .plan-bill meter::-webkit-meter-optimum-value { background: #df9678; }
+.match #bill1 meter::-webkit-meter-optimum-value { background: #76b6cc; }
+.match .plan-bill .warning { color: #ffce89; }

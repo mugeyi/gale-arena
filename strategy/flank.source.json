@@ -1,0 +1,32 @@
+{
+  "source": "gale-source/1",
+  "name": "三路策应",
+  "functions": {
+    "距离": {"params": [], "body": ["hypot", ["-", "it.x", "me.x"], ["-", "it.z", "me.z"]]},
+    "权衡": {"params": ["指标", "权重"], "body": ["+", ["call", "距离"], ["*", "$指标", "$权重"]]},
+    "敌骑多": {"params": [], "body": [">", ["sum", "enemies", ["and", ["=", "it.role", 3], "it.mounted"]], 2]}
+  },
+  "program": [
+    ["护卫截止", ["if", ["<", "danger", 10], ["+", "time", 4], "$护卫截止"]]
+  ],
+  "modules": {
+    "护卫": [
+      {"label":"守帅","group":"lord","mode":"hold","at":[-22,0]},
+      {"label":"接防","group":"guard","mode":"hold","anchor":"lord","at":[3,0],"cols":4,
+       "if":["<","time","$护卫截止"],"quota":4,
+       "priority":["if",["=","prev",["ref","接防"]],1000,"me.hp"]}
+    ],
+    "两翼": [
+      {"group":"lance","mode":"attack","score":["call","权衡","it.braced",10]},
+      {"group":"rider","mode":"kite","range":12,"score":["call","权衡","it.hp",0.1]}
+    ]
+  },
+  "rules": [
+    {"use":"护卫"},
+    {"group":"pike","mode":"hold","at":[-6,0],"if":["call","敌骑多"],"cols":8},
+    {"group":"guard","mode":"hold","at":[-8,0],"if":["call","敌骑多"],"cols":7},
+    {"use":"两翼"},
+    {"group":"bow","mode":"kite","range":15,"score":["call","权衡","it.actual",0.7]},
+    {"group":"*","mode":"attack"}
+  ]
+}

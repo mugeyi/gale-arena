@@ -1,0 +1,192 @@
+{
+  "baseline": "1a219db47dac25970d49053cdbccc67cfa897dbb",
+  "date": "2026-12-20",
+  "node": "v26.14.0",
+  "engine": "2c5b482c66b6f468357da408736cd8b1963433ca5b729f53a1007e684a160b94",
+  "kit": "Gale-Strategy-Kit-v27-CombatV2-r1.zip",
+  "manifest": "ee37338f013b7dcde77fe5f0d231cdb8717d35c2f035ee41ff283a67064bb0b3",
+  "logs": ".experiments/plan8-cPtkp3",
+  "commands": [
+    {
+      "command": "npm.cmd run test:core",
+      "log": ".experiments/plan8-cPtkp3/core.log",
+      "sha256": "45ec17fa155feff921c11c970ab02956ea31d43adab114ea254b0fc403675b37",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:m42",
+      "log": ".experiments/plan8-cPtkp3/movement.log",
+      "sha256": "809d34f88cfb9206fc38f01501dacb993d5ab99ea1387ec00e4ad38f36bbdecb",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:static",
+      "log": ".experiments/plan8-cPtkp3/static.log",
+      "sha256": "f79b8dc4b6be65c86162d6a43b9d13fff804eef662e8f87039043bcb65a2fc7d",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:strategy",
+      "log": ".experiments/plan8-cPtkp3/authors.log",
+      "sha256": "4fc8304390e9b971adfc2e36cedaab3c9fdcfaa74aa63acabe9a8f35552d95b8",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:inputs",
+      "log": ".experiments/plan8-cPtkp3/inputs.log",
+      "sha256": "74c9674459cf25c9e53b8f342be1c0f50957d796bf914f19ae9b85387e95a636",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:tactics",
+      "log": ".experiments/plan8-cPtkp3/tactics.log",
+      "sha256": "0ce142546d9848bfba67c095ebbc471fa24a56cfb0a4169ee2988534aff9ada6",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:planner",
+      "log": ".experiments/plan8-cPtkp3/planner.log",
+      "sha256": "e5da34dc1b102cf0d790497e959a5669377dd9c56a29e3547849762b2eca00e9",
+      "status": 0
+    },
+    {
+      "command": "node cup.js verify .experiments/formal-v2-watch-cup-1797738649718/cup.json",
+      "log": ".experiments/plan8-cPtkp3/v6.log",
+      "sha256": "d5d4167d4f70ed9deecc8e69540609c4c657b8db546e849390ce636d42d32084",
+      "status": 0
+    },
+    {
+      "command": "node cup.js verify .experiments/plan7-8feFtW/event.json",
+      "log": ".experiments/plan8-cPtkp3/v7.log",
+      "sha256": "24adb29dda8a549d2728ceb8a4f4f06a58b19da14935210c2b6020b2079001b1",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser",
+      "log": ".experiments/plan8-cPtkp3/browser-final.log",
+      "sha256": "258c85929fbbcb659db1ad745cac93b66a75cda804dade9a2c4052e7a9569441",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser:duo",
+      "log": ".experiments/plan8-cPtkp3/duo-final.log",
+      "sha256": "4da9cc73ef79e071da714eebdb3bddef703942bb4327b4a0558c1378f21cdcc6",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser:cup",
+      "log": ".experiments/plan8-cPtkp3/cup-final.log",
+      "sha256": "42e1a18c40a1cad3a2df660c7f41d02ea97cfa456ac5bf23cb6d9688f089ec1e",
+      "status": 0
+    },
+    {
+      "command": ".\\build-kit.ps1",
+      "log": ".experiments/plan8-cPtkp3/build.log",
+      "sha256": "f2cc442ba0e9d05429f44efc440f7381407a14ae6bd14487d07bda0d72123232",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:kit",
+      "log": ".experiments/plan8-cPtkp3/kit.log",
+      "sha256": "1185fff5a52eb1cd28079dc65027e2e9effbf68b7e0de44bf34df0a9f5cd5eeb",
+      "status": 0
+    },
+    {
+      "command": "node strategy-checks/previous.mjs",
+      "log": ".experiments/plan8-cPtkp3/migration.log",
+      "sha256": "bd86b88acd8423d4f4bf908bae812ab7091c0cc126b8caaa0006f6caf859ccc1",
+      "status": 0
+    },
+    {
+      "command": "node p3-checks/compatibility.mjs",
+      "log": ".experiments/plan8-cPtkp3/compatibility.log",
+      "sha256": "0d206e49373f202e3c33a0575893d0195929197c7e38678d56a52a6b19e26acc",
+      "status": 0
+    },
+    {
+      "command": "node league.js 17 p3-checks/search.json 1 .experiments/plan8-cPtkp3/match.json",
+      "log": ".experiments/plan8-cPtkp3/match.log",
+      "sha256": "c681873489757577af19bfc3d64ec46896b58f080b69e62f89566e20cecb267d",
+      "status": 0
+    },
+    {
+      "command": "node cup.js run cup-v2-small.json .experiments/plan8-cPtkp3/event.json p3-checks/search.json trend.json",
+      "log": ".experiments/plan8-cPtkp3/event.log",
+      "sha256": "1b4f5f355c1d7dbb9e30f56483cbdc38f72ad8894612c60abdb05e9b49bd9825",
+      "status": 0
+    },
+    {
+      "command": "node cup.js verify .experiments/plan8-cPtkp3/event.json",
+      "log": ".experiments/plan8-cPtkp3/proof.log",
+      "sha256": "b9126ad0df02858196641842049b2dc1dff0f930259d588b98a09a59305b2e1c",
+      "status": 0
+    },
+    {
+      "command": "node --import ./replay-analysis/guard.mjs replay-analysis/cli.mjs inspect .experiments/plan8-cPtkp3/match.json --json",
+      "log": ".experiments/plan8-cPtkp3/inspectMatch.log",
+      "sha256": "e345720216ce27457bab573da131e08523262690e91c983db6ccc51958cd2cb2",
+      "status": 0
+    },
+    {
+      "command": "node --import ./replay-analysis/guard.mjs replay-analysis/cli.mjs inspect .experiments/plan8-cPtkp3/event.json --json",
+      "log": ".experiments/plan8-cPtkp3/inspectCup.log",
+      "sha256": "a9ddd85c4cfae1db934ea34dc706d2acef61787fa8ad1fd3b2c1636ccf0430a9",
+      "status": 0
+    },
+    {
+      "command": "node strategy.js trace 17 p3-checks/search.json 1 27 120",
+      "log": ".experiments/plan8-cPtkp3/trace.log",
+      "sha256": "f351dbcbbee0a676674ad2e087d56d89534c0fa2cc86cebb2b5fe40c6bc603e3",
+      "status": 0
+    }
+  ],
+  "browser": {
+    "browser": {
+      "dir": ".experiments/formal-v2-browser-only-1797741722533",
+      "sha256": "9c0f322fd9bb222c53da163818109d0db1cffdeceb92dc5108cecbcce8df8aab"
+    },
+    "duo": {
+      "dir": ".experiments/formal-v2-watch-duo-1797741724865",
+      "sha256": "7f18dc9ddf780f8b885ee686f517795c4b54e664f518c8573c97588df148a8d2"
+    },
+    "cup": {
+      "dir": ".experiments/formal-v2-watch-cup-1797741764608",
+      "sha256": "55b66751dfb4044bc063b19d15232cb95c8245541917496c00be2d4b70da3972"
+    }
+  },
+  "files": {
+    ".experiments/formal-v2-watch-cup-1797738649718/cup.json": "9c412a7a5fcb272fa0a5b7f7fd2a1e2400828a53e6ad3227bb3107438c9e4250",
+    ".experiments/plan7-8feFtW/event.json": "d5503c32de5a344c8bf59b13a9f83e6a8ea1e30930ccd3ebc108ce15a2242bf1",
+    ".experiments/plan8-cPtkp3/event.json": "c3024289f43ca49e2339c988e6912bcd4db2b8a004ba812df5f69832854a299e",
+    ".experiments/plan8-cPtkp3/match.json": "6d122c5fad748d0c58febb5ffa23a109bcad0a957c0e62508dead82905bf2747",
+    "ARCHITECTURE.md": "acc127b8cc544fdad9e303560171e9afb9feba185f9ef7e4747fc3d3ce79977d",
+    "DECISIONS.md": "a4b6d0aa37f4e803f36ac7ea2d03bb8563c9d72e3931a293631ce35883a235c7",
+    "Gale-Strategy-Kit-v27-CombatV2-r1.zip": "085812ce7f22d8e29d898e0628d17648fb5ddc20a302ed06fa9e8b284d7684fe",
+    "README.md": "afd6fbd6b628bea06b523fc56b5c3cb550f2f9fad27ecb300dc4e5ea5c71ef8d",
+    "ROADMAP.md": "d6b91a5152558f44a7dbe37808625588477d9f9e1cbbece091930dd69d21f0f0",
+    "build-kit.ps1": "9e46222640dfcf4bba9afd9f393bc77e485e46361260917e8a6620362836476e",
+    "combat-acceptance/watch.mjs": "7b3a2bb11849efe514a10396f53e3b83a5136632854ab24ca68e7b5b37c54e8e",
+    "combat-browser.mjs": "a64f744529f5174bc9c6d4b931f35fd4a14e8e7da9faa074971ec00a052a09a8",
+    "combat-tests.mjs": "f5fc33eefd861d231d42ef187fe5d690b0a2b77d47699c6b4ac32bae91c4747e",
+    "index.html": "602301746de561ec592494cb227c035b83aeb9406f1663dfb7ba9cf96654b4f8",
+    "kit-check.mjs": "7b8b1bd60196c1d0407b6d5bd3ad92d64826bf01c784a886f4755e0d8d5a71a6",
+    "kit-manifest.mjs": "0d80de57e241fc80bddad2d9561390868245937d00f7c715c12e22dc2f33573c",
+    "match-panel.css": "4541e2766da27493aa4fdc7eadda42a4300dfbd75d3d5e1c803cf46a8f1ffdc3",
+    "p2-checks/evidence.json": "e832bb6fb36f61caf637171c91ae9666f286c2e0cba1f3894bd362e8d1310ac5",
+    "p2-checks/test.mjs": "16f50cb95aee890defc22d899568cd9db308507cd7eb482fca31c74529f02a86",
+    "p3-checks/README.md": "2dcd7e86fc5298668b50b1e6570513e971976c47d7e140b1eda79483db4fa945",
+    "p3-checks/baseline.json": "e8554ea19982658b515fa9b6490bbce9886a3a66b03e7a121bb6fd3b10285ab2",
+    "p3-checks/compatibility.mjs": "8c7b9f235b48392060baace63f95d5e27f0195d85c2123e39cb4889438f3afb4",
+    "p3-checks/fixtures.mjs": "47a1ee90743049f5c9f33ce06417008e9012dd8e5489cfec4293b36b2dea98e1",
+    "p3-checks/previous.json": "b395564489b1d8986ed374e5d90f559071922b8438ab22eeaab73fcb1a8015d2",
+    "p3-checks/results.json": "7f5502e69d0d4260fc6abc76475f604418739a0e8a78ecc33624760499089a93",
+    "p3-checks/search.json": "b401eea9af11a957904276a9cefd19c04ab7d3e23e8fe6cfa9e2779ac429e519",
+    "p3-checks/test.mjs": "31acff2610f641d5187366032f7b0bed9955bcf2c832c040c8f3b3e716a0d07b",
+    "p3-checks/verify.mjs": "8f16b445348bcdf2c9d572aeb155b3ce63a27f50c0c5de73a2a35789d573d085",
+    "package-lock.json": "5928d1d56422b1f84c509b03e0d7b66099f687fa8a8a0fe1b409a061bfdac041",
+    "package.json": "e7ea0897e2d5d9f01d43e61e4471c38a39f53cabc4fb67ff013a8c77932f0a2e",
+    "replay-analysis/README.md": "40de531325cbbb471a3aabbc3e01c665401d5a183bedfaa3fc93feea9911687c",
+    "strategy-checks/evidence.json": "4ccee44ab00d694a70c731dd03d5d87226394a0ac12ad21ddc7537dfc0d906de",
+    "strategy-checks/test.mjs": "0cb664da392e896f99186e5dc208d88e597be60ee9086c5e51832a39f680b6a2"
+  }
+}

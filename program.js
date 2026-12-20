@@ -1,7 +1,18 @@
+import { declarations, weigh, readable, lookup, math } from './planner.js'
+import {
+  profile,
+  previous,
+  isRegister,
+  planBytes,
+  isTag,
+  isUnitRegister,
+  formationFields,
+  personalFields,
+} from './plan-limits.js'
 import { ground, uphill } from './terrain.js'
 import { shieldLine, survey, localNames, travelTime } from './local.js'
 // Numeric expression interpreter. Static worst-case metering, no host calls or arbitrary property access.
-export const budget = 65536
+export const budget = profile().budget
 const ops = new Map(
   Object.entries({
     '+': (a, b) => a + b,
@@ -36,35 +47,56 @@ const fields = new Set([
   'enemy.z',
   'enemy.hp',
 ])
-const register = /^m(?:[0-9]|1[0-5])$/
 const folds = ['sum', 'least', 'most']
-const bounded = (x) => Math.round(Math.max(-1e6, Math.min(1e6, x)) * 1e5) / 1e5 || 0
-export function verifyProgram(p, current = true, archery = current, horses = archery) {
+export const bounded = (x) => Math.round(Math.max(-1e6, Math.min(1e6, x)) * 1e5) / 1e5 || 0
+// One traversal supplies both the official admission decision and the author's bill.
+// The v5 sum is retained for verifying existing V2 tournaments and identifying v11 inputs.
+export function meterProgram(p, current = true, archery = current, horses = archery) {
+  const limits = profile(p),
+    budget = limits.budget
+  const model = p.planner === undefined ? null : declarations(p.planner)
+  let phase = 'program'
+  const items = [],
+    scores = []
   let cost = 0,
     wall = false,
-    local = false
+    local = false,
+    tactical = !!model,
+    depthMax = 0,
+    highest = -1
+  const remember = (name) => {
+    highest = Math.max(highest, Number(name.slice(1)))
+  }
   function check(e, scale, self = false, item = false, depth = 0) {
     cost += scale
-    if (cost > budget) throw Error('策略超过每轮 65536 条表达式指令预算')
-    if (depth > 14) throw Error('表达式嵌套超过 14 层')
+    if (depth > limits.depth) throw Error('表达式嵌套超过 ' + limits.depth + ' 层')
+    depthMax = Math.max(depthMax, depth)
     if (typeof e === 'number' && Math.abs(e) <= 1e6) return
     if (typeof e === 'string') {
       if (['wall.x', 'wall.z', 'wall.size', 'wall.width', 'wall.ahead'].includes(e)) {
-        if (!wall) cost += 3000
         wall = true
-        if (cost > budget) throw Error('策略超过每轮 65536 条表达式指令预算')
         return
       }
       if (
         ['alert.x', 'alert.z', 'alert.deficit'].includes(e) ||
         (self && localNames.some((k) => e === 'me.' + k))
       ) {
-        if (!local) cost += 5000
         local = true
-        if (cost > budget) throw Error('策略超过每轮 65536 条表达式指令预算')
         return
       }
-      if (fields.has(e) || register.test(e)) return
+      if (
+        model &&
+        ((self && e === 'me.slot') ||
+          (item && e === 'it.slot') ||
+          (e.startsWith('@') && readable(model, e, self, phase)))
+      )
+        return
+      if (isRegister(e)) return remember(e)
+      if ((self && isUnitRegister(e)) || (item === 'score' && e === 'it.claims')) {
+        tactical = true
+        return
+      }
+      if (fields.has(e)) return
       if (
         horses &&
         ((self && ['me.rising', 'me.unhorsed', 'me.recover', 'me.horse', 'me.top'].includes(e)) ||
@@ -103,9 +135,38 @@ export function verifyProgram(p, current = true, archery = current, horses = arc
     }
     if (Array.isArray(e)) {
       let [op, ...args] = e
+      if (model && op === 'get' && args.length === 2 && model.tables.has(args[0]))
+        return check(args[1], scale, self, item, depth + 1)
+      if (model && math.has(op) && math.get(op).length === args.length) {
+        for (const a of args) check(a, scale, self, item, depth + 1)
+        return
+      }
+      if (op === 'member' && self && args.length === 1 && (args[0] === '' || isTag(args[0]))) {
+        tactical = true
+        return
+      }
+      if (
+        op === 'signal' &&
+        args.length === 2 &&
+        isTag(args[0]) &&
+        (['size', 'cx', 'cz', 'hp'].includes(args[1]) || isUnitRegister(args[1]))
+      ) {
+        tactical = true
+        return
+      }
+      if (
+        op === 'countIn' &&
+        !item &&
+        args.length === 4 &&
+        ['allies', 'enemies'].includes(args[0])
+      ) {
+        tactical = true
+        cost += scale * 50
+        for (const a of args.slice(1)) check(a, scale, self, false, depth + 1)
+        return
+      }
       if ((op === 'height' && args.length === 2) || (op === 'pace' && args.length === 4)) {
         cost += scale * (op === 'height' ? 12 : 32)
-        if (cost > budget) throw Error('策略超过每轮 65536 条表达式指令预算')
         for (const a of args) check(a, scale, self, item, depth + 1)
         return
       }
@@ -114,7 +175,12 @@ export function verifyProgram(p, current = true, archery = current, horses = arc
         for (const a of args) check(a, scale, self, item, depth + 1)
         return
       }
-      if (folds.includes(op) && args.length === 2 && ['allies', 'enemies'].includes(args[0]) && !item)
+      if (
+        folds.includes(op) &&
+        args.length === 2 &&
+        ['allies', 'enemies'].includes(args[0]) &&
+        !item
+      )
         return check(args[1], scale * 50, self, true, depth + 1)
       if (ops.has(op) && ops.get(op).length === args.length) {
         for (let a of args) check(a, scale, self, item, depth + 1)
@@ -123,31 +189,164 @@ export function verifyProgram(p, current = true, archery = current, horses = arc
     }
     throw Error('不支持的表达式或观测字段')
   }
-  if (p.program !== undefined) {
-    if (!Array.isArray(p.program) || p.program.length > 32) throw Error('program 最多 32 次赋值')
-    for (let a of p.program) {
-      if (!Array.isArray(a) || a.length !== 2 || typeof a[0] !== 'string' || !register.test(a[0]))
-        throw Error('仅允许写 m0 至 m15')
-      check(a[1], 1)
+  function statementCost(expr, path, self) {
+    cost = 0
+    try {
+      check(expr, 1, self)
+    } catch (err) {
+      throw Error(path + ' · ' + err.message)
+    }
+    return cost
+  }
+  function field(path, expr, scale, self, rule) {
+    cost = 0
+    try {
+      check(expr, scale, self, rule ? 'score' : false)
+    } catch (err) {
+      throw Error(path + ' · ' + err.message)
+    }
+    const row = { path, cost }
+    items.push(row)
+    if (rule) {
+      // Each actor gets at most one winning rule. A preferred target type can
+      // fall back to all enemies, so keep 50 targets even on a narrow filter.
+      const cap =
+        typeof rule.quota === 'number' ? Math.max(0, Math.min(50, Math.floor(rule.quota))) : 50
+      const lordOnly =
+        rule.group === 'lord' ||
+        (Array.isArray(rule.group) && rule.group.every((g) => g === 'lord'))
+      row.capacity = lordOnly ? Math.min(1, cap) : cap
+      // Per-candidate reservation checks belong to the same 50 winning
+      // actors as scoring. Do not allocate a second team to each rule.
+      if ('targetLimit' in rule) {
+        row.reservation = 50
+        if ('score' in rule) cost++
+      }
+      row.perActor = cost * 50
+      scores.push(row)
     }
   }
-  for (let r of p.rules) {
-    if ('quota' in r) check(r.quota, 1)
+  if (p.program !== undefined) {
+    if (!Array.isArray(p.program) || p.program.length > limits.assignments)
+      throw Error('program 最多 ' + limits.assignments + ' 次赋值')
+    for (const [i, a] of p.program.entries()) {
+      if (!Array.isArray(a) || a.length !== 2 || !isRegister(a[0]))
+        throw Error('program[' + i + '] 仅允许写 m0 至 m' + (limits.registers - 1))
+      remember(a[0])
+      field('program[' + i + '][1]', a[1], 1, false)
+    }
+  }
+  phase = 'team'
+  if (model) weigh(p.planner, phase, model, statementCost, items, p.rules.length)
+  phase = 'unitProgram'
+  if (p.unitProgram !== undefined) {
+    tactical = true
+    if (
+      !Array.isArray(p.unitProgram) ||
+      p.unitProgram.length < 1 ||
+      p.unitProgram.length > limits.unitAssignments
+    )
+      throw Error('unitProgram 需要 1 至 ' + limits.unitAssignments + ' 次赋值')
+    for (const [i, a] of p.unitProgram.entries()) {
+      if (!Array.isArray(a) || a.length !== 2 || !isUnitRegister(a[0]))
+        throw Error('unitProgram[' + i + '] 仅允许写 u0 至 u15')
+      field('unitProgram[' + i + '][1]', a[1], 50, true)
+    }
+  }
+  phase = 'unit'
+  if (model) weigh(p.planner, phase, model, statementCost, items, p.rules.length)
+  phase = 'rules'
+  for (const [i, r] of p.rules.entries()) {
+    const prefix = 'rules[' + i + '].'
+    for (const k of ['member', 'assign'])
+      if (k in r) {
+        if (r[k] !== '' && !isTag(r[k])) throw Error(prefix + k + ' 需要编组名或空串')
+        tactical = true
+        items.push({ path: prefix + k, cost: 50 })
+      }
+    for (const k of [...formationFields, ...personalFields]) {
+      if (!(k in r) || (typeof r[k] === 'number' && k !== 'targetLimit')) continue
+      tactical = true
+      const shared = formationFields.includes(k)
+      field(prefix + k, r[k], shared ? 1 : 50, !shared)
+    }
+    if ('targetLimit' in r && !('score' in r)) field(prefix + 'claims', 1, 1, true, r)
+    if ('quota' in r) field(prefix + 'quota', r.quota, 1, false)
     if ('priority' in r) {
       if (!('quota' in r)) throw Error('priority 需要 quota')
-      check(r.priority, 50, true)
+      field(prefix + 'priority', r.priority, 50, true)
     }
-    if ('if' in r) check(r.if, 50, true)
-    if ('score' in r) check(r.score, 2500, true, true)
-    if ('face' in r) check(r.face, 50, true)
-    if (r.at) for (let e of r.at) check(e, 50, true)
+    if ('if' in r) field(prefix + 'if', r.if, 50, true)
+    if ('score' in r) field(prefix + 'score', r.score, 1, true, r)
+    if ('face' in r) field(prefix + 'face', r.face, 50, true)
+    if (r.at) for (const [j, e] of r.at.entries()) field(prefix + 'at[' + j + ']', e, 50, true)
   }
-  return cost
+  // Fill 50 slots from the most expensive rule first, never discounting
+  // repeated candidate tests (if/priority) or either arm of a conditional.
+  let slots = 50
+  for (const row of scores.sort((a, b) => b.perActor - a.perActor)) {
+    row.charged = Math.min(row.capacity, slots)
+    slots -= row.charged
+    row.cost = row.perActor * row.charged
+  }
+  const shared = { wall: wall ? 3000 : 0, survey: local ? 5000 : 0 }
+  if (tactical) shared.signals = 50 * (limits.unitRegisters + 6)
+  let total = shared.wall + shared.survey + (shared.signals ?? 0),
+    v5Cost = total,
+    firstOver
+  for (const row of items) {
+    total += row.cost
+    v5Cost += row.perActor === undefined ? row.cost : row.perActor * 50
+    if (total > budget) firstOver ??= row.path
+  }
+  const v5 =
+    !tactical &&
+    v5Cost <= previous.budget &&
+    highest < previous.registers &&
+    depthMax <= previous.depth &&
+    p.rules.length <= previous.rules &&
+    (p.program?.length ?? 0) <= previous.assignments &&
+    planBytes(p) <= previous.bytes
+  const planner = model
+    ? {
+        cells: model.cells,
+        team: [...model.team],
+        unit: [...model.unit],
+        writes: [...model.writes],
+        dispatch: model.dispatch,
+      }
+    : undefined
+  return {
+    cost: total,
+    budget,
+    shared,
+    items,
+    firstOver,
+    tactical,
+    planner,
+    v5,
+    v5Cost,
+    depth: depthMax,
+  }
+}
+export function verifyProgram(p, current = true, archery = current, horses = archery) {
+  const bill = meterProgram(p, current, archery, horses)
+  if (bill.cost > bill.budget) {
+    const error = Error(
+      '策略超过每轮表达式指令预算 ' + bill.cost + ' / ' + bill.budget + ' · ' + bill.firstOver,
+    )
+    error.bill = bill
+    throw error
+  }
+  return bill.cost
 }
 export function value(e, ctx) {
   if (typeof e === 'number') return e
   if (typeof e === 'string') {
-    if (register.test(e)) return ctx.memory[+e.slice(1)]
+    if (e.startsWith('@')) return lookup(ctx.vm, e)
+    if (isRegister(e)) return ctx.memory[+e.slice(1)]
+    if (isUnitRegister(e)) return ctx.personal.memory[+e.slice(1)]
+    if (e === 'it.claims') return ctx.claims.get(ctx.it.id) ?? 0
     let [k, f] = e.split('.')
     if (k === 'wall') return (ctx.wall ??= shieldLine(ctx.enemies))[f]
     if (k === 'alert' || (k === 'me' && localNames.includes(f))) {
@@ -157,9 +356,30 @@ export function value(e, ctx) {
     return f ? (ctx[k]?.[f] ?? 0) : ctx[k]
   }
   const [op, a, b, c] = e
+  if (op === 'get') return ctx.vm.tables.get(a)[Math.floor(bounded(value(b, ctx)))] ?? 0
+  if (ctx.vm && math.has(op))
+    return bounded(
+      math.get(op)(
+        value(a, ctx),
+        b === undefined ? 0 : value(b, ctx),
+        c === undefined ? 0 : value(c, ctx),
+      ),
+    )
+  if (op === 'member') return +(ctx.personal.tag === a)
+  if (op === 'signal') return bounded(ctx.signals.get(a)?.[b] ?? 0)
+  if (op === 'countIn') {
+    const x = value(b, ctx),
+      z = value(c, ctx),
+      radius = value(e[4], ctx)
+    let n = 0
+    if (radius >= 0) for (const u of ctx[a]) if ((u.x - x) ** 2 + (u.z - z) ** 2 <= radius ** 2) n++
+    return n
+  }
   if (op === 'height') return bounded(ground(value(a, ctx), value(b, ctx)))
   if (op === 'pace')
-    return ctx.slopes ? bounded(uphill(value(a, ctx), value(b, ctx), value(c, ctx), value(e[4], ctx))) : 1
+    return ctx.slopes
+      ? bounded(uphill(value(a, ctx), value(b, ctx), value(c, ctx), value(e[4], ctx)))
+      : 1
   if (op === 'eta') return bounded(travelTime(ctx.me, value(a, ctx), value(b, ctx), value(c, ctx)))
   if (folds.includes(op)) {
     let old = ctx.it,
@@ -176,5 +396,11 @@ export function value(e, ctx) {
   return bounded(ops.get(op)(value(a, ctx), b === undefined ? 0 : value(b, ctx)))
 }
 export function execute(plan, ctx) {
-  for (let [name, expr] of plan.program || []) ctx.memory[+name.slice(1)] = bounded(value(expr, ctx))
+  for (let [name, expr] of plan.program || [])
+    ctx.memory[+name.slice(1)] = bounded(value(expr, ctx))
+}
+
+export function executeUnit(plan, ctx) {
+  for (const [name, expr] of plan.unitProgram)
+    ctx.personal.memory[+name.slice(1)] = bounded(value(expr, ctx))
 }

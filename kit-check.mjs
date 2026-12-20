@@ -33,7 +33,9 @@ try {
     files,
   )
   execFileSync('tar.exe', ['-xf', zip, '-C', dir])
-  const contents = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile())
+  const contents = readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) =>
+    f.isFile(),
+  )
   assert.deepEqual(
     contents
       .map((f) =>
@@ -46,25 +48,46 @@ try {
   )
   assert.deepEqual(local('KIT-MANIFEST.json'), manifest)
   assert.deepEqual(local('package.json'), spec)
-  assert.deepEqual([manifest.reportVersion, manifest.combatVersion, manifest.movementVersion], [11, 2, 1])
-  assert.deepEqual([manifest.format, manifest.api, manifest.rules], ['gale-cup/5', 'gale-plan/5', 'gale-m4/4'])
+  assert.deepEqual(
+    [manifest.reportVersion, manifest.combatVersion, manifest.movementVersion],
+    [11, 2, 1],
+  )
+  assert.deepEqual(
+    [manifest.format, manifest.api, manifest.rules],
+    ['gale-cup/8', 'gale-plan/8', 'gale-m4/4'],
+  )
   for (const [f, digest] of Object.entries(manifest.files))
     assert.equal(sha(readFileSync(join(dir, f))), digest, f)
+  assert.deepEqual([manifest.extendedReportVersion, manifest.tacticalReportVersion], [12, 13])
+  assert.equal(manifest.plannerReportVersion, 14)
   const schedules = []
   for (const f of Object.keys(manifest.files)) {
     assert(!/^(classic\.js|mount-contact\.js|history\/|combat-lab\/|baseline-)/.test(f), f)
-    if (!f.endsWith('.json') || Array.isArray(local(f).rules)) continue
+    if (!f.endsWith('.json') || f.endsWith('.source.json') || Array.isArray(local(f).rules))
+      continue
     const { format, api, rules } = local(f)
     assert.deepEqual([format, api, rules], [manifest.format, manifest.api, manifest.rules], f)
     schedules.push(f)
   }
   assert.equal(schedules.length, 6)
-  assert.throws(() => run('cup.js', 'run', resolve('history/schedules/mount-cup.json'), 'old.json'), /历史赛事/)
-  assert.throws(() => run('--input-type=module', '-e',
-    "import {restore} from './replay.js'; import {readFileSync} from 'node:fs'; restore(JSON.parse(readFileSync(process.argv[1])))",
-    resolve('mounts-v24/replay-17.json')), /历史战报/)
+  assert.throws(
+    () => run('cup.js', 'run', resolve('history/schedules/mount-cup.json'), 'old.json'),
+    /历史赛事/,
+  )
+  assert.throws(
+    () =>
+      run(
+        '--input-type=module',
+        '-e',
+        "import {restore} from './replay.js'; import {readFileSync} from 'node:fs'; restore(JSON.parse(readFileSync(process.argv[1])))",
+        resolve('mounts-v24/replay-17.json'),
+      ),
+    /历史战报/,
+  )
   assert.throws(() => run('league.js', '--v24'), /仅支持战斗 V2/)
-  const plans = files.filter((f) => f.endsWith('.json') && Array.isArray(local(f).rules))
+  const plans = files.filter(
+    (f) => f.endsWith('.json') && !f.endsWith('.source.json') && Array.isArray(local(f).rules),
+  )
   for (const [, body] of readFileSync(join(dir, 'STRATEGY.md'), 'utf8').matchAll(
     /```json\r?\n([\s\S]*?)\r?\n```/g,
   )) {
@@ -79,6 +102,58 @@ try {
     const meta = await inspectPlan(parsePlan(readFileSync(join(dir, f))))
     assert(checked.includes(meta.id), f)
   }
+  let examples = 0
+  for (const [, body] of readFileSync(join(dir, 'AUTHORING.md'), 'utf8').matchAll(
+    /\x60{3}json\r?\n([\s\S]*?)\x60{3}/g,
+  )) {
+    const file = 'doc-source-' + examples++
+    writeFileSync(join(dir, file + '.source.json'), body, { flag: 'wx' })
+    const result = JSON.parse(run('strategy.js', 'build', file + '.source.json', file + '.json'))
+    assert.equal((await inspectPlan(local(file + '.json'))).id, result.info.id)
+  }
+  assert.equal(examples, 2)
+  const built = JSON.parse(run('strategy.js', 'build', 'strategy/flank.source.json', 'flank.json'))
+  const bill = JSON.parse(run('strategy.js', 'check', 'flank.json'))
+  assert.equal(built.info.id, bill.id)
+  assert.equal(bill.accepted, true)
+  assert.equal(bill.v5, false)
+  const rows = run('strategy.js', 'trace', '17', 'flank.json', '1', '0', '0', '10')
+    .trim()
+    .split(/\r?\n/)
+    .map((s) => JSON.parse(s))
+  assert.equal(rows[1].issued.id, 0)
+  assert.equal(rows.at(-1).tick, 10)
+  const search = JSON.parse(
+    run('strategy.js', 'build', 'strategy/search.source.json', 'my-search.json'),
+  )
+  assert.deepEqual(local('my-search.json'), read('p3-checks/search.json'))
+  const analysis = JSON.parse(run('strategy.js', 'check', 'my-search.json'))
+  assert.equal(analysis.id, search.info.id)
+  assert.equal(analysis.planner.cells, 309)
+  const order = run('strategy.js', 'trace', '17', 'my-search.json', '1', '27', '120')
+    .trim()
+    .split(/\r?\n/)
+    .map(JSON.parse)[1]
+  assert.equal(order.planner.order, 2)
+  assert.equal(order.planner.team['@选点'], 152)
+  run('cup.js', 'run', 'cup-v2-small.json', 'planner-cup.json', 'my-search.json', 'trend.json')
+  run('cup.js', 'verify', 'planner-cup.json')
+  run('cup.js', 'replay', 'planner-cup.json', '1', 'planner-match.json')
+  assert.equal(local('planner-match.json').version, 14)
+  const relief = JSON.parse(
+    run('strategy.js', 'build', 'strategy/relief.source.json', 'my-relief.json'),
+  )
+  assert.deepEqual(local('my-relief.json'), read('p2-checks/relief.json'))
+  assert.equal(relief.info.id, JSON.parse(run('strategy.js', 'check', 'my-relief.json')).id)
+  const orders = run('strategy.js', 'trace', '17', 'my-relief.json', '1', '0', '120')
+    .trim()
+    .split(/\r?\n/)
+    .map(JSON.parse)
+  assert.equal(orders[1].signals['前哨'].u0, 4)
+  assert.equal(orders[1].layout.cols, 11)
+  run('league.js', '17', 'my-relief.json', '1', 'tactical.json')
+  const tactical = local('tactical.json')
+  assert.equal(tactical.version, 13)
   const cfg = { ...read('cup-small.json'), entries: [read('example.json'), read('trend.json')] }
   run('cup.js', 'run', 'cup-small.json', 'tiny.json', 'example.json', 'trend.json')
   assert.deepEqual(local('tiny.json'), await tournament(cfg))
@@ -112,13 +187,19 @@ try {
   run('league.js', '17', 'example.json', 'trend.json', 'single.json')
   const { restore } = await import('./replay.js')
   assert.deepEqual(archive(restore(local('single.json')).b), local('single.json'))
+  assert.deepEqual(archive(restore(tactical).b), tactical)
+  assert.deepEqual(archive(restore(local('planner-match.json')).b), local('planner-match.json'))
+  console.log('PASS planner build, trace, cup and v14', search.info.id)
+  console.log('PASS tactics build, trace, v13 match', relief.info.id)
   console.log(
     'PASS',
     spec.version,
     files.length,
     'files,',
     plans.length,
-    'plans,', schedules.length, 'V2 schedules, old inputs rejected, paired cup, single match,',
+    'plans,',
+    schedules.length,
+    'V2 schedules, old inputs rejected, paired cup, single match,',
     results.length,
     'continuations',
   )

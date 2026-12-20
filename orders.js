@@ -1,5 +1,8 @@
+import { begin, runBlock } from './planner.js'
+import { signals } from './tactics.js'
+import { profile, columnStride, formationFields, personalFields } from './plan-limits.js'
 import { policies } from './cavalry.js'
-import { execute, value, verifyProgram } from './program.js'
+import { bounded, execute, executeUnit, value, verifyProgram } from './program.js'
 export const roles = ['guard', 'pike', 'bow', 'lance', 'rider', 'lord']
 export const labels = ['刀盾兵', '枪兵', '弓手', '枪骑兵', '弓骑兵', '主帅']
 export const roster = [14, 12, 10, 7, 6]
@@ -219,12 +222,24 @@ export const plans = [
       {
         group: 'lance',
         mode: 'attack',
-        score: ['+', ['hypot', ['-', 'it.x', 'me.x'], ['-', 'it.z', 'me.z']], ['*', 'it.braced', 10]],
+        score: [
+          '+',
+          ['hypot', ['-', 'it.x', 'me.x'], ['-', 'it.z', 'me.z']],
+          ['*', 'it.braced', 10],
+        ],
       },
       { group: 'rider', mode: 'hold', at: [-11, -12], cols: 3, if: ['not', 'm3'] },
       { group: 'bow', mode: 'hold', at: [-12, 0], cols: 10, if: ['not', 'm3'] },
       { group: 'guard', mode: 'hold', at: [-6, 0], gap: 1.16, cols: 14, if: ['not', 'm10'] },
-      { group: 'pike', mode: 'hold', at: [-7.4, 0], gap: 1.2, cols: 12, leash: 1, if: ['not', 'm10'] },
+      {
+        group: 'pike',
+        mode: 'hold',
+        at: [-7.4, 0],
+        gap: 1.2,
+        cols: 12,
+        leash: 1,
+        if: ['not', 'm10'],
+      },
       { group: '*', mode: 'attack' },
     ],
   },
@@ -233,7 +248,10 @@ export const plans = [
 const response = structuredClone(plans[4])
 response.name = '机动补位'
 response.program.push(
-  ['m12', ['if', ['and', ['>', 'alert.deficit', 1], ['<', 'm12', 'time']], ['+', 'time', 4], 'm12']],
+  [
+    'm12',
+    ['if', ['and', ['>', 'alert.deficit', 1], ['<', 'm12', 'time']], ['+', 'time', 4], 'm12'],
+  ],
   ['m13', ['if', ['=', 'm12', ['+', 'time', 4]], 'alert.x', 'm13']],
   ['m14', ['if', ['=', 'm12', ['+', 'time', 4]], 'alert.z', 'm14']],
 )
@@ -263,7 +281,11 @@ response.rules.splice(
     at: [4, 0],
     anchor: 'lord',
     cols: 8,
-    if: ['and', ['>', 'me.support', 5], ['and', ['<', 'near', 6], ['>', 'me.hostiles', 'me.friends']]],
+    if: [
+      'and',
+      ['>', 'me.support', 5],
+      ['and', ['<', 'near', 6], ['>', 'me.hostiles', 'me.friends']],
+    ],
   },
 )
 plans.push(response)
@@ -307,7 +329,10 @@ regroup.rules[4] = {
       [
         'and',
         ['=', 'prev', 4],
-        ['not', ['and', ['>', 'near', 10], ['or', 'squad.arrived', ['<', ['-', 'm6', 'time'], 1.5]]]],
+        [
+          'not',
+          ['and', ['>', 'near', 10], ['or', 'squad.arrived', ['<', ['-', 'm6', 'time'], 1.5]]],
+        ],
       ],
       [
         'and',
@@ -354,7 +379,11 @@ const approach = ['and', ['<', 'wall.x', 32], ['>', 'wall.x', 0]]
 paired.program = [
   [
     'm0',
-    ['or', 'm0', ['and', ['and', compact, approach], ['and', ['>', 'time', 4], ['<', 'wall.ahead', 3]]]],
+    [
+      'or',
+      'm0',
+      ['and', ['and', compact, approach], ['and', ['>', 'time', 4], ['<', 'wall.ahead', 3]]],
+    ],
   ],
 ]
 paired.rules.splice(
@@ -386,16 +415,20 @@ trend.program = [
 plans.push(trend)
 const valid = (x, min, max) => Number.isFinite(x) && x >= min && x <= max
 export function validate(p, current = true, archery = current, horses = archery) {
+  const limits = profile(p)
   const check = (b, k) => {
     if (!b) throw Error('策略格式错误 · ' + k)
   }
   check(typeof p?.name === 'string' && p.name.trim().length && p.name.length <= 14, 'name')
-  check(Array.isArray(p.rules) && valid(p.rules.length, 1, 32), 'rules')
+  check(
+    Array.isArray(p.rules) && valid(p.rules.length, 1, limits.rules),
+    'rules 上限 ' + limits.rules,
+  )
   for (const r of p.rules) {
     check(
       r &&
         Object.keys(r).every((k) =>
-          'wheel group slice mode at anchor shape face target cols gap until after when ignore range leash if score quota priority kitPolicy kitByRole mobility'
+          'wheel group slice mode at anchor shape face target cols gap until after when ignore range leash if score quota priority kitPolicy kitByRole mobility member assign targetLimit'
             .split(' ')
             .includes(k),
         ),
@@ -408,7 +441,8 @@ export function validate(p, current = true, archery = current, horses = archery)
           : roles.includes(r.group)),
       'group',
     )
-    if ('mobility' in r) check(horses && ['foot', 'mounted', 'unhorsed'].includes(r.mobility), 'mobility')
+    if ('mobility' in r)
+      check(horses && ['foot', 'mounted', 'unhorsed'].includes(r.mobility), 'mobility')
     if ('kitPolicy' in r) check(current && policies.includes(r.kitPolicy), 'kitPolicy')
     if ('kitByRole' in r) {
       const map = r.kitByRole
@@ -422,7 +456,9 @@ export function validate(p, current = true, archery = current, horses = archery)
             ([role, pref]) =>
               ['lance', 'bow', 'rider'].includes(role) &&
               policies.includes(pref) &&
-              (r.group === '*' || r.group === role || (Array.isArray(r.group) && r.group.includes(role))),
+              (r.group === '*' ||
+                r.group === role ||
+                (Array.isArray(r.group) && r.group.includes(role))),
           ),
         'kitByRole',
       )
@@ -460,9 +496,16 @@ export function validate(p, current = true, archery = current, horses = archery)
       ['ignore', 0, 60],
       ['range', 1, 24],
       ['leash', 0, 40],
+      ['targetLimit', 1, 50],
     ])
-      if (k in r && !(k === 'face' && typeof r.face !== 'number'))
-        check(valid(r[k], min, max) && (k !== 'cols' || Number.isInteger(r[k])), k)
+      if (
+        k in r &&
+        !(['face', ...formationFields, ...personalFields].includes(k) && typeof r[k] !== 'number')
+      )
+        check(
+          valid(r[k], min, max) && (!['cols', 'targetLimit'].includes(k) || Number.isInteger(r[k])),
+          k,
+        )
     if ('when' in r)
       check(
         r.when &&
@@ -507,7 +550,8 @@ export function feedback(members) {
 // the same slot grid. Dynamic targets and wedges keep their own assignments.
 const fixedRanks = (r) =>
   r.mode === 'move' &&
-  r.cols &&
+  Number.isFinite(r.cols) &&
+  Number.isFinite(r.gap ?? 1) &&
   !r.wheel &&
   r.shape !== 'wedge' &&
   (!r.anchor || r.anchor === 'field') &&
@@ -533,7 +577,8 @@ function returningRanks(rule, group, members, previous, plan) {
 export function retainRanks(commands, own, rule) {
   if (
     rule.mode !== 'hold' ||
-    !rule.cols ||
+    !Number.isFinite(rule.cols) ||
+    !Number.isFinite(rule.gap ?? 1) ||
     commands.length <= rule.cols ||
     rule.wheel ||
     rule.shape === 'wedge' ||
@@ -576,10 +621,48 @@ export function retainRanks(commands, own, rule) {
   return true
 }
 
+// Give author tools the actual first failed gate, in execution order.
+function rejection(r, u, ctx) {
+  if (
+    r.group !== '*' &&
+    !(Array.isArray(r.group) ? r.group.includes(roles[u.role]) : r.group === roles[u.role])
+  )
+    return 'group'
+  if (
+    r.mobility &&
+    !(r.mobility === 'mounted' ? u.mounted : r.mobility === 'foot' ? !u.mounted : u.unhorsed)
+  )
+    return 'mobility'
+  if ('member' in r && r.member !== ctx.personal.tag) return 'member'
+  if (r.slice && !(u.index >= r.slice[0] && u.index < r.slice[1])) return 'slice'
+  if (ctx.time < (r.after ?? 0)) return 'after'
+  if (ctx.time >= (r.until ?? Infinity)) return 'until'
+  const w = r.when
+  if (w) {
+    if (ctx.danger > (w.danger ?? Infinity)) return 'when.danger'
+    if (ctx.near > (w.near ?? Infinity)) return 'when.near'
+    if (u.hp > (w.hp ?? Infinity)) return 'when.hp'
+    if (ctx.own > (w.own ?? 50)) return 'when.own'
+    if (ctx.foes > (w.foes ?? 50)) return 'when.foes'
+  }
+  if ('if' in r && !value(r.if, ctx)) return 'if'
+  return null
+}
+
 // The classic engine calls decide with five arguments. Keep its original
 // projection default; only the current simulator may opt into return turns.
 export function decide(
-  plan, allies, enemies, time, memory, slopes = false, rankTurns = true, allowReturn = false,
+  plan,
+  allies,
+  enemies,
+  time,
+  memory,
+  slopes = false,
+  rankTurns = true,
+  allowReturn = false,
+  trace,
+  state,
+  tables,
 ) {
   const lord = allies.find((u) => u.role === 5),
     enemy = enemies.find((u) => u.role === 5)
@@ -596,6 +679,13 @@ export function decide(
     foes: enemies.length,
     memory,
   }
+  if (state) {
+    ctx.signals = signals(allies, state)
+    ctx.claims = new Map()
+    if (trace) trace.signals = Object.fromEntries(ctx.signals)
+  }
+  const vm = plan.planner ? begin(plan.planner, tables, trace) : null
+  if (vm) ctx.vm = vm
   const previous = Map.groupBy(
     allies.filter((u) => u.cmd),
     (u) => u.cmd.column ?? u.cmd.group,
@@ -607,8 +697,29 @@ export function decide(
     ctx.prev = u.cmd?.group ?? -1
     ctx.squad = status.get(u.cmd?.column ?? ctx.prev)
     ctx.me = u
+    if (state) ctx.personal = state[u.role][u.index]
+    if (vm) vm.actor = vm.units.get(u)
+  }
+  if (state && trace) {
+    const actor = allies.find((u) => u.id === trace.id)
+    trace.personalBefore = structuredClone(state[actor.role][actor.index])
   }
   execute(plan, ctx)
+  if (plan.planner?.team) runBlock(plan.planner.team, ctx, value, bounded)
+  if (vm && trace) vm.log.team = Object.fromEntries(vm.team)
+  if (plan.unitProgram || vm)
+    for (const u of allies) {
+      if (vm) vm.units.set(u, { vars: new Map() })
+      enter(u)
+      if (plan.unitProgram) executeUnit(plan, ctx)
+      if (plan.planner?.unit) runBlock(plan.planner.unit, ctx, value, bounded)
+      if (vm && trace?.id === u.id) {
+        vm.log.unit = Object.fromEntries(vm.actor.vars)
+        vm.log.order = vm.actor.order
+      }
+    }
+  const param = (expr, min, max) => Math.max(min, Math.min(max, value(expr, ctx)))
+  if (trace) trace.rules = []
   const groups = new Map(),
     out = []
   const assigned = new Map(),
@@ -616,32 +727,41 @@ export function decide(
   for (const [i, r] of plan.rules.entries()) {
     if (assigned.size === allies.length) break
     const quota = 'quota' in r ? Math.min(50, Math.floor(value(r.quota, ctx))) : 50
-    if (quota <= 0) continue
+    if (quota <= 0) {
+      if (trace && trace.winner === undefined)
+        trace.rules.push({ rule: i, rejected: 'quota', quota })
+      continue
+    }
     const candidates = []
-    const w = r.when || {}
     for (const u of allies) {
       if (assigned.has(u)) continue
       enter(u)
-      if (
-        (r.group === '*' ||
-          (Array.isArray(r.group) ? r.group.includes(roles[u.role]) : r.group === roles[u.role])) &&
-        (!r.mobility ||
-          (r.mobility === 'mounted' ? u.mounted : r.mobility === 'foot' ? !u.mounted : u.unhorsed)) &&
-        (!r.slice || (u.index >= r.slice[0] && u.index < r.slice[1])) &&
-        time >= (r.after ?? 0) &&
-        time < (r.until ?? Infinity) &&
-        danger <= (w.danger ?? Infinity) &&
-        ctx.near <= (w.near ?? Infinity) &&
-        u.hp <= (w.hp ?? Infinity) &&
-        allies.length <= (w.own ?? 50) &&
-        enemies.length <= (w.foes ?? 50) &&
-        (!('if' in r) || value(r.if, ctx))
-      )
-        candidates.push({ u, rank: 'priority' in r ? value(r.priority, ctx) : 0 })
+      const selected = vm?.actor.order
+      const rejected = selected !== undefined && selected !== i ? 'order' : rejection(r, u, ctx)
+      if (rejected) {
+        if (trace && trace.id === u.id) trace.rules.push({ rule: i, rejected })
+        continue
+      }
+      candidates.push({ u, rank: 'priority' in r ? value(r.priority, ctx) : 0 })
     }
     if ('quota' in r) allocations.set(i, { quota, candidates: candidates.length })
     if (candidates.length > quota) candidates.sort((a, b) => b.rank - a.rank)
     for (const { u } of candidates.slice(0, quota)) assigned.set(u, i)
+    if (trace && trace.winner === undefined) {
+      const position = candidates.findIndex(({ u }) => u.id === trace.id)
+      if (position !== -1) {
+        const accepted = position < quota
+        trace.rules.push({
+          rule: i,
+          candidates: candidates.length,
+          quota,
+          priority: candidates[position].rank,
+          position,
+          ...(accepted ? { selected: true } : { rejected: 'priority/quota' }),
+        })
+        if (accepted) trace.winner = i
+      }
+    }
   }
   // Preserve original roster order for formation geometry and replay histories.
   for (const u of allies) {
@@ -653,21 +773,26 @@ export function decide(
   // Quota, ranking, assignment and rule identity have already been
   // resolved. Mixed commands now fit two queues, without another AI turn.
   const columns = []
+  const layout = new Map()
   for (const [group, g] of groups) {
-    const mixed = g[0].unhorsed !== undefined && g.some((u) => u.mounted) && g.some((u) => !u.mounted)
+    const r = plan.rules[group]
+    const width = r.cols === undefined ? null : Math.floor(param(r.cols, 1, 50))
+    const gap = r.gap === undefined ? null : param(r.gap, 0.8, 5)
+    layout.set(group, { width, gap })
+    const mixed =
+      g[0].unhorsed !== undefined && g.some((u) => u.mounted) && g.some((u) => !u.mounted)
     if (!mixed) columns.push([group, g, 0])
     else {
       const mounted = g.filter((u) => u.mounted)
       columns.push([group, mounted, 0])
-      const r = plan.rules[group]
-      const cols = r.cols || mounted.length
+      const cols = width ?? mounted.length
       const rows = Math.ceil(mounted.length / cols)
-      const gap = r.gap ?? 1.82
-      let rear = (rows - 1) * gap
+      const interval = gap ?? 1.82
+      let rear = (rows - 1) * interval
       if (r.shape === 'wedge') {
         for (let row = 0; row < rows; row++) {
           const n = Math.min(cols, mounted.length - row * cols)
-          rear = Math.max(rear, (row + 0.34 * (n - 1)) * gap)
+          rear = Math.max(rear, (row + 0.34 * (n - 1)) * interval)
         }
       }
       columns.push([group, g.filter((u) => !u.mounted), 2.05 + rear])
@@ -689,11 +814,13 @@ export function decide(
       bearing = prev + Math.max(-limit, Math.min(limit, delta))
     }
     let side = (u) => u.z * Math.cos(bearing) - u.x * Math.sin(bearing)
-    const cols = r.cols || g.length
+    const { width, gap } = layout.get(group)
+    const cols = width ?? g.length
     // Roster order can send the near half through the far half on a turn.
     // Use the existing rank projection without changing the commanded angle.
     const footRanks = rankTurns && cols < g.length && g.every((u) => !u.mounted)
-    const returning = allowReturn && footRanks && !trail && returningRanks(r, group, g, previous, plan)
+    const returning =
+      allowReturn && footRanks && !trail && returningRanks(r, group, g, previous, plan)
     const turning = footRanks && (rankTurn(r) || returning)
     if ((r.wheel || turning) && cols < g.length) {
       const depth = (u) => u.x * Math.cos(bearing) + u.z * Math.sin(bearing)
@@ -705,14 +832,23 @@ export function decide(
     } else if (r.at && cols >= g.length) g.sort((a, b) => side(a) - side(b))
     let preferred = enemies.filter((e) => roles[e.role] === r.target)
     let pool = preferred.length ? preferred : enemies
-    let spacing = r.gap ?? (g.some((u) => u.mounted ?? u.role >= 3) ? 1.82 : 1.21)
+    let spacing = gap ?? (g.some((u) => u.mounted ?? u.role >= 3) ? 1.82 : 1.21)
     g.forEach((u, i) => {
       enter(u)
       let a = r.wheel || u === first ? bearing : ((value(r.face ?? 0, ctx) % 360) * Math.PI) / 180,
         c = Math.cos(a),
         s = Math.sin(a)
+      const limit = 'targetLimit' in r ? Math.floor(param(r.targetLimit, 1, 50)) : 0
       let best = Infinity,
+        bestTier = Infinity,
         target
+      const watching = trace && trace.id === u.id
+      if (watching) {
+        if (state) trace.layout = { cols, gap: spacing, trail, targetLimit: limit }
+        trace.pool = []
+        trace.preferred = preferred.length
+        trace.scoring = 'score' in r ? 'score' : r.target === 'weak' ? 'weak' : 'nearest'
+      }
       for (let e of pool) {
         ctx.it = e
         const n =
@@ -721,11 +857,18 @@ export function decide(
             : r.target === 'weak'
               ? e.hp + distance(u, e) * 0.5
               : distance(u, e) - (u.cmd?.target === e.id ? 0.35 : 0)
-        if (n < best) {
+        // Prefer candidates with space. Once full, choose the least overbooked
+        // tier, then the same score and stable roster tie-break as before.
+        const claims = ctx.claims?.get(e.id) ?? 0
+        const tier = limit && claims >= limit ? claims - limit + 1 : 0
+        if (watching) trace.pool.push({ id: e.id, score: n, ...(state ? { claims, tier } : {}) })
+        if (tier < bestTier || (tier === bestTier && n < best)) {
+          bestTier = tier
           best = n
           target = e
         }
       }
+      if (limit) ctx.claims.set(target.id, (ctx.claims.get(target.id) ?? 0) + 1)
       let row = Math.floor(i / cols),
         dz = ((i % cols) - (Math.min(cols, g.length - row * cols) - 1) / 2) * spacing,
         dx = -row * spacing - (r.at ? trail : 0)
@@ -740,7 +883,7 @@ export function decide(
         id: u.id,
         group,
         ...(returning ? { rankReturn: true } : {}),
-        ...(trail ? { column: group + 32 } : {}),
+        ...(trail ? { column: group + columnStride(plan) } : {}),
         ...allocations.get(group),
         ox,
         oz,
@@ -750,11 +893,19 @@ export function decide(
         target: target.id,
         x: x + (r.at ? ox : 0),
         z: z + (r.at ? oz : 0),
-        ignore: r.ignore ?? (r.target ? 2.2 : 0),
-        range: r.range ?? 13,
-        leash: r.leash ?? 3.3,
+        ignore: param(r.ignore ?? (r.target ? 2.2 : 0), 0, 60),
+        range: param(r.range ?? 13, 1, 24),
+        leash: param(r.leash ?? 3.3, 0, 40),
       })
     })
   }
+  // Membership changes become visible together on the next beat.
+  if (state)
+    for (const u of allies) {
+      const entry = state[u.role][u.index]
+      const tag = plan.rules[assigned.get(u)]?.assign
+      if (tag !== undefined) entry.tag = tag
+      if (trace && trace.id === u.id) trace.personalAfter = structuredClone(entry)
+    }
   return out
 }

@@ -1,0 +1,118 @@
+{
+  "baseline": "1a219db47dac25970d49053cdbccc67cfa897dbb",
+  "date": "2026-12-20",
+  "kit": "Gale-Strategy-Kit-v25-CombatV2-r1.zip",
+  "engine": "4326ee63631943785819811136392acc556b110dba22a68cde9574e4facfa310",
+  "commands": [
+    {
+      "command": "npm.cmd run test:core",
+      "log": ".experiments/plan6-Wq99qP/core.log",
+      "sha256": "da13b91a03e9b4c9acfb83388ebdd09bcc1eea863a6f2733cb6a56b7e184257e",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:m42",
+      "log": ".experiments/plan6-Wq99qP/movement.log",
+      "sha256": "3a8a8e54bf850c48e2dc5264694de300f08518306db475e5e12c6226ba743fbf",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:kit",
+      "log": ".experiments/plan6-Wq99qP/kit.log",
+      "sha256": "05e5be205d8343b3764d3d6b60a8197b57c01d4b6a9f728de802e10c9f161b2e",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:inputs",
+      "log": ".experiments/plan6-Wq99qP/inputs.log",
+      "sha256": "9ea5873cb49baef73a78aff1be016f0be447a19636491cf03e67e32531fd39f2",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:static",
+      "log": ".experiments/plan6-Wq99qP/static.log",
+      "sha256": "351a216c61cd3859970b25abab5d3d50a8556fd565cee3f2f6505f7b7d59d99b",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser",
+      "log": ".experiments/plan6-Wq99qP/browser.log",
+      "sha256": "c6e582fb6ec3800d647dac6f6086211951d4e4e8346044988e258c8f7e9971b2",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser:duo",
+      "log": ".experiments/plan6-Wq99qP/duo.log",
+      "sha256": "a3c6bf9381fc06c29ffffa83ccefef4818508b67c9e2f8d85d56d6f96be3ba24",
+      "status": 0
+    },
+    {
+      "command": "npm.cmd run test:browser:cup",
+      "log": ".experiments/plan6-Wq99qP/cup.log",
+      "sha256": "06263ccf729ec28a4647496cf1247ec5088e4498316be01f1638606e0bf118d2",
+      "status": 0
+    },
+    {
+      "command": "node strategy-checks/previous.mjs",
+      "log": ".experiments/plan6-Wq99qP/previous.log",
+      "sha256": "bd86b88acd8423d4f4bf908bae812ab7091c0cc126b8caaa0006f6caf859ccc1",
+      "status": 0
+    },
+    {
+      "command": "node cup.js verify .experiments/formal-v2-watch-cup-1797732831037/cup.json",
+      "log": ".experiments/plan6-Wq99qP/v5.log",
+      "sha256": "d5d4167d4f70ed9deecc8e69540609c4c657b8db546e849390ce636d42d32084",
+      "status": 0
+    }
+  ],
+  "browser": {
+    "browser": {
+      "dir": ".experiments/formal-v2-browser-only-1797738488733",
+      "sha256": "2c4e0d57da2d5c219c8200cfe045d86cbd92d46063f4a108cd36070fd33c9a14"
+    },
+    "duo": {
+      "dir": ".experiments/formal-v2-watch-duo-1797738621969",
+      "sha256": "4abc47b11ef9264b4b135dc67647635d3cd66f19529413a6e5ff1b8913552c53"
+    },
+    "cup": {
+      "dir": ".experiments/formal-v2-watch-cup-1797738649718",
+      "sha256": "d57250d971fda9fb0a511a5d3cd7d383fd5edc0051cfced5cb3b835c4d7631c7"
+    }
+  },
+  "files": {
+    ".experiments/plan6-Wq99qP/control.json": "440d0e1cccca3cafa4f0e917429993d4e8a4ff3690ff5e36323015c412535583",
+    ".experiments/plan6-Wq99qP/extra.json": "ce3e04b5cfe4eec8bb4e6ad085ccf9b89a36341565cecb4870419dacae4a9cb0",
+    ".experiments/plan6-Wq99qP/hidden.json": "cb0efb150c13eb94a1c636ed9905848c85d86bf72c3e9ac42a4370c20deb7c13",
+    ".experiments/plan6-Wq99qP/imports.json": "3f5ec311991c3ff5e405750e66441be67f58b8a9090b51c77c559ede04b6af7f",
+    ".experiments/plan6-Wq99qP/limit.json": "9733a001ac9552ebfbe68b74eb48f3f4bb409ad506fcdcd519c0e1703376223c",
+    ".experiments/plan6-Wq99qP/tooBig.json": "032c18bdb19ee3bd31876ffcd5b9a164199a10038cedf94786909ae91af2185c",
+    ".experiments/plan6-Wq99qP/utf.json": "ca2fd00fa001190744c15c317643ab092e7048ce086a243e2be9437c898de1bb",
+    "ARENA.md": "476c0c96bdb7d5efaaf00670b7562069c163a16f4bb861d5de351bf6c0abb21f",
+    "AUTHORING.md": "142d3f203cc53da0c5dd337d1a86f2db0ca183d335a737b2eb6cccd50f276154",
+    "Gale-Strategy-Kit-v25-CombatV2-r1.zip": "e7d5b288e8e6786b4bdd9800bab6bebf6839b7e458fa34507e26b545851adf48",
+    "KIT.md": "3261aeef5a0bdfb3648ff4d98b93fad0f72f12f1aac90b0992a32e8254b9b126",
+    "STRATEGY.md": "6a527d4264096c0cae07bad731ef83a0e3ae3413ec4b31b8f3bdf35e9902bd00",
+    "combat-browser.mjs": "7496b84af1587c7e73b8351eea28efcbc61e39dc02eec5b456ea5e1d6c893012",
+    "index.html": "28dc051812169cc701b9b85a338b91cb7ee3431180268a83f7b9ac5cdbed3a01",
+    "kit-check.mjs": "0abe5da4751fdaa1543ea2aa32519ca7ee64f925dbd02d3052c4cd4d54473cc8",
+    "kit-manifest.mjs": "ae3d39ff7bd7fdf360006ce5e5f41789287ccbe330ecfac6fd1cd6866551fa05",
+    "match-panel.css": "4541e2766da27493aa4fdc7eadda42a4300dfbd75d3d5e1c803cf46a8f1ffdc3",
+    "package.json": "ae8de2cb99ed0a0f7fd7b9942c860417eeb81c97a5819b8f6f89a24bb4fcc302",
+    "plan-limits.js": "7bfb0beef2aa6b18b968a1ac62e1ef72d9639f42d65717200210ee28464936e8",
+    "strategy-audit/evidence.json": "9e92d9ec1fcd2cd95763ee59e487b834a0896000b62dc0f0398972df26a36e9c",
+    "strategy-checks/flank.json": "76e3aa7a08d4deede55b72a05888039aaa131ba2cd27904744e38d2dc5824d24",
+    "strategy-checks/previous.mjs": "fd72be4a8078b7d24ad917d12cbf65cfe7b2610091ae0a34e1da480ba359527f",
+    "strategy-checks/results.json": "256fb512166a3d3fadbe0b20511d4f72a1d15788ec73bd1523999ee1834fbc5b",
+    "strategy-checks/test.mjs": "a248bde10c57b55305dd791b095dacdc84d27c0d9a9b64117d7c0cad5f00281d",
+    "strategy-checks/verify.mjs": "3155e191dc73fe052eb648fed5608e6b3eea1183855c384cb8a68298bccc0d0e",
+    "strategy.js": "3442ad4e478b1742f6e1f750c605c3f57d0de077bd89cdbe743f4f37bbe2ed21",
+    "strategy/compiler.js": "12c50407725ee5823456445f286648efdebb4856c0e715015df9a5b837cbba2b",
+    "strategy/diagnose.js": "3fd0a58556158ab4a99c3a5b6ee62c809ce2736a244c8fd2296632bd03a4f531",
+    "strategy/flank.source.json": "3fd973f394dd84c33c8d56fc87883a6bd117799a90a52258b1d50d2837dba18b"
+  },
+  "imports": ".experiments/plan6-Wq99qP/imports.json",
+  "strategy": {
+    "command": "node strategy-checks/test.mjs",
+    "results": "strategy-checks/results.json"
+  }
+}

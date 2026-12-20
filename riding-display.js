@@ -1,3 +1,4 @@
+import { profile } from './plan-limits.js'
 import {
   changing,
   maxPace,
@@ -59,8 +60,8 @@ export function kitPlan(plan, input) {
       .slice(0, 14 - suffix.length)
       .replace(/[\uD800-\uDBFF]$/, '') + suffix
   const result = { ...plan, name, rules }
-  if (new TextEncoder().encode(JSON.stringify(result)).length > 32768)
-    throw Error('附加偏好后策略超过 32 KB，请选“听从策略”')
+  if (new TextEncoder().encode(JSON.stringify(result)).length > profile(result).bytes)
+    throw Error('附加偏好后策略超过当前文件上限，请选“听从策略”')
   return result
 }
 export const kitRole = (u) => (u.k === 2 ? 'bow' : u.k === 3 ? 'lance' : 'rider')

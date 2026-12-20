@@ -2,9 +2,27 @@
 export const combatVersion = 2
 export const reportVersion = 11
 export const movementVersion = 1
-export const currentCup = Object.freeze({
+export const extendedReportVersion = 12
+export const previousCup = Object.freeze({
   format: 'gale-cup/5',
   api: 'gale-plan/5',
+  rules: 'gale-m4/4',
+})
+export const capacityCup = Object.freeze({
+  format: 'gale-cup/6',
+  api: 'gale-plan/6',
+  rules: 'gale-m4/4',
+})
+export const tacticalReportVersion = 13
+export const tacticalCup = Object.freeze({
+  format: 'gale-cup/7',
+  api: 'gale-plan/7',
+  rules: 'gale-m4/4',
+})
+export const plannerReportVersion = 14
+export const currentCup = Object.freeze({
+  format: 'gale-cup/8',
+  api: 'gale-plan/8',
   rules: 'gale-m4/4',
 })
 // Read-only names used by the original acceptance harness.

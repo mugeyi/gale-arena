@@ -39,13 +39,14 @@ npm.cmd start
 
 ## 从策略到联赛
 
+- **AI 作者工具。** 按[编写、检查与逐拍调试](AUTHORING.md)生成正式 JSON，或直接编写策略。开发包附带三路策应示例。网页「对战配置」可展开策略检查。专项测试用 `npm.cmd run test:strategy`。
 - **独立编写。** 向各位作者提供同一份[接口说明](STRATEGY.md)和开发包。策略是 UTF-8 JSON，按观测条件为编组和主帅下令。双方共享观测范围、每半秒一次的决策机会和相同计算预算。网页与命令行使用同一套 20 Hz 固定步长模拟，镜头和播放速度不参与判定。
 - **比较改动。** 在[自选策略对照](http://127.0.0.1:5173/wheel.html#compare)中指定 A、B 和固定对手，同步跟拍同一成员。点「换边」复核两场，点「试用 B」带回主战场。若要让 A 与 B 直接交手，在「对战配置」中为双方分别导入文件。
 - **组织比赛。** 在「策略联赛」中选择策略、编制和种子。每组同条件换边两场，胜 3 分、平 1 分、负 0 分。导出赛事后可在「导入并复算」中核对结果，从交手记录进入 3D 回放。比较多个版本时保留策略文件、内核指纹、运行时版本和赛程，正式种子与调参种子分开。
 
 ### 独立策略开发包
 
-克隆后，在工程根目录执行 `.\build-kit.ps1` 生成 `Gale-Strategy-Kit-v24-CombatV2-r2.zip`。生成的 ZIP 仅在本机保存，脚本不会覆盖同名包。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
+克隆后，在工程根目录执行 `.\build-kit.ps1` 生成 `Gale-Strategy-Kit-v27-CombatV2-r1.zip`。生成的 ZIP 仅在本机保存，脚本不会覆盖同名包。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
 
 ```powershell
 node cup.js check example.json trend.json
@@ -58,10 +59,12 @@ node cup.js verify my-cup.json
 
 ## 开发状态与验证
 
-- 当前工程 v24.0.0，战斗 V2，策略 `gale-plan/5`，赛事 `gale-cup/5`，模拟 `gale-m4/4`。新单场 v11 从开局写入 `combatVersion: 2` 和 `movementVersion: 1`。主工程和 r2 仅运行 V2。战报 v2–v10 和赛事 cup/1–4 请使用生成时的旧包，或在完整仓库执行 `npm.cmd run history:verify -- 旧文件.json`。该命令在独立临时目录复算，完成后清理。详见[迁移与验收](COMBAT-V2-ONLY.md)。
+- 当前工程 v27.0.0，战斗 V2，策略 `gale-plan/8`，赛事 `gale-cup/8`，模拟 `gale-m4/4`。单场 v11、扩展版 v12、战术版 v13 和算法版 v14 从开局写入 `combatVersion: 2` 和 `movementVersion: 1`。主工程和新版独立包仅运行 V2。原 V2 赛事 cup/5、cup/6 和 cup/7 可按原计费复算。战报 v2–v10 和赛事 cup/1–4 请使用生成时的旧包，或在完整仓库执行 `npm.cmd run history:verify -- 旧文件.json`。该命令在独立临时目录复算，完成后清理。详见[迁移与验收](COMBAT-V2-ONLY.md)。
 - 原 M4.2、原 M4.3 已结项，原 M4 整体仍在进行。「原 M4.4：体力与恢复」研究已结项，正式比赛无体力机制。原 M4.5 地形与遮挡研究已结项，正式《长风隘》保留地图 A，不增加地表截箭。原 M4.6 指挥能力研究已结项，保留现行接口与十二套内置策略。原 M4.7 部分完成，原 M4.7.2b 第一轮[静态战报分析器](replay-analysis/README.md)已验收并合入 main，仅供内部研究，后两轮待授权。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
 - 英文品牌 Gale Arena 暂定。人类玩家亲自指挥军队、与 AI 同场竞技是未来方向。当前由策略指挥，用户负责配置、观战和复盘。早期外部 AI 策略的兼容性和正式盲测尚待验证。
-- 在主工程运行 `npm.cmd test` 做核心回归，`npm.cmd run test:m42` 核对移动与续演，用 `npm.cmd run test:browser` 检查网页操作，`npm.cmd run test:history` 核对历史验收，`npm.cmd run test:kit` 验证本地已生成的 r2 开发包。历史验收请保留完整 Git 仓库、封存包与 LFS 实体。
+- [巡隙合击源码](strategy/search.source.json)和[可导入策略](p3-checks/search.json)演示循环搜索 256 个集结点、按名册分配目标和个人选令。见[算法编写教程](AUTHORING.md#用代码编写策略)和[P3 验证](p3-checks/README.md)。可用 `npm.cmd run test:planner` 核对。
+- [前哨接应源码](strategy/relief.source.json)和[可直接导入的策略](p2-checks/relief.json)演示单兵记忆、编组交接、动态阵形与协同选敌。[逐拍追踪](AUTHORING.md#让前哨通知接应队)和[P2 验收](p2-checks/README.md)给出复现方法。可用 `npm.cmd run test:tactics` 核对。
+- 在主工程运行 `npm.cmd test` 做核心回归，`npm.cmd run test:m42` 核对移动与续演，用 `npm.cmd run test:browser` 检查网页操作，`npm.cmd run test:history` 核对历史验收，`npm.cmd run test:kit` 验证本地已生成的 v27 开发包。历史验收请保留完整 Git 仓库、封存包与 LFS 实体。
 - [V2 迁移报告](COMBAT-V2-ONLY.md)记录提交前的验收快照。`.work/`、`.experiments/` 和版本化 ZIP 均在本机保留。报告中指向这些位置的日志、截图和包需要对应原件。`test:reference`、`test:evidence` 依赖本地证据，新克隆可先运行 `npm.cmd run test:combat`。
 
 ## 素材、运行库与工具
@@ -246,7 +249,7 @@ node cup.js verify my-cup.json
 - [网页动作抽帧](motion.jpg)展示冲锋和枪兵前刺。当时枪骑空地极速为 6.35 米/秒，v22 在连续直行时可达 8.20 米/秒，冲击取决于接触速度与方向。急转、拥堵和正面成形枪阵都能削弱冲击。刀盾与主帅有全向护甲，盾额外保护正面。
 - 按 T 选编组与成员，速度显示碰撞后的实际位移。枪兵显示是否成阵，枪骑显示助跑距离。选弓手或弓骑可看射程。弓骑的控距命令会绕行，移动中精度下降。
 - [可导入示例](formation.json)演示前方空间、有效助跑、成阵和实际速度的用法。[试验报告](TESTS.md)列出适用条件和局限。四个内置策略未针对新版重调。
-- 战斗 V2 使用 v11 战报，原 v24 战斗 V1 使用 v10 战报，人马分别记录。v23 使用 v9 战报。v22 使用 v8 战报，内含坡地开关。v6 标准战报和 v7 坡地战报沿用 v21 模拟。v5 按第十三版近战规则复算。v4 战报按第九版移动规则复算。导入 v2、v3 文件时由 classic.js 按历史规则复算，渲染仍用新版。当前网页与命令行共用 sim.js 和 conditions.js。
+- 战斗 V2 使用 v11 至 v14 战报，原 v24 战斗 V1 使用 v10 战报，人马分别记录。v23 使用 v9 战报。v22 使用 v8 战报，内含坡地开关。v6 标准战报和 v7 坡地战报沿用 v21 模拟。v5 按第十三版近战规则复算。v4 战报按第九版移动规则复算。v2、v3 文件需在隔离的历史环境中复算。当前网页与命令行共用 sim.js 和 conditions.js。
 
 ## 第五版阵型协同
 

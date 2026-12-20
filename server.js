@@ -7,6 +7,7 @@ export function serve(port = 5173) {
     try {
       if (
         !/^combat-v2\/[a-z-]+\.js$/.test(url) &&
+        url !== 'strategy/diagnose.js' &&
         url !== 'human-motion/v4/company.glb' &&
         url !== 'human-motion/mocap/sword.glb' &&
         url !== 'human-motion/mixamo/company.glb' &&

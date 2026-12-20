@@ -1,3 +1,4 @@
+import { limits } from './plan-limits.js'
 // A spectator setup contains three ordinary plans. The opponent and both
 // deployments are shared between the two calls to init. Never accept saved
 // results, callbacks or extra fields as inputs to these comparisons.
@@ -83,7 +84,7 @@ export async function fromTab() {
   } catch {
     return null
   }
-  if (!source || source.length > 110000) return null
+  if (!source || source.length > 3 * limits.bytes + 12000) return null
   try {
     return await prepareComparison(JSON.parse(source))
   } catch {

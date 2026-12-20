@@ -14,11 +14,12 @@
 
 ## 从策略文件到成员命令
 
-1. **校验。** 网页和赛事导入走 `arena.js` 的 `parsePlan`、`inspectPlan`，检查 UTF-8 JSON、32 KiB 限制和顶层字段，计算策略指纹。单场 CLI 有自己的文件读取与大小检查。共同的规则校验在 [orders.js](orders.js) 的 `validate`，`init` 也按所选规则校验。输入规范与示例见 [STRATEGY.md](STRATEGY.md)。
+1. **校验。** 网页、单场 CLI 和赛事导入走 `arena.js` 的 `parsePlan`、`inspectPlan`，检查 UTF-8 JSON、普通 128 KiB 或带 planner 的 512 KiB 限制和顶层字段，计算策略指纹。[作者工具](AUTHORING.md)在本地展开命名源码，使用同一校验器。共同的规则校验在 [orders.js](orders.js) 的 `validate`，`init` 也按所选规则校验。输入规范与示例见 [STRATEGY.md](STRATEGY.md)。
 2. **观测。** `sim.js` 的 `orders` 在给任何一边写新令之前，先通过 `observe` 为双方各建一份视图，坐标按本方视角归一。双方能看到存活单位的公开状态。原命令等己方字段、各自记忆与对手内部决策隔离。
-3. **解释。** [program.js](program.js) 的 `verifyProgram` 静态核算每方每轮 65,536 条表达式指令预算。`execute` 依次写本方 16 格记忆，`value` 解释表达式。局部查询和地形查询分别见 [local.js](local.js)、[terrain.js](terrain.js)。策略提交数据，不能注入脚本。
-4. **分组。** `orders.js` 的 `decide` 读取上一轮反馈，依次处理规则。按兵种、机动状态、条件等筛选尚未分配的成员，名额不足时按优先级选人。主帅也在分配范围内。混合步骑先共享名额，再分列计算阵位与反馈。`cmd.group` 保留原规则下标，分列时另有 `column`，不能把步行列编号当成 `prev`。
-5. **落令。** 多排步行转向、连续回正及显式 `wheel` 的分支在 `decide`。定点守位并队由 `sim.js` 调用 `retainRanks` 尝试保留可匹配阵位。随后生成成员 `cmd`、双方 `groups` 并追加 `decisions`。`feedback` 返回的 `arrived` 只要求至少 75% 的成员距各自阵位小于 1.2 米。逐人归位需另查位置与命令。
+3. **解释。** [program.js](program.js) 的 `verifyProgram` 静态核算每方每轮 262,144 或 1,048,576 条加权指令预算。[tactics.js](tactics.js) 按本方存活成员上一拍保存的分组标签汇总信号。`execute` 写本方最多 64 格记忆，`executeUnit` 为每名存活成员顺序写最多 16 格个人记忆，`value` 解释表达式。局部查询和地形查询分别见 [local.js](local.js)、[terrain.js](terrain.js)。策略提交数据，不能注入脚本。
+4. **算法。** [源码解析](strategy/syntax.js)只在作者侧使用，编译为有界数组。[planner.js](planner.js) 遍历两段程序，为每个分支取较贵路径并按最大循环次数计价。全军程序后运行 planner.team，单兵赋值后运行 planner.unit。全军数组跨拍保存，只有全军段可写。each 只能读名册白名单字段，slot 由模拟器在本方快照上附加，使用原始队内编号。局部变量和选令结果每拍重建。
+5. **分组。** `orders.js` 的 `decide` 读取上一轮反馈，依次处理规则。order 将本人的候选范围缩到一条，再按兵种、机动状态、条件等筛选尚未分配的成员，名额不足时按优先级选人。主帅也在分配范围内。动态列数和间距在规则内只算一次。混合步骑先共享名额，再分列计算阵位与反馈。按名册首个成员的顺序处理命令组，按排位顺序选敌，只有显式指定 `targetLimit` 的成员登记目标，分配表每拍每方重建。全部命令确定后统一提交 `assign`。`cmd.group` 保留原规则下标，分列时另有 `column`，不能把步行列编号当成 `prev`。
+6. **落令。** 多排步行转向、连续回正及显式 `wheel` 的分支在 `decide`。定点守位并队由 `sim.js` 调用 `retainRanks` 尝试保留可匹配阵位。随后生成成员 `cmd`、双方 `groups` 并追加 `decisions`。`feedback` 返回的 `arrived` 只要求至少 75% 的成员距各自阵位小于 1.2 米。逐人归位需另查位置与命令。
 
 ## 一个模拟步内的顺序
 
@@ -37,7 +38,7 @@
 
 ## 单场、内存回放与赛事文件
 
-**单场文件。** [replay.js](replay.js) 的 `archive` 组合版本、输入和 `sim.report`。现行新单场 v11 从开局声明 `combatVersion: 2` 和 `movementVersion: 1`。`rankTurns` 依据策略中的转向规则初始化，`rankMerge`、`rankReturn`、`bypass` 记录相应机制的使用。机制尚未触发时也能确定续演规则。
+**单场文件。** [replay.js](replay.js) 的 `archive` 组合版本、输入和 `sim.report`。双方均适合旧容量时使用 v11，仅需 v6 容量或计费时使用 v12 与 `gale-plan/6` 标记。需要 v7 战术扩展且未启用 planner 时使用 v13 与 `gale-plan/7`。任一方使用 planner 时增加 `tables[阵营][声明序号][格号]` 并写 v14 与 `gale-plan/8`。数组纳入报告、换边、回放和从头复算。`tactics[阵营][原兵种][原序号]` 保存 tag 和个人寄存器，未启用的一方为 null。存活名单、失马和编列变动不改变地址。战术状态进入单场哈希、换边核验和回放检查点。四种格式从开局声明 `combatVersion: 2` 和 `movementVersion: 1`。`rankTurns` 依据策略中的转向规则初始化，`rankMerge`、`rankReturn`、`bypass` 记录相应机制的使用。机制尚未触发时也能确定续演规则。
 
 `restore` 检查格式、版本与标记，从输入重新 `startBattle`，逐步复算到文件时刻，检查标记并逐字段比较报告，包含有序事件。返回重建的 `{ b, tape }`，未结束时可以继续推进。v10 等旧档只在[隔离环境](history/isolated.mjs)复算。旧中途文件可能无法区分机制未启用和导出时尚未触发，复算到导出点一致也不能保证后续等同未中断运行。详见 [RESUME.md](RESUME.md)。
 
@@ -45,13 +46,13 @@
 
 **赛事。** [arena.js](arena.js) 的 `prepare` 展开参赛者组合、编制和种子。`pair` 跑两场同条件换边，`mirror` 核对赛果、成员、坐骑等状态，映射编号后按同一步事件多重集比较。每组记录两场的状态和事件哈希，取正向场的 [summary](debrief.js) 汇总数据，`standings` 按组计分一次。换边核对与同一输入复算时的有序事件比较口径不同。
 
-`tournament` 对导入赛事重新计算并比较规范化后的完整结果。`replayMatch` 按指定组和方向重建单场，核对状态哈希后归档。V2 为 `gale-cup/5`、`gale-plan/5`、`gale-m4/4`。旧版 `gale-cup/4`、`gale-plan/5`、`gale-m4/3` 的组合不能单独证明内核相同。赛事未记录单场移动版本，策略指纹只覆盖程序和规则。旧赛事使用原生成包复算，新实验固定内核或包指纹、运行时及输入条件。详见 [ARENA.md](ARENA.md)。
+`tournament` 对导入赛事重新计算并比较规范化后的完整结果。`replayMatch` 按指定组和方向重建单场，核对状态哈希后归档。新赛为 `gale-cup/8`、`gale-plan/8`、`gale-m4/4`。V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 保留原成本和预算复算。旧版 `gale-cup/4`、`gale-plan/5`、`gale-m4/3` 的组合不能单独证明内核相同。赛事未记录单场移动版本，策略指纹只覆盖程序和规则。旧赛事使用原生成包复算，新实验固定内核或包指纹、运行时及输入条件。详见 [ARENA.md](ARENA.md)。
 
 **双窗。** [wheel.html](wheel.html) → [wheel.js](wheel.js) 展示 A、B 分别对同一固定对手的比赛。[compare-setup.js](compare-setup.js) 校验配置并用 `sessionStorage` 暂存，[compare-track.js](compare-track.js) 从实际命令与装备生成观察记录并核对换边。双窗共享观察时间，比赛状态各自独立。
 
 ## 交付包与文件边界
 
-- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v24-CombatV2-r2.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
+- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v27-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
 - 根目录是现行实现。`baseline-v*/` 与 [封存内核](mounts-v24/kit/) 用于对应版本的复核。无版本后缀的 `Gale-Strategy-Kit.zip` 是历史包。根目录的 `*-before.json`、`*-results.json`、`*-web.json` 及 [mounts-v24](mounts-v24/) 中的验收数据可能是回归输入。不得将这些文件当作临时缓存覆盖。
 - `.work/` 存放隔离副本。`.experiments/` 存放实验结果与断点，例如 [mount-study.js](mount-study.js)、[mount-balance.js](mount-balance.js)、[ride-parity.js](ride-parity.js) 及 [wheel-trial.js](wheel-trial.js) 的 v24 输出。共享的 `studyInputs` 纳入 `replay.js`，`studyKey` 纳入 Node 版本、上下文和依赖哈希。旧结果要按入口检查指纹。忽略规则见 [.gitignore](.gitignore)，字节与 LFS 规则见 [.gitattributes](.gitattributes)。
 
@@ -68,7 +69,10 @@
 | `npm.cmd run history:verify -- 路径.json` | 在唯一的 `.work/verify-old-*` 目录从固定 Git 提交还原旧内核，校验指纹后只复算旧文件。完成即清理。 |
 | `npm.cmd run test:legacy`、`test:legacy:m42` | 同一旧版环境中的原 13 项核心检查和原 5 项移动检查。转向检查用本机 Edge，旧验收文件只在副本写入。 |
 | `npm.cmd run test:history`、`npm.cmd run mount-kit` | 分别核对封存数据与旧开发包。在副本校验封存文件，取 `m42-accepted` 中四个实验脚本。前者含 [mount-check.js](mount-check.js) 等历史检查，后者运行 [mount-kit.js](mount-kit.js)。需保留标签、历史输入和相应媒体实体。 |
-| `npm.cmd run test:reference`、`test:evidence` | 前者读取本机冻结样本，在 `.experiments/` 新建基准与播放记录。后者只读核对[本轮证据索引](combat-checks/evidence.json)，需要相应本地结果及原 ZIP。 |
+| `npm.cmd run test:reference`、`test:evidence` | 前者读取本机冻结样本，在 `.experiments/` 新建基准与播放记录。后者在 `.work/` 的独立临时目录用 `1a219db` 源码核对[迁移证据](combat-checks/evidence.json)和 v5 自审，随后在 P2 启动前留存的 v25 副本核验[P0、P1 证据](strategy-checks/evidence.json)，再用 P3 前保留的 v26 快照核对 [P2 证据](p2-checks/evidence.json)，最后检查[P3 证据](p3-checks/evidence.json)。需保留本地实验结果和各版 ZIP。 |
 | `npm.cmd run test:inputs` | [inputs-check.mjs](inputs-check.mjs) 在 `.work/` 副本内修改依赖、构造实验断点并检查失效，结束清理。 |
+| `npm.cmd run test:planner` | [算法测试](p3-checks/test.mjs)在内存逐格核对搜索和分配，检查容量、换边、复算和静态读取。只写终端。`node p3-checks/compatibility.mjs` 验证本地 v25 和 v26 留档，并跨版本比较 v11 至 v13 文件。 |
+| `npm.cmd run test:tactics` | [P2 检查](p2-checks/test.mjs)在内存验证编组、快照、分火、动态队形、换边和战报，不改写证据。 |
+| `npm.cmd run test:strategy` | [专项检查](strategy-checks/test.mjs)在内存运行编译、边界、混编、换边和复算，输出到终端。 |
 | `npm.cmd run test:kit` | [kit-check.mjs](kit-check.mjs) 读取已生成的现行 ZIP，在系统临时目录解包，核对清单、示例、单场、赛事和续演，结束清理。 |
 | 单独运行 CLI | `cup.js check` 检查策略，`verify` 复算赛事，`run` 和 `replay` 独占创建指定输出。`league.js` 单局独占创建指定输出，批量分支可写 `.experiments/`。直接跑网页验收也可能写入历史目录，例如 [compare-browser.js](compare-browser.js) 会写入 `mounts-v24/compare/`。 |

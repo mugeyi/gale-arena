@@ -1,3 +1,4 @@
+import { limits } from './plan-limits.js'
 // An ordinary plan. The experiment uses no engine extension or hidden observation.
 // The first four opening orders are untouched. Only mounted lancers receive
 // a bounded chain of move orders; the engine still chooses their equipment.
@@ -40,6 +41,6 @@ export function peel(route) {
   p.rules.splice(entry, 0, ...rules)
   validate(p)
   verifyProgram(p)
-  if (new TextEncoder().encode(JSON.stringify(p)).length > 32768) throw Error('策略文件超出预算')
+  if (new TextEncoder().encode(JSON.stringify(p)).length > limits.bytes) throw Error('策略文件超出预算')
   return p
 }

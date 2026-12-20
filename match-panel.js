@@ -1,8 +1,10 @@
+import { profile, sizeError } from './plan-limits.js'
+import { diagnose } from './strategy/diagnose.js'
 import { checkReportVersion } from './replay.js'
 // All edits, including imported files, stay in a draft until the player applies
 // them. No changes to the selected armies on a failed import, Escape or cancel.
 import { labels, plans, presets } from './orders.js'
-import { names, inspectPlan, parsePlan } from './arena.js'
+import { names, inspectPlan } from './arena.js'
 import { kitPlan, captions } from './riding-display.js'
 
 const teams = ['赤旌', '苍羽']
@@ -14,6 +16,94 @@ const note = (text) => {
   el.textContent = text
   return el
 }
+function displayBill(panel, team, info) {
+  const titles = {
+    score: '选敌',
+    claims: '目标分配',
+    member: '编组筛选',
+    assign: '编组写入',
+    targetLimit: '目标人数',
+    cols: '列数',
+    gap: '间距',
+    range: '距离',
+    leash: '离位',
+    ignore: '忽略',
+    priority: '优先级',
+    quota: '名额',
+    if: '条件',
+    face: '朝向',
+    'at[0]': '横坐标',
+    'at[1]': '纵坐标',
+  }
+  const label = (path) =>
+    path
+      .replace(/^rules\[(\d+)\]/, (_, n) => '规则 ' + (+n + 1))
+      .replace(
+        /^planner\.(team|unit)\[(\d+)\]/,
+        (_, k, n) => (k === 'team' ? '全军程序 ' : '单兵程序 ') + (+n + 1),
+      )
+      .replace(/^unitProgram\[(\d+)\]\[1\]/, (_, n) => '单兵赋值 ' + (+n + 1))
+      .replace(/^program\[(\d+)\]\[1\]/, (_, n) => '赋值 ' + (+n + 1))
+      .replace(/\.(.+)$/, (_, key) => ' · ' + (titles[key] ?? key))
+  const meter = document.createElement('meter')
+  meter.setAttribute('aria-label', teams[team] + '计算预算')
+  meter.max = info.budget
+  meter.value = info.cost
+  const fmt = (n) => n.toLocaleString('zh-CN')
+  panel.replaceChildren(
+    note(teams[team] + ' · ' + info.name + '　' + fmt(info.cost) + ' / ' + fmt(info.budget)),
+    meter,
+    note(
+      info.planner
+        ? info.rules + ' 条规则 · ' + info.memory.written.length + ' 格全军记忆'
+        : info.rules +
+            ' 条规则 · ' +
+            info.assignments +
+            ' 次赋值 · ' +
+            info.memory.written.length +
+            ' 格记忆',
+    ),
+  )
+  if (info.tactical) {
+    const n = info.unitMemory.written.length
+    panel.append(
+      note(
+        info.planner
+          ? '单兵 · ' + n + ' 格记忆 · ' + info.planner.unit.length + ' 个局部变量'
+          : '单兵 · ' + info.unitAssignments + ' 次赋值 · ' + n + ' 格记忆',
+      ),
+    )
+  }
+  if (info.planner)
+    panel.append(
+      note(
+        '算法 · ' +
+          info.planner.cells +
+          ' 格数组 · ' +
+          (info.planner.dispatch ? '自主选令' : '顺序选令'),
+      ),
+    )
+  const ranked = [
+    ...info.items,
+    { path: '盾列查询', cost: info.shared.wall },
+    { path: '局部查询', cost: info.shared.survey },
+    { path: '编组快照', cost: info.shared.signals },
+  ]
+    .filter((row) => row.cost)
+    .sort((a, b) => b.cost - a.cost)
+  for (const row of ranked.slice(0, 3)) panel.append(note(label(row.path) + '　' + fmt(row.cost)))
+  for (const text of [
+    info.shadowed.length ? '已被前序规则覆盖　' + info.shadowed.map(label).join('、') : '',
+    info.unitMemory?.unwritten.length ? '单兵未赋值　' + info.unitMemory.unwritten.join('、') : '',
+    info.memory.unwritten.length ? '未赋值　' + info.memory.unwritten.join('、') : '',
+  ])
+    if (text) {
+      const warning = note(text)
+      warning.className = 'warning'
+      panel.append(warning)
+    }
+}
+
 export function registerPlan(list, plan) {
   const text = JSON.stringify(plan)
   const existing = list.findIndex((other) => text === JSON.stringify(other))
@@ -57,7 +147,9 @@ export function matchPanel(panel, start, apply, replay) {
     el('#discard').hidden = busy || (!rejected && !saved)
     submit.disabled = busy || rejected
     submit.textContent = busy ? '校验中…' : saved ? '复算战报' : '应用配置'
-    el('.match-actions span').textContent = saved ? '按战报的编制和种子还原' : '应用后从第 0 步重新布阵'
+    el('.match-actions span').textContent = saved
+      ? '按战报的编制和种子还原'
+      : '应用后从第 0 步重新布阵'
   }
   function populate() {
     for (const s of picked) {
@@ -129,12 +221,15 @@ export function matchPanel(panel, start, apply, replay) {
     for (const i of teamKeys) {
       const out = el('#identity' + i)
       try {
-        const info = await inspectPlan(effective(i))
+        const info = await diagnose(effective(i))
+        if (!info.accepted) throw Error(info.error)
         if (n !== revision || !active()) return
+        displayBill(el('#bill' + i), i, info)
         out.textContent = info.id.slice(0, 8)
         out.title = info.name + '　成本 ' + info.cost + ' / ' + info.budget + '　' + info.id
       } catch (e) {
         if (n !== revision || !active()) return
+        el('#bill' + i).textContent = e.message
         out.textContent = '检查策略'
         out.title = e.message
       }
@@ -209,15 +304,12 @@ export function matchPanel(panel, start, apply, replay) {
     caption.title = f.name
     say('正在检查本地文件…')
     try {
-      if (f.size > 8388608) throw Error('文件超过 8 MB')
+      if (f.size > 16777216) throw Error('文件超过 16 MiB')
       const bytes = await f.arrayBuffer()
       if (!active()) return
       let data
       try {
-        data =
-          f.size <= 32768
-            ? parsePlan(bytes)
-            : JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+        data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
       } catch {
         throw Error('无法读取 UTF-8 JSON 文件')
       }
@@ -226,7 +318,7 @@ export function matchPanel(panel, start, apply, replay) {
         saved = data
         say('已选 v' + data.version + ' 战报。复算时会核对模拟状态与事件。')
       } else {
-        if (f.size > 32768) throw Error('策略文件超过 32 KB')
+        if (f.size > profile(data).bytes) throw Error(sizeError)
         const info = await inspectPlan(data)
         if (!active()) return
         const id = registerPlan(catalog, data)

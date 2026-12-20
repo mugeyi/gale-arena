@@ -14,7 +14,7 @@ function roster(f) {
       check(u?.id===id&&u.team===team&&u.k===k&&u.j===j&&u.idx===idx,ref,'人员编号或编制矛盾')
       check(int(u.hp)&&int(u.dead,tick)&&numeric(u.x)&&numeric(u.z),ref+'/hp')
       check(u.cmd===null||obj(u.cmd)&&u.cmd.id===id&&int(u.cmd.target,units.length-1)&&
-        int(u.cmd.group,31)&&f.plans[team].rules[u.cmd.group]?.mode===u.cmd.mode,ref+'/cmd')
+        int(u.cmd.group,f.plans[team].rules.length-1)&&f.plans[team].rules[u.cmd.group]?.mode===u.cmd.mode,ref+'/cmd')
       if(k>=3) check(int(u.mount)&&mounts[u.mount]?.owner===id&&int(u.capacity)&&u.capacity>0,ref+'/mount')
       else check(u.mount==null&&u.capacity==null,ref+'/mount')
       id++
@@ -57,8 +57,12 @@ function background(range,u,rows,events){
 }
 export async function single(f){
   const {version,movementVersion,ruleset,plans,units,mounts,tick,result,seed,slopes,counts,memory,arrows}=f
-  const current=version===11
-  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 或历史 v10、ruleset 63')
+  const advanced=version===14
+  const tactical=advanced||version===13
+  const extended=version===12||tactical
+  const current=version===11||extended
+  check(advanced?f.api==='gale-plan/8':tactical?f.api==='gale-plan/7':extended?f.api==='gale-plan/6':!Object.hasOwn(f,'api'),'/api','策略版本不符')
+  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 至 v14 或历史 v10、ruleset 63')
   check(current ? f.combatVersion===2 : !Object.hasOwn(f,'combatVersion'),'/combatVersion','战斗版本不符')
   check(!Object.hasOwn(f,'trial')&&!Object.hasOwn(f,'notes'),'/version','不接受实验或轨迹文件')
   check(movementVersion===1||(!current&&movementVersion===undefined),'/movementVersion','未知移动版本')
@@ -70,9 +74,40 @@ export async function single(f){
   }
   check(!flags.rankReturn||flags.rankTurns,'/rankReturn')
   check(array(plans,2),'/plans')
-  const players=await identities(plans,'/plans')
+  const players=await identities(plans,'/plans',advanced?512:extended?128:32,tactical,advanced)
   roster(f)
-  check(array(memory,2)&&memory.every(r=>array(r,16)&&r.every(numeric)),'/memory')
+  check(array(memory,2)&&memory.every(r=>array(r,extended?64:16)&&r.every(numeric)),'/memory')
+  check(tactical===Object.hasOwn(f,'tactics'),'/tactics')
+  if (tactical) {
+    check(array(f.tactics,2)&&f.tactics.some(x=>x!==null),'/tactics')
+    for(const [t,state] of f.tactics.entries()){
+      if(state===null && !plans[t].unitProgram && !plans[t].planner) continue
+      const path='/tactics/'+t
+      check(array(state,6),path)
+      for(const [k,rows] of state.entries()) check(array(rows,k===5?1:counts[t][k])&&
+        rows.every(r=>obj(r)&&typeof r.tag==='string'&&(r.tag===''||/^[\p{L}_][\p{L}\p{N}_]{0,31}$/u.test(r.tag))&&
+        array(r.memory,16)&&r.memory.every(v=>numeric(v)&&Math.abs(v)<=1e6)),path+'/'+k)
+    }
+  }
+  check(advanced===Object.hasOwn(f,'tables'),'/tables')
+  if(advanced){
+    check(array(f.tables,2)&&plans.some(p=>p.planner),'/tables')
+    for(const [t,values] of f.tables.entries()){
+      const path='/tables/'+t
+      if(!plans[t].planner){check(values===null,path);continue}
+      const decl=plans[t].planner.tables??[]
+      check(array(decl)&&array(values,decl.length),path)
+      let total=0
+      for(const [i,entry] of decl.entries()){
+        check(array(entry,2),path+'/'+i)
+        const count=array(entry[1])?entry[1].length:entry[1]
+        check(int(count,8192)&&count>0&&array(values[i],count)&&
+          values[i].every(x=>numeric(x)&&Math.abs(x)<=1e6),path+'/'+i)
+        total+=count
+      }
+      check(total<=8192,path)
+    }
+  }
   check(array(arrows),'/arrows')
   for(const [i,a] of arrows.entries()) check(obj(a)&&int(a.id,units.length-1)&&int(a.start,tick)&&
     int(a.end)&&a.end>tick&&[a.sx,a.sz,a.x,a.z].every(numeric),'/arrows/'+i)
@@ -93,7 +128,7 @@ export async function single(f){
   }
   const log=eventIndex(f)
   const groups=history(f)
-  const info={version,...(current?{combatVersion:f.combatVersion}:{}),ruleset,...(movementVersion===1?{movementVersion}:{legacy:missing('unsupported','无移动版本声明，限静态记录')}),
+  const info={version,...(extended?{api:f.api}:{}),...(current?{combatVersion:f.combatVersion}:{}),ruleset,...(movementVersion===1?{movementVersion}:{legacy:missing('unsupported','无移动版本声明，限静态记录')}),
     direction:'asSaved',cupLink:missing('unknown','单场未声明所属赛事方向'),flags,players,counts,seed,slopes,tick,result,units:units.length,mounts:mounts.length,events:f.events.length,
     beats:f.decisions.length,columns:groups.columns.length,arrows:arrows.length,warnings:log.warnings}
   const sides=[0,1].map(t=>resources(t,units,mounts,log.timeline))
@@ -101,7 +136,7 @@ export async function single(f){
     id,idx,j,k,role:roles[k],team,mount:mount??na,hp,dead,savedTick:tick,ref:'/units/'+id
   }))
   const snapshots=mounts.map(m=>gesture(m,units))
-  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory,firstZero:log.firstZero}
+  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory,...(tactical?{tactics:f.tactics}:{}),...(advanced?{tables:f.tables}:{}),firstZero:log.firstZero}
   return {kind:'match',info,read(view,q){
     for(const k of ['unit','attacker','victim']) if(q[k]!==undefined) check(int(q[k],units.length-1),k,'人员编号越界')
     if(view==='summary') return {level:'L1',sides}
