@@ -1,0 +1,20 @@
+.ledger{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:12px 16px 8px;min-width:0}
+#boards{margin-block:6px 13px}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 12px}
+.score span,.pin button{font-size:12px;color:var(--quiet)}
+.score b,.score span{display:block}
+.score b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.score .scope{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.scope b{font-size:14px;color:var(--jade)}
+.pulse{cursor:crosshair;display:block;height:48px;background:#0e1917;margin-top:9px;border-radius:4px}
+.pulse svg{width:100%;height:100%;fill:none;stroke-width:2}
+.pulse .faction0{stroke:#ff9677}.pulse .faction1{stroke:#88cbff;stroke-dasharray:6 3}
+.half{stroke:#344442;stroke-width:1}.cursor{stroke:var(--gold);stroke-width:1.7}
+.pin{display:flex;justify-content:space-between;gap:2px;flex-wrap:wrap}
+.pin button{background:none;padding:3px;border:none;min-height:27px}
+.pin button:disabled{color:#7a8d86}
+.pin button:hover:enabled{color:var(--gold)}
+#statsTitle{justify-content:space-between;margin:16px 0 5px}
+#statsTitle select{min-height:28px}
+#statsTitle .row{gap:8px}
+@media(max-width:680px){.ledger{padding:10px}.score{gap:5px 2px}.score span{font-size:11px}.score b{font-size:15px}.pin button{font-size:11px}}

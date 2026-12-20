@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将弈 · 步战实验场</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/combat-lab/trial/style.css">
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"},
+ "scopes":{"/company.js":{"three":"/combat-lab/wrist.js"}}}
+</script>
+</head>
+<body>
+<header><div class="brand"><span>弈</span><h1>步战实验场</h1><i>第四轮　／　规则试验</i></div>
+<div class="row"><button id="guide">读图说明</button><button id="save">导出对照 ↓</button></div></header>
+<main>
+<nav><select id="case" aria-label="场景"></select><div id="examples" class="row"></div></nav>
+<div class="options">
+  <div class="row"><label for="focus">观察交手</label><select id="focus"></select>
+  <button id="flip" title="两队换边并旋转场地" aria-pressed="false">换边</button></div>
+  <div class="row"><label><input type="checkbox" id="proxy" checked>判定线</label>
+  <label><input type="checkbox" id="trail">模型轨迹</label>
+  <label for="lens">视角</label><select id="lens"><option value="side">侧面</option>
+  <option value="high">俯视</option><option value="line">阵列</option>
+  <option value="actor">跟随</option></select><button id="reset">归位</button></div>
+</div>
+<div class="split" id="fields"></div>
+<template id="panel">
+<section><div class="casebar"><span></span><select aria-label="试验规则"></select><strong></strong></div>
+<div class="box"><canvas class="scene"></canvas><canvas class="marks"></canvas>
+<div class="tag"></div><div class="vitals"></div></div>
+<div class="readout"></div></section>
+</template>
+<div class="deck">
+<div class="controls">
+<div class="row"><button id="play">▶ 播放</button><button id="zero" title="回到开局">起点</button>
+<button data-move="-1" aria-label="上一步">−1</button><button data-move="1" aria-label="下一步">+1</button>
+<button id="contact">右组首次判定</button>
+<select id="speed" aria-label="速度"><option value=".1">0.1 ×</option><option value=".25" selected>0.25 ×</option>
+<option value=".5">0.5 ×</option><option value="1">1 ×</option></select></div>
+<output id="position"></output>
+<div id="diff" class="row"></div>
+</div>
+<input type="range" id="time" min="0" value="0" step="any" aria-label="时间步">
+<div class="legend"><span>每步 50 ms　·　共用时钟，各自结算</span><span><b>━</b> 武器　<em>┄</em> 锁向　<small>▤</small> 盾面　<strong>●</strong> 首触</span></div>
+</div>
+<div class="heading"><h2>交手记录</h2><span>点选跳转至对应步骤　·　箭头键微调</span>
+<label><input type="checkbox" id="all">全员</label></div>
+<div class="split" id="logs"><div></div><div></div></div>
+<footer><span>判定线来自简化扫掠。短握、长刺收枪、主动抬盾使用试验位置，模型仍播放已有动作。</span><code id="version"></code></footer>
+</main>
+<dialog id="help"><form method="dialog"><button>关闭</button></form><h2>同一开局，两条独立战斗记录</h2>
+<p>左右可独立选规则。上方场景按钮会配好只改变一个条件的对照。首次掉血差异发生后，后续的目标、站位和攻击次数都可能变化。换边会交换双方并把场地旋转半圈。</p>
+<h3>从现行到组合</h3>
+<p>A 为封存的现行规则。T 把剑盾和长枪的结算各推迟三步。L 加入末三步锁向。B 改为最后三步内的首次有效扫掠，仍以扇区判盾。G 按实际试验盾面拦截。N 允许近身短握。V 再按间距、身旁友军和上次接盾选择盾击、紧凑出剑或还击。其他选项从 V 单独改动一项。</p>
+<p>组合规则的剑盾准备 9 步，长枪准备 11 步，含末段三步扫掠。原准备为 6 和 8 步，双倍准备为 12 和 16 步。原周期仍为 43 和 48 步。短握在起手距离小于 1.93 米时选定。按接近速度选握法时，用上一整步的速度估计出枪距离。</p>
+<h3>读图与操作</h3>
+<p>金线标示当前攻击的判定位置，枪杆用灰线，枪尖用金线。青色横线是目标盾面，虚线是已锁定的朝向。判定完成后不再续伤。模型轨迹展示原有画面，两种轨迹可能分离。A、T、L 的金色扇区只表示瞬时判定范围。</p>
+<p>拖动画面转动，滚轮缩放。空格播放，左右键微调 1/16 步，按住 Shift 每次走一步。记录中点按接触时刻可回到步内接触，生命在整步末更新。上方显示双方合计生命，画面下角显示所选两人。</p>
+<p>只在独立副本内试验步兵近战。主将、骑乘和射击保持基线逻辑。导出的 JSON 含输入、试验规则、判词、事件与结果指纹，不能导入正式回放。</p>
+</dialog>
+<div id="load">正在载入两组战斗…</div>
+<script type="module" src="/combat-lab/trial/view.js"></script>
+</body></html>

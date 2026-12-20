@@ -1,0 +1,8 @@
+.detail{font:13px/1.65 "Microsoft YaHei",sans-serif;color:#c0cdc7;min-height:30px;padding:0 14px 8px}
+.readout{min-height:34px;padding-bottom:3px}
+#edgeDialog{width:800px;max-width:94vw}
+#edgeCanvas{position:static;display:block;width:100%;height:auto;margin:15px 0;border:1px solid #38564e;border-radius:5px}
+#details{color:#f2c582}
+#edgeLab{color:#f2c582;border-color:#827154}
+.casebar select{min-width:160px}
+@media(max-width:760px){header,.brand{gap:9px}.casebar select{min-width:0}.detail{font-size:12px}}

@@ -1,0 +1,10 @@
+diff --git a/combat-v2/version.js b/combat-v2/version.js
+--- a/combat-v2/version.js
++++ b/combat-v2/version.js
+@@ -1,5 +1,5 @@
+ // Deployment switch for NEW games only. Old archives and tournament specs
+ // explicitly select their original simulation, independently of this value.
+-export const newCombatVersion = 2
++export const newCombatVersion = 1
+ export const combatRules = 'gale-m4/4'
+ export const legacyRules = 'gale-m4/3'

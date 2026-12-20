@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将弈 · 战斗实验场</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/combat-lab/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  },
+  "scopes": {"/company.js": {"three": "/combat-lab/wrist.js"}}
+}
+</script>
+</head>
+<body>
+<header>
+  <svg class="seal" aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 2 37 9v17L20 42 3 26V9Z M11 13l18 17M29 13 11 30M10 24l6 6M24 30l6-6M11 13l1 5 4-4zM29 13l-1 5-4-4z"/><path d="m20 8 3 4-3 4-3-4z" fill="currentColor"/></svg>
+  <h1>将弈</h1><span class="divider"></span><strong>战斗实验场</strong>
+  <span class="build" id="build">读取版本中</span>
+  <div class="flex"></div>
+  <div class="tabs" id="mode"><button data-mode="raw" title="原始动作与在途箭显示">原始表现</button><button data-mode="cal" class="on" title="仅校准骑剑右腕与箭矢尾帧">校准预览</button></div>
+  <button id="export" title="保存当前输入、读数和事件为 JSON">导出记录</button><button id="help" aria-label="操作说明">?</button>
+</header>
+<main>
+  <section id="viewer">
+    <div id="field">
+      <canvas id="stage" aria-label="战斗三维场景，可拖动旋转"></canvas><canvas id="overlay"></canvas>
+      <div class="top">
+        <div><small id="chapter">长风隘</small><h2 id="title">正在载入</h2></div>
+        <div id="lens" class="tabs">
+          <button data-lens="side">侧看</button><button data-lens="high">俯视</button>
+          <button data-lens="line">全阵</button><button data-lens="actor">跟随</button>
+          <button data-lens="free">自由</button><button id="lock" title="锁定或解锁相机">锁定</button>
+        </div>
+      </div>
+      <div id="stamp" class="mono"></div>
+      <div id="info"><span id="delta" hidden></span><span id="action"></span><span id="timing" class="mono"></span></div>
+      <p id="load">正在装载人物、战马与动作库…</p>
+    </div>
+    <div id="layers">
+      <label><input type="checkbox" checked name="trail"><i></i>武器轨迹</label>
+      <label><input type="checkbox" name="body"><i></i>人体与马</label>
+      <label><input type="checkbox" name="shield"><i></i>盾面与防角</label>
+      <label><input type="checkbox" name="range"><i></i>攻击范围</label>
+      <label><input type="checkbox" checked name="feet"><i></i>占位</label>
+      <label><input type="checkbox" checked name="events"><i></i>标记与原因</label>
+    </div>
+    <section id="deck">
+      <div class="spread"><div id="clock"><span class="mono" id="time">T 0</span><small id="seconds"></small></div>
+        <div id="anchors"></div>
+        <button id="home">定位关键步</button>
+      </div>
+      <div id="track"><div id="markers"></div><input id="seek" type="range" min="0" value="0" step="1" aria-label="时间轴"></div>
+      <div id="transport">
+        <button id="first" title="回到开头" aria-label="回到开头">|◀</button>
+        <button data-step="-1">−1 步</button><button data-step="-.25">−¼</button>
+        <button id="play">▶ 播放</button>
+        <button data-step=".25">+¼</button><button data-step="1">+1 步</button>
+        <div class="flex"></div>
+        <div class="tabs" id="rates"><button data-rate=".1">0.1×</button><button data-rate=".25" class="on">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1">1×</button></div>
+      </div>
+    </section>
+  </section>
+  <aside>
+    <section>
+      <div class="spread"><h3>战例</h3><button id="edit">调整部署</button></div>
+      <div id="picker"><select id="case" aria-label="战例"></select><button data-case="-1" aria-label="上一战例">‹</button><button data-case="1" aria-label="下一战例">›</button></div>
+      <div id="meta"></div>
+    </section>
+    <section id="inspect">
+      <div class="spread"><h3>观测双方</h3><span id="step" class="mono"></span></div>
+      <div id="units"><div><select aria-label="观察者" id="actor"></select><div id="hpA"></div></div>
+      <button id="swap" title="交换观察方向">⇄</button>
+      <div><select aria-label="参照者" id="target"></select><div id="hpB"></div></div></div>
+      <div id="readings"></div>
+      <div id="note"></div>
+    </section>
+    <section id="record">
+      <div class="spread"><h3>交锋记录 <small id="count"></small></h3><label><input type="checkbox" id="related" checked>仅看相关</label></div>
+      <div id="events"></div>
+      <div id="reason"></div>
+    </section>
+  </aside>
+</main>
+<dialog id="setup">
+  <form id="deploy">
+    <h2>调整部署</h2>
+    <p>仅变更本战例的起始站位与种子。位移和转向作用于苍羽全体常规兵，原命令和目标阵位保留。</p>
+    <div class="fields">
+      <label>种子<input type="number" name="seed" min="1" max="2147483647" required></label>
+      <label>前后偏移 X（米）<input type="number" name="dx" min="-12" max="12" step=".01" required></label>
+      <label>横向偏移 Z（米）<input type="number" name="dz" min="-8" max="8" step=".01" required></label>
+      <label>初始转向（度）<input type="number" name="yaw" min="-180" max="180" step="1" required></label>
+    </div>
+    <p id="warning"></p>
+    <div class="spread"><button type="button" id="reset">恢复预设</button><div class="flex"></div><button type="button" data-close>取消</button><button class="gold">重新演算</button></div>
+  </form>
+</dialog>
+<dialog id="guide">
+  <h2>实验场操作</h2>
+  <p>左键拖动旋转，右键平移，滚轮缩放。选择固定机位可重新构图。跟随会追踪观察者，锁定会固定当前机位。地面方格边长 1 米。</p>
+  <p>空格切换播放，左右键走四分之一步，Shift 加方向键走整步。方括号键按 1/384 步微调，A 切换原始与校准。点击事件定位，拖动时间轴复查。</p>
+  <p>校准预览仅调整骑剑混合时的右腕和箭矢最后一段显示。两种模式共享同一场战斗。小数时刻显示插值姿势，右栏取已完成整步。</p>
+  <p>金线跟踪武器尖端、拉弓手或飞箭。金色虚边为末步复核距离与角度，短弧为一般起手范围。青色地面扇形只表示盾防角度，青色圆环跟随实物盾。胶囊仅示意身体。脚圈用基础占位半径。</p>
+  <p>命中圆点标出受击者或箭落点。现有规则不输出刀刃接点。事件伤害为名义值，同步实损为该目标当步总损失。动作、几何测量和推断原因不写入判定。</p>
+  <div id="versions"></div>
+  <button class="gold" data-close>返回实验场</button>
+</dialog>
+<script type="module">
+import('/combat-lab/app.js').catch(e=>{
+  const el=document.getElementById('load')
+  el.hidden=false
+  el.textContent='实验场未能加载，请检查本地动作库和 WebGL 2。'+e.message
+  console.error(e)
+})
+</script>
+</body>
+</html>

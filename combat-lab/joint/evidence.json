@@ -1,0 +1,163 @@
+{
+  "format": "field-trial/9",
+  "root": ".work\\combat-joint-1797700429061",
+  "build": "2a28a91519dff9a4865518fd02834a9957ce3f2f9fa1f676ec0dcadc182bfe24",
+  "engine": "b0b01af5ae19150135aa1357b0426f0265cf6df82d5fc9480445e1145ececfa6",
+  "previous": "1a37d0d3a5db32bbdd2183bac113fe86964c6f62f6f8a8f1c4b69933b8743a1d",
+  "review": "96b330524204530ee091dba2611a6202439699071b4366f8069a1577db1d6346",
+  "node": "v26.14.0",
+  "trajectory": "814eeae0bdcea273d61b8b25b2bd94aca74e06315c440bc4f9711e281cb67a7d",
+  "app": "6a5d89e38e6b0cbcfd9060c32b532ebcda611a8de9fd78d99124ce6b94105374",
+  "totals": {
+    "inputs": 554,
+    "branches": 2212,
+    "steps": 682357,
+    "full": 104,
+    "paired": 24,
+    "fine": 396,
+    "diffs": [],
+    "visual": {
+      "n": 90,
+      "above5mm": 40,
+      "above100mm": 21
+    }
+  },
+  "summary": {
+    "path": "joint-summary-1797701228719/summary.json",
+    "sha": "f073ea986b6e5b8fabf89afa0ab2d5933d4f1927a48c4c9cd9daed45da0fc11a"
+  },
+  "files": {
+    "mass0": {
+      "path": "joint-mass0-1797700445137/series.json",
+      "sha": "edc5d305920d3cf291a3dbc95b732497082395df35e025f10a05e2f7113a799e"
+    },
+    "mass1": {
+      "path": "joint-mass1-1797700444575/series.json",
+      "sha": "4f538b31a0123d608d1d118e9b52143ffce24bcb39141823ded05aa507da9148"
+    },
+    "mass2": {
+      "path": "joint-mass2-1797700444736/series.json",
+      "sha": "8cdd571af65e544612cff76accecf391a472f04c1d2a1da77a109495fa72b38d"
+    },
+    "mass3": {
+      "path": "joint-mass3-1797700445132/series.json",
+      "sha": "2d21e852f78a96cd2fdb7bb1da956dbee6bb4a7555b0b7f4d0d9c3e246f61c3b"
+    },
+    "mass4": {
+      "path": "joint-mass4-1797700445142/series.json",
+      "sha": "11c4b12589a067cdce4770f6cb0ecabdf04c0fe4cf1bae68e113131eff784e3d"
+    },
+    "mass5": {
+      "path": "joint-mass5-1797700445148/series.json",
+      "sha": "84e5213ce980ef7ee2fa3feec1455bcf6aa6fdca3504a763946bfeb63098297f"
+    },
+    "small0": {
+      "path": "joint-small0-1797700482078/series.json",
+      "sha": "3799400b174a10915c62370ee4ae5a0f554f39e86a74e7f87db4551fef1af385"
+    },
+    "small1": {
+      "path": "joint-small1-1797700482197/series.json",
+      "sha": "6f09e3b5488cb67808f36d3b7f9f08f2591d8a77c741932f7caeceefe4767200"
+    },
+    "small2": {
+      "path": "joint-small2-1797700482174/series.json",
+      "sha": "ecb158c689884e25e56b0afe112d0ff6c9542aeb586af12ae6e2203c67ea0792"
+    },
+    "small3": {
+      "path": "joint-small3-1797700482181/series.json",
+      "sha": "24d9f9b21b85a48de01b298c6bf687144235a3a922cf41ae3e70a3df74668c8a"
+    },
+    "small4": {
+      "path": "joint-small4-1797700482432/series.json",
+      "sha": "a2a5a456cf9eb1be7f5723c24d6bd0564336bd69932a30cabc4b27282b4eca70"
+    },
+    "small5": {
+      "path": "joint-small5-1797700482144/series.json",
+      "sha": "cb2e87ff5fc3d158f6743892bdbf129d894b97e762484c2c9c31cf2d6b37bb1a"
+    },
+    "fort": {
+      "path": "joint-fort-1797700444880/series.json",
+      "sha": "6b79ec139c1e57b1563fa9ef2615da1a3fa2de7bec1c9b0b718a82e098868e90"
+    },
+    "probe": {
+      "path": "joint-probe-1797700444866/series.json",
+      "sha": "a2dce3ef11ee098b15fed15bf069c6128af15cf9b0b26be696ee7281e4ad63bb"
+    },
+    "matrix": {
+      "path": "joint-matrix-1797700444343/series.json",
+      "sha": "b841e43d72a8c31edb6c33c6ea3f12f5d4360ed0a9e1c2009023c455123e9fb5"
+    },
+    "cavalry": {
+      "path": "joint-cavalry-1797700444681/series.json",
+      "sha": "00a495a10775e78d1c47bf41133c0ce6fa6ae531c05c56c3953a381569d79e24"
+    },
+    "dense": {
+      "path": "joint-dense-1797700445254/series.json",
+      "sha": "f065d00c2e232cd06252429d78b1fd0ab453251eb0af8ab29c75c29cb0a743f7"
+    },
+    "arrows": {
+      "path": "joint-arrows-1797700444871/series.json",
+      "sha": "48896f38adc81546bb786b2c85ef76fdbd603b19e071a1ad3fcbe8d150443daf"
+    },
+    "paired0": {
+      "path": "joint-paired0-1797700618986/paired.json",
+      "sha": "d23a06440e8a1d8783cddfe0fd4ae722fdea9201112fe1177792e5b73e057c34"
+    },
+    "paired1": {
+      "path": "joint-paired1-1797700619165/paired.json",
+      "sha": "87ec17e97afb79ea9fe90c1a3e3e25e193eb642ab6e4d337d96ff92ff6c672e2"
+    },
+    "paired2": {
+      "path": "joint-paired2-1797700619156/paired.json",
+      "sha": "04dd6f7e43ddeb0df3b52f8f9d6e9c4ad825088a6079ad2768ca34bf8fbf7ad8"
+    },
+    "paired3": {
+      "path": "joint-paired3-1797700619084/paired.json",
+      "sha": "fd2a43340a818dd4a2b10b6e75fbefe9587f1e7d4e05ef4453da57ea601ce872"
+    },
+    "paired4": {
+      "path": "joint-paired4-1797700619190/paired.json",
+      "sha": "b1d9b49a860cc59b4d36ecf5d1fe75453c4b44c614d82b2f39f65031a06ef36e"
+    },
+    "paired5": {
+      "path": "joint-paired5-1797700619033/paired.json",
+      "sha": "6b8908698a472c64b8b270a2844e0d654ca2bc9222b630a557da6d02f588f387"
+    },
+    "observations": {
+      "path": "joint-sample-1797700416013/observations.json",
+      "sha": "47534e1b3015dc75c2a821ed6766696008e007888b74a14ef3cf4c3b10a066ea"
+    },
+    "poses": {
+      "path": "joint-motion-1797700449427/poses.json",
+      "sha": "e37f55f43f0ab4221a83133f7c1b8fffe825ea5b019d85cf4259efc0b6ee7367"
+    },
+    "cases": {
+      "path": "joint-lifecycle-1797700749518/cases.json",
+      "sha": "eddc2f684ce9ff9ac249fbeab5a194786aefd57a2f2b678d6baa6f8cc89a0646"
+    },
+    "browser": {
+      "path": "joint-web-1797700579959/browser.json",
+      "sha": "34034144d1238b3af38bb698a0c21dc67f92712342679f80daf800808e55e074"
+    },
+    "rewind": {
+      "path": "joint-replay-1797700737272/rewind.json",
+      "sha": "7126328e245ce216c9e9c1c3936be3a397fd4df958ae40fd3ce9e22e31c0e74c"
+    },
+    "verified": {
+      "path": "joint-verify-1797700449540/verified.json",
+      "sha": "3553904e37ecce52e65c0c8621648c88212cccee938ed9376c3d80f8b50a4787"
+    },
+    "timing": {
+      "path": "joint-timing-1797700799352/cost.json",
+      "sha": "4936f4f0f938db812a2ebf8ef648e7d60a0a55554682f807821a565f9c77a6fb"
+    },
+    "pressure": {
+      "path": "joint-pressure-1797700977060/cost.json",
+      "sha": "e76cd3eafae64147fb52198007f3be87751237f2a5d66af6f770cd2c3634c926"
+    },
+    "witness": {
+      "path": "joint-witness-1797701224378/witness.json",
+      "sha": "947219574165aff6f9c9ac2714aa34e37834e3a2865abab9e4f12d2808f28a79"
+    }
+  }
+}

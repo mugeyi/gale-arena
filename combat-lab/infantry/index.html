@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将弈 · 近战判定对照</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/combat-lab/infantry/style.css">
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"},
+ "scopes":{"/company.js":{"three":"/combat-lab/wrist.js"}}}
+</script>
+</head>
+<body>
+<header>
+  <svg aria-hidden="true" width="32" height="35" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M18 2 33 8V22Q32 32 18 38 4 32 3 22V8Z M18 7 15.8 13 17 24 19 24 20.2 13Z M12 24H24 M18 24V30 M16.5 30H19.5"/>
+  </svg>
+  <b>将弈</b><h1>近战判定对照</h1><span class="muted tag">第三轮</span>
+  <div class="grow"></div><span class="safe">仅 A 结算伤害</span>
+  <button id="help">读数说明</button><button id="save">导出记录</button>
+</header>
+<main>
+ <section class="viewer">
+   <div id="field">
+    <canvas id="stage" aria-label="三维战斗现场，拖动可旋转视角"></canvas><canvas id="overlay"></canvas>
+    <div class="top">
+      <div><small id="detail"></small><h2 id="title">正在校验轨迹</h2></div>
+      <div id="lens" class="tabs"><button data-view="side">侧看</button><button data-view="high">俯视</button><button data-view="line">全阵</button><button data-view="actor">跟随</button></div>
+    </div>
+    <div id="layers">
+      <label class="a"><input type="checkbox" name="range">A 距离</label>
+      <label class="b"><input type="checkbox" name="B" checked>B 扫掠</label>
+      <label class="c"><input type="checkbox" name="C" checked>C 轨迹</label>
+      <label class="d"><input type="checkbox" name="pose" checked>实景武器</label>
+      <label><input type="checkbox" name="shield">盾面</label>
+      <label><input type="checkbox" name="body">受击体</label>
+      <label><input type="checkbox" name="edge">刃向</label>
+    </div>
+    <div id="load">载入直剑与长枪动作…</div>
+   </div>
+   <section class="timeline">
+    <div class="control">
+      <button id="play" class="gold">▶ 播放</button>
+      <button data-shift="-1" title="退一步">−1</button><button data-shift="-.0625" title="左方向键">‹</button>
+      <button data-shift=".0625" title="右方向键">›</button><button data-shift="1" title="进一步">+1</button>
+      <button id="anchor">回到 W</button>
+      <output id="clock"></output><div class="grow"></div>
+      <select id="rate" aria-label="播放倍速"><option value=".1">0.1 ×</option><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1">1 ×</option></select>
+    </div>
+    <div class="scrub"><div id="band"></div><div id="markers"></div><input id="time" type="range" min="-3" max="1" value="0" step="any" aria-label="以原结算步为零点"></div>
+    <div class="ticks"><span>−150 ms</span><span>−100 ms</span><span>−50 ms</span><span>W · 结算</span><span>+50 ms</span></div>
+   </section>
+ </section>
+ <aside>
+   <div class="selection">
+    <div class="row"><h3>固定战例</h3><span id="count"></span></div>
+    <div class="row"><select id="case" aria-label="战例"></select><button id="prev" aria-label="上个战例">‹</button><button id="next" aria-label="下个战例">›</button></div>
+    <select id="action" aria-label="选择出手"></select>
+    <div class="row" id="condition"><h3>观测条件</h3><span id="distance"></span></div>
+    <div id="modes" class="tabs"><button data-mode="instant">同刻</button><button data-mode="window">± 1 步</button><button data-mode="locked">锁定方向</button><button data-mode="early">提前观察</button></div>
+   </div>
+   <div id="cards"></div>
+   <section id="evidence">
+    <div class="row"><h3>情境复测</h3><span id="sampleCount"></span></div>
+    <button id="witness"></button>
+    <div id="notes"></div>
+   </section>
+   <footer id="foot"></footer>
+ </aside>
+</main>
+<dialog id="guide">
+ <h2>如何读这次出手</h2>
+ <p>选择战例和出手，点击 A、B、C 或情境复测可跳到对应时刻。W 是原本的结算步。左右键每次移动 1/16 步，按住 Shift 移动一整步。空格播放，滚轮缩放，拖动旋转。</p>
+ <p><b class="a">A 现行</b> 读取原战报。图中扇区为距离和角度限制，旧事件没有真实接触点。<b class="b">B 扫掠</b> 使用四类简化动作。<b class="c">C 离线</b> 将九段标准动作按每步 64 份还原到战场。两者都只检查原目标，友军和其他敌人可以挡路。枪杆不记刺击。</p>
+ <p>同刻只看 W。± 1 步从 W−1 观察到 W+1。锁定方向使用相同窗口，将攻击方向固定在 W−2。提前观察从 W−3 起追溯重叠。轨迹线是武器行程，小圆点是当前进度，大圆环是首次观测到的接触。开窗已重叠时无法断言实际进入时间。</p>
+ <p><b class="d">情境复测</b> 单独用本场姿势、武器、盾面和髋至头的近似体复查，受原动画适配及事件反馈影响。图中白线为实际持械轨迹的抽样。刃向短线指向模型正刃，另一侧为反刃，局部法线表示侧面。剑面侧拍、低速和不明确接触均不授予斩击资格。剑尖刺入只记候选。</p>
+ <p>图上盾面与受击体来自当前姿态。B、C 的逻辑受击体固定在脚下中心上方，盾面由不同姿态模板给出。主将仅看现行事件和情境复测。所有导出均为实验记录。</p>
+ <form method="dialog"><button class="gold">返回实验场</button></form>
+</dialog>
+<script type="module" src="/combat-lab/infantry/viewer.js"></script>
+</body></html>
