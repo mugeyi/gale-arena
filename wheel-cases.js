@@ -2,7 +2,7 @@
 // or preferred targets: each side recomputes all 100 actors from t=0.
 import { peel } from './wheel-plan.js'
 import { plans, presets } from './orders.js'
-import { init } from './sim.js'
+import { startBattle } from './sim.js'
 
 export const cases = [
   { slug: 'break', name: '脱离与提速', seed: 173, j: 4, field: 'standard', slopes: false, id: 36 },
@@ -24,5 +24,5 @@ export function deployment(example, alternative = true) {
 }
 export function playExample(example, alternative) {
   const { red, blue, roster, seed, slopes } = deployment(example, alternative)
-  return init(seed, red, blue, roster, roster, false, false, true, true, slopes)
+  return startBattle(seed, red, blue, roster, roster, slopes)
 }

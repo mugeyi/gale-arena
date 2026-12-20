@@ -6,9 +6,12 @@ export function serve(port = 5173) {
     let url = req.url.split('?')[0].slice(1) || 'index.html'
     try {
       if (
+        !/^combat-v2\/[a-z-]+\.js$/.test(url) &&
         url !== 'human-motion/v4/company.glb' &&
         url !== 'human-motion/mocap/sword.glb' &&
         url !== 'human-motion/mixamo/company.glb' &&
+        url !== 'human-motion/riders/riders.glb' &&
+        url !== 'human-motion/arsenal/arsenal.glb' &&
         url !== 'horse-motion/horse.glb' && url !== 'horse-motion/field.glb' &&
         !/^node_modules\/three\/examples\/jsm\/(?:loaders\/GLTFLoader|utils\/(?:SkeletonUtils|BufferGeometryUtils))\.js$/.test(url) &&
         !/^(?:baseline-v18\/|m3-)(?:guard|valley|captain|run|impact|fall|pike|ranks|wide|late|end)\.jpg$/.test(

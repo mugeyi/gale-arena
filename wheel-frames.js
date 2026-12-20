@@ -31,15 +31,29 @@ export function screenRecording(b) {
     if (live !== b || live.tick !== frames.length) throw Error('录制时间不连续')
     const paths = [],
       values = [],
-      extra = []
+      extra = [],
+      removed = []
     for (let i = 0; i < actors.length; i++) {
       const from = actors[i],
         prev = previous[i]
       if (prev.dead) continue
+      if (i < people) {
+        // K clears transient contacts and may replace an action in the same step.
+        // Drop absent keys and reinsert any reordered suffix in live key order.
+        const keys = Object.keys(from)
+        let j = 0
+        for (const key of Object.keys(prev)) {
+          if (keys[j] === key) j++
+          else {
+            removed.push(i, key)
+            delete prev[key]
+          }
+        }
+      }
       for (const key in from) {
         const v = from[key],
           old = prev[key]
-        if (Object.is(v, old)) continue
+        if (Object.is(v, old) && Object.hasOwn(prev, key)) continue
         const object = v !== null && typeof v === 'object'
         if (object && sameRecord(v, old)) continue
         let id = indices.get(key)
@@ -62,6 +76,8 @@ export function screenRecording(b) {
       paths: Uint16Array.from(paths),
       values: Float64Array.from(values),
       extra,
+      removed,
+      notes: b.notes,
       // Entries in decisions, events and flying projectiles are immutable.
       events: b.events.length,
       orders,
@@ -78,7 +94,9 @@ export function screenRecording(b) {
   function apply(out) {
     const next = frames[out.tick + 1]
     if (!next) throw Error('超过已录制区间')
-    const { paths, values, extra } = next
+    const { paths, values, extra, removed } = next
+    for (let i = 0; i < removed.length; i += 2) delete out.units[removed[i]][removed[i + 1]]
+    out.notes = next.notes
     for (let i = 0; i < paths.length; i++) {
       const addr = paths[i],
         id = (addr & 0x7fff) >> 7

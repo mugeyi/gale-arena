@@ -1,9 +1,26 @@
+import { pikeRank } from './combat-clips.js'
+import { gripSpace } from './pike-grip.js'
 // A short, read-only history for interpolation. No fields are added to simulation state.
 // The keys are unit identities, so abandoned matches and replay cursors are collectible.
-import { step, wrap, clamp } from './sim.js'
+import { step, wrap, clamp, hz } from './sim.js'
+import {sampleStride} from './horse-clock.js'
 const history = new WeakMap()
 // Include a short lead-in for the turning and fall animation when scrubbing.
 const windowSize = 32
+// Read only the matching fixed step, including after a replay seek.
+export function trailSample(u, tick) {
+  const sample = history.get(u)?.[tick % windowSize]
+  return sample?.tick === tick ? sample : undefined
+}
+// The lower body switches from thrust to walk using actual displacement.
+// A whole-tick jump here also rotates both wrists in the middle of recovery.
+const travelled = u => Math.hypot(u.x - (u.px ?? u.x), u.z - (u.pz ?? u.z)) * hz
+export function travelSpeed(u, tick, f) {
+  const now = travelled(u)
+  if (u.k !== 1) return now
+  const last = trailSample(u, tick - 1)?.travelSpeed ?? now
+  return last + f * (now - last)
+}
 const motionDepth = 16
 const rotation = new WeakMap()
 const viewAngle = (u) => wrap((u.look ?? u.a) - u.a)
@@ -12,7 +29,7 @@ function saddleAim(u, ring, tick, ago) {
   // In the unconstrained direction ordinary motion tracks the sight line
   // exactly. Crossing the back meridian takes multiple fixed steps.
   let pose = 0
-  for (let n = ago + 12; n >= ago; n--) {
+  for (let n = ago + 19; n >= ago; n--) {
     const instant = tick - n
     const h = n ? ring?.[(instant + windowSize) % windowSize] : u
     if (!h || (n && h.tick !== instant)) continue
@@ -25,12 +42,16 @@ function saddleAim(u, ring, tick, ago) {
     let goal = offset
     if (h.pre === 13 && instant > set && instant <= end + 3 && Math.abs(offset) > 1.91) {
       const start = ring?.[(set + windowSize) % windowSize]
-      if (start?.tick === set && Math.abs(start.lookAngle) > 2.1 && start.lookAngle * offset < 0) {
-        goal = Math.sign(start.lookAngle) * Math.min(3.65, 2 * Math.PI - Math.abs(offset))
+      // A turn can also reach the rear meridian *during* the draw,
+      // after a fairly ordinary starting angle. Keep the shoulder the
+      // rider has already committed to, including the first flight step.
+      const shoulder = start?.tick === set && Math.abs(start.lookAngle) > 2.1 ? start.lookAngle : pose
+      if (Math.abs(shoulder) > 2.1 && shoulder * offset < 0) {
+        goal = Math.sign(shoulder) * Math.min(4.4, 2 * Math.PI - Math.abs(offset))
       }
     }
     const error = goal - pose
-    pose += 0.93 * clamp(error, -0.58, 0.58) + 0.07 * error
+    pose += 0.9 * clamp(error, -0.42, 0.42) + 0.1 * error
   }
   return pose
 }
@@ -65,7 +86,8 @@ function clearance(b, u) {
   if (record?.tick === b.tick) return record.value
   const c = u.sign * Math.cos(u.a),
     s = u.sign * Math.sin(u.a)
-  let gap = 8
+  let gap = 8,
+    mountAhead = false
   for (let j = 0; j < b.units.length; j++) {
     const v = b.units[j]
     if (v.team === u.team || (v.dead && b.tick > v.dead + 12)) continue
@@ -76,9 +98,12 @@ function clearance(b, u) {
       forward = (c * dx + s * dz) / Math.max(0.01, d)
     const back = clamp((0.48 - forward) / 1.48, 0, 1)
     const cost = d + 2.25 * back * back * (3 - 2 * back) + (v.dead ? 0.38 * (b.tick - v.dead) : 0)
-    gap = Math.min(gap, cost)
+    if (cost < gap) {
+      gap = cost
+      mountAhead = !!v.mounted
+    }
   }
-  spaces.set(u, { tick: b.tick, value: gap })
+  spaces.set(u, { tick: b.tick, value: gap, mountAhead })
   return gap
 }
 // The simulator clears forward speed on release. Keep interpolating
@@ -130,11 +155,21 @@ export function stepView(b, advance = step) {
     s.speed = frameSpeed(b, u)
     s.turn = wrap(u.a - (u.pa ?? u.a))
     s.braced = +!!u.braced
+    if (u.k === 1) {
+      s.rank = pikeRank(u,b.units,s.braced || Math.min(1, (u.setTicks || 0) / 6))
+      s.grip = gripSpace(u, b.units)
+      s.travelSpeed = travelled(u)
+    }
     s.space = clearance(b, u)
+    if (u.k === 1) s.cover = u.cover
+    s.contacts = b.notes.filter(n => n.id === u.id && (n.hit || n.code === 'yield'))
     s.pre = u.pre
     s.end = u.animEnd
+    s.wind = u.wind
+    s.hit = u.hit
   }
   advance(b)
+  sampleStride(b)
 }
 export function seekView(tape, t) {
   const tick = clamp(Math.trunc(t), 0, tape.last)
@@ -152,6 +187,22 @@ export function followThrough(u, t, end, yaw) {
   if (ref?.tick !== end) return yaw
   const w = 1 - age / 7
   return yaw + 0.64 * w * w * (3 - 2 * w) * clamp(wrap(ref.a - yaw), -1, 1)
+}
+// Reconstruct the pose from fixed samples so a seek and a live frame agree.
+// Changes in the nearest horse or in the line ahead must not snap a knee.
+export function rankAt(b, u, f) {
+  if (u.k !== 1) return null
+  let weight = 0, rear = 0
+  const current = pikeRank(u,b.units,+!!u.braced || Math.min(1, (u.setTicks || 0) / 6))
+  for (let n = 0; n <= 4; n++) {
+    const sample = n ? trailSample(u, b.tick - n) : null
+    const rank = sample ? sample.rank : current
+    if (!rank) continue
+    const w = rank.weight * (n === 0 ? f : n === 4 ? 1 - f : 1) / 4
+    weight += w
+    rear += rank.rear * w
+  }
+  return weight > 0.00001 ? { weight, rear: rear / weight } : null
 }
 export function motionSample(b, u, f) {
   const tick = b.tick,
@@ -203,8 +254,16 @@ export function motionSample(b, u, f) {
         }
       }
       later = h.speed
-      if (n <= 5 && u.animEnd === -100 && !cancel && h.end > h.tick) cancel = { ...h, age: n - 1 + f }
+      if (n <= 5 && u.animEnd === -100 && !cancel && h.end > h.tick) {
+        // Read the first cancelled tick, even if the unit was hit again.
+        // The interpolation interval leading into it is still live windup.
+        const tick = h.tick + 1
+        const next = n === 1 ? u : trailSample(u, tick)
+        cancel = (u.k < 3 || (u.k === 4 && !u.mounted && u.field?.mode === 'shoot')) && h.wind > 0 && h.end > tick && next?.hit === tick
+          ? { ...h, tick, age: Math.max(0, n - 2 + f), hurt: true }
+          : { ...h, age: n - 1 + f }
+      }
     }
   }
-  return { velocity, bend, braced, cancel, gap, stop, start }
+  return { velocity, bend, braced, cancel, gap, stop, start, mountAhead: spaces.get(u)?.mountAhead }
 }

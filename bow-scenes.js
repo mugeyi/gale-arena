@@ -1,10 +1,10 @@
 // One continuous encounter for each loadout. Position the two figures,
 // then let ordinary formation, pressure, retreat and return orders run.
 import { init, step } from './sim.js'
-import { bowRules as currentRules } from './cavalry.js'
+import { currentRules } from './cavalry.js'
 export function bowDrill(k, policy = 'auto', rules = currentRules, mode = 'hold') {
   const group = k === 2 ? 'bow' : 'rider'
-  const here = [-4.8, 0]
+  const here = [k === 4 ? -6.5 : -4.8, 0]
   const guard = {
     name: '守隘',
     rules: [{ group, mode, ...(mode === 'hold' ? { at: here, leash: 1 } : {}), kitPolicy: policy }],

@@ -7,10 +7,10 @@ import { step, report } from './sim.js'
 import { archive, restore } from './replay.js'
 
 export const scenarios = {
-  pass3: { cuts: [0, 40, 44, 45, 46], start: 1, end: 2399, kind: 1, expected: 150 },
-  'return-30': { cuts: [0, 99, 100, 101, 102], start: 101, end: 2399, kind: 0, expected: 211 },
-  merge: { cuts: [0, 389, 390, 391, 392], start: 391, end: 600, kind: 1, expected: 468 },
-  straight: { cuts: [0, 40, 100, 390], start: 1, end: 2399, kind: 0, expected: 44 },
+  pass3: { cuts: [0, 40, 44, 45, 46], start: 1, end: 2399, kind: 1 },
+  'return-30': { cuts: [0, 99, 100, 101, 102], start: 101, end: 2399, kind: 0 },
+  merge: { cuts: [0, 389, 390, 391, 392, 399, 400, 401, 402], start: 401, end: 600, kind: 1 },
+  straight: { cuts: [0, 40, 100, 390], start: 1, end: 2399, kind: 0 },
 }
 export function make(name, side) {
   if (name === 'pass3') return setup(name, side)
@@ -67,14 +67,8 @@ function tickState(b, cursor) {
 function compare(a, b, t, first) {
   for (const key in a) if (a[key] !== b[key]) first[key] ??= t
 }
-// Reproduce the old serialization after the fix without using a second
-// simulator. Recorded before-fix hashes are checked independently.
-export function encode(b, old = false) {
-  const file = archive(b)
-  if (old) delete file.movementVersion
-  return json(file)
-}
-export async function exercise(name, side, old = false, save) {
+export const encode = (b) => json(archive(b))
+export async function exercise(name, side, save) {
   const spec = scenarios[name],
     a = make(name, side)
   const rows = [],
@@ -102,7 +96,7 @@ export async function exercise(name, side, old = false, save) {
       if (t > 0 && r.b.result) continue
       if (t > 0) step(r.b)
       if (t === r.cut) {
-        const text = encode(r.b, old)
+        const text = encode(r.b)
         const input = JSON.parse(text)
         if (save) save(name, side, t, text)
         r.b = restore(input).b
@@ -110,7 +104,7 @@ export async function exercise(name, side, old = false, save) {
           r.b.tick === t && equal(report(r.b), report(a)) && equal(r.b.groups, a.groups),
           'restore at ' + t,
         )
-        check(encode(r.b, old) === text, 'round trip at ' + t)
+        check(encode(r.b) === text, 'round trip at ' + t)
         r.fileHash = await hash(text)
         r.flags = marks.filter((k) => input[k])
         r.version = input.movementVersion ?? null
@@ -128,13 +122,12 @@ export async function exercise(name, side, old = false, save) {
     if (a.result && runs.every((r) => r.b.result)) break
     if (t > 2400) throw Error('simulation did not terminate')
   }
-  check(status.stable === spec.expected, 'continuous arrival ' + name)
   const finish = async (b) => ({
     result: b.result,
     events: b.events.length,
     eventHash: await hash(json(b.events)),
     report: await hash(json(report(b))),
-    archive: await hash(encode(b, old)),
+    archive: await hash(encode(b)),
   })
   const baseline = await finish(a)
   for (const r of runs) {
@@ -154,8 +147,7 @@ export async function exercise(name, side, old = false, save) {
       same,
       final,
     }
-    if (!old)
-      check(same && r.history && r.version === 1, name + ' continuation mismatch at ' + r.cut)
+    check(same && r.history && r.version === 1, name + ' continuation mismatch at ' + r.cut)
   }
   return {
     name,

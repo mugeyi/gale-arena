@@ -1,7 +1,7 @@
 import { departure } from './dismount-motion.js'
 import { column, canTrack, formationLabel, memberLabel, riderPrefix, mountJumps } from './mount-ui.js'
 import { down, recoveryLeft } from './mounts.js'
-import { maxPace, changing, archer, bowInHand, profile, lanceRules } from './cavalry.js'
+import { maxPace, changing, archer, bowInHand, profile } from './cavalry.js'
 import {
   rideLabel,
   policyName,
@@ -248,81 +248,75 @@ export function analysis(camera, seek, focus) {
           if (d) jumps.push([d.tick + 1, (team ? '蓝' : '红') + '方' + label, team + '-' + id])
         }
       }
-      if (b.ruleset) {
-        for (const [type, text] of [
-          ['draw-sword', '开始换剑'],
-          ['sword-ready', '剑盾就绪'],
-          ['cut', '首次挥剑命中'],
-          ['draw-lance', '开始回枪'],
-          ['lance-ready', '回枪就绪'],
-          ['kit-cancel', '换装中断'],
-        ]) {
-          const first = tape.events.find(
-            (e) =>
-              (e[1] === type || (type === 'cut' && e[1] === 'cut-block')) &&
-              b.units[e[2]].team === team &&
-              b.units[e[2]].k === 3,
-          )
-          if (!first) continue
-          const [t, , id] = first
-          const group = tape.decisions.findLast((d) => d.tick < t)?.groups.find((g) => g.ids.includes(id))
-          const reason = kitReason[first[5]]
+      for (const [type, text] of [
+        ['draw-sword', '开始换剑'],
+        ['sword-ready', '剑盾就绪'],
+        ['cut', '首次挥剑命中'],
+        ['draw-lance', '开始回枪'],
+        ['lance-ready', '回枪就绪'],
+        ['kit-cancel', '换装中断'],
+      ]) {
+        const first = tape.events.find(
+          (e) =>
+            (e[1] === type || (type === 'cut' && e[1].startsWith('cut-'))) &&
+            b.units[e[2]].team === team &&
+            b.units[e[2]].k === 3,
+        )
+        if (!first) continue
+        const [t, , id] = first
+        const group = tape.decisions.findLast((d) => d.tick < t)?.groups.find((g) => g.ids.includes(id))
+        const reason = kitReason[first[5]]
+        jumps.push([
+          t,
+          (team ? '蓝' : '红') + '方枪骑 #' + id + ' · ' + text + (reason ? ' · ' + reason : ''),
+          group ? team + '-' + group.id : undefined,
+          id,
+        ])
+      }
+      for (const k of [2, 4]) {
+        const found = new Set()
+        const back = new Set()
+        for (const [t, kind, id] of tape.events) {
+          if (kind === 'end' || b.units[id].k !== k || b.units[id].team !== team) continue
+          if (kind === 'bow-ready') back.add(id)
+          if (kind === 'draw-sword') back.delete(id)
+          const category = kind.startsWith('cut') ? 'cut' : kind
+          const text =
+            category === 'fire'
+              ? back.has(id)
+                ? '回弓后首发'
+                : ''
+              : {
+                  'draw-sword': '收弓换剑',
+                  'sword-ready': secondaryName(b.units[id]) + '就绪',
+                  cut: '近战首击',
+                  'draw-bow': '收剑回弓',
+                  'kit-cancel': '换装中断',
+                }[category]
+          if (!text || found.has(category)) continue
+          found.add(category)
+          const g = tape.decisions.findLast((d) => d.tick < t)?.groups.find((g) => g.ids.includes(id))
           jumps.push([
             t,
-            (team ? '蓝' : '红') + '方枪骑 #' + id + ' · ' + text + (reason ? ' · ' + reason : ''),
-            group ? team + '-' + group.id : undefined,
+            (team ? '蓝' : '红') + '方' + labels[k] + ' #' + id + ' · ' + text,
+            g ? team + '-' + g.id : undefined,
             id,
           ])
-        }
-      }
-      if (b.ruleset > lanceRules) {
-        for (const k of [2, 4]) {
-          const found = new Set()
-          const back = new Set()
-          for (const [t, kind, id] of tape.events) {
-            if (kind === 'end' || b.units[id].k !== k || b.units[id].team !== team) continue
-            if (kind === 'bow-ready') back.add(id)
-            if (kind === 'draw-sword') back.delete(id)
-            const category = kind.startsWith('cut') ? 'cut' : kind
-            const text =
-              category === 'fire'
-                ? back.has(id)
-                  ? '回弓后首发'
-                  : ''
-                : {
-                    'draw-sword': '收弓换剑',
-                    'sword-ready': secondaryName(b.units[id]) + '就绪',
-                    cut: '近战首击',
-                    'draw-bow': '收剑回弓',
-                    'kit-cancel': '换装中断',
-                  }[category]
-            if (!text || found.has(category)) continue
-            found.add(category)
-            const g = tape.decisions.findLast((d) => d.tick < t)?.groups.find((g) => g.ids.includes(id))
-            jumps.push([
-              t,
-              (team ? '蓝' : '红') + '方' + labels[k] + ' #' + id + ' · ' + text,
-              g ? team + '-' + g.id : undefined,
-              id,
-            ])
-          }
         }
       }
       const charge = tape.events.find((e) => e[1].startsWith('charge') && b.units[e[2]].team === team)
       if (charge) {
         const [tick, , id] = charge
         const label = (team ? '蓝' : '红') + '方首次冲锋'
-        if (b.ruleset) {
-          for (const [t, title] of [
-            [Math.max(1, tick - 20), '前 1 秒'],
-            [tick, '命中'],
-          ]) {
-            const group = tape.decisions
-              .findLast((d) => d.tick < t)
-              ?.groups.find((g) => g.ids.includes(id))
-            jumps.push([t, label + title + ' · #' + id, group ? team + '-' + group.id : undefined, id])
-          }
-        } else jumps.push([tick, label + '命中'])
+        for (const [t, title] of [
+          [Math.max(1, tick - 20), '前 1 秒'],
+          [tick, '命中'],
+        ]) {
+          const group = tape.decisions
+            .findLast((d) => d.tick < t)
+            ?.groups.find((g) => g.ids.includes(id))
+          jumps.push([t, label + title + ' · #' + id, group ? team + '-' + group.id : undefined, id])
+        }
       }
       const charged = new Set()
       for (const e of tape.events) {
@@ -378,7 +372,7 @@ export function analysis(camera, seek, focus) {
     if ($('#review').hidden) return
     chart(b, tape)
     const rider = tracked === null ? null : b.units[tracked]
-    if (rider?.cmd && canTrack(rider) && b.ruleset) {
+    if (rider?.cmd && canTrack(rider)) {
       selected = rider.team + '-' + column(rider)
       picked = String(rider.id)
     }
@@ -428,14 +422,14 @@ export function analysis(camera, seek, focus) {
       picked = null
     }
     box.onchange = () => {
-      tracked = b.ruleset && canTrack(b.units[box.value]) ? box.value : null
+      tracked = canTrack(b.units[box.value]) ? box.value : null
       refresh(b, tape)
       if (tracked !== null) focus(+tracked)
       box.blur()
     }
     const u = members.find((u) => String(u.id) === box.value)
     const indexed = canTrack(rider) ? rider : u
-    personalIndex(tape, b.ruleset && canTrack(indexed) ? indexed : null)
+    personalIndex(tape, canTrack(indexed) ? indexed : null)
     const impact =
       u?.k === 3 &&
       b.events.findLast((e) => e[0] === b.tick && e[2] === u.id && e[1].startsWith('charge'))
@@ -629,14 +623,14 @@ export function analysis(camera, seek, focus) {
                     ? ' · 控距 ' + u.cmd.range + ' m'
                     : ' · 射程 ' + stats[u.k][2] + ' m') +
                   (d === null ? '' : ' · 目标 ' + d.toFixed(1) + ' m')
-              : u.k === 3 && !b.legacy
+              : u.k === 3
                 ? u.fall
                   ? kit + '步战距离 ' + profile(u, stats[u.k])[2] + ' m'
                   : kit +
                     (impact ? '本击助跑 ' : '助跑 ') +
                     (impact?.[5] ?? (u.wind && u.charge ? u.approach : u.run)).toFixed(1) +
                     ' m'
-                : u.k === 1 && !b.classic
+                : u.k === 1
                   ? u.braced
                     ? '枪阵成形'
                     : '未成阵'

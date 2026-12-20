@@ -101,9 +101,3 @@ export function shotPoint(u, v, seconds, r1, r2) {
     v.z + v.vz * lead + u.sign * r2 * spread - x * slip,
   ]
 }
-export function silhouette(v, a) {
-  const dx = a.sx - v.x,
-    dz = a.sz - v.z
-  const broad = Math.abs(Math.sin(v.a) * dx - Math.cos(v.a) * dz) / Math.max(0.01, Math.hypot(dx, dz))
-  return isMounted(v) ? 0.7 + 0.3 * broad : 0.53 + 0.1 * (1 - broad)
-}

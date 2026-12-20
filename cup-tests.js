@@ -81,10 +81,20 @@ assert.deepEqual(standings(demo.players, demo.rows), demo.table)
 for (const r of demo.table) assert.equal(r.win + r.draw + r.loss, 18)
 const index = demo.rows.findIndex((r) => r.reason === 'both')
 assert(index >= 0)
+// Preserve the static historical table above. Full historical replay is
+// exercised against its own engine by the isolated legacy suite.
+await assert.rejects(replayMatch(demo, index), /历史赛事/)
+await assert.rejects(tournament(demo), /历史赛事/)
+const current = await tournament(read('cup-v2.json'))
+const {openObject} = await import('./replay-analysis/index.js')
+assert.equal((await openObject(current)).query('tournament').matched, 1)
+assert.deepEqual(await tournament(current), current)
 for (const swap of [false, true]) {
-  const file = await replayMatch(demo, index, swap)
+  const file = await replayMatch(current, 0, swap)
   const { b } = restore(file)
-  assert.deepEqual(b.result, { winner: -1, tick: demo.rows[index].tick, reason: 'both' })
+  assert.equal(file.version, 11)
+  assert.equal(file.combatVersion, 2)
+  assert.deepEqual(b.result, { winner: +swap, tick: 2153, reason: 'commander' })
   assert.deepEqual(report(b).events, file.events)
 }
-console.log('PASS paired scoring and both commander deaths in replay')
+console.log('PASS V2 paired scoring, verification, both replay directions and static indexing')

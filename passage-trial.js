@@ -5,9 +5,9 @@ import { recording } from './replay.js'
 export const start = 370,
   end = 600
 export const examples = [
-  { seed: 30251, slopes: true, join: 391 },
-  { seed: 8681, slopes: true, join: 451 },
-  { seed: 19319, slopes: false, join: 391 },
+  { seed: 30251, slopes: true, join: 401, split: 471 },
+  { seed: 8681, slopes: true, join: 401, split: 471 },
+  { seed: 19319, slopes: false, join: 501, split: 421 },
 ]
 export const distance = (u) => Math.hypot(u.x - u.cmd.x, u.z - u.cmd.z)
 export function createBattle({ seed, slopes }, before = false, swap = false) {
@@ -63,7 +63,7 @@ export function trial(spec, before = false, swap = false, observe = null, record
       }
       peak = Math.max(peak, ...members.map((u) => u.jam))
     }
-    frames[t] = { jam, army, off, ready, anchors: members.map((u) => [u.x, u.z]) }
+    frames[t] = { jam, army, off, ready, anchors: Object.fromEntries(members.map((u) => [u.idx, [u.x, u.z]])) }
   }
   return {
     b,

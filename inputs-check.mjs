@@ -48,8 +48,10 @@ function reject(args, pattern) {
   assert.match(proc.stderr, pattern)
 }
 try {
-  for (const file of new Set(Object.values(all).flatMap((obj) => Object.keys(obj))))
+  for (const file of new Set(Object.values(all).flatMap((obj) => Object.keys(obj)))) {
+    mkdirSync(dirname(join(dir, file)), { recursive: true })
     copyFileSync(file, join(dir, file))
+  }
   writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
   const prior = keys(base)
   assert.deepEqual(prior, keys())
@@ -73,11 +75,11 @@ try {
   write('v24/parity.json', { edge, fingerprint: studyKey(all['ride-parity'], edge), rows: [] })
   write('v24/league.json', { fingerprint: 'obsolete', all: [] })
   reject(['ride-parity.js', '--check'], /stale Node data/)
-  for (const dependency of ['bypass.js', 'replay.js', 'orders.js', 'terrain.js']) {
+  for (const dependency of ['bypass.js', 'replay.js', 'orders.js', 'terrain.js', 'combat-v2/version.js', 'combat-v2/arrows.js']) {
     const path = join(dir, dependency),
       original = readFileSync(path, 'utf8')
     const changed =
-      dependency === 'replay.js'
+      dependency === 'combat-v2/version.js'
         ? original.replace('const movementVersion = 1', 'const movementVersion = 2')
         : original + '\n// cache test\n'
     assert.notEqual(original, changed)

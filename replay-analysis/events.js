@@ -79,7 +79,7 @@ export function eventIndex({units,mounts,tick,events,result}) {
         continue
       }
       check(!marks[a][type],ref,'重复退出或恢复')
-      // In v10 all damage entries precede exits, even for simultaneous casualties.
+      // In v10 and v11 all damage entries precede exits, even for simultaneous casualties.
       if(type==='death') check(!life[a],ref,'死亡记录早于人员生命归零')
       if(type==='mount-down'||type==='mount-loose')
         check(!marks[a].death && (type==='mount-down'?!horses[u.mount]:!life[a] && horses[u.mount]>0),

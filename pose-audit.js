@@ -11,25 +11,24 @@ const angle = (a, b) =>
 const max = (list) => Math.max(0, ...list)
 const range = (list) => Math.max(...list) - Math.min(...list)
 const log = process.argv.includes('--trace')
-function distanceToDisk(k, gear, shield) {
+function distanceToDisk(k, gear, shield, old) {
   const m = shield.clone().invert().multiply(gear)
   let distance = Infinity
   const length = k === 0 ? 0.933 : k === 1 ? 2.361 : 2.811
   for (let i = 0; i <= 200; i++) {
     const f = i / 200
-    const p = point(m, k === 0 ? 0.152 * f * f : 0, f * length)
+    const p = point(m, k === 0 ? 0.152 * f * (old ? f : 1) : 0, f * length)
     distance = Math.min(distance, Math.hypot(p.x - 0.08, Math.max(0, Math.hypot(p.y, p.z) - 0.435)))
   }
   return distance
 }
-function isInside(k, gear, shield) {
+function isInside(k, gear, shield, old) {
   const m = shield.clone().invert().multiply(gear)
   const nodes =
     k === 0
       ? [
           [0, 0],
-          [0.1, 0],
-          [0.729, 0.068],
+          ...(old ? [[0.1, 0], [0.729, 0.068]] : []),
           [0.933, 0.152],
         ]
       : [
@@ -115,12 +114,12 @@ export async function audit(ver = 'v21') {
       const parts = draw(b, t, id, true)
       const row = measure(b, t, parts, id)
       const k = b.units[id].k
-      if (k === 0) row.selfCross = isInside(k, parts.gear01[0], parts['gear0-1fine'][0])
+      if (k === 0) row.selfCross = isInside(k, parts.gear01[0], parts['gear0-1fine'][0], old)
       if (c.id === undefined && c.target !== 2) {
         const shield = draw(b, t, 2, true)['gear0-1fine'][0]
         if (i === 0 || i === -24 || i === 24)
-          row.visualGap = distanceToDisk(k, parts['gear' + k + '1'][0], shield)
-        row.cross = isInside(k, parts['gear' + k + '1'][0], shield)
+          row.visualGap = distanceToDisk(k, parts['gear' + k + '1'][0], shield, old)
+        row.cross = isInside(k, parts['gear' + k + '1'][0], shield, old)
         if (k < 3) row.sole = soleGap(parts)
       }
       rows.push(row)

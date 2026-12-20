@@ -1,11 +1,16 @@
+import { combatVersion } from './combat-v2/version.js'
+import { waiting } from './combat-v2/obstruction.js'
+import { giveWay, obstructed } from './combat-v2/spacing.js'
+import { readyLine, adjust, exchange } from './combat-v2/formation.js'
+import { settings } from './combat-v2/settings.js'
+import * as balance from './combat-v2/tactics.js'
+import * as field from './combat-v2/field.js'
+import * as infantry from './combat-v2/melee.js'
 import {
   currentRules,
-  lanceRules,
-  mountRule,
   bowGates,
   blade,
   archer,
-  bowInHand,
   occupiedUntil,
   reserveHands,
   enemyGap,
@@ -20,30 +25,10 @@ import {
   interruptLoadout,
   straightAcceleration,
 } from './cavalry.js'
-import { attach, down, recoveryLeft, receives, unseat, recover, slide } from './mounts.js'
-import { step as classicStep } from './classic.js'
+import { attach, down, recoveryLeft, unseat, recover, slide } from './mounts.js'
 import { bypass } from './bypass.js'
-import {
-  actual,
-  formed,
-  lane,
-  fronts,
-  melee,
-  nearestPenalty,
-  armor,
-  shotPoint,
-  silhouette,
-} from './conditions.js'
-import {
-  roles,
-  roster,
-  decide,
-  feedback,
-  plans,
-  validate,
-  rankTurn,
-  retainRanks,
-} from './orders.js'
+import { actual, formed, lane, fronts, melee, nearestPenalty, armor, shotPoint } from './conditions.js'
+import { roster, decide, feedback, plans, validate, rankTurn, retainRanks } from './orders.js'
 export const hz = 20,
   limit = 120 * hz
 // hp, run speed, reach, damage, recovery cycle, windup (ticks)
@@ -65,6 +50,11 @@ function hash(s) {
   s = Math.imul(s ^ (s >>> 15), 0x846ca68b)
   return ((s ^ (s >>> 16)) >>> 0) / 4294967296
 }
+// The short form is the public API. Accept the old positional layout only
+// for an unambiguous current game, so legacy scripts cannot relabel a run.
+export function startBattle(seed, red, blue, counts, other, slopes = false) {
+  return init(seed, red, blue, counts, other, false, false, true, true, slopes)
+}
 export function init(
   seed = 1,
   red = plans[0],
@@ -72,22 +62,31 @@ export function init(
   counts = roster,
   other = counts,
   legacy = false,
-  classic = legacy,
-  routing = !classic,
-  tight = routing,
+  classic = false,
+  routing = true,
+  tight = true,
   slopes = false,
-  ruleset = !legacy && !classic && routing && tight ? currentRules : 0,
+  ruleset = currentRules,
+  version = combatVersion,
 ) {
+  if (
+    legacy !== false ||
+    classic !== false ||
+    routing !== true ||
+    tight !== true ||
+    ruleset !== currentRules ||
+    version !== combatVersion ||
+    typeof slopes !== 'boolean'
+  )
+    throw Error('仅支持战斗 V2 和现行移动规则，旧档请使用原版环境复算')
   const b = {
+    combatVersion,
+    notes: [],
     ruleset,
     slopes,
-    legacy,
-    classic,
-    routing,
-    tight,
     tick: 0,
     seed: seed >>> 0,
-    plans: [red, blue].map((p) => validate(p, !!ruleset, ruleset > lanceRules, !!(ruleset & mountRule))),
+    plans: [red, blue].map((p) => validate(p)),
     memory: [Array(16).fill(0), Array(16).fill(0)],
     groups: [[], []],
     decisions: [],
@@ -106,19 +105,18 @@ export function init(
       throw Error('兵力超限')
     let sign = team ? -1 : 1
     ;[...list, 1].forEach((n, k) => {
-      let cols = !legacy && k >= 3 ? 7 : [14, 13, 11, 5, 5, 1][k],
-        gap = k >= 3 ? (legacy ? 1.85 : 2.05) : 1.2
+      const cols = k >= 3 ? 7 : [14, 13, 11][k],
+        gap = k >= 3 ? 2.05 : 1.2
       for (let j = 0; j < n; j++) {
         let row = Math.floor(j / cols),
           z = ((j % cols) - (Math.min(cols, n - row * cols) - 1) / 2) * gap
-        let x = [-8.4, -10.05, -12.5, -10.8, -11, -16][k] - row * (k >= 3 ? 2.35 : 1.5)
-        if (k === 3 || k === 4) z += (k === 3 ? 1 : -1) * (9 + (gap * (Math.min(cols, n) - 1)) / 2)
-        if (!legacy) {
-          const pike = -40 - Math.ceil(list[0] / 14) * 1.7
-          const bow = pike - Math.ceil(list[1] / 13) * 1.7 - 2
-          x = [-40, pike, bow, -43, -43, -52][k] - row * (k >= 3 ? 3 : 1.7)
-          if (k === 3 || k === 4) z += k === 3 ? 6 : -6
+        if (k === 3 || k === 4) {
+          z += (k === 3 ? 1 : -1) * (9 + (gap * (Math.min(cols, n) - 1)) / 2)
+          z += k === 3 ? 6 : -6
         }
+        const pike = -40 - Math.ceil(list[0] / 14) * 1.7
+        const bow = pike - Math.ceil(list[1] / 13) * 1.7 - 2
+        const x = [-40, pike, bow, -43, -43, -52][k] - row * (k >= 3 ? 3 : 1.7)
         let idx = b.units.filter((u) => u.team === team).length
         b.units.push({
           id: b.units.length,
@@ -151,8 +149,8 @@ export function init(
       }
     })
   }
-  if (ruleset & mountRule) attach(b)
-  if (ruleset === currentRules && b.plans.some((p) => p.rules.some(rankTurn))) b.rankTurns = true
+  attach(b)
+  if (b.plans.some((p) => p.rules.some(rankTurn))) b.rankTurns = true
   return b
 }
 const fixed = (x) => (Math.round(Math.abs(x) * 1e7) * Math.sign(x)) / 1e7 || 0
@@ -218,15 +216,10 @@ export function observe(live, team, tight = true, tick = 0, mounts = undefined) 
       }))
   return [view(team), view(1 - team)]
 }
-function bounds(legacy) {
-  return legacy ? [32, 23] : [72, 48]
-}
+const X = 72,
+  Z = 48
 function orders(b, live) {
-  const [X, Z] = bounds(b.legacy)
-  const snapshots = [
-    observe(live, 0, b.tight, b.tick, b.mounts),
-    observe(live, 1, b.tight, b.tick, b.mounts),
-  ]
+  const snapshots = [observe(live, 0, true, b.tick, b.mounts), observe(live, 1, true, b.tick, b.mounts)]
   for (let team of [0, 1]) {
     let [own, enemies] = snapshots[team]
     let commands = decide(
@@ -244,12 +237,7 @@ function orders(b, live) {
     let groups = []
     for (let [id, cs] of Map.groupBy(commands, (c) => c.column ?? c.group)) {
       if (cs[0].rankReturn) b.rankReturn = true
-      if (
-        b.ruleset === currentRules &&
-        !b.legacyRanks &&
-        retainRanks(cs, map, b.plans[team].rules[cs[0].group])
-      )
-        b.rankMerge = true
+      if (!b.legacyRanks && retainRanks(cs, map, b.plans[team].rules[cs[0].group])) b.rankMerge = true
       const members = cs.map((c) => map.get(c.id)),
         sign = team ? -1 : 1
       const mean = (fn) => cs.reduce((sum, c) => sum + fn(c), 0) / cs.length
@@ -300,12 +288,7 @@ function orders(b, live) {
         c.z = fixed(clamp(c.z * sign, -Z, Z))
         c.face = fixed(c.face)
         const prev = map.get(c.id).cmd
-        if (
-          b.routing &&
-          prev &&
-          c.mode === 'hold' &&
-          (prev.group === c.group ? prev.transit : distance(u, c) > 3)
-        ) {
+        if (prev && c.mode === 'hold' && (prev.group === c.group ? prev.transit : distance(u, c) > 3)) {
           c.transit = true
           c.pace = maxPace(u, stats[u.k][1])
         }
@@ -317,11 +300,6 @@ function orders(b, live) {
   b.decisions.push({ tick: b.tick, groups: b.groups.flat() })
 }
 const towards = (u, v) => Math.atan2((v.z - u.z) * u.sign || 0, (v.x - u.x) * u.sign || 0)
-export function shield(u, x, z) {
-  if (u.k !== 0 && !u.buckler) return false
-  const alignment = Math.cos(wrap(Math.atan2((z - u.z) * u.sign, (x - u.x) * u.sign) - u.a))
-  return alignment > (u.buckler ? 0.71 : 0.31)
-}
 // Read only simultaneous positions and last step velocities. Bias persists through a pass.
 // A waiting rider can have a teammate directly ahead while the closest
 // opponent is still beyond reach. Probe both shoulders in the local frame.
@@ -373,7 +351,7 @@ function detour(u, live, face, left, top, tick, close) {
   const clearance = u.r + obstacle.r + 0.22 + offset * u.passSide
   return face + u.passSide * Math.min(1.24, Math.atan2(clearance, nearest * 0.72))
 }
-function move(b, u, live) {
+function move(b, u, live, choices) {
   const [, , , , cycle, wind] = profile(u, stats[u.k]),
     baseSpeed = stats[u.k][1],
     top = maxPace(u, baseSpeed),
@@ -477,7 +455,9 @@ function move(b, u, live) {
   if (u.wind) {
     let v = b.units[u.aim]
     if (!riding && (!defendingKite || counter)) {
-      if (v.hp) face = towards(u, v)
+      if (u.stroke?.axis != null) face = u.stroke.axis
+      else if (u.field?.mode === 'mounted') face = u.field.axis ?? towards(u, v) - 0.51
+      else if (v.hp) face = towards(u, v)
       left = u.charge && v.hp ? distance(u, v) : 0
     }
   }
@@ -489,17 +469,16 @@ function move(b, u, live) {
     !aim &&
     goal === target &&
     (u.jam >= 3 || (u.passUntil ?? 0) >= b.tick)
-  if (b.routing && !u.wind && left > 1.4 && (c?.transit || c?.mode === 'move' || pass)) {
-    const waypoint =
-      b.ruleset === currentRules &&
-      !b.legacyBypass &&
-      !m &&
-      c?.mode === 'move' &&
-      dmin > 6 &&
-      bypass(b, u, live, c)
+  if (!u.wind && left > 1.4 && (c?.transit || c?.mode === 'move' || pass)) {
+    const waypoint = !b.legacyBypass && !m && c?.mode === 'move' && dmin > 6 && bypass(b, u, live, c)
     face = waypoint
       ? towards(u, waypoint)
       : detour(u, live, face, left, top, b.tick, pass && u.nearContact)
+  }
+  if (u.watch) {
+    face = u.watch.axis
+    left = 0
+    aim = false
   }
   let da = wrap(face - u.a),
     turn = (m ? 3.6 - u.speed * 0.31 : 5.8) / hz
@@ -508,9 +487,8 @@ function move(b, u, live) {
   // values across the rounding boundary on another JS engine. A single step
   // turns by less than pi, so at most one crossing needs to be unwrapped.
   const nextAngle = u.a + clamp(da, -turn, turn)
-  u.a = !b.ruleset
-    ? wrap(nextAngle)
-    : nextAngle > Math.PI
+  u.a =
+    nextAngle > Math.PI
       ? nextAngle - 2 * Math.PI
       : nextAngle < -Math.PI
         ? nextAngle + 2 * Math.PI
@@ -523,13 +501,7 @@ function move(b, u, live) {
           lance && goal === target ? top : Math.sqrt(left * (m ? 11 : 18)),
         ) * Math.max(0, Math.cos(da))
   if (riding) speed = Math.min(speed, 4.9)
-  if (m && u.k === 3) {
-    if (lance && u.wind && u.charge) speed = top * Math.max(0, Math.cos(da))
-    if (closest.braced && dmin < 2.66 && fronts(closest, u, closest.before)) {
-      u.speed = Math.min(u.speed, 1.4)
-      speed = 0
-    }
-  }
+  if (lance && u.wind && u.charge) speed = top * Math.max(0, Math.cos(da))
   // A faster straight gait is earned after real travel. Wheel, orbit and crowd
   // behaviour retain their previous caps and do not inherit a speed multiplier.
   const longRun =
@@ -576,12 +548,13 @@ function move(b, u, live) {
   }
   // On foot the rider looks straight ahead. Use the same quantised angle
   // as the body, including on the final step and in replay checkpoints.
+  adjust(b, u, live)
   if (u.k === 4 && !m) u.look = u.oldLook = fixed(u.a)
   if (u.k === 4 && m) {
     const mark = u.wind ? b.units[u.aim] : target
     const look = !drawingBlade && (aim || u.wind) ? towards(u, mark) : u.a
     const prev = u.look ?? u.a
-    u.oldLook = b.ruleset ? fixed(prev) : prev
+    u.oldLook = fixed(prev)
     const next = prev + clamp(wrap(look - prev), -0.27, 0.27)
     u.look = fixed(
       u.secondary
@@ -610,7 +583,9 @@ function move(b, u, live) {
     goal === target
   ) {
     const closing = ((u.vx - target.vx) * (target.x - u.x) + (u.vz - target.vz) * (target.z - u.z)) / d
-    if (closing > 0 && d - (Math.min(16.4, closing) * 2) / hz <= reach + 0.07) aim = true
+    const delta = Math.min(16.4, closing) / hz
+    const forwardMount = target.mounted && Math.abs(Math.cos(towards(target, u) - target.before)) >= 0.62
+    if (closing > 0 && (d - delta * 2 <= reach + 0.07 || (forwardMount && d - delta <= 4.05))) aim = true
   }
   if (
     !changing(u) &&
@@ -621,6 +596,9 @@ function move(b, u, live) {
     b.tick >= u.ready &&
     Math.abs(wrap(towards(u, target) - (equipped(u) ? u.a : (u.look ?? u.a)))) < 0.42
   ) {
+    if (waiting(b, u, target)) return
+    if (lance && u.run >= 8 && giveWay(b, u, target, live)) return
+    target = balance.select(b, u, target, choices)
     u.wind = wind
     if (counter) u.turnBack = b.tick + wind
     u.aim = target.id
@@ -630,14 +608,15 @@ function move(b, u, live) {
       u.approach = u.run
       // The running pose is established before contact. Do not play a second
       // complete thrust while the horse moves past the intended contact.
-      u.wind = u.fast && u.level >= 9 ? 2 : 4
+      u.wind = u.fast && u.level >= 9 ? (target.mounted ? 3 : 2) : 4
     }
     u.animEnd = b.tick + u.wind - 1
     u.pre = u.wind
+    infantry.begin(b, u, target, live)
+    field.begin(b, u, target)
   }
 }
-export function separate(live, legacy = false) {
-  const [X, Z] = bounds(legacy)
+export function separate(live) {
   for (let pass = 0; pass < 3; pass++) {
     for (let u of live) {
       let dx = 0,
@@ -679,16 +658,25 @@ export function separate(live, legacy = false) {
     }
   }
 }
-function fire(b, u, v) {
+function fire(b, u, v, mark = v) {
   let ticks = Math.max(3, Math.ceil((distance(u, v) * hz) / 24))
+  mark = balance.trim(u, v, mark, settings.balance)
+  ticks = balance.timeOfFlight(b, u, v, mark, ticks)
+  if (obstructed(b, u, v, mark, ticks)) return false
   let n = hash(b.seed ^ Math.imul(509, u.idx + 1) ^ Math.imul(++u.shots, 691))
-  const [x, z] = shotPoint(u, v, ticks / hz, 2 * n - 1, 2 * hash(n * 4294967296) - 1)
+  const [x, z] = balance.scatter(
+    settings.balance,
+    u,
+    mark,
+    ticks / hz,
+    shotPoint(u, mark, ticks / hz, 2 * n - 1, 2 * hash(n * 4294967296) - 1),
+  )
   b.arrows.push({
     id: u.id,
     start: b.tick,
     end: b.tick + ticks,
-    ...(b.ruleset ? { power: stats[u.k][3] } : {}),
-    ...(b.mounts ? { riding: !!u.mounted } : {}),
+    power: stats[u.k][3],
+    riding: !!u.mounted,
     sx: u.x,
     sz: u.z,
     x: fixed(x),
@@ -696,28 +684,42 @@ function fire(b, u, v) {
   })
   b.events.push([b.tick, 'fire', u.id, v.id])
 }
+export function assertBattle(b) {
+  if (
+    b?.combatVersion !== combatVersion ||
+    b.ruleset !== currentRules ||
+    b.trial ||
+    b.legacy ||
+    b.classic
+  )
+    throw Error('仅支持正式战斗 V2 对局')
+}
 export function step(b) {
-  if (b.classic) return classicStep(b)
+  assertBattle(b)
   if (b.result) return
   const live = b.units.filter((u) => u.hp > 0)
   if (b.tick % 10 === 0) orders(b, live)
   b.tick++
+  b.notes = []
   for (const u of live) u.braced = formed(u, live)
   // Keep incoming formation checks on a simultaneous pose snapshot.
   for (const u of live) u.before = u.a
-  if (b.mounts) for (const u of live) recover(b, u)
-  if (b.ruleset) for (const u of live) if (!down(u)) updateLoadout(b, u, live)
+  for (const u of live) recover(b, u)
+  for (const u of live) if (!down(u)) updateLoadout(b, u, live)
+  readyLine(b, live)
+  const choices = balance.allocation(b, live)
   for (let u of live)
     if (down(u)) slide(b, u)
-    else move(b, u, live)
+    else move(b, u, live, choices)
   for (let u of live) {
     u.px = u.x
     u.pz = u.z
     u.x += u.dx
     u.z += u.dz
   }
-  separate(live, b.legacy)
-  let hits = []
+  separate(live)
+  const firstDamage = b.events.length
+  const hits = []
   for (let u of live) {
     u.x = fixed(u.x)
     u.z = fixed(u.z)
@@ -736,48 +738,30 @@ export function step(b) {
       // Sideways crowd displacement cannot be carried over as mounted speed.
       if (u.fast && u.nearContact && forward < 0.72 * u.speed)
         u.speed = fixed(Math.max(0.55 * u.speed, forward + 0.1 * u.speed))
-      if (b.ruleset) measureRide(u, forward, Math.abs(wrap(u.a - u.pa)))
+      measureRide(u, forward, Math.abs(wrap(u.a - u.pa)))
       if (u.k === 3)
         u.run = u.aligned && forward >= 4.8 ? fixed(u.run + Math.min(forward, u.speed) / hz) : 0
     }
   }
   for (const u of live) u.braced = formed(u, live)
-  for (let u of live) {
-    if (!u.wind || --u.wind) continue
-    let v = b.units[u.aim]
-    if (u.charge) u.run = 0
-    if (
-      !v.hp ||
-      changing(u) ||
-      Math.abs(wrap(towards(u, v) - (equipped(u) ? u.a : (u.look ?? u.a)))) > 0.77
-    )
-      continue
-    if (bowInHand(u)) {
-      if (distance(u, v) <= stats[u.k][2] + 0.17) fire(b, u, v)
-    } else if (distance(u, v) <= profile(u, stats[u.k])[2] + 0.17)
-      hits.push([u, v, u.x, u.z, ...melee(u, v, distance(u, v), b.tight)])
+  const verdicts = infantry.resolve(b, live)
+  field.resolve(b, live, hits, verdicts, fire)
+  for (const u of live) {
+    // Only swept contacts can deal damage. Never resolve a missing action
+    // by target distance, or a missing trajectory by the arrow's endpoint.
+    if (!verdicts.has(u.id) && u.wind) throw Error('缺少战斗轨迹 ' + [b.tick, u.id, u.k, u.aim, u.kit])
+    const hit = verdicts.get(u.id)
+    if (!hit) continue
+    const { v, factor, surface } = hit
+    const [kind, raw] = melee(u, v, distance(u, v))
+    hits.push([u, v, kind, Math.round(raw * factor), undefined, surface])
   }
-  b.arrows = b.arrows.filter((a) => {
-    if (a.end > b.tick) return true
-    let u = b.units[a.id],
-      v = null,
-      best = Infinity
-    for (let e of live)
-      if (e.team !== u.team) {
-        let d = distance(a, e)
-        if (d < silhouette(e, a) && d < best) {
-          best = d
-          v = e
-        }
-      }
-    if (v) hits.push([u, v, a.sx, a.sz, 'arrow', a.power, undefined, a])
-    return false
-  })
+  b.arrows = b.arrows.filter((a) => field.advance(b, live, a, hits))
   // Decide every recipient from the same post-movement snapshot. No
   // dismount, shield change or casualty can reroute the next simultaneous hit.
-  const losses = b.mounts ? new Map() : null
-  for (let [u, v, x, z, kind, raw, penalty, arrow] of hits) {
-    if (b.mounts && receives(u, v, stats[u.k], arrow)) {
+  const losses = new Map()
+  for (let [u, v, kind, raw, penalty, part] of hits) {
+    if (field.horsePart(part)) {
       const horse = b.mounts[v.mount]
       horse.hit = b.tick
       losses.set(horse, (losses.get(horse) ?? 0) + raw)
@@ -795,24 +779,23 @@ export function step(b) {
       ])
       continue
     }
-    let n = Math.round((raw ?? stats[u.k][3]) * (1 - armor[v.k]))
-    if (shield(v, x, z)) {
+    let n = Math.round(raw * (1 - armor[v.k]))
+    if (part === 'shield') {
       n = Math.ceil(n * (v.buckler ? (kind === 'arrow' ? 0.68 : 0.84) : kind === 'arrow' ? 0.23 : 0.56))
       kind += '-block'
     }
     v.hit = b.tick
-    if (losses) losses.set(v, (losses.get(v) ?? 0) + n)
-    else v.hp = Math.max(0, v.hp - n)
+    losses.set(v, (losses.get(v) ?? 0) + n)
     b.events.push([
       b.tick,
       kind,
       u.id,
       v.id,
       n,
-      ...(!b.legacy && kind.startsWith('charge') ? [u.approach] : penalty ? [null, penalty] : []),
+      ...(kind.startsWith('charge') ? [u.approach] : penalty ? [null, penalty] : []),
     ])
   }
-  if (losses?.size) {
+  if (losses.size) {
     for (const [v, n] of losses) v.hp = Math.max(0, v.hp - n)
     for (const u of live) if (u.mounted && (!u.hp || !b.mounts[u.mount].hp)) unseat(b, u)
   }
@@ -824,6 +807,10 @@ export function step(b) {
       b.events.push([b.tick, 'death', u.id])
       if (u.k === 5) fallen.push(u.team)
     }
+  infantry.after(b, live, verdicts)
+  field.after(b, live)
+  balance.aftermath(b, live, firstDamage)
+  exchange(b)
   if (fallen.length || b.tick >= limit) {
     b.result = {
       winner: fallen.length === 1 ? 1 - fallen[0] : -1,
@@ -834,20 +821,24 @@ export function step(b) {
   }
 }
 export function finish(b) {
+  assertBattle(b)
   while (!b.result) step(b)
   return b
 }
-export const report = (b) =>
-  JSON.parse(
+export function report(b) {
+  assertBattle(b)
+  return JSON.parse(
     JSON.stringify({
-      ...(b.ruleset ? { ruleset: b.ruleset } : {}),
+      combatVersion,
+      ruleset: b.ruleset,
       tick: b.tick,
       memory: b.memory,
       decisions: b.decisions,
       units: b.units,
-      ...(b.mounts ? { mounts: b.mounts } : {}),
+      mounts: b.mounts,
       arrows: b.arrows,
       events: b.events,
       result: b.result,
     }),
   )
+}

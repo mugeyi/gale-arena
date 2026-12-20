@@ -1,23 +1,12 @@
-import { bowRules, mountRules, lanceRules } from './cavalry.js'
-import {sampleStride,copyStride} from './horse-clock.js'
+import { currentRules } from './cavalry.js'
+import { combatVersion, movementVersion, reportVersion } from './combat-v2/version.js'
+import { sampleStride, copyStride } from './horse-clock.js'
 import { rankTurn } from './orders.js'
-import { step, init, report, limit } from './sim.js'
+import { step, startBattle, assertBattle, report, limit } from './sim.js'
 
-// The movement rules are fixed from tick zero. Trigger flags only describe
-// what has happened so far. Keep historical imports and comparison runs old.
-const movementVersion = 1
-function usesCurrentMovement(b) {
-  return (
-    b.ruleset === mountRules &&
-    !b.legacyMovement &&
-    !b.legacyRanks &&
-    !b.legacyReturn &&
-    !b.legacyBypass &&
-    (b.rankTurns || !b.plans.some((p) => p.rules.some(rankTurn)))
-  )
-}
 // Events and decision entries are append-only. Only clone mutable state every second.
 export function recording(start) {
+  assertBattle(start)
   const checkpoints = []
   let events = [],
     decisions = [],
@@ -31,7 +20,7 @@ export function recording(start) {
     if (last % 20 === 0) {
       const { events, decisions, plans, ...state } = b
       checkpoints.push({ state: structuredClone(state), ne: events.length, nd: decisions.length })
-      copyStride(b,checkpoints.at(-1).state)
+      copyStride(b, checkpoints.at(-1).state)
     }
   }
   function seek(t) {
@@ -43,8 +32,11 @@ export function recording(start) {
       events: events.slice(0, ne),
       decisions: decisions.slice(0, nd),
     }
-    copyStride(state,b)
-    while (b.tick < t) {step(b);sampleStride(b)}
+    copyStride(state, b)
+    while (b.tick < t) {
+      step(b)
+      sampleStride(b)
+    }
     return b
   }
   save(start)
@@ -64,58 +56,62 @@ export function recording(start) {
 }
 
 export function archive(b) {
+  assertBattle(b)
+  if (
+    b.legacyMovement ||
+    b.legacyRanks ||
+    b.legacyReturn ||
+    b.legacyBypass ||
+    !!b.rankTurns !== b.plans.some((p) => p.rules.some(rankTurn))
+  )
+    throw Error('移动对照试验不可导出正式战报')
   const counts = [0, 1].map((team) =>
     [0, 1, 2, 3, 4].map((k) => b.units.filter((u) => u.team === team && u.k === k).length),
   )
-  if (b.ruleset && ![mountRules, bowRules, lanceRules].includes(b.ruleset))
-    throw Error('实验规则不可导出战报')
   return {
-    ...(b.ruleset ? { slopes: b.slopes } : {}),
-    ...(usesCurrentMovement(b) ? { movementVersion } : {}),
+    slopes: b.slopes,
+    movementVersion,
     ...(b.rankTurns ? { rankTurns: true } : {}),
     ...(b.rankReturn ? { rankReturn: true } : {}),
     ...(b.rankMerge ? { rankMerge: true } : {}),
     ...(b.bypass ? { bypass: true } : {}),
-    version:
-      b.ruleset === mountRules
-        ? 10
-        : b.ruleset === bowRules
-          ? 9
-          : b.ruleset
-            ? 8
-            : b.slopes
-              ? 7
-              : b.legacy
-                ? 2
-                : b.classic
-                  ? 3
-                  : b.tight
-                    ? 6
-                    : b.routing
-                      ? 5
-                      : 4,
+    version: reportVersion,
     seed: b.seed,
     counts,
     plans: b.plans,
     ...report(b),
   }
 }
+export function checkReportVersion(file) {
+  if (Number.isInteger(file?.version) && file.version >= 2 && file.version < reportVersion)
+    throw Error('历史战报 v' + file.version + ' 请在原版环境复算。本版仅支持战斗 V2 的 v11 战报。')
+  if (
+    file?.version !== reportVersion ||
+    file.combatVersion !== combatVersion ||
+    file.movementVersion !== movementVersion ||
+    file.ruleset !== currentRules ||
+    [
+      'trial',
+      'notes',
+      'legacy',
+      'classic',
+      'legacyMovement',
+      'legacyRanks',
+      'legacyReturn',
+      'legacyBypass',
+    ].some((key) => Object.hasOwn(file, key))
+  )
+    throw Error('战报格式或版本不符，需 v11、战斗 V2、移动版本 1 和规则 63')
+}
 // Never trust saved world state. Rebuild from the inputs, then compare.
 export function restore(file) {
+  checkReportVersion(file)
   if (
-    ![2, 3, 4, 5, 6, 7, 8, 9, 10].includes(file?.version) ||
-    (Object.hasOwn(file, 'movementVersion') &&
-      (file.version !== 10 || file.movementVersion !== movementVersion)) ||
-    (Object.hasOwn(file, 'rankTurns') && (file.version !== 10 || file.rankTurns !== true)) ||
-    (Object.hasOwn(file, 'rankReturn') && (file.rankReturn !== true || file.rankTurns !== true)) ||
-    (Object.hasOwn(file, 'rankMerge') && (file.version !== 10 || file.rankMerge !== true)) ||
-    (Object.hasOwn(file, 'bypass') && (file.version !== 10 || file.bypass !== true)) ||
-    (file.version >= 8 &&
-      (typeof file.slopes !== 'boolean' ||
-        file.ruleset !==
-          (file.version === 10 ? mountRules : file.version === 9 ? bowRules : lanceRules))) ||
-    (file.version < 8 && Object.hasOwn(file, 'ruleset')) ||
-    (file.version < 10 && Object.hasOwn(file, 'mounts')) ||
+    ['rankTurns', 'rankReturn', 'rankMerge', 'bypass'].some(
+      (key) => Object.hasOwn(file, key) && file[key] !== true,
+    ) ||
+    (file.rankReturn && !file.rankTurns) ||
+    typeof file.slopes !== 'boolean' ||
     !Number.isInteger(file.tick) ||
     file.tick < 0 ||
     file.tick > limit ||
@@ -130,31 +126,8 @@ export function restore(file) {
     !file.counts.every(Array.isArray)
   )
     throw Error('战报格式或版本不符')
-  const b = init(
-    file.seed,
-    ...file.plans,
-    ...file.counts,
-    file.version === 2,
-    file.version < 4,
-    file.version >= 5,
-    file.version >= 6,
-    file.version >= 8 ? file.slopes : file.version === 7,
-    file.version >= 8 ? file.ruleset : 0,
-  )
-  if (Object.hasOwn(file, 'movementVersion')) {
-    // init selects rankTurns from the plans. Rebuild all other mechanisms
-    // from the beginning, including progress accumulated before bypass.
-    if (!!file.rankTurns !== !!b.rankTurns) throw Error('战报换排标记与命令不符')
-  } else {
-    // Pre-version files cannot distinguish "not yet used" from "disabled".
-    // Preserve their exact interpretation, including after seek/re-export.
-    if (file.version === 10) b.legacyMovement = true
-    if (!file.rankTurns) delete b.rankTurns
-    else if (!b.rankTurns) throw Error('战报换排标记与命令不符')
-    if (!file.rankReturn) b.legacyReturn = true
-    if (!file.bypass) b.legacyBypass = true
-    if (file.version === 10 && !file.rankMerge) b.legacyRanks = true
-  }
+  const b = startBattle(file.seed, ...file.plans, ...file.counts, file.slopes)
+  if (!!file.rankTurns !== !!b.rankTurns) throw Error('战报换排标记与命令不符')
   const tape = recording(b)
   while (b.tick < file.tick && !b.result) {
     step(b)
@@ -165,8 +138,7 @@ export function restore(file) {
   if (!!file.rankReturn !== !!b.rankReturn) throw Error('战报回正标记与命令不符')
   const clean = report(b)
   for (let k of Object.keys(clean))
-    if (JSON.stringify(clean[k]) !== JSON.stringify(file[k]))
-      throw Error('战报与本地复算不一致 · ' + k)
+    if (JSON.stringify(clean[k]) !== JSON.stringify(file[k])) throw Error('战报与本地复算不一致 · ' + k)
   return { b, tape }
 }
 

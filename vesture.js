@@ -1,3 +1,4 @@
+import { weapon } from './weapons.js'
 // All dimensions are in the local rest space used by the skinned templates.
 export const steel = 0x596670,
   light = 0xbac4c9,
@@ -113,37 +114,7 @@ export function plume(s, k, detail) {
   }
 }
 export function shieldFace(s, detail) {
-  const n = detail ? 48 : 20
-  // Multiple concentric convex surfaces, bevelled rim and embossed compass rose.
-  for (const [col, x, r] of [
-    [strap, 0.027, 0.435],
-    [gold, 0.046, 0.432],
-    [cloth, 0.068, 0.404],
-    [dark, 0.083, 0.327],
-    [gold, 0.095, 0.161],
-    [steel, 0.11, 0.132],
-  ])
-    s.loftShield(col, x, r, n)
-  for (let i = 0; i < (detail ? 24 : 12); i++) {
-    const a = (i * 2 * Math.PI) / (detail ? 24 : 12),
-      y = Math.sin(a),
-      z = Math.cos(a)
-    s.oval(gold, 0.081, y * 0.373, z * 0.373, 0.009, 0.013, 0.013)
-    if (detail) {
-      const b = a + Math.PI / 24
-      const outer = i % 3 ? 0.237 : 0.308
-      for (let d of [-1, 1])
-        s.line(
-          i % 3 ? steel : gold,
-          0.008,
-          [0.105, 0.149 * Math.sin(b + d * 0.176), 0.149 * Math.cos(b + d * 0.176)],
-          [0.096, outer * Math.sin(b), outer * Math.cos(b)],
-          true,
-        )
-    }
-  }
-  s.oval(steel, 0.115, 0, 0, 0.086, 0.131, 0.131)
-  s.oval(gold, 0.2, 0, 0, 0.007, 0.024, 0.024)
+  weapon(s, 'shield', detail)
 }
 export function horseTrim(s, hide) {
   for (const f of [-1, 1]) {
@@ -204,79 +175,14 @@ export function horseTrim(s, hide) {
 // A shallow stamped cavalry roundel with raised rim, four enamel leaves and studs.
 // Its perimeter is 0.66 of the foot soldier's disk, matching the contact solver.
 export function riderShield(s, detail) {
-  const n = detail ? 36 : 16
-  for (const [material, x, r] of [
-    [strap, 0.006, 0.277],
-    [gold, 0.027, 0.287],
-    [dark, 0.045, 0.269],
-    [cloth, 0.058, 0.245],
-    [gold, 0.068, 0.139],
-    [steel, 0.079, 0.121],
-  ])
-    s.loftShield(material, x, r, n)
-  for (let j = 0; j < 12; j++) {
-    const a = (j * Math.PI) / 6,
-      cy = Math.cos(a),
-      sz = Math.sin(a)
-    s.oval(gold, 0.072, 0.253 * cy, 0.253 * sz, 0.011, 0.012, 0.012)
-    if (j % 3 === 0 || detail) {
-      for (const dir of [-1, 1]) {
-        const b = a + dir * 0.2,
-          dist = j % 3 === 0 ? 0.238 : 0.184
-        s.line(
-          j % 3 === 0 ? gold : light,
-          0.009,
-          [0.085, 0.131 * Math.cos(b), 0.131 * Math.sin(b)],
-          [0.079, dist * cy, dist * sz],
-          true,
-        )
-      }
-    }
-  }
-  s.oval(steel, 0.078, 0, 0, 0.074, 0.096, 0.096)
-  s.oval(gold, 0.148, 0, 0, 0.009, 0.025, 0.025)
-  for (const side of [-1, 1]) s.line(strap, 0.022, [-0.053, side * 0.087, 0], [-0.001, side * 0.119, 0])
+  weapon(s, 'buckler', detail)
 }
 export function cavalryBlade(s) {
-  s.line(strap, 0.024, [0, -0.125, 0], [0, 0.09, 0])
-  s.oval(gold, 0, -0.129, 0, 0.032, 0.028, 0.032)
-  s.line(steel, 0.022, [-0.119, 0.085, 0], [0.116, 0.085, 0])
-  s.oval(gold, 0, 0.086, 0, 0.051, 0.041, 0.026)
-  s.rings(
-    light,
-    [
-      [0.1, 0, 0.042, 0.014],
-      [0.6, 0, 0.033, 0.012],
-      [0.738, 0, 0.024, 0.009],
-      [0.826, 0, 0.001, 0.001],
-    ],
-    6,
-  )
-  s.line(steel, 0.009, [0, 0.13, 0], [0, 0.684, 0])
+  weapon(s, 'sword')
 }
 export function cavalryBelt(s) {
-  s.rings(
-    strap,
-    [
-      [0.116, 0, 0.054, 0.03],
-      [0.724, 0, 0.045, 0.027],
-      [0.866, 0, 0.016, 0.017],
-    ],
-    10,
-  )
-  for (const [y, r] of [
-    [0.124, 0.056],
-    [0.168, 0.055],
-    [0.443, 0.05],
-    [0.742, 0.04],
-  ])
-    s.oval(gold, 0, y, 0, r, 0.012, r * 0.64)
-  s.line(steel, 0.022, [0, 0.826, 0], [0, 0.86, 0])
+  weapon(s, 'scabbard')
 }
 export function saddleClip(s) {
-  for (const y of [-0.73, -0.52]) {
-    s.line(steel, 0.046, [0, y, 0], [0, y + 0.049, 0])
-    s.line(gold, 0.05, [0, y - 0.008, 0], [0, y, 0])
-    s.line(strap, 0.019, [0, y, 0], [0.059, y + 0.014, -0.145])
-  }
+  weapon(s, 'carrier')
 }

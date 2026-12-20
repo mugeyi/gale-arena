@@ -2,7 +2,7 @@ import { previewMatches, riderRow } from './mount-ui.js'
 import { capHP, down } from './mounts.js'
 import { matchPanel, registerPlan } from './match-panel.js'
 import { ridingHud, kitPlan } from './riding-display.js'
-import { changing, lanceRules, bowRules, currentRules } from './cavalry.js'
+import { changing } from './cavalry.js'
 import { competition } from './cup-ui.js'
 import { debrief } from './debrief.js'
 import { soundscape } from './audio.js'
@@ -10,7 +10,7 @@ import { recording, archive, restore } from './replay.js'
 import { analysis } from './analysis.js'
 import { world } from './world.js'
 import { stepView as step, seekView } from './view-motion.js'
-import { init, stats, hz, report, step as advanceMatch } from './sim.js'
+import { startBattle, stats, hz, report, step as advanceMatch } from './sim.js'
 import { plans, labels, roster } from './orders.js'
 const $ = (s) => document.querySelector(s)
 const icons = {
@@ -151,6 +151,15 @@ const showSummary = document.createElement('button')
 showSummary.id = 'showSummary'
 showSummary.textContent = '战后统计'
 showSummary.onclick = end
+// Deployment-only presentation. No mount state or clock is written to the battle.
+const saddleDemo = document.createElement('button')
+saddleDemo.textContent = '上下马演示'
+saddleDemo.style.marginLeft = '10px'
+let demoTime = null
+saddleDemo.onclick = () => {
+  demoTime = demoTime === null ? 0 : null
+  saddleDemo.textContent = demoTime === null ? '上下马演示' : '结束演示'
+}
 function refresh() {
   review.refresh(b, tape)
   let totals = []
@@ -208,10 +217,12 @@ function refresh() {
           ? '已暂停'
           : '布阵中' + distance
   if (b.slopes) $('#phase').textContent += ' · 坡地行军'
-  if (b.ruleset !== currentRules)
-    $('#phase').textContent +=
-      b.ruleset === lanceRules ? ' · M4.1 旧规' : b.ruleset === bowRules ? ' · M4.2 旧规' : ' · 历史规则'
+  $('#phase').textContent += ' · 战斗 V' + b.combatVersion
   if (b.result) $('#phase').append(showSummary)
+  if (!running && !b.tick && !tape.last &&
+      b.units.some(u => u.mounted && (u.k === 3 || u.k === 4))) {
+    $('#phase').append(saddleDemo)
+  } else demoTime = null
   $('#play').innerHTML =
     icon(running ? 'pause' : 'play') +
     (running
@@ -226,17 +237,15 @@ function refresh() {
   for (let s of selects) s.disabled = running || (!!b.tick && !b.result)
 }
 function restart() {
+  demoTime = null
+  saddleDemo.textContent = '上下马演示'
   poseTime = 0
   running = false
   acc = 0
-  b = init(
+  b = startBattle(
     seed,
     ...selects.map((s, i) => kitPlan(plans[s.value], kitPolicies[i])),
     ...counts,
-    false,
-    false,
-    true,
-    true,
     slopes,
   )
   tape = recording(b)
@@ -332,12 +341,12 @@ $('#help').onclick = () => {
       </section>
       <p><b>AI 战术竞技场</b>　以兵为子，以智决胜。<br />地图 · 长风隘（Gale Pass）。在两侧选择策略，双方每半秒下令一次。军旗标出主帅。人与马分别受伤，失马仍可指挥。主帅阵亡立即判负。同一步双帅阵亡，或 120 秒后双方主帅都在，判平局。</p>
       <section class="guideBows guideMounts" aria-label="失马后的实战回放">
-        <section><b>高速离鞍 · 枪骑 #86</b><span>冲锋、失马、步战、换剑</span><a href="./#unseat" target="_blank" rel="noopener">跟拍实战 ↗</a><a href="moves.html#unseat" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
+        <section><b>枪骑 #39 · 离鞍步战</b><span>冲锋后失马，起身持剑还击</span><a href="./#unseat" target="_blank" rel="noopener">跟拍实战 ↗</a><a href="moves.html#unseat" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
         <section><b>弓骑 #43 · 起身步射</b><span>用原来的骑弓继续作战</span><a href="./#shortbow" target="_blank" rel="noopener">跟拍实战 ↗</a><a href="moves.html#groundbow" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
       </section>
       <section class="guideRides" aria-label="其他人马战例">
         <a href="./#captain" target="_blank" rel="noopener"><b>主帅 #99 ↗</b><span>失马后仍在战斗</span></a>
-        <a href="./#interrupt" target="_blank" rel="noopener"><b>枪骑 #38 ↗</b><span>换剑中断后持枪</span></a>
+        <a href="./#interrupt" target="_blank" rel="noopener"><b>弓骑 #95 ↗</b><span>失马中断换剑，起身后再拔剑</span></a>
         <a href="moves.html#loose" target="_blank" rel="noopener"><b>无主马 ↗</b><span>骑手阵亡后离场</span></a>
       </section>
       <h3>观战与回放</h3>
@@ -357,14 +366,14 @@ $('#help').onclick = () => {
         <p>三名低速同向并排的枪兵可形成枪阵。刀盾兵转身后仍有护甲。弓骑控距会绕行，移动中射击精度下降，飞箭可以躲开。回放中选弓手或弓骑可看射程，选枪兵可看成阵情况。首击前上方显示最近敌距，坡地行军会降低上坡速度。</p>
       </details>
       <details class="pastClips">
-      <summary>往期战例　·　弓兵换装与长枪冲锋</summary>
+      <summary>战斗 V2　·　弓兵换装与长枪冲锋</summary>
       <section class="guideBows" aria-label="弓兵换装实战与近看">
         <section><b>弓手 · 双手大剑</b><span>守阵还击，拉开后再射</span><a href="./#bow" target="_blank" rel="noopener">跟拍 #26 ↗</a><a href="moves.html#bow-cut" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
         <section><b>弓骑兵 · 剑盾</b><span>收弓取盾，拉开后回弓</span><a href="./#rider" target="_blank" rel="noopener">跟拍 #43 ↗</a><a href="moves.html#rider-cut" target="_blank" rel="noopener">逐帧近看 ↗</a></section>
       </section>
       <section class="guideRides" aria-label="骑兵近看与实战回放">
         <a href="moves.html#charge" target="_blank" rel="noopener"><b>42 米起跑 ↗</b><span>拉近看长枪放平</span></a>
-        <a href="./#ride" target="_blank" rel="noopener"><b>蓝方 #91 ↗</b><span>换剑后遭遇枪阵</span></a>
+        <a href="./#ride" target="_blank" rel="noopener"><b>蓝方 #91 ↗</b><span>冲锋后换剑接敌</span></a>
         <a href="./#again" target="_blank" rel="noopener"><b>红方 #39 ↗</b><span>回枪后再次冲锋</span></a>
       </section>
       </details>
@@ -405,21 +414,8 @@ function showRecording(restored, data, jump, member) {
 // An optional, local viewer preset. Recreate the full match with the same
 // kernel, then seek by the recorded event time, without scripting any action.
 async function watchMember(hash) {
-  const historic = hash === '#ride' || hash === '#again'
-  const [left, right, rider, trigger, lead] = previewMatches[hash]
-  const sample = init(
-    17,
-    plans[left],
-    plans[right],
-    roster,
-    roster,
-    false,
-    false,
-    true,
-    true,
-    false,
-    historic ? lanceRules : ['#bow', '#rider'].includes(hash) ? bowRules : currentRules,
-  )
+  const [left, right, rider, trigger, lead, occurrence = 0] = previewMatches[hash]
+  const sample = startBattle(17, plans[left], plans[right])
   const saved = recording(sample)
   const title =
     (sample.units[rider].team ? '蓝方' : '红方') + labels[sample.units[rider].k] + ' #' + rider
@@ -440,11 +436,15 @@ async function watchMember(hash) {
     } while (!sample.result && performance.now() - start < 80)
     $('#preparing').textContent = '已复算 ' + (sample.tick / hz).toFixed(1) + ' 秒'
   }
-  const first = sample.events.find((e) => e[2] === rider && e[1].startsWith(trigger))
+  const event = sample.events.filter((e) => e[2] === rider && e[1].startsWith(trigger))[occurrence]
+  if (!event) {
+    $('#preparing').textContent = '本局未找到对应事件，请关闭后重选战例。'
+    return
+  }
   showRecording(
     { b: sample, tape: saved },
     { seed: sample.seed, plans: sample.plans, counts: [[...roster], [...roster]] },
-    Math.max(1, (first?.[0] ?? 1) - lead),
+    Math.max(1, event[0] - lead),
     rider,
   )
 }
@@ -473,7 +473,7 @@ $('#settings').onclick = () => {
 }
 document.addEventListener('keydown', (e) => {
   if ($('#cup').open || panel.open || e.repeat || e.target.tagName === 'SELECT') return
-  if (e.code === 'Space' && e.target !== showSummary) {
+  if (e.code === 'Space' && e.target !== showSummary && e.target !== saddleDemo) {
     e.preventDefault()
     toggle()
   }
@@ -538,7 +538,17 @@ function frame(now) {
   settle = b.result ? Math.min(15, settle + dt * 0.02) : 0
   if (b.result) poseTime = b.tick
   else if (running) poseTime = Math.max(poseTime, b.tick + acc - 1)
-  view.draw(b, poseTime, settle)
+  if (demoTime !== null && !running && !b.tick) {
+    const duration = 50 / 24
+    const up = demoTime >= duration
+    const transfer = { n: up ? 29 : 30, p: (demoTime - (up ? duration : 0)) / duration }
+    view.draw({ ...b, transfer }, poseTime, settle)
+    demoTime += Math.min(dt, 100) / 1000
+    if (demoTime >= duration * 2) {
+      demoTime = null
+      saddleDemo.textContent = '上下马演示'
+    }
+  } else view.draw(b, poseTime, settle)
   showRide(b.units[view.following], b)
   audio.update(b, running, poseTime)
   review.draw(b, poseTime, view.following)

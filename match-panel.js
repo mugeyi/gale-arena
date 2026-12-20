@@ -1,3 +1,4 @@
+import { checkReportVersion } from './replay.js'
 // All edits, including imported files, stay in a draft until the player applies
 // them. No changes to the selected armies on a failed import, Escape or cancel.
 import { labels, plans, presets } from './orders.js'
@@ -193,7 +194,7 @@ export function matchPanel(panel, start, apply, replay) {
   function decline(message) {
     rejected = true
     saved = null
-    say(message + '。请重选文件或取消本次导入。', true)
+    say(message.replace(/。$/, '') + '。请重选文件或取消本次导入。', true)
   }
   file.onchange = async () => {
     const f = file.files[0]
@@ -221,8 +222,7 @@ export function matchPanel(panel, start, apply, replay) {
         throw Error('无法读取 UTF-8 JSON 文件')
       }
       if (data && Object.hasOwn(data, 'version') && Array.isArray(data.plans)) {
-        if (!Number.isInteger(data.version) || data.version < 2 || data.version > 10)
-          throw Error('战报版本不符')
+        checkReportVersion(data)
         saved = data
         say('已选 v' + data.version + ' 战报。复算时会核对模拟状态与事件。')
       } else {

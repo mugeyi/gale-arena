@@ -101,7 +101,7 @@ export function horsePool(scene, source, terrain) {
     const seat = new T.Matrix4()
     scene.add(root)
     const restore = Object.values(bones)
-      .filter((b) => /^(Upper|Carpus|Elbow|Hock|Fetlock|Stifle)/.test(b.name))
+      .filter((b) => /^(Upper|Carpus|Elbow|Hock|Fetlock|Stifle|Neck[012])/.test(b.name))
       .map((b) => [b, b.quaternion.clone()])
     return {
       root,

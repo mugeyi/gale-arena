@@ -124,16 +124,7 @@ function shell(y, z) {
   const r = Math.hypot(y, z)
   return 0.127 + 0.086 * (1 - ease((r - 0.046) / 0.14)) - 0.99 * Math.max(0, r - 0.453)
 }
-const points = [
-  [0.1, 0],
-  [0.18, 0.01],
-  [0.28, 0.02],
-  [0.4, 0.032],
-  [0.56, 0.052],
-  [0.73, 0.068],
-  [0.84, 0.11],
-  [0.93, 0.15],
-]
+const points = [0.1, 0.18, 0.28, 0.4, 0.56, 0.73, 0.84, 0.933].map((d) => [d, d * 0.152 / 0.933])
 const bladePoints = [0.1, 0.2, 0.3, 0.44, 0.56, 0.63, 0.72, 0.78, 0.826].map((d) => [d, 0])
 function traceRim(frame, grip, size, weight) {
   const along = yAxis.clone().transformDirection(frame)

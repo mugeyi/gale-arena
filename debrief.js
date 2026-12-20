@@ -2,7 +2,7 @@ import { returns as riderReturns } from './returns.js'
 import { labels } from './orders.js'
 import { mountSummary } from './mount-summary.js'
 import { stats, hz } from './sim.js'
-import { archer, lanceRules } from './cavalry.js'
+import { archer } from './cavalry.js'
 const newKit = () => ({
   draw: 0,
   sword: 0,
@@ -33,11 +33,9 @@ export function summary(b) {
       total: all.length,
       damage: 0,
       blocked: 0,
-      ...(b.ruleset
-        ? { kits: { blocks: 0, open: 0, sword: 0, lance: 0, lost: 0, hits: 0, damage: 0, first: null } }
-        : {}),
-      ...(b.mounts ? { mounts: mountSummary(b, team) } : {}),
-      ...(b.ruleset > lanceRules ? { bows: { bow: newKit(), rider: newKit() } } : {}),
+      kits: { blocks: 0, open: 0, sword: 0, lance: 0, lost: 0, hits: 0, damage: 0, first: null },
+      mounts: mountSummary(b, team),
+      bows: { bow: newKit(), rider: newKit() },
       tight: 0,
       ordinary: 0,
       ranged: [2, 4].map((k) => ({
@@ -53,9 +51,7 @@ export function summary(b) {
       byRole: Array(6).fill(0),
     }
   })
-  // Historical reports retain their original shape. A rider may be holding
-  // something entirely different at full time, so replay equipment events.
-  const current = b.ruleset > lanceRules
+  // Reconstruct equipment at impact, since it may change before the end.
   const changing = new Set(),
     wielding = new Set(),
     returned = new Set()
@@ -71,7 +67,7 @@ export function summary(b) {
         continue
       }
       const actor = b.units[id]
-      const useBow = current && type !== 'end' && archer(actor)
+      const useBow = type !== 'end' && archer(actor)
       const log = useBow ? sides[actor.team].bows[bowKey(actor)] : null
       if (log) {
         if (type === 'draw-sword' || type === 'draw-bow') {
@@ -109,7 +105,7 @@ export function summary(b) {
         }
         continue
       }
-      if (b.ruleset && !useBow && ['sword-ready', 'lance-ready', 'kit-cancel'].includes(type)) {
+      if (!useBow && ['sword-ready', 'lance-ready', 'kit-cancel'].includes(type)) {
         const kit = sides[b.units[id].team].kits
         kit[type === 'sword-ready' ? 'sword' : type === 'lance-ready' ? 'lance' : 'lost']++
         if (type === 'sword-ready') kit.first ??= { tick, id }
@@ -140,7 +136,7 @@ export function summary(b) {
       hp[victim] -= lost
       const shieldSide = type.endsWith('-block') ? 'blocks' : 'open'
       const exposed = v.fall && tick > v.fall && (!v.up || tick < v.up)
-      if (current && v.k === 4)
+      if (v.k === 4)
         d.bows.rider[
           exposed
             ? 'stowed'
@@ -150,7 +146,7 @@ export function summary(b) {
                 ? shieldSide
                 : 'stowed'
         ]++
-      else if (!exposed && (v.buckler || (b.mounts && v.k === 3))) d.kits[shieldSide]++
+      else if (!exposed && (v.buckler || v.k === 3)) d.kits[shieldSide]++
       if (type.startsWith('cut')) {
         const entry = log ?? s.kits
         entry.hits++
@@ -231,13 +227,13 @@ export function debrief(el, b, jump, close, again) {
     '<div class="comparison names"><strong></strong><em>双方策略</em><strong></strong></div>' +
     row('存活人数', (s) => s.alive + ' / ' + s.total) +
     row('主帅生命', (s) => s.lord) +
-    row(b.mounts ? '对人有效伤害' : '有效伤害', (s) => s.damage) +
+    row('对人有效伤害', (s) => s.damage) +
     row('伤害最高', (s) => best(s.byRole)) +
     (b.tight && sides.some((s) => s.ordinary)
       ? row('枪骑受限 / 普通命中', (s) => s.tight + ' / ' + s.ordinary)
       : '') +
-    row(b.ruleset ? '大盾 / 小盾格挡' : '盾牌格挡', (s) =>
-      b.ruleset ? s.blocked - shieldTotal(s) + ' / ' + shieldTotal(s) : s.blocked + ' 次',
+    row('大盾 / 小盾格挡', (s) =>
+      s.blocked - shieldTotal(s) + ' / ' + shieldTotal(s),
     ) +
     row('主帅主要受伤来源', (s) => best(s.sources)) +
     '<div class="turns"><small>关键时刻　 /　 点击回看</small></div><div class="endButtons"><button id="stay">查看战场</button><button id="replay">复盘</button><button class="primary">再战一局</button></div>'
@@ -315,7 +311,7 @@ export function debrief(el, b, jump, close, again) {
       }
     const note = document.createElement('p')
     note.textContent =
-      (b.mounts ? '命中含坐骑，伤害只计人员。' : '') +
+      '命中含坐骑，伤害只计人员。' +
       '点击首发时间回看 · 终局仍在飞行 ' +
       sides.flatMap((s) => s.ranged).reduce((n, r) => n + r.pending, 0) +
       ' 箭'

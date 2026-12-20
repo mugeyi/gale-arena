@@ -15,7 +15,7 @@ export function markdown(r) {
     for(const m of r.matches??[]) out.push('- '+m.ref+' · '+m.i+' vs '+m.j+' · '+m.field+' · 种子 '+m.seed+' · '+verdict(m)+
       ' · 原向人伤 '+m.sides.map(s=>s.damage).join('/'))
   } else {
-    out.push('v'+i.version+' · 移动 '+(i.movementVersion??'未声明')+' · 种子 '+i.seed+' · 保存 '+i.tick+' · '+verdict(i.result),
+    out.push('v'+i.version+(i.combatVersion?' · 战斗 V'+i.combatVersion:'')+' · 移动 '+(i.movementVersion??'未声明')+' · 种子 '+i.seed+' · 保存 '+i.tick+' · '+verdict(i.result),
       '',i.players.map(p=>clean(p.name)).join(' vs ')+' · '+i.beats+' 拍 · '+i.events+' 事件')
     for(const w of i.warnings) out.push('- '+w.ref+' '+w.issue)
     if(r.coverage?.requested){

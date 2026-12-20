@@ -88,7 +88,7 @@ export function rigPool(scene, baseMaterial) {
     return { mesh, chest, head, tail }
   }
   function pose(u, horse, make, col, base, t, phase, power, hit, twist, upper, motion) {
-    let key = [u.k, u.team, +horse].join('-')
+    let key = [u.k, u.team, +horse, horse ? 0 : u.id % 3].join('-')
     if (!actors.has(key)) actors.set(key, [])
     let list = actors.get(key),
       actor = list.find((a) => !a.mesh.visible)
@@ -128,11 +128,12 @@ export function rigPool(scene, baseMaterial) {
       )
       tail.rotation.x = 0.068 * rest + 0.13 * power * Math.cos(phase)
     }
+    return actor
   }
   return {
     pose,
     prepare(k, team, horse, make, col) {
-      const key = [k, team, +horse].join('-')
+      const key = [k, team, +horse, 0].join('-')
       if (!templates.has(key)) templates.set(key, template(make, horse, col))
     },
     begin() {

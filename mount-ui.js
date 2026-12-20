@@ -72,14 +72,14 @@ export function riderRow(btn, b, units, team, k) {
 }
 export const previewMatches = {
   '#ride': [1, 9, 91, 'charge', 60],
-  '#again': [0, 1, 39, 'charge', 60],
+  '#again': [2, 1, 39, 'charge', 60, 1],
   '#bow': [0, 1, 26, 'draw-sword', 30],
   '#rider': [0, 1, 43, 'draw-sword', 30],
-  '#unseat': [0, 9, 86, 'unseated', 47],
-  '#interrupt': [0, 1, 38, 'unseated', 21],
+  '#unseat': [2, 1, 39, 'unseated', 47],
+  '#interrupt': [0, 9, 95, 'kit-cancel', 21],
   '#shortbow': [0, 1, 43, 'unseated', 22],
   '#captain': [0, 9, 99, 'unseated', 28],
-  '#loose': [0, 1, 40, 'mount-loose', 20],
+  '#loose': [0, 1, 39, 'mount-loose', 20],
 }
 export function mountJumps(b, tape, team, jumps) {
   if (!b.mounts) return

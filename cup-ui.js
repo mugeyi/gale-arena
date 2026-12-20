@@ -1,4 +1,4 @@
-import { builtin, format, api, rules, names, parsePlan, inspectPlan, standings } from './arena.js'
+import { builtin, currentCup, names, parsePlan, inspectPlan, standings } from './arena.js'
 import { labels } from './orders.js'
 const $ = (id) => document.getElementById(id)
 function el(tag, text) {
@@ -36,9 +36,7 @@ function setup() {
     .split(/[,，\s]+/)
     .map((s) => (/^\d+$/.test(s) ? Number(s) : NaN))
   return {
-    format,
-    api,
-    rules,
+    ...currentCup,
     entries: checked('entrants').map((i) => entries[i]),
     fields: checked('fields'),
     slopes: $('slopeCup').checked,
@@ -185,13 +183,7 @@ export function competition(pause, review) {
         estimate()
       }
       $('context').textContent =
-        (spec.rules === rules
-          ? 'M4.3 · 当前规则　'
-          : spec.rules === 'gale-m4/2'
-            ? 'M4.2 · 历史规则　'
-            : spec.rules === 'gale-m4/1'
-              ? 'M4.1 · 历史规则　'
-              : 'M1 · 历史规则　') +
+        '战斗 V2　' +
         rows.length * 2 +
         ' 场 / ' +
         rows.length +

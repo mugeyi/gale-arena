@@ -69,13 +69,14 @@ function marks({ overlay, view, b, run }) {
   }
   for (const [idx, color] of focus) {
     const u = b.units.find((u) => u.team === team && u.idx === idx)
+    if (!u?.hp) continue
     const [x, y] = current(u)
     ctx.strokeStyle = color
     ctx.lineWidth = 2
     ctx.beginPath()
     for (let t = spec.join - 1; t < b.tick; t++) {
-      const [px, pz] = run.frames[t].anchors[idx - 18]
-      ctx.lineTo(...point(px, pz))
+      const anchor = run.frames[t].anchors[idx]
+      if (anchor) ctx.lineTo(...point(...anchor))
     }
     ctx.stroke()
     const r = zoom ? 19 : 13
@@ -171,8 +172,11 @@ function select() {
     [spec.join - 1, '并队前'],
     [spec.join, '六人并入'],
   ]
-  if (spec === examples[0]) jumps.push([422, '遇到弓手'], [439, '31 号受夹'], [448, '23 号受阻'])
-  jumps.push([panels[1].run.stats.ready, '改后到齐'], [end, '守位结束'])
+  const { first, ready } = panels[1].run.stats
+  jumps.push([spec.split, '六人转护卫'], [end, '守位结束'])
+  if (first && first !== ready) jumps.push([first, '补位首次到齐'])
+  if (ready) jumps.push([ready, '补位稳定到齐'])
+  jumps.sort(([a], [b]) => a - b)
   $('#jumps').replaceChildren(
     ...jumps.map(([t, title]) => {
       const btn = document.createElement('button')
@@ -184,9 +188,8 @@ function select() {
   )
   $('#order').textContent = '枪兵原令　' + JSON.stringify(panels[0].run.b.plans[team].rules[9])
   $('#note').textContent =
-    '第 ' +
-    spec.join +
-    ' 步，18–23 号从护卫组归队，10 人单排扩为 12 + 4。两窗使用同一套阵位。第 601 步改令进攻。'
+    '战斗 V2 · 18–23 号在第 ' + spec.join + ' 步并入枪阵，第 ' + spec.split +
+    ' 步转护卫。两窗比较同一组命令下的排位方式。'
   seek(spec.join)
 }
 $('#team').onchange = $('#scenario').onchange = select

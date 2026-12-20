@@ -1,0 +1,93 @@
+{
+  "engine": "df55af76e6d9c74696bf1486389e523fb7338a5f6affa64329b27002c92c8b44",
+  "node": "v26.14.0",
+  "combatVersion": 2,
+  "runs": [
+    {
+      "name": "pass3",
+      "side": 0,
+      "stable": 150,
+      "first": 150,
+      "flags": {
+        "bypass": 45
+      },
+      "off": [],
+      "hash": "9f9f6dd305e5f621c7494f35d4cbf722985825954048e458b339ac339c32393f"
+    },
+    {
+      "name": "pass3",
+      "side": 1,
+      "stable": 150,
+      "first": 150,
+      "flags": {
+        "bypass": 45
+      },
+      "off": [],
+      "hash": "9c0be1667112d29ebc822934bd98d3fd29bcb591df65561f31f8fb8058717e0e"
+    },
+    {
+      "name": "return-30",
+      "side": 0,
+      "stable": 211,
+      "first": 211,
+      "flags": {
+        "rankTurns": 1,
+        "rankReturn": 101
+      },
+      "off": [],
+      "hash": "fd3aa2a87a95ab413283307d0035287c1b7ddc595c3d452a78db48ced2ea78fb"
+    },
+    {
+      "name": "return-30",
+      "side": 1,
+      "stable": 211,
+      "first": 211,
+      "flags": {
+        "rankTurns": 1,
+        "rankReturn": 101
+      },
+      "off": [],
+      "hash": "fe39372119b745d736f149fe4fe2a48e19b033e998f362e6d82c4399c39310a9"
+    },
+    {
+      "name": "merge",
+      "side": 0,
+      "stable": 582,
+      "first": 447,
+      "flags": {
+        "rankMerge": 401
+      },
+      "off": [],
+      "hash": "723f2dba7d52ead80ee742afdf56df5b58447912fa6255e78e4b10e4952a1cd0"
+    },
+    {
+      "name": "merge",
+      "side": 1,
+      "stable": 582,
+      "first": 447,
+      "flags": {
+        "rankMerge": 401
+      },
+      "off": [],
+      "hash": "a49e013863007671cdce8b93f2309d000e1b88623c042e42677fc06cd8cf4560"
+    },
+    {
+      "name": "straight",
+      "side": 0,
+      "stable": 44,
+      "first": 44,
+      "flags": {},
+      "off": [],
+      "hash": "4912987ef2c5e04e3195fcfcaab93844d44f350ecce55e073cb23ac235d9b50e"
+    },
+    {
+      "name": "straight",
+      "side": 1,
+      "stable": 44,
+      "first": 44,
+      "flags": {},
+      "off": [],
+      "hash": "11ef51c8201829d8c75d0dccf00fe8da8f8a9a0f406c1c9a61a0b77c0c9f6168"
+    }
+  ]
+}

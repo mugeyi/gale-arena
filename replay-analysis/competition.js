@@ -3,7 +3,10 @@ import {check,int,array,unique,obj,identities,outcome,indexed,eq,missing} from '
 const stamp = v=>typeof v==='string' && /^[a-f0-9]{64}$/.test(v)
 export async function competition(file, key) {
   const {spec:s,players,table,rows}=file
-  check(s?.format==='gale-cup/4' && s.api==='gale-plan/5' && s.rules==='gale-m4/3','/spec','赛事版本不支持')
+  // Keep this reader independent of the executable engine (see guard.mjs).
+  const current=s?.format==='gale-cup/5' && s.rules==='gale-m4/4'
+  const historical=s?.format==='gale-cup/4' && s.rules==='gale-m4/3'
+  check((current||historical)&&s.api==='gale-plan/5','/spec','赛事版本不支持')
   const {format,api,rules,fields,seeds,slopes}=s
   check(array(fields) && fields.length && unique(fields) &&
     fields.every(x=>['standard','mounted','infantry','mixed','bows','line'].includes(x)),'/spec/fields')

@@ -1,14 +1,25 @@
+import { weapon, weaponFinish } from './weapons.js'
+import { fieldKit } from './armour.js'
+import { prepareCompany, companyPool } from './company.js'
+import { gripSpace } from './pike-grip.js'
+import { swordRange } from './sword-shield.js'
+import { horse, horsePart, bitPosition } from './warhorse.js'
+import { prepareHorses, horsePool } from './horse-runtime.js'
+import {strideAt} from './horse-clock.js'
+import {marchAt,riderMotion} from './locomotion.js'
+import { dress } from './soldier.js'
 import { departure, releasedHorse, riderPhase, foldHoof, groundHands } from './dismount-motion.js'
 import { propFloor, shieldFloor } from './prop-grounding.js'
 import { poleRest, beltRest } from './riding-pose.js'
 import { isMounted } from './cavalry.js'
 import { bowPose, bladeAtRest, bowsAtRest, backShield, turnBow, settleDraw } from './bow-pose.js'
-import { bowMesh, tipOfBow, greatBlade, swordHanger, nocked } from './bow-mesh.js'
+import { bowMesh, bendBow, tipOfBow, greatBlade, swordHanger, nocked } from './bow-mesh.js'
+import { arrowLength, arrowRest, pushOff, releaseArrow } from './bow-release.js'
 import { gesture, impacts, ease } from './motion.js'
 import { shieldSurface, resolveOverlaps, bowGuards } from './pose-contact.js'
-import { plantFeet } from './footwork.js'
-import { motionSample, renderFraction, riderAim, saddleYaw, followThrough } from './view-motion.js'
-import { contactPose, highGuard, actionFeedback, offhandSocket } from './contact-pose.js'
+import { plantFeet, fitSupport } from './footwork.js'
+import { rankAt, motionSample, renderFraction, riderAim, saddleYaw, followThrough, travelSpeed } from './view-motion.js'
+import { contactPose, highGuard, actionFeedback } from './contact-pose.js'
 import { upperBody, elbow as solveElbow } from './body-ik.js'
 import { hoofPath, solveLeg, mountedPhase } from './stride.js'
 import { rigPool, armJoint } from './rig.js'
@@ -17,24 +28,28 @@ import { ground, stats, clamp, hz, wrap } from './sim.js'
 const V = T.Vector3,
   M = T.Matrix4
 import {
-  portrait,
-  plume,
   shieldFace,
   riderShield,
   cavalryBlade,
   cavalryBelt,
   saddleClip,
-  horseTrim,
-  black,
   strap,
-  skin,
   steel,
   dark,
   light,
   gold,
   cloth,
 } from './vesture.js'
-const wood = 0x6e4729
+function arrowPath(b, a, t) {
+  const dt = a.end - a.start
+  const f = clamp((t - a.start) / dt, 0, 1)
+  const x = a.x - a.sx, z = a.z - a.sz
+  const h = ground(a.sx, a.sz) + ((a.riding ?? b.units[a.id].k === 4) ? 2.18 : 1.44)
+  const dy = (a.flight?.end[1] ?? (ground(a.x, a.z) + 1)) - h
+  const rise = dt ** 2 * 0.01225
+  const aim = new V(x, dy + rise * (1 - 2 * f), z).normalize()
+  return { f, x, z, h, dy, rise, aim, dt, range: Math.max(0.8, Math.hypot(x, z)) }
+}
 const mixSeat = (power, air) =>
   power * air.restore + clamp((air.gait?.speed ?? air.h.speed) / 2.6, 0, 1) * air.seat
 // Match tessellation to the feature size. A 6 mm stud is only a few pixels
@@ -171,147 +186,17 @@ export class Sculpt {
     return g
   }
 }
-function torso(s, k, detail = false) {
-  let boss = k === 5,
+function torso(s, k, detail = false, variant = k % 3) {
+  const boss = k === 5,
     bow = k === 2 || k === 4
-  s.rings(cloth, [
-    [-0.26, 0, 0.21, 0.269],
-    [-0.24, 0, 0.21, 0.27],
-    [0.08, 0, 0.14, 0.17],
-    [0.42, 0, 0.135, 0.22],
-    [0.53, 0, 0.08, 0.11],
-  ])
-  for (let i = 0; i < 5; i++) {
-    let y = i * 0.102 - 0.135,
-      w = 0.18 - Math.sin(i * 0.91) * 0.025
-    s.rings(bow ? strap : steel, [
-      [y, 0, w, 0.244 - i * 0.008],
-      [y + 0.112, 0.01, w - 0.02, 0.217 - i * 0.006],
-    ])
-    s.rings(boss ? gold : dark, [
-      [y, 0, w + 0.003, 0.247 - i * 0.008],
-      [y + 0.016, 0, w, 0.243 - i * 0.008],
-    ])
-  }
-  s.oval(boss ? gold : dark, 0.014, 0.39, 0, 0.177, 0.164, 0.24)
-  s.rings(strap, [
-    [0.015, 0, 0.173, 0.234],
-    [0.09, 0, 0.163, 0.221],
-  ])
-  s.cube(gold, 0.17, 0.055, 0, 0.028, 0.068, 0.08)
-  for (let f of [-1, 1]) {
-    s.line(strap, 0.022, [0.146, 0.12, -f * 0.119], [0.161, 0.467, f * 0.139])
-    if (k === 0 || k === 1 || k === 3) continue
-    s.oval(cloth, 0, 0.425, f * 0.215, 0.144, 0.114, 0.117)
-    for (let j = 0; j < 3; j++)
-      s.oval(j === 1 ? gold : steel, 0, 0.43 + j * 0.024, f * (0.24 - 0.011 * j), 0.161, 0.077, 0.113)
-  }
-  s.oval(gold, 0.191, 0.298, 0, 0.019, 0.051, 0.049)
-  s.oval(cloth, 0, 0.533, 0, 0.158, 0.072, 0.19)
-  if (detail) {
-    // Punched lamellae, belt studs, scalloped skirt and a folded collar.
-    for (let j = 0; j < 22; j++) {
-      const a = (j * Math.PI) / 11,
-        co = Math.cos(a),
-        si = Math.sin(a)
-      for (let i = 0; i < 4; i++) {
-        let y = i * 0.102 - 0.135,
-          w = 0.18 - Math.sin(i * 0.91) * 0.025
-        s.line(
-          dark,
-          0.0035,
-          [(w + 0.004) * co, y, (0.245 - i * 0.008) * si],
-          [(w - 0.01) * co + 0.01, y + 0.1, (0.217 - i * 0.006) * si],
-        )
-        s.oval(
-          i === 1 ? gold : light,
-          (w + 0.005) * co,
-          y + 0.019,
-          (0.245 - i * 0.008) * si,
-          0.006,
-          0.007,
-          0.006,
-        )
-      }
-      s.line(boss ? gold : strap, 0.009, [0.208 * co, -0.25, 0.268 * si], [0.18 * co, -0.136, 0.241 * si])
-      s.oval(gold, 0.21 * co, -0.235, 0.268 * si, 0.009, 0.01, 0.009)
-    }
-    for (let f of [-1, 1]) {
-      s.line(gold, 0.009, [0.167, 0.373, 0], [0.133, 0.468, 0.169 * f])
-      s.line(gold, 0.008, [0.167, 0.237, 0], [0.133, 0.354, 0.169 * f])
-      for (let j = 0; j < 6; j++)
-        s.oval(
-          gold,
-          0.145 * Math.cos(j * 0.5),
-          0.469,
-          f * (0.242 + 0.095 * Math.sin(j * 0.5)),
-          0.011,
-          0.012,
-          0.011,
-        )
-    }
-  }
-  // face, coif, helmet bowl, brow band, cheek guards and finial
-  s.oval(black, -0.033, 0.679, 0, 0.135, 0.166, 0.129)
-  if (detail) portrait(s, k)
-  else s.oval(skin, 0.042, 0.678, 0, 0.119, 0.157, 0.113)
-  if (!detail) {
-    s.oval(strap, 0.085, 0.598, 0, 0.086, 0.069, 0.095)
-    s.oval(skin, 0.157, 0.666, 0, 0.032, 0.042, 0.023)
-    for (let f of [-1, 1]) {
-      if (!detail) s.oval(black, 0.151, 0.705, 0.046 * f, 0.01, 0.007, 0.019)
-      s.oval(strap, 0.152, 0.719, 0.048 * f, 0.011, 0.008, 0.036, 0.08)
-      s.line(strap, 0.011, [0.171, 0.646, 0], [0.131, 0.618, 0.073 * f])
-      s.cube(steel, 0.047, 0.662, f * 0.114, 0.122, 0.151, 0.026, 0.12)
-      s.oval(gold, 0.079, 0.704, 0.132 * f, 0.018, 0.018, 0.009)
-    }
-  }
-  s.rings(
-    boss ? gold : steel,
-    [
-      [0.723, 0, 0.184, 0.165],
-      [0.772, 0, 0.155, 0.144],
-      [0.854, 0, 0.108, 0.106],
-      [0.891, 0, 0.032, 0.03],
-      [0.92, 0, 0.004, 0.004],
-    ],
-    detail ? 32 : 14,
-  )
-  s.rings(boss ? light : gold, [
-    [0.726, 0, 0.187, 0.17],
-    [0.749, 0, 0.185, 0.166],
-  ])
-  s.oval(gold, 0, 0.9, 0, 0.038, 0.044, 0.038)
-  s.line(gold, 0.014, [0.186, 0.753, 0], [0.16, 0.675, 0])
-  for (let i = -4; i <= 4; i++) {
-    let a = i * 0.33
-    s.line(
-      boss ? light : dark,
-      0.006,
-      [0.158 * Math.cos(a), 0.763, 0.144 * Math.sin(a)],
-      [0.102 * Math.cos(a), 0.86, 0.105 * Math.sin(a)],
-    )
-    s.oval(gold, 0.176 * Math.cos(a), 0.392, 0.235 * Math.sin(a), 0.011, 0.011, 0.011)
-  }
-  if (!bow && !boss) plume(s, k, detail)
-  if (bow) {
-    s.line(strap, 0.09, [-0.15, 0.01, -0.14], [-0.198, 0.61, 0.169])
-    for (let i = -2; i <= 2; i++) {
-      let a = -0.19 + i * 0.025
-      s.line(wood, 0.009, [a, 0.56, 0.15], [a, 0.82, 0.29])
-      s.line(light, 0.018, [a, 0.74, 0.24], [a, 0.835, 0.3])
-    }
-  }
+  dress(s, 'doublet', detail)
+  dress(s, 'head' + variant, detail)
+  fieldKit(s, k, detail)
+  backKit(s, bow, boss, detail)
+}
+function backKit(s, bow, boss, detail) {
+  if (bow) weapon(s, 'quiver', detail)
   if (boss) {
-    for (let j = 0; j < 15; j++) {
-      let a = j / 7 - 1
-      s.line(
-        j % 3 ? cloth : 0x9d773b,
-        0.023,
-        [0, 0.889, 0],
-        [-0.167 - 0.23 * a, 1.14 - 0.154 * a * a - 0.084 * a, 0],
-      )
-    }
     s.rings(cloth, [
       [-0.62, -0.81, 0.07, 0.44],
       [-0.16, -0.43, 0.111, 0.355],
@@ -334,182 +219,26 @@ function torso(s, k, detail = false) {
     for (let i = banner + 1; i < s.c.length; i += 3) s.c[i] += 2
   }
 }
-function horse(s, k, detail = false) {
-  let hide = k === 5 ? 0xe3d5bd : k === 4 ? 0x935438 : 0x5a372a
-  if (detail) {
-    horseTrim(s, hide)
-    s.loft(hide, [
-      [-1.073, 1.29, 0.015, 0.015],
-      [-1, 1.29, 0.23, 0.237],
-      [-0.79, 1.286, 0.364, 0.347],
-      [-0.59, 1.259, 0.407, 0.358],
-      [-0.36, 1.248, 0.383, 0.316],
-      [-0.08, 1.224, 0.39, 0.34],
-      [0.28, 1.236, 0.427, 0.347],
-      [0.57, 1.272, 0.469, 0.338],
-      [0.799, 1.26, 0.366, 0.261],
-      [0.928, 1.272, 0.195, 0.154],
-      [0.979, 1.315, 0.008, 0.008],
-    ])
-    for (let f of [-1, 1]) {
-      s.oval(hide, 0.563, 1.302, 0.234 * f, 0.23, 0.316, 0.114, -0.42)
-      s.oval(hide, -0.69, 1.282, 0.243 * f, 0.271, 0.331, 0.129, 0.31)
-      s.line(strap, 0.018, [-0.24, 1.643, 0.246 * f], [-0.105, 1.024, 0.425 * f])
-      s.line(gold, 0.019, [-0.113, 1.032, 0.422 * f], [0.106, 1.036, 0.422 * f])
-      for (let j = 0; j < 10; j++) {
-        s.line(
-          j % 2 ? gold : cloth,
-          0.012,
-          [-0.465 + j * 0.065, 1.188, 0.348 * f],
-          [-0.47 + j * 0.065, 1.064, 0.358 * f],
-          true,
-        )
+export function gear(s, k, f, detail = false) {
+  // The combat lab and old replays identify these single-batch weapons by name.
+  if (f === 1) {
+    const name = ['arming', 'pike', null, 'lance', null, 'command'][k]
+    const start = s.p.length
+    if (name) weapon(s, name)
+    // Seat the whole straight sword on the existing grip-to-tip axis.
+    if (k === 0 || k === 5) {
+      const reach = Math.hypot(.152, .933)
+      for (const v of [s.p, s.n]) {
+        for (let i = start; i < v.length; i += 3) {
+          const x = v[i], y = v[i + 1]
+          v[i] = (.933 * x + .152 * y) / reach
+          v[i + 1] = (.933 * y - .152 * x) / reach
+        }
       }
     }
-  } else {
-    s.oval(hide, 0, 1.245, 0, 0.889, 0.403, 0.344)
-    s.oval(hide, -0.61, 1.305, 0, 0.446, 0.401, 0.367)
-    s.oval(hide, 0.56, 1.275, 0, 0.404, 0.476, 0.336)
-  }
-  s.rings(hide, [
-    [1.32, 0.501, 0.34, 0.299],
-    [1.65, 0.686, 0.322, 0.232],
-    [2.05, 0.89, 0.209, 0.175],
-    [2.23, 1, 0.157, 0.123],
-  ])
-  if (!detail)
-    for (let i = 0; i < 9; i++)
-      s.oval(black, 0.3 + i * 0.064, 1.63 + i * 0.065, 0, 0.143, 0.076, 0.1, 0.69)
-  if (detail) {
-    s.loft(hide, [
-      [0.878, 2.126, 0.03, 0.035],
-      [0.956, 2.157, 0.139, 0.135],
-      [1.05, 2.148, 0.177, 0.171],
-      [1.155, 2.087, 0.191, 0.179],
-      [1.24, 2.034, 0.176, 0.151],
-      [1.326, 1.942, 0.152, 0.134],
-      [1.414, 1.854, 0.122, 0.122],
-      [1.491, 1.813, 0.044, 0.057],
-      [1.506, 1.806, 0.005, 0.005],
-    ])
-    for (let j = 0; j < 28; j++) {
-      let a = j / 27
-      s.line(
-        j % 3 ? black : 0x46342b,
-        0.022,
-        [0.36 + a * 0.615, 1.669 + a * 0.596, 0.038],
-        [0.153 + a * 0.692, 1.45 + a * 0.7, 0.132],
-        true,
-      )
-      s.line(
-        j % 3 ? black : 0x46342b,
-        0.033,
-        [-0.963, 1.467, 0.07 * Math.sin(j)],
-        [-1.19 - a * 0.18, 0.48 + 0.28 * Math.abs(a - 0.5), 0.14 * Math.sin(j)],
-        true,
-      )
-    }
-  } else s.oval(hide, 1.19, 2.049, 0, 0.393, 0.194, 0.184, -0.766)
-  s.oval(0x3b2a24, 1.425, 1.824, 0, 0.157, 0.139, 0.142, -0.666)
-  s.oval(k === 5 ? 0xcdbfa8 : 0xba986d, 1.356, 2.026, 0, 0.042, 0.205, 0.041, 0.65)
-  s.line(strap, 0.031, [1.29, 1.694, 0], [1.535, 1.921, 0])
-  for (let f of [-1, 1]) {
-    s.rings(
-      hide,
-      [
-        [2.202, 1.04, 0.077, 0.061, 0.09 * f],
-        [2.31, 1.025, 0.048, 0.064, 0.116 * f],
-        [2.407, 1.015, 0.028, 0.049, 0.137 * f],
-        [2.462, 0.99, 0.004, 0.003, 0.158 * f],
-      ],
-      10,
-    )
-    s.oval(black, 1.204, 2.123, 0.161 * f, 0.033, 0.021, 0.025, -0.18)
-    s.oval(hide, 1.196, 2.161, 0.15 * f, 0.075, 0.029, 0.035, -0.24)
-    s.oval(black, 1.522, 1.839, 0.093 * f, 0.048, 0.032, 0.024, -0.48)
-    s.oval(gold, 1.048, 2.202, 0.17 * f, 0.034, 0.038, 0.014)
-    s.line(strap, 0.021, [1.047, 2.243, 0.141 * f], [1.048, 1.91, 0.148 * f])
-    s.oval(light, 1.216, 2.129, 0.185 * f, 0.005, 0.005, 0.005)
-    s.line(strap, 0.024, [1.045, 2.197, 0.15 * f], [1.227, 2.198, 0.126 * f])
-    s.line(gold, 0.013, [1.227, 2.198, 0.126 * f], [1.251, 2.186, 0])
-    s.line(strap, 0.025, [0.986, 2.23, 0.129 * f], [1.357, 1.815, 0.15 * f])
-    s.line(gold, 0.023, [1.32, 1.742, 0.13 * f], [1.492, 1.911, 0.13 * f])
-    s.oval(gold, 1.35, 1.792, 0.164 * f, 0.048, 0.048, 0.021)
-    if (k !== 3) s.line(strap, 0.014, [1.35, 1.792, 0.168 * f], [0.245, 1.925, 0.216 * f])
-    s.oval(gold, -0.134, 1.39, 0.301 * f, 0.515, 0.317, 0.071)
-    s.oval(cloth, -0.134, 1.39, 0.302 * f, 0.498, 0.294, 0.078)
-    s.line(strap, 0.025, [0.231, 1.37, 0.334 * f], [0.861, 1.259, 0.211 * f])
-    for (let j = 0; j < 7; j++)
-      s.oval(gold, 0.26 + j * 0.083, 1.369 - 0.014 * j, (0.35 - j * 0.018) * f, 0.017, 0.018, 0.012)
-    s.oval(gold, -0.418, 1.345, 0.37 * f, 0.047, 0.051, 0.012)
-    s.line(strap, 0.04, [0.24, 1.565, 0.291 * f], [0.216, 0.944, 0.209 * f])
-  }
-  s.oval(strap, -0.026, 1.59, 0, 0.375, 0.116, 0.311)
-  if (!detail) s.oval(black, -1.122, 1.055, 0, 0.118, 0.551, 0.122, -0.316)
-}
-function shoulderScale(s, side, near) {
-  s.oval(cloth, 0, 0.006, -side * 0.017, 0.138, 0.12, 0.126)
-  // Hinged shoulder lames. Inner cloth lobes run under the collar.
-  for (let i = 0; i < 3; i++) {
-    const y = i * 0.049 - 0.051,
-      z = side * (0.029 - 0.01 * i)
-    s.oval(i === 1 ? dark : steel, 0.01, y, z, 0.145 + i * 0.006, 0.069 + 0.006 * i, 0.11)
-    s.oval(i === 1 ? gold : dark, 0.01, y - 0.018, z, 0.148 + i * 0.006, 0.055, 0.114)
-    if (near)
-      for (let j = -1; j <= 1; j++)
-        s.oval(gold, 0.01 + j * 0.087, y - 0.022, z + side * (j ? 0.088 : 0.114), 0.011, 0.011, 0.009)
-  }
-  s.oval(steel, 0.008, 0.089, 0, 0.129, 0.044, 0.096)
-}
-function glove(s, side) {
-  s.oval(strap, -0.021, 0, side * 0.017, 0.056, 0.076, 0.055)
-  for (let j = 0; j < 4; j++) {
-    const h = 0.031 * j - 0.046
-    s.oval(0x62422e, 0.031, h, side * 0.018, 0.035, 0.018, 0.04)
-    s.oval(0x3c281d, 0.025, h, -side * 0.028, 0.032, 0.015, 0.023)
-    s.oval(0x825c3c, 0.042, h, side * 0.026, 0.019, 0.013, 0.026)
-  }
-  s.oval(0x5e402d, 0.004, 0.046, -side * 0.044, 0.048, 0.024, 0.02, -0.55)
-  s.oval(dark, -0.026, 0.008, side * 0.061, 0.038, 0.051, 0.01)
-}
-function gear(s, k, f, detail = false) {
-  if (f === -1 && k === 0) shieldFace(s, detail)
-  if (f === -1 && k === 3) riderShield(s, detail)
-  if (f === 1 && [0, 5].includes(k)) {
-    s.line(strap, 0.023, [0, -0.18, 0], [0, 0.115, 0])
-    s.line(gold, 0.025, [-0.12, 0.086, 0], [0.12, 0.086, 0])
-    s.rings(
-      light,
-      [
-        [0.1, 0, 0.049, 0.017],
-        [0.729, 0.068, 0.054, 0.014],
-        [0.933, 0.152, 0.001, 0.001],
-      ],
-      6,
-    )
-    s.line(steel, 0.011, [0, 0.098, 0], [0.081, 0.769, 0])
-  }
-  if (f === 1 && [1, 3].includes(k)) {
-    let end = k === 3 ? 2.45 : 2
-    s.line(wood, 0.03, [0, -1.035, 0], [0, end, 0])
-    for (const center of k === 1 ? [0, offhandSocket] : [0]) {
-      s.line(strap, 0.035, [0, center - 0.106, 0], [0, center + 0.106, 0])
-      for (const edge of [-1, 1]) {
-        const h = center + 0.102 * edge
-        s.line(gold, 0.037, [0, h - 0.009, 0], [0, h + 0.009, 0])
-      }
-    }
-    s.line(light, 0.077, [0, end, 0], [0, end + 0.361, 0], true)
-    s.line(gold, 0.039, [0, end - 0.176, 0], [0, end, 0])
-    s.line(cloth, 0.065, [0, end - 0.011, 0], [-0.124, end - 0.382, 0.011], true)
-  }
-  if (f === -1 && [2, 4].includes(k)) {
-    for (let a of [-1, 1]) {
-      s.line(wood, 0.027, [0, 0, 0], [-0.067, 0.351 * a, 0])
-      s.line(gold, 0.021, [-0.067, 0.351 * a, 0], [-0.224, 0.663 * a, 0])
-      s.line(wood, 0.016, [-0.224, 0.663 * a, 0], [-0.168, 0.76 * a, 0])
-    }
-  }
+  } else if (k === 0) shieldFace(s, detail)
+  else if (k === 3) riderShield(s, detail)
+  else if (k === 2 || k === 4) bowMesh(s, k, detail)
 }
 const identity = new M()
 let temp = new T.Object3D()
@@ -519,7 +248,13 @@ function local(x, y, z, a = 0, rx = 0, ry = 0) {
   temp.updateMatrix()
   return temp.matrix
 }
-export function soldiers(scene) {
+// Browser battles load the animated asset before presenting the first frame.
+// Node callers can inject it or exercise the archived V2 geometry probes.
+const horseAsset = typeof window === 'undefined' ? null : await prepareHorses()
+const companyAsset = typeof window === 'undefined' ? null : await prepareCompany()
+export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
+  const company = people && companyPool(scene,people)
+  const mounts = horseSource && horsePool(scene, horseSource, ground)
   const parts = new Map(),
     mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.53, metalness: 0.17 })
   const time = { value: 0 }
@@ -553,7 +288,7 @@ export function soldiers(scene) {
     fadeProgram(shader)
     shader.uniforms.time = time
     shader.vertexShader =
-      'varying float metal; varying vec3 surface; uniform float time;\n' +
+      'varying float metal, skinMask; varying vec3 surface; uniform float time;\n' +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `
@@ -564,7 +299,7 @@ export function soldiers(scene) {
   }`,
       )
     shader.fragmentShader =
-      'varying float metal; varying vec3 surface;\n' +
+      'varying float metal, skinMask; varying vec3 surface;\n' +
       shader.fragmentShader.replace(
         '#include <color_fragment>',
         `
@@ -575,7 +310,7 @@ export function soldiers(scene) {
   float weave=sin(402.*surface.y)*sin(352.*(surface.x+surface.z));
   float detail=1.-smoothstep(.001,.007,length(fwidth(surface)));
   float mottling=sin(surface.x*34.+sin(surface.y*47.))*sin(surface.z*41.+surface.y*21.);
-  diffuseColor.rgb*=.91+.18*grain+.076*mottling+.11*weave*(1.-metal)*detail;
+  diffuseColor.rgb*=mix(.91+.18*grain+.076*mottling+.11*weave*(1.-metal)*detail,.99+.02*grain,skinMask);
   diffuseColor.rgb+=metal*vec3(.09,.073,.051)*detail*step(.975,grain);
   diffuseColor.rgb*=1.-.11*metal*pow(.5+.5*sin(162.*surface.y+sin(47.*surface.x)),5.);
   
@@ -592,9 +327,10 @@ export function soldiers(scene) {
       )
     shader.vertexShader = shader.vertexShader.replace(
       '#include <color_vertex>',
-      `metal=step(1.5,color.b); vColor = vec4(color.r>1.5 ? instanceColor : color-vec3(0.,2.*step(1.5,color.g),metal*2.),1.0);`,
+      `skinMask=step(color.g,-1.); metal=step(1.5,color.b); vColor = vec4(color.r>1.5 ? instanceColor : color-vec3(0.,2.*(step(1.5,color.g)-skinMask),metal*2.),1.0);`,
     )
   }
+  const fittings = weaponFinish(mat)
   const rigs = rigPool(scene, mat)
   const pending = []
   for (const team of [0, 1])
@@ -607,7 +343,8 @@ export function soldiers(scene) {
             mount,
             () => {
               const model = new Sculpt(true)
-              ;(mount ? horse : torso)(model, k, true)
+              if (mount) horse(model, k, true)
+              else torso(model, k, true, 0)
               return model.build()
             },
             colors[team],
@@ -615,12 +352,13 @@ export function soldiers(scene) {
         )
       }
   function detailRig(u, isHorse, col, matrix, t, phase, power, hit, twist, chest, motion) {
-    rigs.pose(
+    return rigs.pose(
       u,
       isHorse,
       () => {
         let model = new Sculpt(true)
-        ;(isHorse ? horse : torso)(model, u.k, true)
+        if (isHorse) horse(model, u.k, true)
+        else torso(model, u.k, true, u.id % 3)
         return model.build()
       },
       col,
@@ -640,7 +378,7 @@ export function soldiers(scene) {
       let s = new Sculpt(true)
       build(s)
       if (!s.p.length) return
-      mesh = new T.InstancedMesh(s.build(), mat, 400)
+      mesh = new T.InstancedMesh(s.build(), s.weapon ? fittings : mat, 400)
       mesh.name = name
       mesh.customDepthMaterial = depth
       mesh.geometry.setAttribute(
@@ -663,7 +401,7 @@ export function soldiers(scene) {
     mesh.setMatrixAt(mesh.count, new M().multiplyMatrices(base, local(x, y, z, a, rx, ry)))
     mesh.setColorAt(mesh.count++, col)
   }
-  function reinLink(a, b, col) {
+  function reinLink(a, b, col, stirrup = false) {
     const d = b.clone().sub(a)
     const len = d.length()
     const matrix = new M().compose(
@@ -671,15 +409,26 @@ export function soldiers(scene) {
       new T.Quaternion().setFromUnitVectors(new V(0, 1, 0), d.normalize()),
       new V(1, len, 1),
     )
-    part('bridleLines', (s) => s.line(strap, 0.012, [0, 0, 0], [0, 1, 0]), matrix, col)
+    part(
+      stirrup ? 'stirrupLeather' : 'bridleLines',
+      (s) => s.line(strap, stirrup ? 0.017 : 0.01, [0, 0, 0], [0, 1, 0]),
+      matrix,
+      col,
+    )
   }
-  function reins(base, hands, acting, col, bob) {
-    const wrist = new V(...acting.left.p)
-    wrist.x -= 0.015
-    wrist.y -= 0.037
-    wrist.applyMatrix4(hands)
+  function stirrup(base, shoe, side, bob, col) {
+    part('stirrup', (s) => horsePart(s, 'stirrup', 3), shoe, col)
+    const top = new V(-0.105, 1.55 + 0.034 * bob, 0.295 * side).applyMatrix4(base)
+    const buckle = new V(0.097, 0.09, 0).applyMatrix4(shoe)
+    reinLink(top, buckle, col, true)
+  }
+  function reins(rig, base, hands, acting, col, bob) {
+    const wrist =
+      acting?.left && hands
+        ? new V(...acting.left.p).add(new V(-0.015, -0.037, 0)).applyMatrix4(hands)
+        : new V(0.08, 1.692 + 0.034 * bob, 0).applyMatrix4(base)
     for (const f of [-1, 1]) {
-      const head = new V(1.35, 1.792 + 0.034 * bob, 0.168 * f).applyMatrix4(base)
+      const head = rig.bit ? rig.bit(f) : bitPosition(rig, f)
       const loose = new V(0.73, 1.717 + 0.012 * bob, 0.264 * f).applyMatrix4(base)
       const withers = new V(0.341, 1.724 + 0.022 * bob, f * 0.151).applyMatrix4(base)
       reinLink(head, loose, col)
@@ -689,15 +438,25 @@ export function soldiers(scene) {
   }
   // The detached horse and its former rider never share a body transform.
   // Both mounted and unmounted horses use this same articulated leg chain.
-  function drawHorse(
-    { u, k, base, near, bob, power, phase, hit, fall, gallop, velocity, acting },
-    col,
-    t,
-    usingGait,
-    detached = false,
-  ) {
-    if (near)
-      detailRig(
+  function drawHorse(state, col, t, usingGait, detached = false) {
+    const { u, k, base, near, bob, power, phase, hit, fall, gallop, velocity, acting } = state
+    if (mounts) {
+      const actor = state.actor ?? mounts.pose(u, base, velocity, state.metres, t/hz, fall, state.alpha,near)
+      if (detached && state.carryLance) {
+        const saddle = actor.seat.clone().multiply(local(0, 0.812, 0))
+        const slot = poleRest(u, null)
+        part('gear31', s => gear(s, 3, 1), saddle, col, ...slot.p, ...slot.r)
+        part('carrier3', saddleClip, saddle, col, ...slot.p, ...slot.r)
+      }
+      reins(actor, actor.seat, state.hands, acting, col, 0)
+      if(detached) for(const side of [-1,1]){
+        const loose=actor.seat.clone().multiply(local(-.11,1.01,side*.432))
+        stirrup(actor.seat,loose,side,0,col)
+      }
+      return
+    }
+    if (near) {
+      const rig = detailRig(
         u,
         true,
         col,
@@ -710,7 +469,14 @@ export function soldiers(scene) {
         undefined,
         acting,
       )
-    else part('horse' + k, (s) => horse(s, k), base, col, 0, 0.034 * bob)
+      reins(rig, base, state.hands, acting, col, bob)
+      if (detached) {
+        for (const side of [-1, 1]) {
+          const loose = base.clone().multiply(local(-0.11, 1.01 + 0.034 * bob, side * 0.432))
+          stirrup(base, loose, side, bob, col)
+        }
+      }
+    } else part('horse' + k, (s) => horse(s, k), base, col, 0, 0.034 * bob)
     for (let side of [-1, 1])
       for (let end of [-1, 1]) {
         const path = hoofPath(
@@ -735,11 +501,8 @@ export function soldiers(scene) {
         const thigh = base.clone().multiply(local(left, top, lateral, stride.upper))
         thigh.scale(new V(1, (0.626 * stride.scale) / 0.612, 1))
         part(
-          'hthigh' + k,
-          (s) => {
-            s.oval(k === 5 ? 0xe3d5bd : k === 4 ? 0x935438 : 0x5a372a, 0, -0.194, 0, 0.203, 0.38, 0.172)
-            s.line(k === 5 ? 0xe3d5bd : strap, 0.093, [0, -0.27, 0], [0, -0.62, 0])
-          },
+          (end === 1 ? 'hthigh' : 'hind') + k,
+          (s) => horsePart(s, end === 1 ? 'fore' : 'hind', k),
           thigh,
           col,
         )
@@ -754,46 +517,12 @@ export function soldiers(scene) {
             ),
           )
         foot.scale(new V(1, (0.613 * stride.scale) / 0.56, 1))
-        const hoof = base
-          .clone()
-          .multiply(local(left + path.x, height + 0.135, lateral, -path.lift * 0.92))
-        part(
-          'hoof',
-          (s) => {
-            s.rings(black, [
-              [-0.135, 0.021, 0.112, 0.092],
-              [-0.116, 0.021, 0.113, 0.094],
-              [-0.029, 0, 0.082, 0.078],
-              [0.014, -0.002, 0.073, 0.069],
-            ])
-            s.oval(0x362823, -0.013, 0.008, 0, 0.077, 0.077, 0.072)
-            s.rings(0x766451, [
-              [-0.136, 0.021, 0.114, 0.093],
-              [-0.124, 0.021, 0.115, 0.094],
-            ])
-          },
-          hoof,
-          col,
-        )
-        part(
-          'shin' + k,
-          (s) => {
-            s.oval(k === 5 ? 0x99836d : 0x382923, 0, 0, 0, 0.088, 0.112, 0.089)
-            s.rings(k === 5 ? 0x99836d : 0x382923, [
-              [-0.56, 0, 0.068, 0.067],
-              [-0.43, -0.016, 0.071, 0.074],
-              [-0.33, 0.003, 0.053, 0.049],
-              [-0.06, 0, 0.068, 0.069],
-              [0.05, 0, 0.08, 0.081],
-            ])
-            s.line(k === 5 ? 0x99836d : 0x352723, 0.055, [0, -0.43, 0], [0, -0.57, 0])
-          },
-          foot,
-          col,
-        )
+        const hoof = base.clone().multiply(local(left + path.x, height + 0.135, lateral, -path.lift * 0.92))
+        part('hoof', (s) => horsePart(s, 'hoof', 3), hoof, col)
+        part('shin' + k, (s) => horsePart(s, 'cannon', k), foot, col)
       }
   }
-  let colors = [new T.Color(0xac2630), new T.Color(0x214f94)]
+  let colors = [new T.Color(0x8f3030), new T.Color(0x294e78)]
   const stringGeo = new T.BufferGeometry()
   const coords = new Float32Array(100 * 4 * 3)
   stringGeo.setAttribute('position', new T.BufferAttribute(coords, 3))
@@ -818,6 +547,8 @@ export function soldiers(scene) {
       projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     )
     rigs.begin()
+    mounts?.begin()
+    company?.begin()
     if (high && pending.length) pending.shift()()
     time.value = t
     for (let m of parts.values()) m.count = 0
@@ -844,44 +575,55 @@ export function soldiers(scene) {
         fold = Math.sin(collapse * Math.PI)
       const impact = recent.get(u.id)
       const guard = impact?.guard ?? 0
-      const { velocity, bend, braced, cancel, gap, stop, start } = motionSample(b, u, f)
+      const { velocity, bend, braced, cancel, gap, stop, start, mountAhead } = motionSample(b, u, f)
       const lost = air?.h.gesture
+      const withheld = cancel && cancel.end===cancel.tick+1 && u.field?.mode==='shoot' && u.field.end===cancel.end
+      const interrupt = (cancel?.hurt || withheld) && !air && !u.dead
+        ? { tick: Math.min(t, cancel.tick), keep: 1 - ease(cancel.age / (k === 2 || (k === 4 && !m) ? 4 : 3.5)) }
+        : null
+      const cancelWeight = air ? 1 - ease(air.age / 6) : interrupt?.keep ?? (cancel ? 1 - ease(cancel.age / 4) : 1)
       const pre = lost?.pre || (cancel?.pre ?? u.pre ?? stats[k][5]),
         endTick =
-          lost?.animEnd ??
-          cancel?.end ??
-          u.animEnd ??
-          (u.secondary ? -100 : u.ready - stats[k][4] - 1 + pre)
+          lost?.animEnd ?? cancel?.end ?? u.animEnd ?? -100
       const gestureTime = air
         ? Math.min(t, air.h.exit)
         : cancel
-          ? cancel.tick
+          ? interrupt?.tick ?? cancel.tick
           : u.dead
             ? Math.min(t, u.dead)
             : t
+      const letDown = interrupt && (k === 2||withheld||k===4&&!m) && u.kit === 0 && t >= cancel.tick && gestureTime - endTick >= -pre * 0.4
+        ? { rest: tipOfBow(k)[0], relax: ease(cancel.age / 2), lower: ease((cancel.age - 2) / 2) }
+        : null
       const keys = gesture(
         k,
         u.id,
         endTick,
         pre,
         gestureTime,
-        (1 - collapse) * (air ? 1 - ease(air.age / 6) : cancel ? 1 - ease(cancel.age / 4) : 1),
+        (1 - collapse) * cancelWeight,
       )
       const breath = Math.sin((u.dead ? u.dead : t) * 0.125 + u.id)
       let power = clamp(velocity / 2.6, 0, 1) * (1 - fall)
       if (air && !m) power = mixSeat(power, air)
       const metres =
         u.path - (1 - f) * (air && m ? Math.hypot(u.x - u.px, u.z - u.pz) : Math.hypot(u.vx, u.vz) / hz)
-      const riding = m && !!b.ruleset
+      const riding = m
       const gaitTime = Math.max(0, Math.min(u.dead || Infinity, b.tick - 1 + f)) / hz
       let phase = (riding ? mountedPhase(metres, gaitTime) : metres * (m ? 1.94 : 3.9)) + u.id * 2.31
+      const freedom = ease((gap-4.5)/2)
+      const march = freedom && !m && !air && !u.dead ? marchAt(u,b.tick,f) : null
+      const cycle = m && mounts ? strideAt(u,b.tick,f) : undefined
+      if(cycle!==undefined)phase=(cycle+u.id*.3677)*Math.PI*2
+      if (march) {
+        march.approachPhase = phase
+        phase += wrap(march.phase-phase)*freedom
+      }
       if (air && !m) phase = riderPhase(air, phase, u.id)
       let hit = impact?.weight ?? 0,
         bob =
           power *
-          (m || air?.seat
-            ? 0.64 * Math.sin(phase * 2 - 0.32) + 0.36 * Math.sin(phase)
-            : -Math.cos(phase * 2))
+          (m || air?.seat ? 0.64 * Math.sin(phase * 2 - 0.32) + 0.36 * Math.sin(phase) : -Math.cos(phase * 2))
       let yaw = u.a + wrap((u.pa ?? u.a) - u.a) * (1 - f)
       yaw = followThrough(u, t, endTick, yaw)
       let base = local(
@@ -905,7 +647,7 @@ export function soldiers(scene) {
       const bank = seatWeight * clamp(bendRate * ridingSpeed * 0.46, -0.19, 0.19) * (1 - fall)
       const armedBow = bow && u.secondary
       const fighting = k === 1 || k === 3 || k === 0 || armedBow
-      const actor = air
+      const gestureActor = air
         ? {
             ...u,
             level: lost.level * air.seat,
@@ -915,11 +657,11 @@ export function soldiers(scene) {
           }
         : u
       const acting = fighting
-        ? (armedBow ? bowPose : contactPose)(actor, keys, {
+        ? (armedBow ? bowPose : contactPose)(gestureActor, keys, {
             air,
             pre,
             cancelled: air ? air.age > 0 : !!cancel,
-            cancelWeight: air ? 1 - ease(air.age / 6) : cancel ? 1 - ease(cancel.age / 4) : 1,
+            cancelWeight,
             gap,
             t,
             f,
@@ -929,7 +671,7 @@ export function soldiers(scene) {
             gallop,
             braced,
             breath,
-            age: (k === 0 || air || (armedBow && cancel) ? gestureTime : t) - endTick,
+            age: (k === 0 || air || interrupt || (armedBow && cancel) ? gestureTime : t) - endTick,
             guard,
             high: k === 0 && gap < 4.8 ? highGuard(b, u, x, z, yaw, f, t) : 0,
             collapse,
@@ -949,44 +691,46 @@ export function soldiers(scene) {
           dz = 0.69 * Math.sin(yaw) * u.sign
         const pitch = Math.atan2(ground(x + dx, z + dz) - ground(x - dx, z - dz), 1.38)
         base.multiply(
-          local(0, 0, 0, seatWeight * pitch * (1 - fall) + 0.032 * gallop * Math.sin(phase), bank * 0.52),
+          local(0, 0, 0, seatWeight * pitch * (1 - fall) + (mounts ? 0 : 0.032 * gallop * Math.sin(phase)), bank * 0.52),
         )
       }
-      const pelvis = base
+      const actor = mounts && m && (!sun || !outsideCamera(bounds.center, 4.5, sun))
+        ? mounts.pose(u,base,velocity,metres,gaitTime,fall,1,near,cycle) : null
+      const rider = actor && !fall ? riderMotion(actor,velocity,bend) : null
+      const travel = march ? freedom*(1-ease((draw-.04)/.47)) : 0
+      if (march) { march.blend=travel; march.freedom=freedom }
+      const pelvis = (actor?.seat ?? base)
         .clone()
         .multiply(
           local(
-            shift * (1 - (air?.weight ?? 0)) +
-              (air?.tx ?? 0) -
-              (m ? 0.36 : 0.14) * collapse -
-              0.045 * hit,
+            shift * (1 - (air?.weight ?? 0)) + (air?.tx ?? 0) - (m ? 0.36 : 0.14) * collapse - 0.045 * hit + (rider ? .59*rider.drive-.018 : 0),
             (air?.y ?? (m ? 1.642 : 0.884)) +
-              bob * (0.036 + 0.025 * seatWeight) +
+              (actor ? (rider?.rise??0) : (march?.drop??0)*travel + bob * (0.036 + 0.025 * seatWeight)*(1-travel)) +
               breath * 0.007 +
               sink * (1 - (air?.weight ?? 0)) -
               fold * (m ? 0.08 : 0.25) -
               (m ? 0.32 : 0.13) * collapse +
-              0.032 * seatWeight * power * Math.sin(phase * 2 - 1.2),
-            (acting?.sway ?? 0) + (air?.tz ?? 0),
+              (actor ? 0 : 0.032 * seatWeight * power * Math.sin(phase * 2 - 1.2)),
+            (acting?.sway ?? 0) + (air?.tz ?? 0) + (march?.sway??0)*travel,
             air && !m ? air.bend : 0,
             air?.roll ?? 0,
+            (march?.yaw??0)*travel,
           ),
         )
       const frame = local(
         0,
         0,
         0,
-        lean +
-          hit * 0.23 -
-          0.52 * fold -
-          power * 0.091 -
-          gallop * (0.135 + 0.036 * Math.sin(phase - 0.45)),
+        lean + hit * 0.23 - 0.52 * fold - power * 0.091*(1-travel) - gallop * .135 +
+        (march?.lean??0)*travel + (rider ? -1.48*rider.tilt-.35*rider.rise : -.036*gallop*Math.sin(phase-.45)),
         roll +
           hit * (impact?.lateral ?? 0) * 0.24 +
           bank * 0.48 +
+          (march?.bank??0)*travel + (rider?.bank??0) +
           (m ? 0.12 * collapse * (u.idx % 2 ? 1 : -1) : 0),
         acting?.hipYaw ?? 0,
       ).clone()
+      if (march && travel) fitSupport(pelvis,frame,march)
       let root = pelvis.clone().multiply(frame)
       const seat = root
       if (k === 4 && u.look !== undefined && (m || air)) {
@@ -999,7 +743,7 @@ export function soldiers(scene) {
         root = seat.clone().multiply(local(0, 0, 0, 0, 0, -turnInSeat))
       }
       const twist =
-        turn + 0.12 * hit * (impact?.lateral ?? 0) + 0.106 * Math.sin(phase) * power + 0.025 * breath
+        turn + 0.12 * hit * (impact?.lateral ?? 0) + 0.106 * Math.sin(phase) * power + 0.025 * breath - 1.56*(march?.yaw??0)*travel
       const pole = k === 1 || (k === 3 && !acting.swordPose)
       const hands = fighting && !armedBow ? pelvis : root
       let chest
@@ -1013,9 +757,7 @@ export function soldiers(scene) {
         chest = upperBody(armedBow ? identity : frame, acting, twist, power, phase, hit, rest, collapse)
         if (armedBow && acting.draw > 0.58) {
           const look =
-            k === 4 && u.look !== undefined
-              ? u.look + wrap((u.oldLook ?? u.look) - u.look) * (1 - f)
-              : yaw
+            k === 4 && u.look !== undefined ? u.look + wrap((u.oldLook ?? u.look) - u.look) * (1 - f) : yaw
           settleDraw(acting, root, look, u.sign)
         }
       }
@@ -1025,6 +767,15 @@ export function soldiers(scene) {
       const bowHand = [0.371 + hx, 0.116 + hy, 0.167 + hzGrip]
 
       const state = {
+        joint: b,
+        rank: rankAt(b, u, f),
+        grip: k === 1 && company ? gripSpace(u, b.units) : null,
+        mountAhead,
+        lanceShield: k === 3 && (foe?.k === 0 || !!foe?.buckler),
+        gap,
+        sword: k === 0 && company ? swordRange(b, u, x, z, f, t, gap) : null,
+        travelSpeed: travelSpeed(u, b.tick, f),
+        transfer: b.tick === 0 && actor ? b.transfer : null,
         air,
         u,
         k,
@@ -1039,7 +790,10 @@ export function soldiers(scene) {
         collapse,
         fold,
         guard,
+        guardTick: impact?.guardTick,
         hitTick: impact?.hitTick,
+        interrupt,
+        letDown,
         pre,
         endTick,
         breath,
@@ -1048,6 +802,7 @@ export function soldiers(scene) {
         hit,
         bob,
         base,
+        actor, metres, march, rider,
         gallop,
         velocity,
         near,
@@ -1070,18 +825,36 @@ export function soldiers(scene) {
         slashWeight,
         bowHand,
       }
+      if (
+        company &&
+        armedBow &&
+        t >= endTick &&
+        t < endTick + (k === 2 ? 2 : 1) &&
+        acting.primaryGrip &&
+        !acting.passing
+      ) {
+        const arrow = b.arrows.find((a) => a.id === u.id && a.start === endTick)
+        if (arrow) state.launch = { arrow, path: arrowPath(b, arrow, t), brace: tipOfBow(k)[0] }
+      }
+      if (company && (!air || (company.cavalry && air.down && u.dead === air.h.exit && (k === 3 || k === 4))) && (!sun || !outsideCamera(bounds.center, m ? 4.5 : pole ? 3.8 : 2.9, sun)))
+        state.human = company.pose(state,t)
       poses[u.id] = state
       if ((k === 0 || u.buckler) && fall < 0.72) guards.push(state)
     }
     bowGuards(poses, t)
     for (const s of guards) shields[1 - s.u.team].push(shieldSurface(s))
     for (let unit of b.units) {
+      const state = poses[unit.id]
+      // A stowed lance stays on the loose horse when its rider dies with a sword drawn.
       const paired = b.mounts?.[unit.mount]
+      const carryLance = mounts && paired?.loose && state?.human?.state.drop &&
+        state.k === 3 && unit.secondary && !state.acting.primaryGrip
       if (paired?.exit && t >= paired.exit) {
         const mount = releasedHorse(b, unit, paired, t, settle)
         if (mount) {
           bounds.center.set(mount.x, ground(mount.x, mount.z) + 1, mount.z)
           if (!sun || !outsideCamera(bounds.center, 4.5, sun)) {
+            mount.carryLance = carryLance
             detached.push(mount)
             mount.near =
               high &&
@@ -1100,7 +873,6 @@ export function soldiers(scene) {
           }
         }
       }
-      const state = poses[unit.id]
       const seatWeight = state?.m ? 1 : (state?.air?.seat ?? 0)
       if (!state) continue
       const {
@@ -1152,9 +924,11 @@ export function soldiers(scene) {
       }
       if (acting && fall < 0.7 && (!acting.archery || acting.contactBlend))
         resolveOverlaps(state, shields[u.team], poses[u.aim], t)
+      const human = state.human
+      human?.contact?.(shields[u.team])
       if (m) {
         if (recent.get(u.id)?.mount) state.hit = Math.max(state.hit, recent.get(u.id).mount)
-        drawHorse(state, col, t, !!b.ruleset)
+        drawHorse(state, col, t, true)
       }
       const groundedKit = !m && u.mount != null && (air || u.fall)
       const restSlot = (slot, type, frame = hands) =>
@@ -1167,66 +941,122 @@ export function soldiers(scene) {
         if (k === 3 || acting.shieldGrip) acting.left = shieldFloor(hands, acting.left)
       }
       if (k === 3 && (m || u.secondary)) {
-        if (near && m) reins(base, hands, acting, col, bob)
         if (u.secondary) {
           const saddleRest = restSlot(poleRest(u, air), 'pole')
           const belt = restSlot(beltRest, 'blade')
-          const haft = acting.primaryGrip ? acting.right : saddleRest
+          const haft = acting.primaryGrip && !state.transfer ? acting.right : saddleRest
           const blade = acting.swordPose ? acting.right : belt
-          part('gear31', (s) => gear(s, 3, 1), hands, col, ...haft.p, ...haft.r)
-          part('sabre3', cavalryBlade, hands, col, ...blade.p, ...blade.r)
+          if (human?.longarm) part('gear31', (s) => gear(s, 3, 1), human.longarm, col)
+          else if (!carryLance) part('gear31', (s) => gear(s, 3, 1), hands, col, ...haft.p, ...haft.r)
+          if (human?.sidearm) part('sabre3', cavalryBlade, human.right, col)
+          else part('sabre3', cavalryBlade, hands, col, ...blade.p, ...blade.r)
           part('sheath3', cavalryBelt, hands, col, ...belt.p, ...belt.r)
-          part('carrier3', saddleClip, hands, col, ...saddleRest.p, ...saddleRest.r)
+          if (!carryLance) part('carrier3', saddleClip, hands, col, ...saddleRest.p, ...saddleRest.r)
         }
       }
       if (acting?.archery) {
-        const bowSlot = acting.primaryGrip ? acting.left : restSlot(bowsAtRest(k), 'bow')
-        const loop = restSlot(bladeAtRest(k), 'blade', seat)
+        const bowSlot = acting.primaryGrip && !state.transfer ? acting.left : restSlot(bowsAtRest(k), 'bow')
+        const loop = human && k===2 ? {p:[.018,.06,.261],r:[2.04,.04,0]} : restSlot(bladeAtRest(k), 'blade', seat)
         const bladeSlot = acting.swordPose ? acting.right : loop
-        const place = (name, make, space, slot) => part(name, make, space, col, ...slot.p, ...slot.r)
+        const place = (name, make, space, slot) => human?.sidearm && (name === 'sabre3' || name.startsWith('great')) ? part(name, make, human.right, col) : part(name, make, space, col, ...slot.p, ...slot.r)
         const quality = near ? 'fine' : ''
-        place('arc' + k + quality, (s) => bowMesh(s, k, near), hands, bowSlot)
+        if(!human)place('arc' + k + quality, (s) => bowMesh(s, k, near), hands, bowSlot)
         place(
           k === 2 ? 'great' + quality : 'sabre3',
           k === 2 ? (s) => greatBlade(s, near) : cavalryBlade,
-          acting.swordPose ? hands : seat,
+          acting.swordPose ? hands : human?.body ?? seat,
           bladeSlot,
         )
-        place('bladeLoop' + k, (s) => swordHanger(s, k), seat, loop)
+        place('bladeLoop' + k, (s) => swordHanger(s, k), human?.body ?? seat, loop)
         if (k === 4) {
           place(
             'round4' + quality,
             (s) => riderShield(s, near),
-            acting.shieldGrip ? hands : seat,
+            // Carry the stowed shield with the turning rider. A shield
+            // fixed to the saddle crosses the shaft during a rear shot.
+            acting.shieldGrip || (human && m && !groundedKit) ? hands : seat,
             acting.shieldGrip ? acting.left : groundedKit ? shieldFloor(seat, backShield) : backShield,
           )
-          if (near && m) reins(base, hands, acting, col, bob)
         }
         const rack = state.human && k === 2 && !acting.primaryGrip
           ? state.human.back.clone().multiply(local(.067,-.29,0)) : hands
         const bowFrame = rack.clone().multiply(local(...bowSlot.p, ...bowSlot.r))
-        const [bx, by] = tipOfBow(k)
+        let [bx, by] = tipOfBow(k)
         const pullTo = new V(...acting.right.p).applyMatrix4(hands)
+        const path = state.bowAxis && state.launch?.path
+        const shot =
+          path &&
+          pushOff(
+            t - endTick,
+            bowFrame,
+            state.bowAxis,
+            bx,
+            path.aim,
+            (path.range - 0.72) / path.dt,
+            state.guided,
+          )
+        state.launchPath = path
+        if (shot) shot.guided = state.guided?.tip
+        state.shot = shot
+        // A weapon switch can start while the fingers are still easing
+        // the string forward. Keep the held arrow with the drawing hand.
+        const { letDown } = state
+        const holding = acting.primaryGrip && (!acting.passing || state.interrupt?.keep > 0)
         const taut =
-          acting.primaryGrip && !acting.passing
+          shot ? shot.tension : letDown ? 1 - letDown.relax : holding
             ? ease((acting.age + pre * 0.66) / (pre * 0.16)) *
               (1 - ease(acting.age / 1.12)) *
               (1 - collapse) *
               acting.release
             : 0
-        const middle = new V(bx, 0, 0).applyMatrix4(bowFrame).lerp(pullTo, taut)
+        if(human){
+          // Preserve the handle and concentrate curvature towards the tips.
+          const spring = acting.age>0 && acting.age<3 ? -.08*Math.sin(acting.age*Math.PI)*(1-acting.age/3) : 0
+          const level=Math.round(20*(taut*ease((acting.age+pre*.55)/(pre*.45))+spring))
+          const flex=level/20
+          const length=by
+          part('arc'+k+quality+'-'+level,s=>{
+            bowMesh(s,k,near)
+            bendBow(s, length, flex)
+          },bowFrame,col)
+          bx-=.143*flex
+          by-=.078*flex
+        }
+        const middle = new V(bx, 0, 0).applyMatrix4(bowFrame)
+        if (shot) middle.lerp(shot.string, 1 - shot.free)
+        else if (letDown && human) middle.lerp(pullTo, 1 - ease(letDown.lower / .18))
+        else middle.lerp(pullTo, taut)
         for (const edge of [-1, 1]) {
           new V(bx, edge * by, 0).applyMatrix4(bowFrame).toArray(coords, si)
           middle.toArray(coords, si + 3)
           si += 6
         }
-        if (acting.loaded && taut > 0.62) {
-          const mid = new V(0, 0.017, -0.025).applyMatrix4(bowFrame)
+        const fetchArrow = human?.state.bow && holding && (acting.age < 0||state.letDown) &&
+          (letDown ? letDown.lower < .96 : human.state.attack > .15 && human.state.p >= .14)
+        if (fetchArrow && (letDown || taut <= .62)) {
+          const aim = arrowRest().applyMatrix4(bowFrame).sub(pullTo).normalize()
+          const hand = pullTo.clone()
+          if (letDown) {
+            const down = new V(.24,-1,.21).transformDirection(state.base)
+            const turn = new T.Quaternion().setFromUnitVectors(aim, down)
+            aim.applyQuaternion(new T.Quaternion().slerp(turn, letDown.lower))
+          } else {
+            const shaft = new V(.09,-1,-.39).transformDirection(human.back)
+            const lift = ease((human.state.p-.14)/.155)
+            hand.lerp(middle,ease(taut/.62))
+            aim.copy(shaft.lerp(aim,lift).normalize())
+          }
+          const q = new T.Quaternion().setFromUnitVectors(new V(1,0,0),aim)
+          const mat = new M().makeRotationFromQuaternion(q)
+          mat.setPosition(hand.addScaledVector(new V(1,0,0).applyQuaternion(q),arrowLength))
+          part('looseArrow', nocked, mat, col)
+        } else if ((acting.loaded || fetchArrow) && taut > 0.62) {
+          const mid = (human ? arrowRest() : new V(0, 0.017, -0.025)).applyMatrix4(bowFrame)
           const toward = mid.sub(middle).normalize()
           const q = new T.Quaternion().setFromUnitVectors(new V(1, 0, 0), toward)
           const mat = new M()
             .makeRotationFromQuaternion(q)
-            .setPosition(middle.clone().addScaledVector(toward, 0.689))
+            .setPosition(middle.clone().addScaledVector(toward, arrowLength))
           part('looseArrow', nocked, mat, col)
         }
       }
@@ -1234,6 +1064,30 @@ export function soldiers(scene) {
       if (pin?.id === u.id && u.hp) {
         pin.point.set(0, 0.98, 0).applyMatrix4(root)
         pin.drawn = true
+      }
+      if(human){
+        if (bow || k === 5)
+          part('backKit' + k + (near && bow ? 'fine' : ''), s => backKit(s, bow, k === 5, near),
+            human.back.clone().multiply(local(0, -.29, 0)), col)
+        if (near && k === 0)
+          part('armingCase', s => weapon(s, 'armingCase'), human.body, col, .077, .151, -.252, 2.26)
+        if (near && !m && !air)
+          part('beltPurse', s => weapon(s, 'purse'), human.body, col, -.086, .005, -.224, 0, 0, 1.91)
+        if(m&&state.actor)for(const [side,shoe] of human.shoes)stirrup(state.actor.seat,shoe,side,0,col)
+        if(!acting?.archery){
+          if(!bow&&!(k===3&&u.secondary))part('gear'+k+'1',s=>gear(s,k,1),human.longarm ?? human.shaft ?? human.right,col)
+          if(k===0||u.buckler)part('gear'+k+'-1'+(near?'fine':''),s=>gear(s,k,-1,near),human.buckler??human.left,col)
+          if(bow){
+            part('gear'+k+'-1',s=>gear(s,k,-1),human.left,col)
+            const [tipX, tipY] = tipOfBow(k)
+            const center=new V(tipX,0,0).applyMatrix4(human.left).lerp(new V().setFromMatrixPosition(human.right),ease(draw))
+            for(const sign of [-1,1]){
+              new V(tipX,tipY*sign,0).applyMatrix4(human.left).toArray(coords,si)
+              center.toArray(coords,si+3);si+=6
+            }
+          }
+        }
+        continue
       }
       if (near) detailRig(u, false, col, root, t, phase, power, hit, twist, chest, acting)
       else part('body' + k, (s) => torso(s, k), root, col, 0, 0, 0, 0, 0, fighting ? 0.79 * twist : 0)
@@ -1269,50 +1123,11 @@ export function soldiers(scene) {
         const grounded = plantFeet(state, side, leg, boot)
         leg = grounded.thigh
         boot = grounded.shin
-        part(
-          'leg',
-          (s) => {
-            s.rings(dark, [
-              [-0.493, 0, 0.066, 0.072],
-              [-0.395, 0, 0.1, 0.094],
-              [-0.22, 0, 0.114, 0.109],
-              [-0.05, 0, 0.128, 0.114],
-              [0.019, 0, 0.103, 0.092],
-            ])
-            s.oval(steel, 0.051, -0.41, 0, 0.079, 0.097, 0.091)
-          },
-          leg,
-          col,
-        )
-        part(
-          'boot',
-          (s) => {
-            s.rings(strap, [
-              [-0.405, 0, 0.068, 0.073],
-              [-0.314, 0, 0.075, 0.077],
-              [-0.14, -0.013, 0.097, 0.087],
-              [-0.039, 0, 0.087, 0.078],
-              [0.033, 0, 0.074, 0.07],
-            ])
-            for (let j of [-0.28, -0.32]) s.line(black, 0.082, [0, j, 0], [0, j + 0.024, 0])
-            s.line(steel, 0.106, [0, 0, 0], [0, -0.079, 0])
-            s.oval(strap, 0, -0.35, 0, 0.074, 0.058, 0.08)
-          },
-          boot,
-          col,
-        )
-        part(
-          'shoe',
-          (s) => {
-            s.oval(black, 0.045, -0.003, 0, 0.156, 0.076, 0.092)
-            s.cube(strap, 0.051, -0.066, 0, 0.26, 0.033, 0.169)
-            s.oval(strap, 0.155, -0.053, 0, 0.055, 0.027, 0.084)
-            s.cube(black, -0.032, -0.066, 0, 0.114, 0.035, 0.166)
-            s.oval(0x463026, 0.137, -0.002, 0, 0.067, 0.047, 0.088)
-          },
-          grounded.shoe,
-          col,
-        )
+        // One ordered instance batch per joint keeps motion probes and mixed-distance ranks aligned.
+        part('leg', (s) => dress(s, 'thigh', true), leg, col)
+        part('boot', (s) => dress(s, 'shin', true), boot, col)
+        part('shoe', (s) => dress(s, 'shoe', true), grounded.shoe, col)
+        if (m && (near || state.actor)) stirrup(state.actor?.seat ?? base, grounded.shoe, side, state.actor ? 0 : bob, col)
         let sw = side === 1,
           shield = !sw && (k === 0 || u.buckler || (air && k === 3))
         let [ax, ay, az] = [0.28 - 0.136 * step, 0.085, side * 0.286]
@@ -1324,9 +1139,7 @@ export function soldiers(scene) {
           ay += (0.194 + 0.025 * bob - ay) * seatWeight
           az += (-0.164 - az) * seatWeight
         } else if (bow) {
-          ;[ax, ay, az] = sw
-            ? bowHand
-            : [0.391 + 0.188 * draw, 0.116 + draw * 0.452, -0.237 + 0.171 * draw]
+          ;[ax, ay, az] = sw ? bowHand : [0.391 + 0.188 * draw, 0.116 + draw * 0.452, -0.237 + 0.171 * draw]
         } else if (sw) {
           ax = 0.312 + hx - 0.155 * slashWeight - 0.12 * step * (1 - draw)
           ay = 0.094 + hy + 0.023 * breath
@@ -1354,17 +1167,6 @@ export function soldiers(scene) {
         let elbow = anchor
           ? solveElbow(start, end, side, sw ? acting.elbow : k === 1 ? 0.32 : guard * 0.8, pole)
           : armJoint(start, end, side, bow && sw ? pull : 0)
-        if (acting) {
-          const sleeve = new V(...elbow).sub(new V(...start)).normalize()
-          const orientation = acting.shoulders.clone()
-          sleeve.applyQuaternion(orientation.clone().invert())
-          const lift = new T.Quaternion().setFromUnitVectors(new V(0, -1, 0), sleeve)
-          const follow = new T.Quaternion().slerp(lift, 0.41)
-          const basePad = hands
-            .clone()
-            .multiply(new M().compose(new V(...start), orientation.multiply(follow), new V(1, 1, 1)))
-          part('pad' + side + (near ? 'fine' : ''), (s) => shoulderScale(s, side, near), basePad, col)
-        }
         for (let [i, v, w] of [
           [0, start, elbow],
           [1, elbow, end],
@@ -1381,35 +1183,20 @@ export function soldiers(scene) {
                 new V(1, len, 1),
               ),
             )
-          part(
-            'arm' + i,
-            (s) => {
-              s.rings(i ? strap : cloth, [
-                [0, 0, 0.076, 0.074],
-                [0.16, 0, 0.094, 0.09],
-                [0.44, 0, 0.089, 0.084],
-                [0.94, 0, i ? 0.055 : 0.069, i ? 0.058 : 0.072],
-                [1.04, 0, 0.055, 0.054],
-              ])
-              s.oval(i ? strap : cloth, 0, 0.04, 0, 0.078, 0.236, 0.079)
-              s.line(i ? steel : dark, 0.075, [0, 0.56, 0], [0, 0.77, 0])
-              s.line(i ? gold : steel, 0.083, [0, 0.18, 0], [0, 0.36, 0])
-            },
-            joint,
-            col,
-          )
+          part('arm' + i, (s) => dress(s, i ? 'lower' : 'upper', true), joint, col)
         }
         const orientation = anchor?.r ?? [0, 0, 0]
-        if (near) part('fingers' + side, (s) => glove(s, side), hands, col, ...end, ...orientation)
-        else
+        if (near)
           part(
-            'hand',
-            (s) => s.oval(strap, 0, 0, 0, 0.079, 0.078, 0.065),
+            'fingers' + side,
+            (s) => dress(s, side === 1 ? 'right' : 'left', true),
             hands,
             col,
             ...end,
             ...orientation,
           )
+        else
+          part('hand', (s) => s.oval(strap, 0, 0, 0, 0.079, 0.078, 0.065), hands, col, ...end, ...orientation)
         const angle = bow ? -0.52 + arc : -0.42 + arc + 0.18 * step * (1 - draw)
         if (!acting?.archery && (sw ? !bow && !u.secondary : bow || shield)) {
           const orientation = anchor?.r ?? [
@@ -1427,11 +1214,12 @@ export function soldiers(scene) {
           )
         }
         if (bow && !sw && !acting?.archery) {
+          const [tipX, tipY] = tipOfBow(k)
           let bowMat = root.clone().multiply(local(...end, angle))
           for (let a of [-1, 1]) {
-            new V(-0.168, a * 0.76, 0).applyMatrix4(bowMat).toArray(coords, si)
+            new V(tipX, a * tipY, 0).applyMatrix4(bowMat).toArray(coords, si)
             si += 3
-            new V(-0.168, 0, 0)
+            new V(tipX, 0, 0)
               .applyMatrix4(bowMat)
               .lerp(
                 new V(...bowHand).applyMatrix4(root),
@@ -1447,22 +1235,22 @@ export function soldiers(scene) {
     }
     for (let a of b.arrows) {
       if (t < a.start) continue
-      let f = clamp((t - a.start) / (a.end - a.start), 0, 1),
-        x = a.x - a.sx,
-        z = a.z - a.sz,
-        h = ground(a.sx, a.sz) + ((a.riding ?? b.units[a.id].k === 4) ? 2.18 : 1.44),
-        dy = ground(a.x, a.z) + 1 - h,
-        rise = (a.end - a.start) ** 2 * 0.01225
+      const actor = poses[a.id]
+      const path = actor?.endTick === a.start && actor.launchPath
+      const { f, x, z, h, dy, rise, aim, dt, range } = path || arrowPath(b, a, t)
       if (b.units[a.id].secondary && (b.units[a.id].k === 2 || b.units[a.id].k === 4)) {
-        const along = f + ((1 - f) * 0.72) / Math.max(0.8, Math.hypot(x, z))
-        const actor = poses[a.id]
-        const from =
-          actor?.acting?.archery && t - a.start < 1
-            ? new V(...actor.acting.right.p).applyMatrix4(actor.hands)
-            : null
-        const aim = new V(x, dy + rise * (1 - 2 * f), z).normalize()
+        const along = f + ((1 - f) * 0.72) / range
         const center = new V(a.sx + x * along, h + dy * f + rise * f * (1 - f), a.sz + z * along)
-        if (from) center.lerp(from.addScaledVector(aim, 0.689), 1 - ease(t - a.start))
+        if (actor?.acting?.archery && t - a.start < 1) {
+          if (path) {
+            const flat = 1 - 0.72 / range
+            const velocity = new V(x * flat, dy + rise * (1 - f - 1 / dt), z * flat).divideScalar(dt)
+            releaseArrow(actor.shot, t - a.start, center, aim, velocity)
+          } else {
+            const from = new V(...actor.acting.right.p).applyMatrix4(actor.hands)
+            center.lerp(from.addScaledVector(aim, arrowLength), 1 - ease(t - a.start))
+          }
+        }
         const travel = new M()
           .makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new V(1, 0, 0), aim))
           .setPosition(center)
@@ -1471,10 +1259,7 @@ export function soldiers(scene) {
       }
       part(
         'arrow',
-        (s) => {
-          s.line(wood, 0.021, [-0.65, 0, 0], [0, 0, 0])
-          s.line(light, 0.041, [-0.73, 0, 0], [-0.57, 0, 0])
-        },
+        nocked,
         local(
           a.sx + x * f,
           h + dy * f + rise * f * (1 - f),

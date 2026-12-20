@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-20",
+  "branch": "feature/m472-reconstruction",
+  "head": "6f1bf2a35adb6b0f2d1f80cbca80493234eeac12",
+  "node": "v26.14.0",
+  "os": "10.0.26300",
+  "engine": "d631796824e0d8054d12271f75e3439879840a65cadd2c86d0efdaf2ecbfcba2",
+  "original": "df55af76e6d9c74696bf1486389e523fb7338a5f6affa64329b27002c92c8b44",
+  "historical": "b0b01af5ae19150135aa1357b0426f0265cf6df82d5fc9480445e1145ececfa6",
+  "K": "b49a7a5832023d9e8e8c8d1d2b445502d1f74ec3eada3bc3d3fecd7872003e58",
+  "kit": "Gale-Strategy-Kit-v24-CombatV2-r2.zip",
+  "zip": "504555bf56a5e48281e75c79fa57f4ea072895955e706e749863d13eb05d957b",
+  "logs": ".experiments/v2-only-Klj2wv",
+  "commands": [
+    {
+      "command": "npm.cmd test",
+      "log": ".experiments/v2-only-Klj2wv/core-release.log",
+      "exit": 0,
+      "sha256": "ea41e021352ccbce74e0ded380bb0cb993a1f0dc4570052895dd957e1f874ee0"
+    },
+    {
+      "command": "npm.cmd run test:combat",
+      "log": ".experiments/v2-only-Klj2wv/combat-boundary.log",
+      "exit": 0,
+      "sha256": "a4f50ee9418931944ab6cd0ea1c2926cb11f366c7de3c76f8a3eedd6f085dd00"
+    },
+    {
+      "command": "npm.cmd run test:m42",
+      "log": ".experiments/v2-only-Klj2wv/movement-v2.log",
+      "exit": 0,
+      "sha256": "ee1c7456da166ce36e84411685ee4ad8197c79665d3d3b2970894248f058f643"
+    },
+    {
+      "command": "npm.cmd run test:inputs",
+      "log": ".experiments/v2-only-Klj2wv/inputs-release.log",
+      "exit": 0,
+      "sha256": "df275eea9d2cb519feec87392143e3bb21a053fdb428547beb93a0e6085e8a69"
+    },
+    {
+      "command": "npm.cmd run test:static",
+      "log": ".experiments/v2-only-Klj2wv/static-release.log",
+      "exit": 0,
+      "sha256": "ee50ce5ead12ad98237e713a3901b91f02117dc240436f74a008721810be418c"
+    },
+    {
+      "command": "node combat-acceptance/baseline.mjs",
+      "log": ".experiments/v2-only-Klj2wv/baseline.log",
+      "exit": 0,
+      "sha256": "0df742712b49a33548c3b8925af30e51db86b0cdcef7f60793686616eae822aa"
+    },
+    {
+      "command": "node combat-acceptance/playback.mjs",
+      "log": ".experiments/v2-only-Klj2wv/playback.log",
+      "exit": 0,
+      "sha256": "eac98130291bdd95a428422a7c237bc8ce774d9d4c801096aaebf23e5acb59fc"
+    },
+    {
+      "command": "npm.cmd run test:browser",
+      "log": ".experiments/v2-only-Klj2wv/browser-final.log",
+      "exit": 0,
+      "sha256": "a8785d0a4be7bbc5df6180ea402822d93b24bb1c6e18d748dfd2241bc9d786a9"
+    },
+    {
+      "command": "npm.cmd run test:browser:duo",
+      "log": ".experiments/v2-only-Klj2wv/duo-release.log",
+      "exit": 0,
+      "sha256": "b7f88f9baba005c3289e44fcaaec4495ad041a3f01d169d0db113ee8cd0aed06"
+    },
+    {
+      "command": "npm.cmd run test:browser:cup",
+      "log": ".experiments/v2-only-Klj2wv/cup-release.log",
+      "exit": 0,
+      "sha256": "cb8891370c9ea04185fdb3cea801b3ed5868fc3935280ffc0a516cb8cbf5bf7b"
+    },
+    {
+      "command": "npm.cmd run test:kit",
+      "log": ".experiments/v2-only-Klj2wv/kit-release.log",
+      "exit": 0,
+      "sha256": "e43258a6f41062740bcd17cf68c74ce86032d1e496364efa8424403e4c1775f7"
+    },
+    {
+      "command": "npm.cmd run test:legacy",
+      "log": ".experiments/v2-only-Klj2wv/legacy-final.log",
+      "exit": 0,
+      "sha256": "924e26003b7ee1d225aed1287f5f9bd7a95245eb5db2179ee2ffca2ec86b6665"
+    },
+    {
+      "command": "npm.cmd run test:legacy:m42",
+      "log": ".experiments/v2-only-Klj2wv/legacy-movement.log",
+      "exit": 0,
+      "sha256": "f32bb04394b54bfec34544bc81a5b5feb9b564d191e3a6bce4af4f055f6421d7"
+    },
+    {
+      "command": "npm.cmd run test:history",
+      "log": ".experiments/v2-only-Klj2wv/historical-final.log",
+      "exit": 0,
+      "sha256": "5f4267707419796f2e7bff39a726b6da73fe49b44b28e0e3734903acd7838518"
+    },
+    {
+      "command": "npm.cmd run history:verify -- .experiments/formal-v2-compat-1797721887470/v10-475.json .experiments/formal-v2-watch-fallback-1797722410650/cup.json",
+      "log": ".experiments/v2-only-Klj2wv/old-final.log",
+      "exit": 0,
+      "sha256": "b147994b3c36a2e693a8b87817e373b9bad3214bef82e3e0b3bb3393beddb322"
+    },
+    {
+      "command": "npm.cmd run history:verify -- reserve-41.json return-4.json m2-kit-check/my-match.json trend-901.json ride-v22/replay-17.json bows-v23/kit-replay-17.json mounts-v24/sample-game.json",
+      "log": ".experiments/v2-only-Klj2wv/old-archives.log",
+      "exit": 0,
+      "sha256": "82495eb1c0e9c1e6d19e2982ab9bb94fdab234825fd2de618c78f08916cf9c33"
+    },
+    {
+      "command": "npm.cmd run history:verify -- m2-kit-check/my-cup.json ride-v22/initiative-cup.json bows-v23/kit-sample.json",
+      "log": ".experiments/v2-only-Klj2wv/old-events.log",
+      "exit": 0,
+      "sha256": "a22324279ee8bd3d9c82573fe632200053cae03b8bcf06c4e6513056f6026308"
+    },
+    {
+      "command": "node cup.js verify .experiments/formal-v2-watch-cup-1797722407731/cup.json",
+      "log": ".experiments/v2-only-Klj2wv/existing-cup.log",
+      "exit": 0,
+      "sha256": "d5d4167d4f70ed9deecc8e69540609c4c657b8db546e849390ce636d42d32084"
+    }
+  ],
+  "results": {
+    "baseline": {
+      "dir": ".experiments/formal-v2-baseline-1797731329706",
+      "sha256": "a82703191263ccf504d7e921cfc22fd377b370551b4fa25c39c8a43c0fd4ace2"
+    },
+    "playback": {
+      "dir": ".experiments/formal-v2-playback-1797731581006",
+      "sha256": "8679458ba389178ab7565098578255719bbffa87fbe7eff52050045a7cfd0526"
+    },
+    "main": {
+      "dir": ".experiments/formal-v2-browser-only-1797732629757",
+      "sha256": "606269d81e919000ef61cc6e8e1591a16b48f3223c79e1e0ccf0f36c6fb4d87d"
+    },
+    "duo": {
+      "dir": ".experiments/formal-v2-watch-duo-1797732832705",
+      "sha256": "e499b6946b10ad329ce134783f1bcf4b5187c384e600d16f100efd8c0ad96398"
+    },
+    "cup": {
+      "dir": ".experiments/formal-v2-watch-cup-1797732831037",
+      "sha256": "1ead3b20d331417681e643cd798ab00a79c7b6985526a8ed66c990cad69b2a67"
+    }
+  },
+  "files": {
+    "analysis.js": "d94c19ccb3176ec0881fc43e340ff5c3ff3a2e1ccb8de7bafabb2e48ea73cf29",
+    "ARCHITECTURE.md": "b58be33307ecb43b29fcda6e476c4f0e60dbbb61680400dea1960249de0a7488",
+    "arena.js": "ded8fa7457372c0833efb70251792db21e7582cd9b9f42c6cd0744b523203679",
+    "ARENA.md": "2542b69b3ada73c861d1f346c35b93ad207023f90e44646bb0000f855986a300",
+    "art.js": "da500824fb0b2db7ae7f70acd7256ca65301cf38ee2999753f8720aa2b0f5415",
+    "audit-run.mjs": "8e3d8f0da6f1f12de0e04053156e7954567a8fc7e3ef87466aa3d8d0f162391a",
+    "bow-cup.json": "8ef071fbf833c78f106447dad4cb8fd61afdea848aea62ac08bdf2d070008043",
+    "bow-scenes.js": "9e88a7e8a866a9f20c7347f8c8c7891b4d59cff6f25eca43bff76316f5fb8731",
+    "history/v1/bow-tests.js": "aac5bdb8784b61e6a8c76dcfeb697e8e076caae8552bc6398056af0f6d9808e9",
+    "history/v1/bypass-check.mjs": "435d2bdca0252c3d026d8357f3a85e4c331695f64567eb91b9d8f4b1d41fd527",
+    "history/v1/classic.js": "e4917c1420ac8d78a7888a638e922148d8eb686ff17068515f3dffe0ce3e8eef",
+    "COMBAT-V2-HANDOFF.md": "3f6c4a96bf6a7c69638e1218b2cee43057576df44d9016972903ffa62c0b9a11",
+    "conditions.js": "cf730b18cdc91326468151a4407c9cc42e568ea35d0a82d8fd42cad5c8510706",
+    "history/v1/coordination.js": "1816fd5f5731ba1997ab7079a44fb3523d1747b88ec552139de87eaa5fc345d6",
+    "cup-demo.json": "4b37a9585494afd10a51421334d210e2995900d5582f392bf64f75335b044d34",
+    "cup-small.json": "89a4a22581e6ecf96093abe318b638652e9fc6f264d9fd1b2aaecdfb23e6fea3",
+    "cup-tests.js": "030dcec2941c01789df70fc5a69389715cbfb6e2c1d56b936ba4b0cf95f83dc8",
+    "cup-ui.js": "0a87f4d732f06308fc78485a82da41098fe064cf20c4a4ae40e1b2bd88b87822",
+    "debrief.js": "bdd06402e4337188d69695ada2f001a1f68f600b123d4970035a5d4e3c60e54e",
+    "DECISIONS.md": "fbd3277b06cba6eaa0cd1cf0f49dc13f1004a9c9cebcf3dc1842be2b2e36e664",
+    "index.html": "9cfcd9bb9cd4bf874f1fddbfd6978a269f2cef527e69de206d960a47b1dc81e3",
+    "inputs-check.mjs": "1cec05e57eef71914b8731b190ca3fa76360794e47a9dc3e2ad71c6f3be05f45",
+    "kit-check.mjs": "cb4587fea304c7924b6366d75c51a0ef5f2b215cd4e92d94abe1764c57339284",
+    "kit-manifest.mjs": "52d433a450918fb5cff368c2ac91f922e4a699f97e78a93f21f5345eeae20423",
+    "KIT.md": "b16632af57ef5a3fc13504b6e2b81e3ce1d5e9f765aed988def6d5927ab53ab7",
+    "league.js": "deddabe034c1bf693659fcc894d0548ae4a378e81f61cb4dd92a0a82f4e70bdc",
+    "history/v1/m1-tests.js": "155ed453acf6eaaf009e6996e503123b8724f335748dfe8b55bfc6cd1f55cf99",
+    "main.js": "1965efb03ca1919b8f07aaba026624a15d6da205d4babe62559655790dbbc7a6",
+    "match-panel.js": "feb046189ce721cdfbcdf5181dc787ff178d14f1fa7bcef9273a951061f8c29b",
+    "history/v1/mount-contact.js": "b4d5ed3355c1a8cdf34068514b51c8bf07c4360ab4c0a9ac08ef8fa9bae59e19",
+    "mount-cup.json": "3f98b9504814f78213517793531026ecd150790a968b64b7226c9b0d4e373a8e",
+    "history/v1/mount-probe.js": "90220dfd6fbed713a73d01249342bdaf14ffc9dcef0faadcfba5a859cdfd20f6",
+    "mount-scenes.js": "21405338d0931c1b93f76ff4db4ee8b4d37cca6c51134efd6047153b763e43ca",
+    "history/v1/mount-tests.js": "45e66a927736c67f0fe457694988bd9c7f75798c9bad165e5d10b6683f549f01",
+    "mount-ui.js": "e037df9f7252a2b8bf07468cd075be4c4bab95353d7b8b4cfa181bdcf3bbf88e",
+    "mounts.js": "1f9ee2916dea7267371b30c8700feab87254d7d4e8a4ec9cd4f942bd2cf9387e",
+    "moves.html": "e67ac15d688da72851665bb340410f0e73df8f609855e1935c84dbdcf592a28b",
+    "package.json": "060bf77273e1ac46d3025df46ae4aa37f527028c062125951e41924b96f02f99",
+    "history/v1/passage-check.js": "410483588d05ebf839ffeb7a9a11d533ee371beba10795edfe303e1290b51179",
+    "passage-trial.js": "53887588b0f3aaf5fb61ac64953f5adf8048805334cc8661e7264b33a69aee84",
+    "passage-view.js": "46f5b0db402be1588afdab1658f38225f91175cedd30c5d6b33678a3fa376f40",
+    "pose-scenes.js": "894f1ac0d1da354e58fb83a97e05dc34187ce59513cbf33ea1ac684b28e908dc",
+    "history/v1/pose-tests.js": "7536911f98a9805519643ed566ee458e758916e7a572a31ebc87868770cd10f4",
+    "history/v1/rank-check.mjs": "39795c36b67ef7a2fac85bf299b696bfef2bdf45f1914260b828c0b16728a309",
+    "README.md": "4f66c405498e685848438c19447eee44b806075c18bc7cbd26e07112673bebd9",
+    "replay.js": "fff667a0b50de7ecbc622fb6fe27cbc5ff2795e37540586156109ec9f5012f57",
+    "history/v1/resume-browser.mjs": "e2cf711c9dc73a17d19b426d3139d112f82b69b9abd644067ae577c403edab06",
+    "history/v1/resume-check.mjs": "98a7ee26cec4891e415cede98b858d16682c9c6ba5a88eaecd30360306d4f982",
+    "resume-trial.js": "66ab4aada10f596b2678e65e2062c00d2c12d165236990743e1a5674fd682c14",
+    "ride-scenes.js": "afab84acb19ce4b91e3bfa3fad9190fb2047df32ce422d4b7a966c604f7d1b7a",
+    "history/v1/ride-tests.js": "bbcb6180a1f7839184880f897e4074009cfa89206ef10ae3c3cea1bbe4b0afb9",
+    "ROADMAP.md": "18c469126758766a0334689bb8c96ddb538e4421a530f928402b74fc1275b5cb",
+    "sim.js": "92bec5b04e9701b62f2c0a38cf643816b293fa5fc5cfc8ab337ba62db162f6af",
+    "history/v1/spacing.js": "320d2fcd707a56846477c22b7c4f29b512e6c44c654776cd94d7e85ab44d60e7",
+    "STRATEGY.md": "869f8b9506dd070c47c500122708eec606ed7f218e01f776a02559b025e904f0",
+    "history/v1/tests.js": "5b403e763896a087d91d0dbc8e743f58c780830a77e3e603ad3e777d999f8547",
+    "history/v1/trials.js": "3a55cc63e67b6a98934b1a3ada17881d8925917ddd57aed80a7b3e8b2b7fdd40",
+    "history/v1/turn-check.js": "e50ebbfce080e2f15440dd4eb2987095e66499439c7404462700c0586b2223c4",
+    "view-motion.js": "83267aa995051ec49124e5149b5fd873b4f38de2cee8a4039c39efe8308ec8d4",
+    "wheel-cases.js": "d173f34fe525bf871b70b87c7327af024114429d2f30353ee22080ec24eec9d5",
+    "wheel-frames.js": "283185c9392fac4a92165dd1c74169a918a0d59ada26967ab14b108db00db2fb",
+    "wheel-tape.js": "9edcd1ca490eb5ce1cefe3ac52fec4d36d19e2d92edb3d455e379e5f8b061911",
+    "wheel.html": "cb1686bbbbbcb14d42b5c4b7c66b7de9db7d028ab8ef177c1570237fc9826d16",
+    "wheel.js": "685035adeb580f192920b4383fafb1852993bd6bca27ad44b5968288cae91cd4",
+    "combat-v2/arrows.js": "4359c29a4550f0f3a78befc0ed08b71a355def6a0a27789a016d984772a69cc3",
+    "combat-v2/field.js": "aee3acafc4db493770f8345b56f445a8ac893305e561f54be5107fa8e624c7c4",
+    "combat-v2/melee.js": "81a8667bc5ba93161d26019aac9ca02e65d170cbb9faefb76b4a303f1fbf97f1",
+    "combat-v2/polearms.js": "81f8dc3121d5a964710586e9c81fad1656c085424f1c9d0163b73513cf4f270d",
+    "combat-v2/settings.js": "ca72c8dd3738c57c8d432a7ae2a0f11ad107fb48a751e208c5e7a26b710daaad",
+    "combat-v2/version.js": "a8f4934cf6d3e70eceb6ed60c1b5a0c0c2d1e2f21da9ab5f27156bda34384742",
+    "replay-analysis/competition.js": "8825ca5f0786cfcdf3b33c4619d9c94fc4d4ff14fb5bebc69bc25bf73c0aa202",
+    "replay-analysis/events.js": "98e357423f4871fe87edf8937887bedbcefc9182b9b4d157351daf73f0791e0c",
+    "replay-analysis/format.js": "e337000b65b7013f55f7b8b0e2e2014859b1846dc6880a7ec19de79290a20e68",
+    "replay-analysis/README.md": "bbee150c2c33aa4605d27e67e45a536f069f59cd15c2b22b66abe7b7959b3af4",
+    "replay-analysis/single.js": "613c0e8741f76a2f8224b49232457c053e8c954fe416833ffe793bcaacc1e46c",
+    "combat-browser.mjs": "4e4da4f23db72e7a9503f560863ff74a00efa185e05a981453a2938e4c8fd01b",
+    "combat-tests.mjs": "4d34a12a2c468bacf7549ec69d49b20d5a2c984aeb5a103e06d24459ed08f30c",
+    "combat-movement.mjs": "aa6325a5ab3e775bab9bb95eea6f920cf0cd7c5499f67c5c1a4a5416f278994b",
+    "COMBAT-V2-ONLY.md": "c841c8aec96e8879ef4bb558403f635cd34d1537115c952023be92f5228d98af",
+    "combat-checks/verify.mjs": "3fdac84ab17fe58cef3b808f2665df258f9b39e7df3c638f0beff7b3341fb8bb",
+    "combat-checks/movement.json": "9b85fdbba71c24b982c1054c2e61897989d6e9642d9404b861fccbcbbbf52f6e",
+    "history/isolated.mjs": "61856637ce01b84d8ff9f99c65fb98e71de6fbf9bf94b13527ad59448decff24",
+    "history/README.md": "6f191343be0a32b32091535e95cc2f5c61923f00a1d5ad376f693046b107f06e",
+    "history/schedules/bow-cup.json": "46de84e37b1e813b398e8981c2a5b1e9cad59210c70e5d34019d2d76776bee1c",
+    "history/schedules/cup-demo.json": "74de9b8c12f4747b3d28e9a49da47de0a643f2e279011eda603559f1bfea7804",
+    "history/schedules/cup-small.json": "7155954880bd1f2e6372daec1116ccbf5f6a859a11edbc21ad44122ca279abf2",
+    "history/schedules/mount-cup.json": "f945601304508777a102d1e9cdba86506876be373086d406f96f68e3966c038f",
+    "armour.js": "cc9d6d731c3edaa8bc596b7ab938fc2d8c4ae1af67049ff3363f7cfa79e55bf2",
+    "company.js": "9bac835fed69c334adbe97780434c3044d212cc3074a600b3ce345afe3de8a4b",
+    "combat-acceptance/check.mjs": "2e7e01cd1d34bfd8bb99be3369d8dfffd370767883f0e79cce809ecfde73ccfd",
+    "combat-acceptance/baseline.mjs": "97bfafaa9cfc3af5374f8d8003b11696260561c61f0be8c9efd88595bcb277ee",
+    "combat-acceptance/playback.mjs": "016bbc6059f6be1dabc9adb97951ccfe1d6d8bff18c7ce95925baeb742f3f392",
+    "combat-acceptance/watch.mjs": "7b3a2bb11849efe514a10396f53e3b83a5136632854ab24ca68e7b5b37c54e8e",
+    "resume-results.json": "bde7dbd152b70bad4925cea3698954b1f4be73cceecd0d88f18e45c1de5173da",
+    "passage-results.json": "25835f332b3fc05faf8197b3dedaef85d9da3b8557966f978bd48c916ed9b405",
+    "rank-results.json": "b55632020f288dcd2e078e6343d6f7de8650e98a92703d04ac75517053bb7213",
+    "turn-results.json": "2232084e9245c90ff964463b25954c79c729719524bc0113652caad40cdb5462",
+    "bypass-results.json": "72b9e01eed95c63d57e2b23b12258335ba9f5acc272664227bb27f8849be0762",
+    "resume-before.json": "0723e42b60a555f6edba6f5a8852a0b30fe506c9db2cce13b596434ec7436a3c",
+    "cup-results.json": "ccdaea8167615ffa533267a230a41859107a142da46513cc73a37187529291d7",
+    "mounts-v24/kit-check.json": "83226cdb8b5aa914566543ca2f0dda77c4a63ec6adc266ea4aab1ac3e0ef8e99",
+    "Gale-Strategy-Kit-v24-CombatV2-r1.zip": "22c0923a9910817b3a136404c550aadd28107e796de2fbc6a5ed71ebc32268b7",
+    "combat-acceptance/evidence.json": "3fdbb89043695e2af5e6311a9c804de30ce254739aefb2360c7800c184cb2c42",
+    ".experiments/v2-only-Klj2wv/changes.json": "9bc238ba9e9d9a2292b067a35e2d0086fd60d24141013405c92ff855abe21586",
+    ".experiments/v2-only-Klj2wv/entry.json": "5ad599e2d6dbbb729a36737fe428b47f54510caadd127923f0d599ef3aa29ecd",
+    ".experiments/v2-only-Klj2wv/isolation.json": "8616edf7b63bbfa76e2670d5f3408cf34b8ae9d6b44e4b36d88d706cf8711fbf",
+    ".experiments/v2-only-Klj2wv/existing-v11.json": "e179959d806beedafa72c709b54f04bf7d017b2fe8f46055e85a74bd293686d9",
+    ".experiments/v2-only-Klj2wv/origin.json": "b80dd0f435b7fa138fa3e7a800a35b96d2eda9b4209a4971bfa875ebf4f000cc",
+    ".experiments/v2-only-Klj2wv/movement-controls.json": "41c2335597079dbf91329da290c0a2f11a4f2494ea8d6a963aab0a6fa840db6b"
+  }
+}

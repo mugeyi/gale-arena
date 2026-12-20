@@ -1,7 +1,6 @@
 // Horse records are indexed separately from the 100 commandable people.
 // m.owner is an immutable link to the original roster slot, not a live rider.
-import { interruptLoadout, profile } from './cavalry.js'
-import { arrowPoint, closePoint, recipient } from './mount-contact.js'
+import { interruptLoadout } from './cavalry.js'
 export const horseLife = 66
 export const riderLife = [110, 80, 146]
 export const hasPair = (u) => u.mount != null
@@ -26,10 +25,6 @@ export function attach(b) {
         loose: 0,
       })
     }
-}
-export function receives(u, v, base, a) {
-  if (!v.mounted || !hasPair(v)) return false
-  return recipient(a ? arrowPoint(v, a) : closePoint(u, v, profile(u, base)[2])) === 'mount'
 }
 // Keep the displayed gait through the contact frame. The fields below
 // are a finite release snapshot. No render information feeds back into play.

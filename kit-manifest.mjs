@@ -1,22 +1,24 @@
-import { readFileSync, copyFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync, mkdirSync, copyFileSync, writeFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { sources } from './source-inputs.js'
-import { api, format, rules } from './arena.js'
-import { init } from './sim.js'
+import { currentCup } from './arena.js'
+import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 
-export const name = 'Gale-Strategy-Kit-v24-M42-r2.zip'
+export const name = 'Gale-Strategy-Kit-v24-CombatV2-r2.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '24.0.0+m42.2',
+  version: '24.0.0+combat.2.2',
   engines: { node: '>=24.2.0' },
 }
 const docs = ['STRATEGY.md', 'ARENA.md', 'KIT.md']
 const files = new Set([
   ...docs,
+  'cup-v2.json',
+  'cup-v2-small.json',
   'cup-small.json',
   'cup-demo.json',
   'example.json',
@@ -29,15 +31,14 @@ for (const doc of docs) {
 }
 export const sha = (data) => createHash('sha256').update(data).digest('hex')
 const engine = sources(['cup.js', 'league.js', 'sim.js'])
-const demo = archive(init())
+const demo = archive(startBattle())
 export const manifest = {
   name,
   version: spec.version,
-  api,
-  format,
-  rules,
+  ...currentCup,
   reportVersion: demo.version,
   movementVersion: demo.movementVersion,
+  combatVersion: demo.combatVersion,
   engine: sha(JSON.stringify(engine)),
   files: {
     ...engine,
@@ -46,7 +47,11 @@ export const manifest = {
 }
 if (import.meta.main) {
   const folder = process.argv[2]
-  for (const f of Object.keys(manifest.files)) copyFileSync(f, join(folder, f))
+  for (const f of Object.keys(manifest.files)) {
+    const dest = join(folder, f)
+    mkdirSync(dirname(dest), { recursive: true })
+    copyFileSync(f, dest)
+  }
   for (const [filename, data] of [
     ['package.json', spec],
     ['KIT-MANIFEST.json', manifest],

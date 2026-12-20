@@ -1,5 +1,4 @@
 // The scene markers come from the playable simulation, with no scripted poses.
-import { lanceRules as currentRules } from './cavalry.js'
 import { clips, duel } from './pose-scenes.js'
 import { init, step } from './sim.js'
 const rideClips = [
@@ -19,11 +18,11 @@ const rideClips = [
     k: 3,
     title: '枪骑兵 · 持盾接敌',
     start: 25,
-    marker: 'charge-block',
+    marker: 'charge',
     from: 22,
     after: 15,
   },
-  { name: 'halt', k: 3, title: '枪骑兵 · 受阻换剑', start: 25, marker: 'cut-block', from: 54, after: 16 },
+  { name: 'halt', k: 3, title: '枪骑兵 · 受阻换剑', start: 8, marker: 'cut', from: 23, after: 16 },
   {
     name: 'return',
     k: 3,
@@ -37,7 +36,7 @@ const rideClips = [
   },
 ]
 export function practice(c) {
-  if (c.name !== 'wheel') return duel(c, currentRules)
+  if (c.name !== 'wheel') return duel(c)
   const turn = {
     name: '转向',
     rules: [
@@ -52,12 +51,6 @@ export function practice(c) {
     wait,
     [0, 0, 0, 1, 0],
     [0, 0, 0, 0, 0],
-    false,
-    false,
-    true,
-    true,
-    false,
-    currentRules,
   )
   Object.assign(b.units[0], { x: -38, z: 0 })
   return b

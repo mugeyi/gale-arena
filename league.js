@@ -1,31 +1,19 @@
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'
 import { availableParallelism } from 'node:os'
+import { startBattle, finish } from './sim.js'
+import { currentCup, mirror } from './arena.js'
 import { archive } from './replay.js'
 import { leagueKey } from './source-inputs.js'
-import { mountSummary } from './mount-summary.js'
-import { mirror } from './arena.js'
 import { plans, validate } from './orders.js'
-import { readFileSync, writeFileSync, renameSync, unlinkSync, existsSync, mkdirSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
-let args = process.argv.slice(2)
-const prior = args.includes('--v21')
-const frozen = args.includes('--v22')
-const previous = args.includes('--v23')
-const study = prior || frozen || previous || args.includes('--v24')
-const studyVersion = prior ? 21 : frozen ? 22 : previous ? 23 : 24
-const source = studyVersion === 24 ? '' : 'baseline-v' + studyVersion + '/'
-const folder = '.experiments/v' + studyVersion
-if (study && args.length !== 1) throw Error('请单独选择一个对照版本')
-if (study) args = []
-const slopes = args.includes('--slopes')
-args = args.filter((a) => a !== '--slopes')
-const extend = ['--extend-v15', '--extend-v16'].includes(args[0])
-const baseline = 'baseline-' + args[0]?.slice(-3)
-// Historical extensions must not combine two generations of battle rules.
-// Only the explicitly requested baseline study needs the frozen source tree.
-const { init, finish, report } = await import('./' + source + 'sim.js')
-if (source) assert.deepEqual(plans, (await import('./' + source + 'orders.js')).plans)
+const flags = process.argv.slice(2)
+const slopes = flags.includes('--slopes')
+const args = flags.filter((a) => a !== '--slopes')
+if (args.some((a) => a.startsWith('--')))
+  throw Error('仅支持战斗 V2，旧版实验请在隔离环境运行。单局可用 --slopes。')
+if (args.length && (!/^\d+$/.test(args[0]) || +args[0] > 4294967295 || args.length > 4))
+  throw Error('用法：node league.js 种子 [赤方策略] [蓝方策略] [新战报路径] [--slopes]')
 const read = (x) => {
   if (plans.some((_, i) => String(i) === String(x))) return plans[x]
   const bytes = readFileSync(x)
@@ -34,64 +22,30 @@ const read = (x) => {
 }
 if (!isMainThread) {
   for (const [i, j] of workerData) parentPort.postMessage(pair(i, j))
-} else if (args.length && !extend) {
+} else if (args.length) {
   let b = finish(
-    init(
-      +args[0],
-      read(args[1] || 0),
-      read(args[2] || 1),
-      undefined,
-      undefined,
-      false,
-      false,
-      true,
-      true,
-      slopes,
-    ),
+    startBattle(+args[0], read(args[1] || 0), read(args[2] || 1), undefined, undefined, slopes),
   )
   console.log(b.result, b.events.length)
-  if (args[3]) writeFileSync(args[3], JSON.stringify(archive(b)))
+  if (args[3]) writeFileSync(args[3], JSON.stringify(archive(b)), { flag: 'wx' })
 } else {
   if (slopes) throw Error('单局请提供种子')
   const pairs = plans.flatMap((_, i) => plans.slice(i).map((_, k) => [i, i + k]))
   const n = Math.min(6, availableParallelism())
   const all = []
-  if (extend) {
-    const priorFile = baseline + '/league.json'
-    const saved = JSON.parse(readFileSync(priorFile))
-    assert.equal(saved.fingerprint, leagueKey(priorFile), 'Unversioned extension: use the original runner')
-    all.push(...saved.all)
-    assert.deepEqual(
-      plans.slice(0, baseline.endsWith('16') ? 11 : 10),
-      JSON.parse(readFileSync(baseline + '/plans.json')),
-    )
-    assert.equal(all.length, baseline.endsWith('16') ? 66 : 55)
-  }
-  const target = folder + (study ? '/league.json' : '/local-league.json')
+  const folder = '.experiments/combat-v2'
   mkdirSync(folder, { recursive: true })
-  const checkpoint = target + '.partial'
-  const fingerprint = leagueKey(target, source)
-  if (study) {
-    if (existsSync(checkpoint)) {
-      const saved = JSON.parse(readFileSync(checkpoint))
-      if (saved.fingerprint === fingerprint) all.push(...saved.all)
-    }
-  }
+  const target = folder + '/local-league.json'
+  const fingerprint = leagueKey(target)
   await Promise.all(
     Array.from(
       { length: n },
       (_, index) =>
         new Promise((resolve, reject) => {
-          const workerData = pairs
-            .filter(([i, j]) => !all.some((p) => p.i === i && p.j === j))
-            .filter((_, k) => k % n === index)
+          const workerData = pairs.filter((_, k) => k % n === index)
           const w = new Worker(new URL(import.meta.url), { workerData, argv: process.argv.slice(2) })
           w.on('message', (data) => {
             all.push(data)
-            if (study) {
-              writeFileSync(checkpoint + '.new', JSON.stringify({ fingerprint, all }))
-              renameSync(checkpoint + '.new', checkpoint)
-            }
             console.log(data.i, data.j, data.counts, data.log.map((r) => r.tick).join(','))
           })
           w.on('error', reject)
@@ -100,43 +54,18 @@ if (!isMainThread) {
     ),
   )
   assert.equal(all.length, pairs.length)
-  if (study) {
-    const version = studyVersion
-    assert(all.every((p) => p.version === version && p.log.every((game) => game.riders.length === 2)))
-    const control = finish(init(1, plans[0], plans[0]))
-    assert.equal(all.find((p) => !p.i && !p.j).log[0].tick, control.tick)
-  }
   all.sort((a, b) => a.i - b.i || a.j - b.j)
-  assert.equal(fingerprint, leagueKey(target, source), 'inputs changed during study')
-  writeFileSync(target, JSON.stringify({ fingerprint, all }, null, 2) + '\n')
-  if (study && existsSync(checkpoint)) unlinkSync(checkpoint)
-}
-function hash(value) {
-  return createHash('sha256').update(JSON.stringify(value)).digest('hex')
-}
-function stamp(b) {
-  const state = report(b)
-  return { state: hash(state), events: hash(state.events) }
+  assert.equal(fingerprint, leagueKey(target), 'inputs changed during study')
+  writeFileSync(target, JSON.stringify({ rules: currentCup.rules, fingerprint, all }, null, 2) + '\n')
 }
 function pair(i, j) {
   let counts = [0, 0, 0],
     log = []
   for (let seed = 1; seed <= 12; seed++) {
-    const play = (i, j) =>
-      finish(
-        extend
-          ? init(seed, plans[i], plans[j], undefined, undefined, false, false, true, true, false, 0)
-          : init(seed, plans[i], plans[j]),
-      )
-    let a = play(i, j),
+    const play = (i, j) => finish(startBattle(seed, plans[i], plans[j]))
+    const a = play(i, j),
       b = i === j ? a : play(j, i)
-    assert.equal(a.result.winner, b.result.winner === -1 ? -1 : 1 - b.result.winner)
-    assert.equal(a.tick, b.tick)
-    assert.equal(a.result.reason, b.result.reason)
-    if (study) {
-      assert.equal(a.ruleset ?? 0, prior ? 0 : frozen ? 7 : previous ? 31 : 63)
-      mirror(a, b)
-    }
+    mirror(a, b)
     counts[a.result.winner + 1]++
     const victim = a.units.find((u) => u.k === 5 && u.dead)
     const final =
@@ -148,26 +77,9 @@ function pair(i, j) {
       seed,
       ...a.result,
       final,
-      ...(study
-        ? {
-            ...(a.mounts ? { mounts: [0, 1].map((team) => mountSummary(a, team)) } : {}),
-            riders: [0, 1].map((team) => {
-              const own = a.events.filter(
-                (e) => e[1] !== 'end' && a.units[e[2]]?.team === team && a.units[e[2]].k === 3,
-              )
-              return {
-                charges: own.filter((e) => e[1].startsWith('charge')).length,
-                draws: own.filter((e) => e[1] === 'sword-ready').length,
-                returns: own.filter((e) => e[1] === 'lance-ready').length,
-                cuts: own.filter((e) => e[1].startsWith('cut')).length,
-              }
-            }),
-          }
-        : {}),
-      ...(study && !prior ? { hashes: [stamp(a), stamp(b)] } : {}),
       swap: b.result,
       alive: [0, 1].map((s) => a.units.filter((u) => u.team === s && u.hp).length),
     })
   }
-  return { i, j, counts, log, ...(study ? { version: studyVersion } : {}) }
+  return { i, j, counts, log }
 }

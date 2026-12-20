@@ -1,20 +1,22 @@
-import { bowRules, mountRules, lanceRules } from './cavalry.js'
+import { currentCup } from './combat-v2/version.js'
 import { plans, validate, presets } from './orders.js'
 import { verifyProgram, budget } from './program.js'
-import { init, finish, report } from './sim.js'
+import { startBattle, finish, report, assertBattle } from './sim.js'
 import { summary } from './debrief.js'
 import { mergeMounts } from './mount-summary.js'
 import { archive } from './replay.js'
 
-export const format = 'gale-cup/4',
-  api = 'gale-plan/5',
-  rules = 'gale-m4/3'
-export const bowCup = (spec) =>
-  spec?.format === 'gale-cup/3' && spec.api === 'gale-plan/4' && spec.rules === 'gale-m4/2'
-export const lanceCup = (spec) =>
-  spec?.format === 'gale-cup/2' && spec.api === 'gale-plan/3' && spec.rules === 'gale-m4/1'
-export const legacyCup = (spec) =>
-  spec?.format === 'gale-cup/1' && spec.api === 'gale-plan/2' && spec.rules === 'gale-m1/17'
+export { currentCup }
+export const { format, api, rules } = currentCup
+
+function checkVersion(spec) {
+  if (/^gale-cup\/[1-4]$/.test(spec?.format))
+    throw Error('历史赛事请在原版环境复算。本版仅支持战斗 V2 的 gale-cup/5。')
+  check(
+    spec?.format === format && spec.api === api && spec.rules === rules,
+    '赛事格式、策略接口或规则版本不符',
+  )
+}
 export const builtin = plans.slice()
 export const names = {
   standard: '均衡',
@@ -80,13 +82,7 @@ function unique(xs, max, label) {
   )
 }
 export async function prepare(input) {
-  check(
-    legacyCup(input) ||
-      lanceCup(input) ||
-      bowCup(input) ||
-      (input?.format === format && input.api === api && input.rules === rules),
-    '赛事格式、策略接口或规则版本不符',
-  )
+  checkVersion(input)
   check(
     Object.keys(input).every((k) =>
       ['format', 'api', 'rules', 'entries', 'seeds', 'fields', 'slopes'].includes(k),
@@ -112,9 +108,6 @@ export async function prepare(input) {
     const p = Number.isInteger(item) ? builtin[item] : item
     try {
       const info = await inspectPlan(p)
-      if (legacyCup(spec)) validate(p, false)
-      if (lanceCup(spec)) validate(p, true, false)
-      if (bowCup(spec)) validate(p, true, true, false)
       check(!players.some((v) => v.id === info.id), '重复策略，改名不算新版本')
       check(!players.some((v) => v.name.trim().normalize() === info.name.trim().normalize()), '策略重名')
       players.push(info)
@@ -131,20 +124,16 @@ export async function prepare(input) {
   return { spec, players, jobs }
 }
 function run(spec, { i, j, field, seed }, swap) {
+  checkVersion(spec)
   const counts = presets[field]
   return finish(
-    init(
+    startBattle(
       seed,
       spec.entries[swap ? j : i],
       spec.entries[swap ? i : j],
       counts,
       counts,
-      false,
-      false,
-      true,
-      true,
       spec.slopes,
-      legacyCup(spec) ? 0 : lanceCup(spec) ? lanceRules : bowCup(spec) ? bowRules : mountRules,
     ),
   )
 }
@@ -170,48 +159,57 @@ function events(b, swap) {
     .sort()
 }
 export function mirror(a, b) {
+  assertBattle(a)
+  assertBattle(b)
   check(
-    a.tick === b.tick && a.result.reason === b.result.reason && a.result.winner === flip(b.result.winner),
+    a.tick === b.tick &&
+      a.result.reason === b.result.reason &&
+      a.result.winner === flip(b.result.winner),
     '换边赛果不符',
   )
   const other = flipId(a)
-  check(a.ruleset === b.ruleset && a.units.length === b.units.length, '换边版本或人数不符')
-  if (a.mounts) {
+  check(a.units.length === b.units.length, '换边人数不符')
+  check(
+    a.mounts.length === b.mounts?.length &&
+      a.mounts.every((m, i) => m.id === i && a.units[m.owner]?.mount === i),
+    '换边坐骑数不符',
+  )
+  for (const m of a.mounts) {
+    const rider = b.units[other(m.owner)],
+      v = b.mounts[rider.mount]
     check(
-      a.mounts.length === b.mounts?.length &&
-        a.mounts.every((m, i) => m.id === i && a.units[m.owner]?.mount === i),
-      '换边坐骑数不符',
+      v?.owner === rider.id &&
+        v.team === rider.team &&
+        m.team === a.units[m.owner].team &&
+        v.team !== m.team &&
+        v.id === rider.mount,
+      '换边人马绑定不符',
     )
-    for (const m of a.mounts) {
-      const rider = b.units[other(m.owner)],
-        v = b.mounts[rider.mount]
+    for (const key of ['capacity', 'hp', 'dead', 'hit', 'loose', 'exit', 'path', 'speed', 'a', 'side'])
+      check(v[key] === m[key], '换边坐骑不符 #' + m.id + ' ' + key)
+    if (m.exit)
       check(
-        v?.owner === rider.id &&
-          v.team === rider.team &&
-          m.team === a.units[m.owner].team &&
-          v.team !== m.team &&
-          v.id === rider.mount,
-        '换边人马绑定不符',
+        m.x === -v.x &&
+          m.z === -v.z &&
+          JSON.stringify({ ...m.gesture, aim: other(m.gesture.aim) }) === JSON.stringify(v.gesture),
+        '换边离鞍状态不符',
       )
-      for (const key of ['capacity', 'hp', 'dead', 'hit', 'loose', 'exit', 'path', 'speed', 'a', 'side'])
-        check(v[key] === m[key], '换边坐骑不符 #' + m.id + ' ' + key)
-      if (m.exit)
-        check(
-          m.x === -v.x &&
-            m.z === -v.z &&
-            JSON.stringify({ ...m.gesture, aim: other(m.gesture.aim) }) === JSON.stringify(v.gesture),
-          '换边离鞍状态不符',
-        )
-    }
-    const arrows = (s, swap) =>
-      s.arrows
-        .map((p) =>
-          JSON.stringify(swap ? { ...p, id: other(p.id), sx: -p.sx, sz: -p.sz, x: -p.x, z: -p.z } : p),
-        )
-        .sort()
-    check(JSON.stringify(arrows(a, true)) === JSON.stringify(arrows(b, false)), '换边在途箭不符')
-    check(JSON.stringify(a.memory) === JSON.stringify(b.memory.slice().reverse()), '换边记忆不符')
   }
+  function flipArrow(p) {
+    const reflected = { ...p, id: other(p.id), sx: -p.sx, sz: -p.sz, x: -p.x, z: -p.z }
+    check(p.flight, '在途箭缺少 V2 轨迹')
+    const flight = { ...p.flight, target: other(p.flight.target) }
+    for (const key of ['start', 'end', 'departure']) {
+      if (!flight[key]) continue
+      const [x, y, z] = flight[key]
+      flight[key] = [-x, y, -z]
+    }
+    reflected.flight = flight
+    return reflected
+  }
+  const arrows = (s, swap) => s.arrows.map((p) => JSON.stringify(swap ? flipArrow(p) : p)).sort()
+  check(JSON.stringify(arrows(a, true)) === JSON.stringify(arrows(b, false)), '换边在途箭不符')
+  check(JSON.stringify(a.memory) === JSON.stringify(b.memory.slice().reverse()), '换边记忆不符')
   for (const u of a.units) {
     const v = b.units[other(u.id)]
     check(
@@ -261,9 +259,9 @@ export async function pair(spec, job) {
     damage: s.damage,
     byRole: s.byRole,
     sources: s.sources,
-    ...(s.kits ? { kits: s.kits } : {}),
-    ...(s.bows ? { bows: s.bows } : {}),
-    ...(s.mounts ? { mounts: s.mounts } : {}),
+    kits: s.kits,
+    bows: s.bows,
+    mounts: s.mounts,
     charges: a.events.filter((e) => e[1].startsWith('charge') && a.units[e[2]].team === team).length,
     shots: s.ranged.reduce((n, r) => n + r.fired, 0),
     hits: s.ranged.reduce((n, r) => n + r.hits, 0),
