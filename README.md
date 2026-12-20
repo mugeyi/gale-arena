@@ -45,7 +45,7 @@ npm.cmd start
 
 ### 独立策略开发包
 
-当前修订为 [Gale-Strategy-Kit-v24-CombatV2-r2.zip](Gale-Strategy-Kit-v24-CombatV2-r2.zip)。在完整工程中执行 `.\build-kit.ps1` 生成，已有同名包时不会覆盖。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
+克隆后，在工程根目录执行 `.\build-kit.ps1` 生成 `Gale-Strategy-Kit-v24-CombatV2-r2.zip`。生成的 ZIP 仅在本机保存，脚本不会覆盖同名包。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
 
 ```powershell
 node cup.js check example.json trend.json
@@ -62,10 +62,13 @@ node cup.js verify my-cup.json
 - 原 M4.2、原 M4.3 已结项，原 M4 整体仍在进行。「原 M4.4：体力与恢复」研究已结项，正式比赛无体力机制。原 M4.5 地形与遮挡研究已结项，正式《长风隘》保留地图 A，不增加地表截箭。原 M4.6 指挥能力研究已结项，保留现行接口与十二套内置策略。原 M4.7 部分完成，原 M4.7.2b 第一轮[静态战报分析器](replay-analysis/README.md)已验收并合入 main，仅供内部研究，后两轮待授权。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
 - 英文品牌 Gale Arena 暂定。人类玩家亲自指挥军队、与 AI 同场竞技是未来方向。当前由策略指挥，用户负责配置、观战和复盘。早期外部 AI 策略的兼容性和正式盲测尚待验证。
 - 在主工程运行 `npm.cmd test` 做核心回归，`npm.cmd run test:m42` 核对移动与续演，用 `npm.cmd run test:browser` 检查网页操作，`npm.cmd run test:history` 核对历史验收，`npm.cmd run test:kit` 验证本地已生成的 r2 开发包。历史验收请保留完整 Git 仓库、封存包与 LFS 实体。
+- [V2 迁移报告](COMBAT-V2-ONLY.md)记录提交前的验收快照。`.work/`、`.experiments/` 和版本化 ZIP 均在本机保留。报告中指向这些位置的日志、截图和包需要对应原件。`test:reference`、`test:evidence` 依赖本地证据，新克隆可先运行 `npm.cmd run test:combat`。
 
 ## 素材、运行库与工具
 
-美术、服装、马匹、装备、动画和地形由本项目的[造型](art.js)、[场景](world.js)和动作代码生成。界面图标为本地矢量图形，音效由 [Web Audio](audio.js) 合成。近景录像来自项目自身的 WebGL 画面。没有导入其他游戏的代码、资产、地图、协议或数值。字体由浏览器从系统读取，未随附字体文件。
+人物、服装、马匹、装备和地形由本项目的[造型](art.js)与[场景](world.js)代码生成。界面图标为本地矢量图形，音效由 [Web Audio](audio.js) 合成。近景录像来自项目自身的 WebGL 画面。字体由浏览器从系统读取，未随附字体文件。
+
+游戏使用已烘焙的动作文件。动作来源与改编过程见 [CMU 动捕](human-motion/mocap/README.md)、[Mixamo](human-motion/mixamo/README.md)、[五兵种动作](human-motion/arsenal/README.md)和[骑兵动作](human-motion/riders/README.md)。后两组动画改编自 Wildfire Games 与贡献者的 0 A.D. 素材，随附来源及 CC BY-SA 3.0 署名说明。离线重建所需的 `dongbu/` 原始素材保留在本机，运行游戏无需该目录。
 
 |名称|项目内的用途|来源与许可记录|
 |---|---|---|
