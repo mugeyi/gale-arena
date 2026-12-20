@@ -1,6 +1,6 @@
 // Structured numeric programs. The admission walk checks every path and
 // prices the longest arm of each branch and every possible loop iteration.
-import { isTag, isUnitRegister, limits } from './plan-limits.js'
+import { isTag, isUnitRegister, profile } from './plan-limits.js'
 
 export const math = new Map(
   Object.entries({
@@ -25,17 +25,25 @@ const localName = (name) => typeof name === 'string' && name.startsWith('@') && 
 const valid = (condition, path, message) => {
   if (!condition) throw Error(path + ' · ' + message)
 }
-const capacity = (n) => Number.isInteger(n) && n >= 1 && n <= limits.cells
+const capacity = (n, limits) => Number.isInteger(n) && n >= 1 && n <= limits.cells
 
 export function declarations(code) {
   valid(
     code &&
       typeof code === 'object' &&
       !Array.isArray(code) &&
-      Object.keys(code).every((k) => ['tables', 'team', 'unit', 'coordination'].includes(k)),
+      Object.keys(code).every((k) =>
+        ['tables', 'team', 'unit', 'coordination', 'capacity'].includes(k),
+      ),
     'planner',
-    '只允许 tables、team、unit、coordination',
+    '只允许 tables、team、unit、coordination、capacity',
   )
+  valid(
+    !Object.hasOwn(code, 'capacity') || code.capacity === 'expanded',
+    'planner.capacity',
+    '只能声明 expanded',
+  )
+  const limits = profile({ planner: code })
   const tables = new Set()
   let cells = 0
   if ('tables' in code) {
@@ -50,7 +58,7 @@ export function declarations(code) {
       const [name, init] = pair
       const length = Array.isArray(init) ? init.length : init
       valid(
-        capacity(length) &&
+        capacity(length, limits) &&
           (!Array.isArray(init) || init.every((x) => Number.isFinite(x) && Math.abs(x) <= 1e6)),
         path,
         '长度或初始值无效',
@@ -77,6 +85,7 @@ export function declarations(code) {
   }
   return {
     coordinated,
+    limits,
     channels,
     tables,
     cells,
@@ -105,6 +114,7 @@ export function readable(model, name, self, phase) {
 
 export function weigh(code, part, model, expression, rows, ruleCount) {
   if (!(part in code)) return
+  const { limits } = model
   const self = part === 'unit'
   function block(list, path, depth) {
     valid(
@@ -151,7 +161,11 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
         if (op === 'order') size(2)
         else {
           valid(model.coordinated, at, 'orders 需要 planner.coordination')
-          valid(line.length > 1 && line.length <= limits.rules + 1, at, '候选数量必须为 1 至 512')
+          valid(
+            line.length > 1 && line.length <= limits.rules + 1,
+            at,
+            '候选数量必须为 1 至 ' + limits.rules,
+          )
         }
         for (let i = 1; i < line.length; i++) {
           const n = line[i]
@@ -190,9 +204,9 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
           '循环变量无效或重名' + conflict,
         )
         valid(
-          op === 'for' ? capacity(b) : b === 'allies' || b === 'enemies',
+          op === 'for' ? capacity(b, limits) : b === 'allies' || b === 'enemies',
           at,
-          '循环需要 1 至 8192 的常量次数或公开名册',
+          '循环需要 1 至 ' + limits.cells + ' 的常量次数或公开名册',
         )
         model.loops.set(a, op)
         model.definitions.set(a, at)
@@ -243,7 +257,7 @@ export function lookup(vm, name) {
 
 // Validated blocks are data. Only this interpreter can update their state.
 // The same expression evaluator is used by ordinary rules and both blocks.
-export function runBlock(lines, ctx, value, bounded) {
+export function runBlock(lines, ctx, value, bounded, lower) {
   const vm = ctx.vm
   const val = (e) => bounded(value(e, ctx))
   function run(list) {
@@ -307,6 +321,15 @@ export function runBlock(lines, ctx, value, bounded) {
         }
         case 'each':
         case 'for': {
+          if (lower && !vm.log && !vm.loops.size) {
+            const kernels = (vm.kernels ??= new Map())
+            if (!kernels.has(line)) kernels.set(line, lower(line, ctx))
+            const kernel = kernels.get(line)
+            if (kernel) {
+              kernel()
+              break
+            }
+          }
           const roster = op === 'each' ? ctx[b] : null
           const n = roster ? roster.length : b
           for (let i = 0; i < n; i++) {

@@ -4,6 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { sources } from '../source-inputs.js'
 import { builtin, currentCup, inspectPlan, parsePlan } from '../arena.js'
+import { sourceBytes } from '../plan-limits.js'
 import { compile } from './compiler.js'
 
 export const sha = (data) => createHash('sha256').update(data).digest('hex')
@@ -58,7 +59,7 @@ export async function entry(path, bytes) {
   if (!bytes) {
     if (index !== null) bytes = Buffer.from(JSON.stringify(builtin[index]))
     else {
-      check(statSync(path).size <= 1048576, '策略源码超过 1 MiB')
+      check(statSync(path).size <= sourceBytes, '策略源码超过 4 MiB')
       bytes = readFileSync(path)
     }
   }

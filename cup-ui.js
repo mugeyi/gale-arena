@@ -1,4 +1,4 @@
-import { limits, sizeError } from './plan-limits.js'
+import { limits, sizeError, cupBytes } from './plan-limits.js'
 import { builtin, currentCup, names, parsePlan, inspectPlan, standings } from './arena.js'
 import { labels } from './orders.js'
 const $ = (id) => document.getElementById(id)
@@ -210,7 +210,7 @@ export function competition(pause, review) {
     if (!f) return
     $('setup').disabled = true
     try {
-      if (f.size > 33554432) throw Error('赛事文件超过 32 MiB')
+      if (f.size > cupBytes) throw Error('赛事文件超过 64 MiB')
       const input = JSON.parse(await f.text())
       if (!input?.spec) throw Error('请选择完整赛事成绩文件')
       start({ input })

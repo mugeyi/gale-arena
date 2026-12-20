@@ -12,7 +12,7 @@ const options={
 }
 const strings=['type','groupId','directionId','reason','field','outcome','ref','fileId']
 function filters(view,input,source,version) {
-  const max=version>=14?512:version===12||version===13?128:32
+  const max=version===16?2048:version>=14?512:version===12||version===13?128:32
   check(Object.hasOwn(options,view),'view','未知查询')
   const q={}
   for(const k of Object.keys(input).sort()){

@@ -1,3 +1,4 @@
+import { prepareLoop, countInRoster } from './numeric-loop.js'
 import { declarations, weigh, readable, lookup, math } from './planner.js'
 import {
   profile,
@@ -335,6 +336,7 @@ export function meterProgram(p, current = true, archery = current, horses = arch
     planBytes(p) <= previous.bytes
   const planner = model
     ? {
+        ...(p.planner.capacity ? { capacity: p.planner.capacity } : {}),
         cells: model.cells,
         team: [...model.team],
         unit: [...model.unit],
@@ -407,9 +409,7 @@ export function value(e, ctx) {
     const x = value(b, ctx),
       z = value(c, ctx),
       radius = value(e[4], ctx)
-    let n = 0
-    if (radius >= 0) for (const u of ctx[a]) if ((u.x - x) ** 2 + (u.z - z) ** 2 <= radius ** 2) n++
-    return n
+    return countInRoster(ctx[a], x, z, radius)
   }
   if (op === 'height') return bounded(ground(value(a, ctx), value(b, ctx)))
   if (op === 'pace')
@@ -431,6 +431,10 @@ export function value(e, ctx) {
   if (op === 'if') return value(value(a, ctx) ? b : c, ctx)
   return bounded(ops.get(op)(value(a, ctx), b === undefined ? 0 : value(b, ctx)))
 }
+export function numericLoop(line, ctx) {
+  return prepareLoop(line, ctx, value, bounded, ops, math)
+}
+
 export function execute(plan, ctx) {
   for (let [name, expr] of plan.program || [])
     ctx.memory[+name.slice(1)] = bounded(value(expr, ctx))

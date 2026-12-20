@@ -34,7 +34,7 @@ for (const f of Object.keys(modules))
   assert(!/^(classic\.js|mount-contact\.js|history\/|baseline-|combat-lab\/)/.test(f), f)
 assert.deepEqual([hz, limit], [20, 2400])
 assert.deepEqual({ format, api, rules }, currentCup)
-assert.deepEqual(currentCup, { format: 'gale-cup/9', api: 'gale-plan/9', rules: 'gale-m4/4' })
+assert.deepEqual(currentCup, { format: 'gale-cup/10', api: 'gale-plan/10', rules: 'gale-m4/4' })
 for (const f of ['cup-small', 'cup-demo', 'mount-cup', 'bow-cup', 'cup-v2', 'cup-v2-small']) {
   const spec = read(f + '.json')
   if (!spec.entries.length) spec.entries = [0, 1]

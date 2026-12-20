@@ -1,4 +1,5 @@
-import { plannerCup } from '../combat-v2/version.js'
+import { cupBytes } from '../plan-limits.js'
+import { coordinationCup, plannerCup } from '../combat-v2/version.js'
 import { prepare, currentCup } from '../arena.js'
 import { presets, roles } from '../orders.js'
 import { startBattle, step, finish, report, limit } from '../sim.js'
@@ -173,11 +174,11 @@ function verify(b, expected) {
 }
 async function stored(path, n) {
   if (statSync(path).isDirectory()) return recorded(path, n)
-  check(statSync(path).size <= 33554432, '赛事大于 32 MiB')
+  check(statSync(path).size <= cupBytes, '赛事大于 64 MiB')
   const cup = read(path)
   check(
-    [currentCup.format, plannerCup.format].includes(cup.spec?.format),
-    '仅支持 cup/8 或 cup/9 赛事',
+    [currentCup.format, coordinationCup.format, plannerCup.format].includes(cup.spec?.format),
+    '仅支持 cup/8 至 cup/10 赛事',
   )
   const { spec, jobs, players } = await prepare(cup.spec)
   const number = integer(n, 1, jobs.length)

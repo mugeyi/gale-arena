@@ -6,6 +6,7 @@ import { chromium } from 'playwright'
 import { serve } from './server.js'
 import { startBattle, step, report } from './sim.js'
 import { archive } from './replay.js'
+import { searchSource } from './strategy/searches.js'
 import { compile } from './strategy/compiler.js'
 import { tournament } from './arena.js'
 import { examples } from './passage-trial.js'
@@ -112,6 +113,26 @@ try {
   })
   await page.waitForFunction(() => document.querySelector('#err').textContent.includes('512 KiB'))
   assert(await page.isDisabled('#panel .primary'))
+  const src30 = searchSource('match', 32)
+  src30.planner.capacity = 'expanded'
+  const extra = await compile(src30)
+  const expansion = upload(extra.plan)
+  const padded = (size) => ({
+    ...expansion,
+    buffer: Buffer.concat([expansion.buffer, Buffer.alloc(size - expansion.buffer.length, 32)]),
+  })
+  await page.setInputFiles('#file', padded(2097152))
+  await page.waitForFunction(() =>
+    document.querySelector('#bill0').textContent.includes('扩容算法'),
+  )
+  await page.click('.plan-bill summary')
+  assert.equal(await page.locator('#bill0 meter').getAttribute('max'), '2097152')
+  assert.equal(await page.locator('#bill0 meter').getAttribute('value'), String(extra.info.cost))
+  await record('expanded-bill', await page.textContent('#bill0'))
+  await page.click('.plan-bill summary')
+  await page.setInputFiles('#file', padded(2097153))
+  await page.waitForFunction(() => document.querySelector('#err').textContent.includes('2 MiB'))
+  assert(await page.isDisabled('#panel .primary'))
   const relief = await compile(read('strategy/relief.source.json'))
   await page.setInputFiles('#file', upload(relief.plan))
   await page.waitForFunction(() =>
@@ -198,6 +219,24 @@ try {
   step(team)
   assert.equal(hash(await state()), hash(report(team)))
   await record('continue-v15', hash(report(team)))
+  await page.click('#settings')
+  await page.waitForSelector('#panel #identity1:not(:empty)')
+  const enlarged = startBattle(17, extra.plan)
+  while (enlarged.tick < 120) step(enlarged)
+  const file16 = archive(enlarged)
+  assert.equal(file16.version, 16)
+  await page.setInputFiles('#file', upload(file16))
+  await page.waitForFunction(
+    () => document.querySelector('#panel .primary').textContent === '复算战报',
+  )
+  await page.click('#panel .primary')
+  await page.locator('#panel').waitFor({ state: 'hidden' })
+  await page.click('#latest')
+  assert.equal(hash(await state()), hash(report(enlarged)))
+  await page.click('#next')
+  step(enlarged)
+  assert.equal(hash(await state()), hash(report(enlarged)))
+  await record('continue-v16', hash(report(enlarged)))
   await page.click('#settings')
   await page.waitForSelector('#panel #identity1:not(:empty)')
   const tactical = startBattle(17, relief.plan)

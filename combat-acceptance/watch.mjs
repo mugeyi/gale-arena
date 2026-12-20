@@ -138,6 +138,21 @@ async function duo(){
   await p.waitForFunction(()=>duo.tick>273)
   await p.click('#play')
   await photo('split')
+  await p.click('#edit')
+  await p.waitForSelector('#setup[open]')
+  assert.match(await p.textContent('#setup .local'),/2 MiB/)
+  const expanded={name:'扩容双窗',planner:{capacity:'expanded',tables:[['图',32768]]},rules:[{group:'*',mode:'attack'}]}
+  const bytes=Buffer.from(JSON.stringify(expanded))
+  const uploadPlan=size=>p.setInputFiles('#planFile0',{name:'expanded.json',mimeType:'application/json',
+    buffer:Buffer.concat([bytes,Buffer.alloc(size-bytes.length,32)])})
+  await uploadPlan(2097152)
+  await p.waitForFunction(()=>document.querySelector('[data-side="0"] .cost').textContent.includes('2097152'))
+  assert.equal(await p.isDisabled('#setup [type=submit]'),false)
+  await uploadPlan(2097153)
+  await p.waitForFunction(()=>document.querySelector('#setup #status').textContent.includes('2 MiB'))
+  assert.equal(await p.isDisabled('#setup [type=submit]'),true)
+  checks.push({accepted:2097152,rejected:2097153})
+  await photo('expanded-compare')
 }
 async function cup(){
   await p.click('#arena')

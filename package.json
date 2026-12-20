@@ -1,6 +1,6 @@
 {
   "name": "gale-pass",
-  "version": "29.0.0",
+  "version": "30.0.0",
   "description": "将弈 · AI 战术竞技场 | Gale Arena · AI Tactical Arena",
   "scripts": {
     "start": "node server.js",
@@ -16,13 +16,14 @@
     "test:strategy": "node strategy-checks/test.mjs",
     "test:tactics": "node p2-checks/test.mjs",
     "test:v29:crosscheck": "node v29-checks/crosscheck.mjs",
+    "test:v30": "node v30-checks/test.mjs",
     "test:v29": "node v29-checks/test.mjs",
     "test:v28": "node v28-checks/test.mjs",
     "test:planner": "node p3-checks/test.mjs",
     "test:inputs": "node inputs-check.mjs",
     "test:reference": "node combat-acceptance/baseline.mjs && node combat-acceptance/playback.mjs",
     "test:static": "node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs",
-    "test:evidence": "node strategy-checks/previous.mjs && node p3-checks/compatibility.mjs && node v28-checks/previous.mjs && node v29-checks/previous.mjs",
+    "test:evidence": "node strategy-checks/previous.mjs && node p3-checks/compatibility.mjs && node v28-checks/previous.mjs && node v29-checks/previous.mjs && node v30-checks/previous.mjs",
     "test:history": "node audit-run.mjs history",
     "test:legacy": "node audit-run.mjs legacy",
     "test:legacy:m42": "node audit-run.mjs legacy-m42",

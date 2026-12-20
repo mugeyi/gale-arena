@@ -1,8 +1,8 @@
-import { limits } from './plan-limits.js'
+import { limits,cupBytes } from './plan-limits.js'
 import { readFileSync, writeFileSync, statSync } from 'node:fs'
 import { parsePlan, inspectPlan, tournament, replayMatch, prepare } from './arena.js'
 const [cmd, file, ...args] = process.argv.slice(2)
-function read(f, limit = 33554432) {
+function read(f, limit = cupBytes) {
   if (statSync(f).size > limit) throw Error(f + ' 超过文件大小上限')
   return readFileSync(f)
 }

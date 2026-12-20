@@ -9,7 +9,7 @@ const standard = Object.freeze({
   depth: 32,
   budget: 262144,
 })
-export const limits = Object.freeze({
+export const plannerLimits = Object.freeze({
   ...standard,
   bytes: 512 * 1024,
   rules: 512,
@@ -20,7 +20,22 @@ export const limits = Object.freeze({
   cells: 8192,
   nesting: 16,
 })
-export const profile = (plan) => (plan?.planner === undefined ? standard : limits)
+// New limits are explicit. Size alone must never promote an older document.
+export const limits = Object.freeze({
+  ...plannerLimits,
+  bytes: 2 * 1024 * 1024,
+  rules: 2048,
+  budget: 2097152,
+  cells: 32768,
+})
+export const sourceBytes = 4 * 1024 * 1024
+export const cupBytes = 64 * 1024 * 1024
+export const profile = (plan) =>
+  plan?.planner === undefined
+    ? standard
+    : plan.planner?.capacity === 'expanded'
+      ? limits
+      : plannerLimits
 export const previous = Object.freeze({
   bytes: 32 * 1024,
   rules: 32,
@@ -29,7 +44,7 @@ export const previous = Object.freeze({
   depth: 14,
   budget: 65536,
 })
-export const sizeError = '策略文件超限，普通策略 128 KiB，含 planner 的策略 512 KiB'
+export const sizeError = '策略文件超限，普通策略 128 KiB，普通 planner 512 KiB，expanded 2 MiB'
 export const planBytes = (p) => new TextEncoder().encode(JSON.stringify(p)).length
 // Preserve the original detached column numbers in every short plan.
 export const columnStride = (p) =>
@@ -37,7 +52,9 @@ export const columnStride = (p) =>
     ? previous.rules
     : p.rules.length <= standard.rules
       ? standard.rules
-      : limits.rules
+      : p.rules.length <= plannerLimits.rules
+        ? plannerLimits.rules
+        : limits.rules
 export const isRegister = (name) =>
   typeof name === 'string' &&
   /^m(?:0|[1-9][0-9]?)$/.test(name) &&

@@ -77,7 +77,7 @@ function displayBill(panel, team, info) {
   if (info.planner)
     panel.append(
       note(
-        '算法 · ' +
+        (info.planner.capacity ? '扩容算法 · ' : '算法 · ') +
           info.planner.cells +
           ' 格数组 · ' +
           (info.planner.dispatch ? '自主选令' : '顺序选令') +

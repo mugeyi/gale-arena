@@ -4,7 +4,8 @@ const stamp = v=>typeof v==='string' && /^[a-f0-9]{64}$/.test(v)
 export async function competition(file, key) {
   const {spec:s,players,table,rows}=file
   // Keep this reader independent of the executable engine (see guard.mjs).
-  const coordinated=s?.format==='gale-cup/9' && s.rules==='gale-m4/4' && s.api==='gale-plan/9'
+  const expanded=s?.format==='gale-cup/10' && s.rules==='gale-m4/4' && s.api==='gale-plan/10'
+  const coordinated=expanded || s?.format==='gale-cup/9' && s.rules==='gale-m4/4' && s.api==='gale-plan/9'
   const advanced=coordinated || s?.format==='gale-cup/8' && s.rules==='gale-m4/4' && s.api==='gale-plan/8'
   const tactical=advanced || s?.format==='gale-cup/7' && s.rules==='gale-m4/4' && s.api==='gale-plan/7'
   const extended=tactical || s?.format==='gale-cup/6' && s.rules==='gale-m4/4' && s.api==='gale-plan/6'
@@ -16,7 +17,7 @@ export async function competition(file, key) {
     fields.every(x=>['standard','mounted','infantry','mixed','bows','line'].includes(x)),'/spec/fields')
   check(array(seeds)&&seeds.length&&seeds.length<=64&&unique(seeds)&&seeds.every(v=>int(v,4294967295)),'/spec/seeds')
   check(typeof slopes==='boolean','/spec/slopes')
-  const people=await identities(s.entries,'/spec/entries',advanced?512:extended?128:32,tactical,advanced,coordinated)
+  const people=await identities(s.entries,'/spec/entries',expanded?2048:advanced?512:extended?128:32,tactical,advanced,coordinated,expanded)
   const n=people.length
   check(n>=2 && n<=16 && unique(people.map(x=>x.id)) &&
     unique(people.map(x=>x.name.trim().normalize())) && array(players,n),'/players')

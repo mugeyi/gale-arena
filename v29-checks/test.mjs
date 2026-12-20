@@ -53,7 +53,7 @@ const result = {
 console.log('PASS dispatch, slot, publication, cost, 12 openings')
 const { startBattle, step, report, finish } = await load('sim.js')
 const { archive, restore, recording } = await load('replay.js')
-const { plannerCup, currentCup } = await load('combat-v2/version.js')
+const { plannerCup, coordinationCup, currentCup } = await load('combat-v2/version.js')
 const { prepare, tournament, mirror, pair } = await load('arena.js')
 const src = 'strategy/coordination.source.json'
 const expanded = file('mine.source.json'),
@@ -86,7 +86,7 @@ while (b.tick < 135) {
 }
 const save = archive(tape.seek(103))
 assert.equal(save.version, 15)
-assert.equal(save.api, currentCup.api)
+assert.equal(save.api, coordinationCup.api)
 assert.deepEqual(archive(restore(save).b), save)
 const resume = restore(save).b
 while (resume.tick < b.tick) step(resume)
@@ -148,7 +148,7 @@ if (existsSync(oldZip)) {
     v14: digest(legacy),
     hashes: before.rows[0].hashes,
   }
-  console.log('PASS v28 package, same v8 ID and v14 file, cup/8 and cup/9 both directions')
+  console.log('PASS v28 package, same v8 ID and v14 file, cup/8 and current cup both directions')
 } else console.warn('SKIP local v28 ZIP not present')
 
 const batch = file('trial')

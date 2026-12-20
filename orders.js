@@ -2,7 +2,7 @@ import { begin, runBlock, commitPublications } from './planner.js'
 import { signals } from './tactics.js'
 import { profile, columnStride, formationFields, personalFields } from './plan-limits.js'
 import { policies } from './cavalry.js'
-import { bounded, execute, executeUnit, value, verifyProgram } from './program.js'
+import { bounded, numericLoop, execute, executeUnit, value, verifyProgram } from './program.js'
 export const roles = ['guard', 'pike', 'bow', 'lance', 'rider', 'lord']
 export const labels = ['刀盾兵', '枪兵', '弓手', '枪骑兵', '弓骑兵', '主帅']
 export const roster = [14, 12, 10, 7, 6]
@@ -708,14 +708,15 @@ export function decide(
     }
   }
   execute(plan, ctx)
-  if (plan.planner?.team) runBlock(plan.planner.team, ctx, value, bounded)
+  const lower = plan.planner?.capacity === 'expanded' ? numericLoop : null
+  if (plan.planner?.team) runBlock(plan.planner.team, ctx, value, bounded, lower)
   if (vm && trace) vm.log.team = Object.fromEntries(vm.team)
   if (plan.unitProgram || vm)
     for (const u of allies) {
       if (vm) vm.units.set(u, { vars: new Map() })
       enter(u)
       if (plan.unitProgram) executeUnit(plan, ctx)
-      if (plan.planner?.unit) runBlock(plan.planner.unit, ctx, value, bounded)
+      if (plan.planner?.unit) runBlock(plan.planner.unit, ctx, value, bounded, lower)
       const row = watches?.get(u.id)
       if (vm && row) {
         row.planner ??= {}
