@@ -122,7 +122,7 @@ function create(source, scene, u) {
   scene.add(root)
   const socket = (n) => bones[n].matrixWorld.clone().multiply(inv[n]).setPosition(pos(bones[n].matrixWorld))
   const wrists = u.k === 1 ? [bones.HandL, bones.HandR].map(b => [b, b.position.clone()]) : []
-  return { root, mixer, actions, bones, socket, wrists, restore: [], outfit: equip(source, root, u) }
+  return { k: u.k, team: u.team, root, mixer, actions, bones, socket, wrists, restore: [], outfit: equip(source, root, u) }
 }
 // Analytic two-link solve using the baked bend plane. Preserve the hand or
 // ankle orientation independently of the changes to its parent chain.
@@ -464,6 +464,15 @@ export function companyPool(scene, source) {
     pose(s, t) {
       const { u, m, k, base, actor, rider } = s
       let a = actors.get(u.id)
+      // A new roster reuses numeric IDs. The uniform, pike wrist rest
+      // positions and armour binding all belong to the original role/team.
+      if (a && (a.k !== u.k || a.team !== u.team)) {
+        a.root.removeFromParent()
+        a.root.traverse(o => {
+          if (o.isSkinnedMesh) o.skeleton.dispose()
+        })
+        a = null
+      }
       if (!a) {
         a = create(source, scene, u)
         actors.set(u.id, a)
