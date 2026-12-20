@@ -1,0 +1,16 @@
+{
+  "name": "动态单名额示例",
+  "planner": {
+    "team": [
+      ["set", "@pick", -1],
+      ["each", "@u", "allies", [
+        ["if", ["=", "@u.role", 0], [["set", "@pick", "@u.slot"], ["break"]]]
+      ]]
+    ],
+    "unit": [["order", ["if", ["=", "me.slot", "@pick"], 0, 1]]]
+  },
+  "rules": [
+    {"group":"guard","mode":"attack","target":"lord","quota":1},
+    {"group":"*","mode":"attack"}
+  ]
+}

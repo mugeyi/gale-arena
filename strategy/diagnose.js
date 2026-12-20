@@ -129,6 +129,7 @@ export async function diagnose(plan) {
           ).info,
         }
       : {}),
+    shadowing: bill.planner?.dispatch ? 'dynamic-order' : 'static',
     shadowed: bill.planner?.dispatch ? [] : shadowed(plan.rules),
   }
 }

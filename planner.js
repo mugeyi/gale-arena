@@ -63,6 +63,7 @@ export function declarations(code) {
   return {
     tables,
     cells,
+    definitions: new Map(),
     team: new Set(),
     unit: new Set(),
     loops: new Map(),
@@ -100,7 +101,14 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
       valid(Array.isArray(line), at, '需要语句')
       const [op, a, b, c] = line
       const expr = (i) => expression(line[i], at + '[' + i + ']', self)
-      const size = (n) => valid(line.length === n, at, '参数数量不符')
+      const size = (n) =>
+        valid(
+          line.length === n,
+          at,
+          op + ' 参数数量不符，需要 ' + (n - 1) + '，收到 ' + (line.length - 1),
+        )
+      const previous = model.definitions.get(a)
+      const conflict = previous ? ' · ' + a + ' 首次定义于 ' + previous : ''
       let cost = 1
       if (op === 'set') {
         size(3)
@@ -108,10 +116,13 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
         valid(
           personal || (localName(a) && !model.loops.has(a) && !(self && model.team.has(a))),
           at,
-          '只能写本段局部变量或本人 u 寄存器',
+          '只能写本段局部变量或本人 u 寄存器' + conflict,
         )
         if (personal) model.writes.add(a)
-        else model[part].add(a)
+        else {
+          model[part].add(a)
+          if (!previous) model.definitions.set(a, at)
+        }
         cost += expr(2)
       } else if (op === 'put') {
         size(4)
@@ -137,7 +148,7 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
         valid(
           localName(a) && !model.team.has(a) && !model.unit.has(a) && !model.loops.has(a),
           at,
-          '循环变量无效或重名',
+          '循环变量无效或重名' + conflict,
         )
         valid(
           op === 'for' ? capacity(b) : b === 'allies' || b === 'enemies',
@@ -145,8 +156,10 @@ export function weigh(code, part, model, expression, rows, ruleCount) {
           '循环需要 1 至 8192 的常量次数或公开名册',
         )
         model.loops.set(a, op)
+        model.definitions.set(a, at)
         cost += (op === 'for' ? b : 50) * (1 + block(c, at + '[3]', depth + 1))
         model.loops.delete(a)
+        model.definitions.delete(a)
       } else if (op === 'break' || op === 'continue') {
         size(1)
         valid(model.loops.size, at, '只能在循环内使用')
@@ -168,7 +181,8 @@ export function tableState(code) {
 export function begin(code, arrays, trace) {
   const tables = new Map((code.tables ?? []).map(([name], i) => [name, arrays[i]]))
   const vm = { tables, team: new Map(), units: new Map(), loops: new Map() }
-  if (trace) vm.log = trace.planner = { writes: 0, outOfBounds: 0, sample: [] }
+  if (trace)
+    vm.log = trace.planner = { writes: 0, outOfBounds: 0, invalidReads: 0, bounds: [], sample: [] }
   return vm
 }
 export function lookup(vm, name) {
@@ -201,7 +215,11 @@ export function runBlock(lines, ctx, value, bounded) {
               vm.log.writes++
               if (vm.log.sample.length < 16) vm.log.sample.push([a, i, x])
             }
-          } else if (vm.log) vm.log.outOfBounds++
+          } else if (vm.log) {
+            vm.log.outOfBounds++
+            if (vm.log.bounds.length < 16)
+              vm.log.bounds.push({ op, table: a, index: i, length: table.length })
+          }
           break
         }
         case 'order':

@@ -52,9 +52,15 @@
 
 **双窗。** [wheel.html](wheel.html) → [wheel.js](wheel.js) 展示 A、B 分别对同一固定对手的比赛。[compare-setup.js](compare-setup.js) 校验配置并用 `sessionStorage` 暂存，[compare-track.js](compare-track.js) 从实际命令与装备生成观察记录并核对换边。双窗共享观察时间，比赛状态各自独立。
 
+## v28 作者自测与诊断
+
+[作者入口](strategy.js) 先验运行时，再载入 [CLI](strategy/cli.js)。[输入与身份](strategy/session.js) 分开保存原字节及编译后的参赛策略。[开发评测](strategy/evaluate.js) 把每个对手和地形拆成一个原生赛程，[工作线程](strategy/workers.js) 调用 `arena.pair`，主线程按组写临时文件并在同一目录改名。恢复时先核对环境、原稿、清单及已存组，按赛程顺序生成原生赛事。自测缓存不承担正式复算职责。
+
+[多人跟踪](strategy/trace.js) 将成员 ID 到诊断记录的 Map 传给 `step`。同一方共享全军快照与规划器统计，选令、候选池和移动记录分别归入个人。`step` 返回后、下一步清空 `b.notes` 前提取动作原因，按射手、起手和释放计划步关联飞箭。未追踪时无额外状态写入，存档、观测和计费边界不变。
+
 ## 交付包与文件边界
 
-- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v27-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
+- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v28-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
 - 根目录是现行实现。`baseline-v*/` 与 [封存内核](mounts-v24/kit/) 用于对应版本的复核。无版本后缀的 `Gale-Strategy-Kit.zip` 是历史包。根目录的 `*-before.json`、`*-results.json`、`*-web.json` 及 [mounts-v24](mounts-v24/) 中的验收数据可能是回归输入。不得将这些文件当作临时缓存覆盖。
 - `.work/` 存放隔离副本。`.experiments/` 存放实验结果与断点，例如 [mount-study.js](mount-study.js)、[mount-balance.js](mount-balance.js)、[ride-parity.js](ride-parity.js) 及 [wheel-trial.js](wheel-trial.js) 的 v24 输出。共享的 `studyInputs` 纳入 `replay.js`，`studyKey` 纳入 Node 版本、上下文和依赖哈希。旧结果要按入口检查指纹。忽略规则见 [.gitignore](.gitignore)，字节与 LFS 规则见 [.gitattributes](.gitattributes)。
 
@@ -72,10 +78,11 @@
 | `npm.cmd run history:verify -- 路径.json` | 在唯一的 `.work/verify-old-*` 目录从固定 Git 提交还原旧内核，校验指纹后只复算旧文件。完成即清理。 |
 | `npm.cmd run test:legacy`、`test:legacy:m42` | 同一旧版环境中的原 13 项核心检查和原 5 项移动检查。转向检查用本机 Edge，旧验收文件只在副本写入。 |
 | `npm.cmd run test:history`、`npm.cmd run mount-kit` | 分别核对封存数据与旧开发包。在副本校验封存文件，取 `m42-accepted` 中四个实验脚本。前者含 [mount-check.js](mount-check.js) 等历史检查，后者运行 [mount-kit.js](mount-kit.js)。需保留标签、历史输入和相应媒体实体。 |
-| `npm.cmd run test:reference`、`test:evidence` | 前者读取本机冻结样本，在 `.experiments/` 新建基准与播放记录。后者在 `.work/` 的独立临时目录用 `1a219db` 源码核对[迁移证据](combat-checks/evidence.json)和 v5 自审，随后在 P2 启动前留存的 v25 副本核验[P0、P1 证据](strategy-checks/evidence.json)，再用 P3 前保留的 v26 快照核对 [P2 证据](p2-checks/evidence.json)，最后检查[P3 证据](p3-checks/evidence.json)。需保留本地实验结果和各版 ZIP。 |
+| `npm.cmd run test:reference`、`test:evidence` | 前者读取本机冻结样本，在 `.experiments/` 新建基准与播放记录。后者在 `.work/` 的独立临时目录用 `1a219db` 源码核对[迁移证据](combat-checks/evidence.json)和 v5 自审，随后在 P2 启动前留存的 v25 副本核验[P0、P1 证据](strategy-checks/evidence.json)，再用 P3 前保留的 v26 快照核对 [P2 证据](p2-checks/evidence.json)，最后从 `f5af681` 恢复原始源码[隔离核对](v28-checks/previous.mjs) [P3 证据](p3-checks/evidence.json)。需保留本地实验结果和各版 ZIP。 |
 | `npm.cmd run test:inputs` | [inputs-check.mjs](inputs-check.mjs) 在 `.work/` 副本内修改依赖、构造实验断点并检查失效，结束清理。 |
 | `npm.cmd run test:planner` | [算法测试](p3-checks/test.mjs)在内存逐格核对搜索和分配，检查容量、换边、复算和静态读取。只写终端。`node p3-checks/compatibility.mjs` 验证本地 v25 和 v26 留档，并跨版本比较 v11 至 v13 文件。 |
 | `npm.cmd run test:tactics` | [P2 检查](p2-checks/test.mjs)在内存验证编组、快照、分火、动态队形、换边和战报，不改写证据。 |
 | `npm.cmd run test:strategy` | [专项检查](strategy-checks/test.mjs)在内存运行编译、边界、混编、换边和复算，输出到终端。 |
+| `npm.cmd run test:v28`、`npm.cmd run test:v28 -- --kit` | [v28 专项检查](v28-checks/test.mjs) 在新建的 `.experiments/author-v28-*` 中写自测记录、损坏副本和结果。后者从当前 ZIP 解包运行。 |
 | `npm.cmd run test:kit` | [kit-check.mjs](kit-check.mjs) 读取已生成的现行 ZIP，在系统临时目录解包，核对清单、示例、单场、赛事和续演，结束清理。 |
 | 单独运行 CLI | `cup.js check` 检查策略，`verify` 复算赛事，`run` 和 `replay` 独占创建指定输出。`league.js` 单局独占创建指定输出，批量分支可写 `.experiments/`。直接跑网页验收也可能写入历史目录，例如 [compare-browser.js](compare-browser.js) 会写入 `mounts-v24/compare/`。 |

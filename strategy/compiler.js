@@ -136,6 +136,7 @@ export async function compile(source, { optimize = true } = {}) {
   for (const [name, group] of Object.entries(modules))
     check(identifier(name) && Array.isArray(group), '模块错误 · ' + name)
   const labels = new Map(),
+    origins = [],
     flat = []
   // Bound expansion even for empty modules and nested calls that discard arguments.
   let fuel = limits.bytes * 4
@@ -144,7 +145,7 @@ export async function compile(source, { optimize = true } = {}) {
     check(fuel >= 0, '源码展开过大')
   }
   function include(list, stack) {
-    for (const rule of list) {
+    for (const [index, rule] of list.entries()) {
       spend()
       check(object(rule), '规则须为对象')
       if ('use' in rule) {
@@ -166,6 +167,7 @@ export async function compile(source, { optimize = true } = {}) {
       spend(planBytes(rule))
       const copy = structuredClone(rule)
       delete copy.label
+      origins.push((stack.length ? 'modules.' + stack.at(-1) : 'rules') + '[' + index + ']')
       flat.push(copy)
     }
   }
@@ -189,7 +191,10 @@ export async function compile(source, { optimize = true } = {}) {
       if (op === 'call') {
         check(identifier(name) && Object.hasOwn(functions, name), '未知函数 · ' + name)
         const fn = functions[name]
-        check(fn.params.length === args.length, '参数数量错误 · ' + name)
+        check(
+          fn.params.length === args.length,
+          '参数数量错误 · ' + name + ' 需要 ' + fn.params.length + '，收到 ' + args.length,
+        )
         check(!stack.includes(name), '禁止递归函数 · ' + name)
         const scoped = new Map(
           fn.params.map((param, i) => ['$' + param, expand(args[i], bindings, stack, depth + 1)]),
@@ -215,7 +220,13 @@ export async function compile(source, { optimize = true } = {}) {
     )
     return ['$' + pair[0], expand(pair[1])]
   })
-  for (const r of flat) expressions(r, (e) => expand(e))
+  for (const [i, r] of flat.entries()) {
+    try {
+      expressions(r, (e) => expand(e))
+    } catch (error) {
+      throw Error(origins[i] + ' · ' + error.message)
+    }
+  }
   const plan = { name: source.name, program: named, rules: flat }
   if (source.unitProgram)
     plan.unitProgram = source.unitProgram.map((pair, i) => {
@@ -253,11 +264,15 @@ export async function compile(source, { optimize = true } = {}) {
       info,
       variables: Object.fromEntries(map),
       labels: Object.fromEntries(labels),
+      origins,
       shared,
     }
   } catch (err) {
     // An optional optimization must never make a legal original fail admission.
     if (shared.length) return compile(source, { optimize: false })
+    const index = err.message.match(/rules\[(\d+)\]/)?.[1]
+    if (origins[index] && origins[index] !== 'rules[' + index + ']')
+      err.message += ' · 源码 ' + origins[index]
     throw err
   }
 }

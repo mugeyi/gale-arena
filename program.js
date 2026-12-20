@@ -48,6 +48,17 @@ const fields = new Set([
   'enemy.hp',
 ])
 const folds = ['sum', 'least', 'most']
+const arities = new Map([
+  ...[...ops, ...math].map(([name, fn]) => [name, fn.length]),
+  ...folds.map((name) => [name, 2]),
+  ['member', 1],
+  ['get', 2],
+  ['signal', 2],
+  ['height', 2],
+  ['pace', 4],
+  ['eta', 3],
+  ['countIn', 4],
+])
 export const bounded = (x) => Math.round(Math.max(-1e6, Math.min(1e6, x)) * 1e5) / 1e5 || 0
 // One traversal supplies both the official admission decision and the author's bill.
 // The v5 sum is retained for verifying existing V2 tournaments and identifying v11 inputs.
@@ -186,8 +197,16 @@ export function meterProgram(p, current = true, archery = current, horses = arch
         for (let a of args) check(a, scale, self, item, depth + 1)
         return
       }
+      // Report details only after the admission logic has rejected this node.
+      const count = arities.get(op)
+      if (count !== undefined && count !== args.length)
+        throw Error('不支持的表达式 · ' + op + ' 需要 ' + count + ' 个参数，收到 ' + args.length)
+      if (item === 'score' && (op === 'countIn' || folds.includes(op)))
+        throw Error('不支持在候选表达式中嵌套 ' + op + '，可在 planner.team 预计算后查表')
+      if (op === 'get' && model && typeof args[0] === 'string')
+        throw Error('未声明的数组 · ' + args[0])
     }
-    throw Error('不支持的表达式或观测字段')
+    throw Error('不支持的表达式或观测字段' + (typeof e === 'string' ? ' · ' + e : ''))
   }
   function statementCost(expr, path, self) {
     cost = 0
@@ -356,7 +375,16 @@ export function value(e, ctx) {
     return f ? (ctx[k]?.[f] ?? 0) : ctx[k]
   }
   const [op, a, b, c] = e
-  if (op === 'get') return ctx.vm.tables.get(a)[Math.floor(bounded(value(b, ctx)))] ?? 0
+  if (op === 'get') {
+    const table = ctx.vm.tables.get(a),
+      index = Math.floor(bounded(value(b, ctx)))
+    if (ctx.vm.log && (index < 0 || index >= table.length)) {
+      const log = ctx.vm.log
+      log.invalidReads++
+      if (log.bounds.length < 16) log.bounds.push({ op, table: a, index, length: table.length })
+    }
+    return table[index] ?? 0
+  }
   if (ctx.vm && math.has(op))
     return bounded(
       math.get(op)(

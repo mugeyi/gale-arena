@@ -1,0 +1,949 @@
+{
+  "baseline": "07826d692db42f260ded2cd94d870fcbe3147a63",
+  "oldKit": "external-v27/Gale-Strategy-Kit-v27-CombatV2-r1.zip",
+  "kit": "Gale-Strategy-Kit-v28-CombatV2-r1.zip",
+  "logs": [
+    {
+      "command": "npm.cmd run test:v28",
+      "file": ".experiments/v28-accept/v28-root2.log",
+      "sha256": "539964ac81d9bafb04661677f6cf83291d4a75ee69eb6cc20ef29c20b56b3ef2"
+    },
+    {
+      "command": "npm.cmd run test:v28 -- --kit",
+      "file": ".experiments/v28-accept/v28-kit.log",
+      "sha256": "332e4ff57dba86ef4294b8632482425c1ed66d17d0925d82e97a31e0841d5a6e"
+    },
+    {
+      "command": "node v28-checks/coverage.mjs",
+      "file": ".experiments/v28-accept/coverage.log",
+      "sha256": "5ff88ae364e79de85723f4a8bdaef2b438fc1de1dc3b5449325cac440f50329b"
+    },
+    {
+      "command": "npm.cmd run test:kit",
+      "file": ".experiments/v28-accept/kit.log",
+      "sha256": "b1bcb89af05bb6584cb1e1bed277e72ff561a1ae2dee8ba529a21ea712e112e5"
+    },
+    {
+      "command": "npm.cmd test",
+      "file": ".experiments/v28-accept/core-final.log",
+      "sha256": "f7a12ad8e0016a5d83e0e9ff11b02628606aa3ac69d6958a7b56b7eded03e5d9"
+    },
+    {
+      "command": "npm.cmd run test:m42",
+      "file": ".experiments/v28-accept/m42.log",
+      "sha256": "13b3c6972a97e53162f9d9f8005c9b536dd4f0af5d074cc4db3e24aeb85ffb96"
+    },
+    {
+      "command": "npm.cmd run test:strategy",
+      "file": ".experiments/v28-accept/strategy-final.log",
+      "sha256": "7c75b6bc91b0dbf8dbd2cef6fcadcb5813aa39aca1f0168a5421fad2461f3f06"
+    },
+    {
+      "command": "npm.cmd run test:tactics",
+      "file": ".experiments/v28-accept/tactics-final.log",
+      "sha256": "e256c582d9bee324f97dd163ffea7419ee59caaeed81a648e0683c1236bbd3ea"
+    },
+    {
+      "command": "npm.cmd run test:planner",
+      "file": ".experiments/v28-accept/planner2.log",
+      "sha256": "26e7a3fb4802f336f583e8a66ba47c4f291535004d96e28b0f47144f6ad684e6"
+    },
+    {
+      "command": "npm.cmd run test:inputs",
+      "file": ".experiments/v28-accept/inputs-final.log",
+      "sha256": "255da8ebf60491048ae279dd0e35da0aecf3a11222807310870106a7f4a1172d"
+    },
+    {
+      "command": "npm.cmd run test:static",
+      "file": ".experiments/v28-accept/static-final.log",
+      "sha256": "538e48268bf5aa821f359130195993b504486225b84fc5894f49cbec5d2fa47a"
+    },
+    {
+      "command": "npm.cmd run test:evidence",
+      "file": ".experiments/v28-accept/evidence.log",
+      "sha256": "7340e8f85bd75d5dedab1a1e6a2d4db427de8f131fd0c1b7bdfa99228435f117"
+    },
+    {
+      "command": "npm.cmd run test:browser",
+      "file": ".experiments/v28-accept/browser.log",
+      "sha256": "8ac5ad9edcf45d0048bafd9992321a9ff730d859237335e603257c5f1dae0841"
+    },
+    {
+      "command": "npm.cmd run test:browser:cup",
+      "file": ".experiments/v28-accept/cup.log",
+      "sha256": "c1b15fd03c6f9a6ef911d1e03b332119cd3effb9d0752923c6285b1db6cd5963"
+    },
+    {
+      "command": "npm.cmd run test:browser:duo",
+      "file": ".experiments/v28-accept/duo.log",
+      "sha256": "95b366dc38e08aa07cbf2edf54926e40f840eccf5cbbab29d5a601734a7c7610"
+    }
+  ],
+  "outputs": {
+    "root": {
+      "file": ".experiments/author-v28-lvAZ9z/results.json",
+      "sha256": "1e7531a50925150370cfeb1128c53a65f6ed6a379aa7603f3bf9cb5ebbd349f1"
+    },
+    "kit": {
+      "file": ".experiments/author-v28-vvUvAs/results.json",
+      "sha256": "24fd4684e0b349be062f8155bc2759eef0ee63eda3845b2fe2d5892a3f0c2baf"
+    },
+    "coverage": {
+      "file": ".experiments/v28-coverage-Ek7yF1/results.json",
+      "sha256": "2c152b8102260352e064120e8c111dbf7fa9ffd305ef8711a6fd43860aaffdce"
+    },
+    "browser": {
+      "file": ".experiments/formal-v2-browser-only-1797781967521/results.json",
+      "sha256": "6b85f0fff2121edd330b6f3537d87a9eb8e8548839b7f893287d50768aa78383"
+    },
+    "cup": {
+      "file": ".experiments/formal-v2-watch-cup-1797782108524/results.json",
+      "sha256": "a687e1e29f411f05ab93c1d909e741855fdd2068f65cb5ce57f2f8e5b5d9758d"
+    },
+    "duo": {
+      "file": ".experiments/formal-v2-watch-duo-1797782137680/results.json",
+      "sha256": "da19dac014a2d1ec3ec6f68aed2063772c7c2ec7940fe2c3aab386c5dea3587a"
+    }
+  },
+  "run": {
+    "env": {
+      "version": "28.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/8",
+        "api": "gale-plan/8",
+        "rules": "gale-m4/4"
+      },
+      "engine": "15133ae4863d1e46788ffcfc62854f131e2ed34f8a5807817229e4f10356746d",
+      "tools": "4bc6bf7bdb6a39df357eb3c33592a125e0e1366c78a72d808f4db1032656b85b",
+      "manifest": "8a5e2aeed708e21d6ff4abc524dc39333ebb58ca3d9017175d6f0072bc4f469f",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "zip": "088d38399ce349228016cf048ee5e3cf784aaa806cf678e92bc37e7363e89397",
+    "reference": "bf1788cd2647edb31d5118c42cbd5d6c54b939e7ca0bd1d4baf16df598daf327",
+    "failures": [
+      "entries\\.0\\.name",
+      "entries\\.0\\.sha256",
+      "entries",
+      "seeds",
+      "重复策略",
+      "未知编制",
+      "整数",
+      "EEXIST",
+      "任务格式",
+      "无对应单位",
+      "双向组校验失败",
+      "原稿指纹不符",
+      "environment.engine",
+      "有序事件指纹",
+      "rules\\[0\\].*and 需要 2 个参数，收到 3",
+      "planner.unit\\[0\\].*@x.*planner.team\\[0\\]",
+      "and 需要 2.*modules.演示\\[0\\]"
+    ],
+    "batch": {
+      "first": {
+        "key": "0268fd44931f4d46424344260b57a413a04319f3a0e97f8760824575bc21fdb4",
+        "complete": false,
+        "total": 8,
+        "reused": 0,
+        "computed": [
+          1,
+          2,
+          3
+        ],
+        "remaining": 5
+      },
+      "resumed": {
+        "key": "0268fd44931f4d46424344260b57a413a04319f3a0e97f8760824575bc21fdb4",
+        "complete": true,
+        "total": 8,
+        "reused": 3,
+        "computed": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remaining": 0,
+        "totals": {
+          "win": 0,
+          "draw": 0,
+          "loss": 8,
+          "points": 0
+        }
+      },
+      "fresh": {
+        "key": "0268fd44931f4d46424344260b57a413a04319f3a0e97f8760824575bc21fdb4",
+        "complete": true,
+        "total": 8,
+        "reused": 0,
+        "computed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "remaining": 0,
+        "totals": {
+          "win": 0,
+          "draw": 0,
+          "loss": 8,
+          "points": 0
+        }
+      },
+      "summary": "88d1beee928508442a2bc9dd01e3a5af47bf78ead0e490f072c810c58988e7b0",
+      "pairs": [
+        {
+          "number": 1,
+          "file": "cup-0-1-flat.json",
+          "group": 1,
+          "opponent": 1,
+          "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "terrain": "flat",
+          "field": "standard",
+          "seed": 17,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "e216c19ec4fb5b4cf56fb5d40f2e2f119cdc4a2a45ad183c4d466ca561d02931",
+              "events": "038bee864a44326b785dde7c2a6056c9b0e51f6a12d450f6d01f364f5c16a8e2"
+            },
+            {
+              "state": "ef5f41eb81c5ed130a69c8befd518e9971078ad645747990143ff53e711faa12",
+              "events": "a91b791d902768e1295c6227813b0909d0e165843b3e2881102c408142074b98"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "file": "cup-0-1-flat.json",
+          "group": 2,
+          "opponent": 1,
+          "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "terrain": "flat",
+          "field": "standard",
+          "seed": 19,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "a7fef23190bee298a928d6cce1099cac08bbd70007216bdb6cfbcce340ce3bbf",
+              "events": "18f7d978e75660147e11e1ac3cb4de41f290593e08a974e4c8b6af4493d75b28"
+            },
+            {
+              "state": "5ef0fc214c653c6d57c6e6027e579dda87e700b76948821ef9a8f9ea27c15c21",
+              "events": "b8b8a4dd4375690f6292dea3b3778eaef190b857c4d442e3f2010da79d20146b"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "file": "cup-0-1-flat.json",
+          "group": 3,
+          "opponent": 1,
+          "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "terrain": "flat",
+          "field": "line",
+          "seed": 17,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "e114d64f4a65cef031871e25999cf5918b04e1190359921a8a3319953363d02d",
+              "events": "ccd4e953839c04f40c81e749a9970ecd93018229f682d490cd28c69a3cb067b5"
+            },
+            {
+              "state": "a8c2ee44c8894b47cfe19a201adc14a2c813f311c5f5d42be1ff36ccf719b989",
+              "events": "42c77ed16dabd3d956d7b43ce62376e4657bf0a2b4f429ba1c794a876cba57e5"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "file": "cup-0-1-flat.json",
+          "group": 4,
+          "opponent": 1,
+          "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "terrain": "flat",
+          "field": "line",
+          "seed": 19,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "c6e38b557e4656e8a5bd7a2dd690e2ac0a633477680a8602c02e566982b3e265",
+              "events": "14dd87a3775ef1ca04e23e535dbf5301f0269c94bbed16c60f2abe0a76a81881"
+            },
+            {
+              "state": "7a88ae2f2caa3f88d0fe6f43a13aa9f2eb362dadb108738e7d4e4a14d877bb01",
+              "events": "e1b7ac3291c649b675361c6c9bc81491f7246ea889e5cdeab6b1205c93cc65a4"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "file": "cup-0-2-flat.json",
+          "group": 1,
+          "opponent": 2,
+          "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "terrain": "flat",
+          "field": "standard",
+          "seed": 17,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "b68273708199a776af900f6708246b544608c8f1fb42cd9b03215a47163742c1",
+              "events": "9485a83d36c6eecca5e7974972d77ce3180991a0d6850cf9e9db9cb38cd0abb5"
+            },
+            {
+              "state": "41ba2e372b9048e61c673733ae2010e5fa348a5929eac0fbedf7a15ef991418f",
+              "events": "4a9c1f714f905701803c54b70015b6292541b3be8f285cc9012297334bed3307"
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "file": "cup-0-2-flat.json",
+          "group": 2,
+          "opponent": 2,
+          "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "terrain": "flat",
+          "field": "standard",
+          "seed": 19,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "19e8f67be84c605ff2b693f5679c767a80b229bee210af6d5dd4c17328c88551",
+              "events": "a3777a0115716b9bfcb4e37e744b5a47302f38d3b033acf36bed89a87829d5b4"
+            },
+            {
+              "state": "7dd043b28dce0818ab05592729885d4c29442115d6c6751644a4c34b67b2b9b6",
+              "events": "da3cdeac8d3d5b57dc2bdbabe8f01c1ad1bfd74900718606e84603c6a89c6870"
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "file": "cup-0-2-flat.json",
+          "group": 3,
+          "opponent": 2,
+          "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "terrain": "flat",
+          "field": "line",
+          "seed": 17,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "f34c650ed8a3a2eeb1339309a6b33ce0e3559c83b66ec76e46cd73e3256876b7",
+              "events": "ad1ea8fb1f3d9232ce15f7851fec84b39b0b518989220840231c35398aa5d2a9"
+            },
+            {
+              "state": "c27ec4894c3ee63a09353815438a665e8272378d7ad7f333190270a560ee5bfc",
+              "events": "15fc1f6e0bb494b1b9dcfe74cc774560aa52371a8434ab0e46bb2fb8ef477558"
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "file": "cup-0-2-flat.json",
+          "group": 4,
+          "opponent": 2,
+          "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "terrain": "flat",
+          "field": "line",
+          "seed": 19,
+          "winner": 1,
+          "hashes": [
+            {
+              "state": "c27f6b0c2e21209299f32f0a4d5726fb63ecbb37af1bd204cdb963d91542f2ed",
+              "events": "07b34cfbd9640a9c400d4e333a95cc31e7844f77e4843c10ad461828a2bb0c73"
+            },
+            {
+              "state": "9b0f7135f32364d36cc0352bf3478613eaccd1290cbd6aac5adae3e13d253c27",
+              "events": "37abf42a8b6f2654cbacce0b57d1a4f4b68a96d98bf0da40fb3f8660bb890cbb"
+            }
+          ]
+        }
+      ]
+    },
+    "first": {
+      "stranded": {
+        "tick": 0,
+        "commands": 1,
+        "reasons": {
+          "priority/quota": 13,
+          "group": 36
+        },
+        "registrations": 0,
+        "aboveLimit": 0,
+        "targets": {
+          "63": 1
+        },
+        "peak": 1,
+        "teamClaims": {}
+      },
+      "lost": {
+        "request": 0,
+        "winner": null,
+        "reason": "priority/quota"
+      },
+      "narrow": {
+        "tick": 0,
+        "commands": 10,
+        "reasons": {},
+        "registrations": 10,
+        "aboveLimit": 8,
+        "targets": {
+          "99": 10
+        },
+        "peak": 10,
+        "teamClaims": {
+          "99": 10
+        }
+      },
+      "wide": {
+        "tick": 0,
+        "commands": 10,
+        "reasons": {},
+        "registrations": 10,
+        "aboveLimit": 0,
+        "targets": {
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 1,
+          "61": 1
+        },
+        "peak": 1,
+        "teamClaims": {
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 1,
+          "61": 1
+        }
+      },
+      "bow": {
+        "sequence": 49,
+        "preferred": 1,
+        "candidates": 1,
+        "target": 99,
+        "score": 97.54957713901173,
+        "limit": 2,
+        "before": 9,
+        "tier": 8,
+        "registered": 10
+      }
+    },
+    "shot": [
+      {
+        "swap": false,
+        "pre": 173,
+        "tick": 174,
+        "code": "lane",
+        "from": 87,
+        "target": 86
+      },
+      {
+        "swap": false,
+        "pre": 173,
+        "tick": 174,
+        "code": "prepare",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 86,
+        "shot": [
+          29,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": false,
+        "pre": 185,
+        "tick": 186,
+        "code": "aim",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 86,
+        "shot": [
+          29,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": false,
+        "pre": 187,
+        "tick": 188,
+        "code": "release",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 86,
+        "shot": [
+          29,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": false,
+        "pre": 208,
+        "tick": 209,
+        "code": "wide",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 86,
+        "shot": [
+          29,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": true,
+        "pre": 173,
+        "tick": 174,
+        "code": "lane",
+        "from": 37,
+        "target": 36
+      },
+      {
+        "swap": true,
+        "pre": 173,
+        "tick": 174,
+        "code": "prepare",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 36,
+        "shot": [
+          79,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": true,
+        "pre": 185,
+        "tick": 186,
+        "code": "aim",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 36,
+        "shot": [
+          79,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": true,
+        "pre": 187,
+        "tick": 188,
+        "code": "release",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 36,
+        "shot": [
+          79,
+          174,
+          188
+        ]
+      },
+      {
+        "swap": true,
+        "pre": 208,
+        "tick": 209,
+        "code": "wide",
+        "mode": "shoot",
+        "start": 174,
+        "end": 188,
+        "target": 36,
+        "shot": [
+          79,
+          174,
+          188
+        ]
+      }
+    ],
+    "traces": [
+      {
+        "name": "stranded",
+        "field": "standard",
+        "swap": false,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "61badfad3c10f07975fbdf265b98229851511bb53261fec6ebbcc7b1c1e7b949",
+          "events": "c169e29080353c9d5804f9510f175f96f08e9ead1a30e47eceebbec19bc96336"
+        },
+        "post": 1669,
+        "task": null
+      },
+      {
+        "name": "stranded",
+        "field": "standard",
+        "swap": true,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "6f835c295bcd81dab6086b4b5840f5a5a62a1ceb2b0c3d3bdd2dbedf9df65c80",
+          "events": "8ac5ca8f2c2f284fc046d827d6bebdd7e9b2a41bb3dbd7953f1b3e619e26ab25"
+        },
+        "post": 1669,
+        "task": null
+      },
+      {
+        "name": "spread",
+        "field": "standard",
+        "swap": false,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "7277a595b6f12441a9d357548fbb130200823fdd88efa5e7f9c0ea6e953627e5",
+          "events": "40217dabf53120970e8a22170a02ce20bd19bb1daaf9bee10fe6ff7ba4973bbe"
+        },
+        "post": 2042,
+        "task": null
+      },
+      {
+        "name": "spread",
+        "field": "standard",
+        "swap": true,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "6bb194af8c2da44496c2aafc5ed240a29f4b87b17d89319a23004017b7c534c2",
+          "events": "233d06d4a2fa59aa0239cce9bf9635eaae9fd7cc779d2f84d3dde205b1f15a68"
+        },
+        "post": 2042,
+        "task": null
+      },
+      {
+        "name": "concentrate",
+        "field": "standard",
+        "swap": false,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "972fa23187d11c03a6e9f6c7998fd79fb8e9ccff9a6eb61a40a048a91b51bd1f",
+          "events": "c6eda7dcd3c29153b4bcc95ac7bbb4508622b562d7d08213e23edd020a0d6f6b"
+        },
+        "post": 569,
+        "task": null
+      },
+      {
+        "name": "concentrate",
+        "field": "standard",
+        "swap": true,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "e588c56611ea2d07c1699dd5d6507830d7721b4a5b32c0e01cceba7e9b024b8b",
+          "events": "0604b574c63b3efd7a6d0d482cf94e1b42f0dde622d34b69e84867f73b502d56"
+        },
+        "post": 569,
+        "task": null
+      },
+      {
+        "name": "fixed",
+        "field": "standard",
+        "swap": false,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "45fb5d1a0eadda31447525040ad78c6e9bfb0f31cf2ebc937a68cd9d4474c9ee",
+          "events": "d8a9498a8886d72d73bea0120e87e88235bd541ac0ac966a93a6a54bf2097c3d"
+        },
+        "post": 2400,
+        "task": {
+          "vacant": 171,
+          "intervals": [
+            {
+              "from": 690,
+              "to": 2390,
+              "beats": 171
+            }
+          ]
+        }
+      },
+      {
+        "name": "fixed",
+        "field": "standard",
+        "swap": true,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "1466ddb898b51c551a843fd61df0cff57d53871e329fb79b5a6854518f0c8a4d",
+          "events": "527d57bcc1dcc616dae02c614698617e796fa654616e22f5c21fd54d136085c3"
+        },
+        "post": 2400,
+        "task": {
+          "vacant": 171,
+          "intervals": [
+            {
+              "from": 690,
+              "to": 2390,
+              "beats": 171
+            }
+          ]
+        }
+      },
+      {
+        "name": "relays",
+        "field": "standard",
+        "swap": false,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "383cd37c8ae145d802d52a7209a15db28e1657a3bc37339aef0a1c74c7753036",
+          "events": "27908f89ff30262c05f27e8fd6865881558a22c1cd2ef1a7c5486b239bc93b19"
+        },
+        "post": 2400,
+        "task": {
+          "vacant": 0,
+          "intervals": []
+        }
+      },
+      {
+        "name": "relays",
+        "field": "standard",
+        "swap": true,
+        "seed": 17,
+        "slopes": false,
+        "hashes": {
+          "state": "51fd714e5f4ecef2b75e68680299b547c69417b4a35c719010df65a79d96c5c5",
+          "events": "7085da10c2f01d20feecb764ae6df6af1f3fffa3a763243a211ed7a49bef88b0"
+        },
+        "post": 2400,
+        "task": {
+          "vacant": 0,
+          "intervals": []
+        }
+      },
+      {
+        "name": "spread",
+        "field": "bows",
+        "swap": false,
+        "seed": 23,
+        "slopes": true,
+        "hashes": {
+          "state": "3eeb841e0fee63971123ab8cd9d44a1cf10432d783398e7e0dfcdbebebe3973d",
+          "events": "be134e5a5cf64f97e50b77860382c9785c22820380e512cabd5c7be2983e8eed"
+        },
+        "post": 2291,
+        "task": null
+      },
+      {
+        "name": "spread",
+        "field": "bows",
+        "swap": true,
+        "seed": 23,
+        "slopes": true,
+        "hashes": {
+          "state": "1c8914419173acc37905414853a373f26e6f5a1615a156a38bd1c5db6820046a",
+          "events": "6e222587cca5eb2283c09489259ea2eb0e0d3033348714a95ded4ba36d62a275"
+        },
+        "post": 2291,
+        "task": null
+      }
+    ]
+  },
+  "coverage": {
+    "controls": [
+      {
+        "field": "standard",
+        "slopes": false,
+        "members": 100,
+        "hash": "06ad4e16e4ba79b9290092058dbf6cebf07adb904c8c8b90829597e7b1b34be9"
+      },
+      {
+        "field": "standard",
+        "slopes": true,
+        "members": 100,
+        "hash": "4e8c6428f49788377787e74caa3c2848fc90107c303d72d01de94dff7901d085"
+      },
+      {
+        "field": "infantry",
+        "slopes": false,
+        "members": 100,
+        "hash": "04bcd1987cd1dadf99e5d4b57b6aa947c2ff2d87cff5996c99cdd9f534a0fa19"
+      },
+      {
+        "field": "infantry",
+        "slopes": true,
+        "members": 100,
+        "hash": "a70be47addcaf58d0705bc05bf98a3df450aefebdb8197b2d98d32baccf25e76"
+      },
+      {
+        "field": "mounted",
+        "slopes": false,
+        "members": 100,
+        "hash": "802571d5f1a6593103792bb7257f5957449222da1c2fef25c662639f294c7ab7"
+      },
+      {
+        "field": "mounted",
+        "slopes": true,
+        "members": 100,
+        "hash": "bf1d480ace27e5137649af26f992ee428e46faa65e106b930e4480319650adae"
+      },
+      {
+        "field": "bows",
+        "slopes": false,
+        "members": 100,
+        "hash": "b2b4f00a666008e1d2f824708af2486b62d86387a14502a9cb021830dc50c4fb"
+      },
+      {
+        "field": "bows",
+        "slopes": true,
+        "members": 100,
+        "hash": "afee6dc7f346a3e8d1e1833b69c721f2e659f8e086bf3a26be2d7ae34045f87b"
+      },
+      {
+        "field": "line",
+        "slopes": false,
+        "members": 100,
+        "hash": "a4dc4419458bf770411cce3295dd89ce67b43f2dd13422d0b10ca325b143065a"
+      },
+      {
+        "field": "line",
+        "slopes": true,
+        "members": 100,
+        "hash": "3c834d306ccc2d81de56ca942d4a7d9472590a453c46d4a3cdd2c295b6e71d03"
+      },
+      {
+        "field": "mixed",
+        "slopes": false,
+        "members": 100,
+        "hash": "30a5988f311b814e0ebbde643054d12adffee8a2117995106468040657b45f8a"
+      },
+      {
+        "field": "mixed",
+        "slopes": true,
+        "members": 100,
+        "hash": "d90655d97a03dedfb5752be6bd13584a293569923decae83349705ba0591a9bd"
+      }
+    ],
+    "env": {
+      "version": "28.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/8",
+        "api": "gale-plan/8",
+        "rules": "gale-m4/4"
+      },
+      "engine": "15133ae4863d1e46788ffcfc62854f131e2ed34f8a5807817229e4f10356746d",
+      "tools": "4bc6bf7bdb6a39df357eb3c33592a125e0e1366c78a72d808f4db1032656b85b",
+      "manifest": "8a5e2aeed708e21d6ff4abc524dc39333ebb58ca3d9017175d6f0072bc4f469f",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "zip": "088d38399ce349228016cf048ee5e3cf784aaa806cf678e92bc37e7363e89397",
+    "mixed": [
+      {
+        "number": 1,
+        "file": "cup-0-1-flat.json",
+        "group": 1,
+        "opponent": 1,
+        "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+        "terrain": "flat",
+        "field": "mixed",
+        "seed": 17,
+        "winner": 1,
+        "hashes": [
+          {
+            "state": "f0a830b8a5929dab64f66d6cd4ab40da052cf587ead72ae413a9a437520369ac",
+            "events": "4a19cb18aacf92a276740411a08c5667c47b4311cd495c81b16e8626a6a10771"
+          },
+          {
+            "state": "f72c975e731ea9875a6d2c79754180f5d746733d7d6efe52989b603b024f2d3e",
+            "events": "8eeb42c75b707fa686eda1029d304c0575e4375651c15c65f76a7831900dc5e0"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "file": "cup-0-1-flat.json",
+        "group": 2,
+        "opponent": 1,
+        "opponentId": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+        "terrain": "flat",
+        "field": "mixed",
+        "seed": 19,
+        "winner": 1,
+        "hashes": [
+          {
+            "state": "771ad2055a962f26e5f4fe94dfd226404525d96549c72dec2fdf749168a3b08e",
+            "events": "11049dbd881c9651b8f193163cbb778c5267f9a3d66c4660948251a7af047d58"
+          },
+          {
+            "state": "5de41619ff929ee9caae65645a43ac8a668cbeb963727f583a01ef17777a5c09",
+            "events": "ecdbabb2e8fa7703eec724c73496812a0510a1084ca2cfa786853f3d28c98665"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "file": "cup-0-2-flat.json",
+        "group": 1,
+        "opponent": 2,
+        "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+        "terrain": "flat",
+        "field": "mixed",
+        "seed": 17,
+        "winner": 1,
+        "hashes": [
+          {
+            "state": "3ba860c09d9db5ccba355929da0c17fae4140499c582f438f99319264d45b343",
+            "events": "cec00286871cdb911412670ea71f85a530b75f84951a384c8e41afe000ba1669"
+          },
+          {
+            "state": "79fe6aad62c4d0207385a116876a4d6ef011685aac02cbf7f1d941878660e0f6",
+            "events": "d66f47fd1410e28538cd4ea7181611b9dcb36b88d811849360edf9bd50f61b33"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "file": "cup-0-2-flat.json",
+        "group": 2,
+        "opponent": 2,
+        "opponentId": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+        "terrain": "flat",
+        "field": "mixed",
+        "seed": 19,
+        "winner": 1,
+        "hashes": [
+          {
+            "state": "c9c94b200576266ef6378ebcd5deb25cc170bf331ae49e05cc419792a2dd5157",
+            "events": "b7d008a2e3cced9b631d2cd250f92b10219cbf11128757905008fab9d60b04a8"
+          },
+          {
+            "state": "c922e6d179072be368672fb792244750c60ab75bb47d697f24e12359c731e61e",
+            "events": "e15a5f863bc4dd8bbda96d2feb8cff5b72a6b6e4dc78ccea8140aa9b8f73dbe5"
+          }
+        ]
+      }
+    ]
+  }
+}

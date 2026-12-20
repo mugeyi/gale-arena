@@ -1,0 +1,5 @@
+{
+  "name":"明确派遣",
+  "planner":{"unit":[["order",0]]},
+  "rules":[{"group":"guard","mode":"attack","quota":1},{"group":"*","mode":"attack"}]
+}

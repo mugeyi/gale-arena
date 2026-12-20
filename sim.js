@@ -249,7 +249,14 @@ function orders(b, live, trace) {
     let [own, enemies] = snapshots[team]
     if (b.tables?.[team])
       for (const roster of snapshots[team]) for (const u of roster) u.slot = b.units[u.id].idx
-    const watch = trace && own.some((u) => u.id === trace.id) ? trace : undefined
+    // A batch shares the team's immutable diagnostics. Only live, selected
+    // members receive per-actor rows. The original single-actor API still works.
+    let watch
+    if (trace instanceof Map) {
+      const members = new Map()
+      for (const u of own) if (trace.has(u.id)) members.set(u.id, trace.get(u.id))
+      if (members.size) watch = { members }
+    } else if (trace && own.some((u) => u.id === trace.id)) watch = trace
     if (watch) watch.before = b.memory[team].slice()
     let commands = decide(
       b.plans[team],
@@ -264,7 +271,17 @@ function orders(b, live, trace) {
       b.tactics?.[team],
       b.tables?.[team],
     )
-    if (watch) watch.after = b.memory[team].slice()
+    if (watch) {
+      watch.after = b.memory[team].slice()
+      if (watch.members) {
+        for (const row of watch.members.values()) {
+          row.before = watch.before
+          row.after = watch.after
+          if (watch.signals) row.signals = watch.signals
+          if (watch.planner) row.planner = { ...watch.planner, ...row.planner }
+        }
+      }
+    }
     let map = new Map(own.map((u) => [u.id, u]))
     for (let u of own) b.units[u.id].cmd = null
     let groups = []
@@ -332,7 +349,10 @@ function orders(b, live, trace) {
           c.pace = maxPace(u, stats[u.k][1])
         }
         u.cmd = c
-        if (watch && watch.id === u.id) watch.issued = { ...c }
+        if (watch) {
+          const row = watch.members ? watch.members.get(u.id) : watch.id === u.id && watch
+          if (row) row.issued = { ...c }
+        }
       }
     }
     b.groups[team] = groups
@@ -769,7 +789,7 @@ export function step(b, trace) {
   const choices = balance.allocation(b, live)
   for (let u of live)
     if (down(u)) slide(b, u)
-    else move(b, u, live, choices, trace)
+    else move(b, u, live, choices, trace instanceof Map ? trace.get(u.id) : trace)
   for (let u of live) {
     u.px = u.x
     u.pz = u.z

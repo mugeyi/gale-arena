@@ -1,0 +1,5 @@
+{
+  "name":"固定单名额示例",
+  "planner":{"unit":[["order",["if",["=","me.slot",0],0,1]]]},
+  "rules":[{"group":"guard","mode":"attack","target":"lord","quota":1},{"group":"*","mode":"attack"}]
+}

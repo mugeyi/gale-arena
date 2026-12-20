@@ -48,7 +48,9 @@ npm.cmd start
 
 ### 独立策略开发包
 
-克隆后，在工程根目录执行 `.\build-kit.ps1` 生成 `Gale-Strategy-Kit-v27-CombatV2-r1.zip`。生成的 ZIP 仅在本机保存，脚本不会覆盖同名包。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
+v28 提供[固定对照、断点续跑和多人跟踪](V28.md)。在根目录或解压后的包内运行 `node strategy.js doctor` 校验环境。运行 `node strategy.js trace 17 strategy/spread.json strategy/advance.json a:29,a:35 170 208` 查看同一次射击从命令、改瞄到射失的记录。详见 [v28 验收记录](v28-checks/README.md)。
+
+克隆后，在工程根目录执行 `.\build-kit.ps1` 生成 `Gale-Strategy-Kit-v28-CombatV2-r1.zip`。生成的 ZIP 仅在本机保存，脚本不会覆盖同名包。解压到空目录后只需 Node.js，无需主工程、浏览器或 npm 依赖。以下命令依次校验策略、运行单局、进行小型换边赛并复算。重复运行请使用新的输出文件名。
 
 ```powershell
 node cup.js check example.json trend.json
@@ -61,7 +63,7 @@ node cup.js verify my-cup.json
 
 ## 开发状态与验证
 
-- 当前工程 v27.0.0，战斗 V2，策略 `gale-plan/8`，赛事 `gale-cup/8`，模拟 `gale-m4/4`。单场 v11、扩展版 v12、战术版 v13 和算法版 v14 从开局写入 `combatVersion: 2` 和 `movementVersion: 1`。主工程和新版独立包仅运行 V2。原 V2 赛事 cup/5、cup/6 和 cup/7 可按原计费复算。战报 v2–v10 和赛事 cup/1–4 请使用生成时的旧包，或在完整仓库执行 `npm.cmd run history:verify -- 旧文件.json`。该命令在独立临时目录复算，完成后清理。详见[迁移与验收](COMBAT-V2-ONLY.md)。
+- 当前工程 v28.0.0，战斗 V2，策略 `gale-plan/8`，赛事 `gale-cup/8`，模拟 `gale-m4/4`。单场 v11、扩展版 v12、战术版 v13 和算法版 v14 从开局写入 `combatVersion: 2` 和 `movementVersion: 1`。主工程和新版独立包仅运行 V2。原 V2 赛事 cup/5、cup/6 和 cup/7 可按原计费复算。战报 v2–v10 和赛事 cup/1–4 请使用生成时的旧包，或在完整仓库执行 `npm.cmd run history:verify -- 旧文件.json`。该命令在独立临时目录复算，完成后清理。详见[迁移与验收](COMBAT-V2-ONLY.md)。
 - 原 M4.2、原 M4.3 已结项，原 M4 整体仍在进行。「原 M4.4：体力与恢复」研究已结项，正式比赛无体力机制。原 M4.5 地形与遮挡研究已结项，正式《长风隘》保留地图 A，不增加地表截箭。原 M4.6 指挥能力研究已结项，保留现行接口与十二套内置策略。原 M4.7 部分完成，原 M4.7.2b 第一轮[静态战报分析器](replay-analysis/README.md)已验收并合入 main，仅供内部研究，后两轮待授权。[ROADMAP.md](ROADMAP.md) 是当前任务、优先级与验收标准的唯一入口。可在启动服务后查看[换排](http://127.0.0.1:5173/turn.html)、[并队](http://127.0.0.1:5173/passage.html)、[回正](http://127.0.0.1:5173/rank.html)和[绕行](http://127.0.0.1:5173/bypass.html)对照。
 - 英文品牌 Gale Arena 暂定。人类玩家亲自指挥军队、与 AI 同场竞技是未来方向。当前由策略指挥，用户负责配置、观战和复盘。早期外部 AI 策略的兼容性和正式盲测尚待验证。
 - [巡隙合击源码](strategy/search.source.json)和[可导入策略](p3-checks/search.json)演示循环搜索 256 个集结点、按名册分配目标和个人选令。见[算法编写教程](AUTHORING.md#用代码编写策略)和[P3 验证](p3-checks/README.md)。可用 `npm.cmd run test:planner` 核对。

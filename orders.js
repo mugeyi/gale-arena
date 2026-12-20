@@ -700,9 +700,12 @@ export function decide(
     if (state) ctx.personal = state[u.role][u.index]
     if (vm) vm.actor = vm.units.get(u)
   }
-  if (state && trace) {
-    const actor = allies.find((u) => u.id === trace.id)
-    trace.personalBefore = structuredClone(state[actor.role][actor.index])
+  const watches = trace?.members ?? (trace ? new Map([[trace.id, trace]]) : null)
+  if (state && watches) {
+    for (const u of allies) {
+      const row = watches.get(u.id)
+      if (row) row.personalBefore = structuredClone(state[u.role][u.index])
+    }
   }
   execute(plan, ctx)
   if (plan.planner?.team) runBlock(plan.planner.team, ctx, value, bounded)
@@ -713,13 +716,15 @@ export function decide(
       enter(u)
       if (plan.unitProgram) executeUnit(plan, ctx)
       if (plan.planner?.unit) runBlock(plan.planner.unit, ctx, value, bounded)
-      if (vm && trace?.id === u.id) {
-        vm.log.unit = Object.fromEntries(vm.actor.vars)
-        vm.log.order = vm.actor.order
+      const row = watches?.get(u.id)
+      if (vm && row) {
+        row.planner ??= {}
+        row.planner.unit = Object.fromEntries(vm.actor.vars)
+        row.planner.order = vm.actor.order
       }
     }
   const param = (expr, min, max) => Math.max(min, Math.min(max, value(expr, ctx)))
-  if (trace) trace.rules = []
+  if (watches) for (const row of watches.values()) row.rules = []
   const groups = new Map(),
     out = []
   const assigned = new Map(),
@@ -728,8 +733,9 @@ export function decide(
     if (assigned.size === allies.length) break
     const quota = 'quota' in r ? Math.min(50, Math.floor(value(r.quota, ctx))) : 50
     if (quota <= 0) {
-      if (trace && trace.winner === undefined)
-        trace.rules.push({ rule: i, rejected: 'quota', quota })
+      if (watches)
+        for (const row of watches.values())
+          if (row.winner === undefined) row.rules.push({ rule: i, rejected: 'quota', quota })
       continue
     }
     const candidates = []
@@ -739,7 +745,7 @@ export function decide(
       const selected = vm?.actor.order
       const rejected = selected !== undefined && selected !== i ? 'order' : rejection(r, u, ctx)
       if (rejected) {
-        if (trace && trace.id === u.id) trace.rules.push({ rule: i, rejected })
+        watches?.get(u.id)?.rules.push({ rule: i, rejected })
         continue
       }
       candidates.push({ u, rank: 'priority' in r ? value(r.priority, ctx) : 0 })
@@ -747,21 +753,21 @@ export function decide(
     if ('quota' in r) allocations.set(i, { quota, candidates: candidates.length })
     if (candidates.length > quota) candidates.sort((a, b) => b.rank - a.rank)
     for (const { u } of candidates.slice(0, quota)) assigned.set(u, i)
-    if (trace && trace.winner === undefined) {
-      const position = candidates.findIndex(({ u }) => u.id === trace.id)
-      if (position !== -1) {
+    if (watches)
+      for (const [position, { u, rank }] of candidates.entries()) {
+        const row = watches.get(u.id)
+        if (!row) continue
         const accepted = position < quota
-        trace.rules.push({
+        row.rules.push({
           rule: i,
           candidates: candidates.length,
           quota,
-          priority: candidates[position].rank,
+          priority: rank,
           position,
           ...(accepted ? { selected: true } : { rejected: 'priority/quota' }),
         })
-        if (accepted) trace.winner = i
+        if (accepted) row.winner = i
       }
-    }
   }
   // Preserve original roster order for formation geometry and replay histories.
   for (const u of allies) {
@@ -842,12 +848,13 @@ export function decide(
       let best = Infinity,
         bestTier = Infinity,
         target
-      const watching = trace && trace.id === u.id
-      if (watching) {
-        if (state) trace.layout = { cols, gap: spacing, trail, targetLimit: limit }
-        trace.pool = []
-        trace.preferred = preferred.length
-        trace.scoring = 'score' in r ? 'score' : r.target === 'weak' ? 'weak' : 'nearest'
+      const watched = watches?.get(u.id)
+      if (watched) {
+        watched.sequence = out.length
+        if (state) watched.layout = { cols, gap: spacing, trail, targetLimit: limit }
+        watched.pool = []
+        watched.preferred = preferred.length
+        watched.scoring = 'score' in r ? 'score' : r.target === 'weak' ? 'weak' : 'nearest'
       }
       for (let e of pool) {
         ctx.it = e
@@ -861,7 +868,7 @@ export function decide(
         // tier, then the same score and stable roster tie-break as before.
         const claims = ctx.claims?.get(e.id) ?? 0
         const tier = limit && claims >= limit ? claims - limit + 1 : 0
-        if (watching) trace.pool.push({ id: e.id, score: n, ...(state ? { claims, tier } : {}) })
+        if (watched) watched.pool.push({ id: e.id, score: n, ...(state ? { claims, tier } : {}) })
         if (tier < bestTier || (tier === bestTier && n < best)) {
           bestTier = tier
           best = n
@@ -905,7 +912,8 @@ export function decide(
       const entry = state[u.role][u.index]
       const tag = plan.rules[assigned.get(u)]?.assign
       if (tag !== undefined) entry.tag = tag
-      if (trace && trace.id === u.id) trace.personalAfter = structuredClone(entry)
+      const row = watches?.get(u.id)
+      if (row) row.personalAfter = structuredClone(entry)
     }
   return out
 }

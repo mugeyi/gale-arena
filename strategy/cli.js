@@ -1,0 +1,85 @@
+import { readFileSync, statSync, writeFileSync } from 'node:fs'
+import { api, parsePlan, inspectPlan } from '../arena.js'
+import { limits, sizeError } from '../plan-limits.js'
+import { parseArgs } from 'node:util'
+import { trace } from './trace.js'
+import { evaluate } from './evaluate.js'
+import { environment } from './session.js'
+import { compile } from './compiler.js'
+import { diagnose } from './diagnose.js'
+
+const emit = (row) => console.log(JSON.stringify(row))
+function read(file) {
+  if (statSync(file).size > limits.bytes) throw Error(sizeError)
+  return parsePlan(readFileSync(file))
+}
+const usage =
+  '用法  node strategy.js\n  check 策略... | build 源码 新文件 | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  两种跟踪都支持 --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
+export async function main([cmd, ...args]) {
+  if (cmd === 'check' && args.length) {
+    for (const file of args) {
+      try {
+        const result = await diagnose(read(file))
+        emit({ file, api, bytes: statSync(file).size, ...result })
+        if (!result.accepted) process.exitCode = 1
+      } catch (e) {
+        emit({ file, accepted: false, error: e.message })
+        process.exitCode = 1
+      }
+    }
+    return
+  }
+  if (cmd === 'build' && args.length === 2) {
+    const [src, out] = args
+    if (statSync(src).size > 1048576) throw Error('源码超过 1 MiB')
+    const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(src)))
+    const { plan, ...map } = await compile(data)
+    const bytes = Buffer.from(JSON.stringify(plan))
+    await inspectPlan(parsePlan(bytes))
+    writeFileSync(out, bytes, { flag: 'wx' })
+    emit({ file: out, api, bytes: bytes.length, ...map })
+    return
+  }
+
+  if (cmd === 'doctor' && !args.length) return emit(environment())
+  if (cmd === 'test' || cmd === 'resume') {
+    const string = { type: 'string' }
+    const { values, positionals: p } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        jobs: string,
+        'stop-after': string,
+        ...(cmd === 'test'
+          ? {
+              against: { type: 'string', multiple: true },
+              fields: string,
+              terrain: string,
+              seeds: string,
+              resume: { type: 'boolean' },
+            }
+          : {}),
+      },
+    })
+    if (p.length !== (cmd === 'test' ? 2 : 1)) throw Error(usage)
+    return emit(await evaluate(cmd === 'test' ? p[0] : null, p.at(-1), values))
+  }
+  if (cmd === 'trace' || cmd === 'review') {
+    const bool = { type: 'boolean' }
+    const { values, positionals: p } = parseArgs({
+      args,
+      allowPositionals: true,
+      options: {
+        summary: bool,
+        swap: bool,
+        task: { type: 'string' },
+        ...(cmd === 'trace' ? { field: { type: 'string' }, slopes: bool } : {}),
+      },
+    })
+    const n = cmd === 'trace' ? 4 : 3
+    if (p.length < n || p.length > n + 2) throw Error(usage)
+    return trace(p, values, cmd === 'review', emit)
+  }
+  if (cmd === 'help' || cmd === '--help' || !cmd) return console.log(usage)
+  throw Error(usage)
+}

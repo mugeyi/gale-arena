@@ -1,0 +1,7 @@
+{
+  "name":"放宽候选",
+  "rules":[
+    {"group":"bow","mode":"attack","targetLimit":2},
+    {"group":"*","mode":"attack"}
+  ]
+}
