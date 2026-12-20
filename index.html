@@ -40,23 +40,38 @@
         <span class="blue"><b id="b"></b> 苍羽</span>
       </div>
       <nav>
-        <button id="sound" aria-pressed="false" title="战场音效 (M)">
-          <svg viewBox="0 0 24 24">
-            <path d="M2 8h5l6-5v18l-6-5H2z" />
-            <path
-              class="waves"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              d="M16 8q4 4 0 8m3-11q7 7 0 14"
-            />
-            <path class="muted" stroke="currentColor" stroke-width="2" d="m16 9 6 6m0-6-6 6" />
-          </svg>
-        </button>
+        <div id="soundTools">
+          <button id="sound" aria-pressed="false" aria-label="战场声音" title="战场声音 (M)">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 8h5l6-5v18l-6-5H2z" />
+              <path
+                class="waves"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                d="M16 8q4 4 0 8m3-11q7 7 0 14"
+              />
+              <path class="muted" stroke="currentColor" stroke-width="2" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <button id="mixToggle" popovertarget="mix" aria-label="音量设置" title="音量设置">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+        </div>
         <button id="inspect">战术回放</button><button id="quality"></button
         ><button id="help" title="操作说明"></button><button id="full" title="全屏"></button>
       </nav>
     </header>
+    <section id="mix" popover aria-label="音量设置">
+      <div><strong>战场声音</strong><button id="mixMute">开启声音</button></div>
+      <label>配乐<input type="range" name="music" value="60" /><span aria-hidden="true"></span></label>
+      <label>兵器<input type="range" name="weapons" value="68" /><span aria-hidden="true"></span></label>
+      <label>人声<input type="range" name="voices" value="86" /><span aria-hidden="true"></span></label>
+      <label>环境<input type="range" name="ambient" value="70" /><span aria-hidden="true"></span></label>
+      <div><span id="mixStatus" role="status">已静音 · M</span><button id="mixReset">恢复默认</button></div>
+    </section>
     <div id="phase"></div>
     <aside class="red"></aside>
     <aside class="blue"></aside>

@@ -616,6 +616,101 @@ button[aria-pressed='true'] {
 #sound[aria-pressed='false'] .waves {
   display: none;
 }
+#soundTools {
+  display: flex;
+}
+#sound {
+  border-radius: 6px 0 0 6px;
+  padding-inline: 7px;
+}
+#mixToggle {
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+  padding-inline: 4px;
+}
+#mixToggle svg {
+  height: 13px;
+  width: 13px;
+}
+body:has(#mix:popover-open) #mixToggle svg {
+  transform: rotate(180deg);
+  color: var(--gold);
+}
+#mix {
+  inset: 80px 2% auto auto;
+  margin: 0;
+  width: min(286px, 96vw);
+  max-height: calc(100dvh - 90px);
+  background: linear-gradient(145deg, #202c31, #10171b);
+  color: #f5e7cd;
+  padding: 10px 16px;
+  border: 1px solid #eddbb747;
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 8px 30px #0008;
+  border-radius: 6px;
+}
+#mix div,
+#mix label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 35px;
+}
+#mix div:first-child {
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eddbb72b;
+  margin-bottom: 5px;
+}
+#mix strong {
+  font: bold 17px SimSun, serif;
+  letter-spacing: 2px;
+}
+#mix input {
+  width: 0;
+  flex: 1;
+  accent-color: var(--gold);
+  padding: 0;
+  margin: 0;
+}
+#mix label span {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  width: 38px;
+  text-align: right;
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  #quality svg {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  nav #inspect,
+  nav #quality,
+  nav #help {
+    padding-inline: 3px;
+  }
+}
+#mix button {
+  font-size: 13px;
+  color: var(--gold);
+  padding-inline: 8px;
+  height: 29px;
+  border: 1px solid #eddbb747;
+}
+#mixStatus {
+  font-size: 12px;
+  color: #bac7ca;
+}
+@media (max-width: 915px) {
+  #sound {
+    padding-inline: 4px;
+  }
+  #mixToggle {
+    padding-inline: 3px;
+  }
+}
 @media (max-width: 1150px) {
   #director span {
     display: none;

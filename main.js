@@ -354,7 +354,7 @@ $('#help').onclick = () => {
         <dt>鼠标</dt><dd>左键旋转，右键平移，滚轮缩放。点主帅或兵种跟拍，再点切换成员。</dd>
         <dt><kbd>空格</kbd></dt><dd>暂停或继续。在下方选择 0.25× 慢放，最高可加至 4×。</dd>
         <dt><kbd>V</kbd> <kbd>C</kbd> <kbd>F</kbd></dt><dd>切换随行、追拍或俯拍　·　开关自动镜头　·　返回全景</dd>
-        <dt><kbd>H</kbd> <kbd>M</kbd></dt><dd>隐藏或显示界面　·　开关音效</dd>
+        <dt><kbd>H</kbd> <kbd>M</kbd></dt><dd>隐藏或显示界面　·　开关声音。喇叭旁的箭头可分别调节配乐、兵器、人声和环境音量。</dd>
         <dt><kbd>T</kbd></dt><dd>战术回放。选编组看轨迹，拖时间轴或逐帧查看。选骑兵、弓手或主帅后，在「关键事件」里跳转到个人记录。跟拍时拉远可恢复编组线。</dd>
       </dl>
       <details>
@@ -473,13 +473,17 @@ $('#settings').onclick = () => {
 }
 document.addEventListener('keydown', (e) => {
   if ($('#cup').open || panel.open || e.repeat || e.target.tagName === 'SELECT') return
+  if (e.code === 'Space' && e.target.closest('#mix, #mixToggle')) return
   if (e.code === 'Space' && e.target !== showSummary && e.target !== saddleDemo) {
     e.preventDefault()
     toggle()
   }
   if (e.code === 'KeyV') $('#lens').click()
   if (e.code === 'KeyF') view.reset()
-  if (e.code === 'KeyH') document.body.classList.toggle('clean')
+  if (e.code === 'KeyH') {
+    $('#mix').hidePopover()
+    document.body.classList.toggle('clean')
+  }
   if (e.code === 'KeyC') view.direct()
   if (e.code === 'KeyM') $('#sound').click()
   if (e.code === 'KeyT') inspect($('#review').hidden)
@@ -529,6 +533,7 @@ function frame(now) {
     let prev = b.tick
     while (acc >= 1 && !b.result) {
       step(b)
+      audio.collect(b)
       tape.save(b)
       acc--
     }
@@ -550,7 +555,7 @@ function frame(now) {
     }
   } else view.draw(b, poseTime, settle)
   showRide(b.units[view.following], b)
-  audio.update(b, running, poseTime)
+  audio.update(b, running, poseTime, view.following, !tape.last && $('#review').hidden)
   review.draw(b, poseTime, view.following)
   requestAnimationFrame(frame)
 }

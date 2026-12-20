@@ -28,6 +28,7 @@
     "mount-check": "node audit-run.mjs history",
     "wheel-check": "node audit-run.mjs wheel",
     "test:browser": "node combat-browser.mjs",
+    "test:audio": "node audio/check.mjs",
     "test:browser:duo": "node combat-acceptance/watch.mjs duo",
     "test:browser:cup": "node combat-acceptance/watch.mjs cup"
   },

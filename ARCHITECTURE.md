@@ -44,6 +44,8 @@
 
 **内存回放。** `recording` 每 20 步保存可变状态检查点及事件、决策长度。`seek` 从附近检查点重演。主界面导出取 `tape.last`，拖动时间轴不等于文件导入。[view-motion.js](view-motion.js) 的 `stepView` 默认调用模拟步，`seekView` 重建动作衔接。[world.js](world.js) 与 [art.js](art.js) 负责三维场景、角色和镜头，[analysis.js](analysis.js) 展示战术回放。显示帧率不决定下令轮次或伤害。
 
+**主战场声音。** [main.js](main.js) 仅在连续播放的每个固定步后调用 [声音采集](audio/cues.js)，读取当步事件与临时动作记录。绘制后由 [audio.js](audio.js) 按可见动作时间、镜头和跟拍对象选择声音。跳转时清掉旧声音，配乐从最近五秒的可见战况判断。四路音量保存在浏览器本地，播放状态和声音不进入模拟、存档或开发包。
+
 **赛事。** [arena.js](arena.js) 的 `prepare` 展开参赛者组合、编制和种子。`pair` 跑两场同条件换边，`mirror` 核对赛果、成员、坐骑等状态，映射编号后按同一步事件多重集比较。每组记录两场的状态和事件哈希，取正向场的 [summary](debrief.js) 汇总数据，`standings` 按组计分一次。换边核对与同一输入复算时的有序事件比较口径不同。
 
 `tournament` 对导入赛事重新计算并比较规范化后的完整结果。`replayMatch` 按指定组和方向重建单场，核对状态哈希后归档。新赛为 `gale-cup/8`、`gale-plan/8`、`gale-m4/4`。V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 保留原成本和预算复算。旧版 `gale-cup/4`、`gale-plan/5`、`gale-m4/3` 的组合不能单独证明内核相同。赛事未记录单场移动版本，策略指纹只覆盖程序和规则。旧赛事使用原生成包复算，新实验固定内核或包指纹、运行时及输入条件。详见 [ARENA.md](ARENA.md)。
@@ -66,6 +68,7 @@
 | `npm.cmd test`、`npm.cmd run test:core` | 在副本运行 `coreChecks`，覆盖模拟、策略、赛事、动作、人马与自选对照。 |
 | `npm.cmd run test:m42` | [现行移动和续演](combat-movement.mjs)对照切换前 V2 的 8 个终局指纹，覆盖 46 条中途续演路径。 |
 | `npm.cmd run test:browser`、`test:browser:duo`、`test:browser:cup` | 用本机 Edge 与回环临时端口检查主战场、演示页、双窗和联赛。各自在 `.experiments/` 新建结果目录。 |
+| `npm.cmd run test:audio` | [主战场声音检查](audio/check.mjs) 用本机 Edge 和回环端口检查音频解码、输出信号、音量、暂停、慢放、跳转和终局战报。在 `.experiments/formal-v2-audio-*/` 新建结果与音量面板截图。 |
 | `npm.cmd run history:verify -- 路径.json` | 在唯一的 `.work/verify-old-*` 目录从固定 Git 提交还原旧内核，校验指纹后只复算旧文件。完成即清理。 |
 | `npm.cmd run test:legacy`、`test:legacy:m42` | 同一旧版环境中的原 13 项核心检查和原 5 项移动检查。转向检查用本机 Edge，旧验收文件只在副本写入。 |
 | `npm.cmd run test:history`、`npm.cmd run mount-kit` | 分别核对封存数据与旧开发包。在副本校验封存文件，取 `m42-accepted` 中四个实验脚本。前者含 [mount-check.js](mount-check.js) 等历史检查，后者运行 [mount-kit.js](mount-kit.js)。需保留标签、历史输入和相应媒体实体。 |
