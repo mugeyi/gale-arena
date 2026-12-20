@@ -1,0 +1,116 @@
+import { readFileSync } from 'node:fs'
+import { passing } from '../lance-contact/cases.mjs'
+export const archive = '.experiments/closing-motion-1797681984761/poses.json'
+export const references = JSON.parse(readFileSync(archive)).samples.filter((r) => r.v === 'I')
+function touch(key, id, title, subtitle, x, y, width, az, el, opts = {}) {
+  const r = references.find(
+    (s) => s.key === key && s.id === id && ['short', 'cut', 'pike', 'long'].includes(s.mode),
+  )
+  return {
+    key,
+    id,
+    title,
+    subtitle,
+    w: r.t,
+    ref: r.predicted,
+    x,
+    y,
+    width,
+    az,
+    el,
+    pre: 5,
+    post: 6,
+    speed: 0.18,
+    label: '首次接触',
+    ...opts,
+  }
+}
+function release(key, id, title, w, y, az = 0) {
+  return {
+    key,
+    id,
+    title,
+    subtitle: '指尖松开与弦上加速',
+    bow: true,
+    w,
+    x: 0.57,
+    y,
+    width: 2.23,
+    az,
+    el: 0.12,
+    pre: 2.6,
+    post: 2,
+    speed: 0.075,
+    label: '松弦',
+    pause: w + 0.5,
+  }
+}
+export function shots(trials) {
+  return [
+    touch('short', 0, '长枪短握', '贴身遇盾', 0.39, 1.1, 2.65, -0.25, 0.22),
+    touch('packed', 4, '密阵出枪', '前排盾间的枪路', 0.49, 1.13, 3.05, -0.33, 0.94),
+    touch('lane', 4, '错列收枪', '后排长枪与友军盾沿', 0.85, 1.2, 3.8, -0.63, 0.89, { post: 9, speed: 0.21 }),
+    touch('farPike', 0, '长枪远刺', '展臂、回腕与收势', 0.72, 1.1, 4.72, -0.13, 0.24, {
+      post: 9,
+      speed: 0.22,
+    }),
+    touch('trading', 2, '直剑互砍', '蓝方切入与回刃', 0.62, 1.18, 2.33, 0.12, 0.39, { sword: true }),
+    touch('front', 0, '举盾格挡', '剑锋绕盾与回弹', 0.71, 1.17, 2.45, -0.39, 0.32, { sword: true }),
+    touch('lateHeavy', 3, '受击出枪', '已发力的长枪保持去向', 0.94, 1.15, 3.47, -0.38, 0.45, { post: 8 }),
+    release('bowMove', 0, '步弓跑停', 26, 1.39),
+    release('rideRight', 1, '向右骑射', 13, 2.13, 0.08),
+    release('kite', 0, '移动骑射', 13, 2.18, -0.17),
+    {
+      key: 'horseSide',
+      id: 0,
+      title: '侧向接战',
+      subtitle: '骑枪判定刚开启',
+      lance: true,
+      open: true,
+      x: 1.94,
+      y: 1.57,
+      width: 4.3,
+      az: -0.18,
+      el: 0.26,
+      pre: 4,
+      post: 5,
+      speed: 0.15,
+      label: '判定开启',
+    },
+    {
+      key: 'rideThrough',
+      id: 0,
+      title: '斜向穿越',
+      subtitle: '转向与锁定枪尖',
+      input: passing(trials, 1),
+      lance: true,
+      open: true,
+      x: 1.9,
+      y: 1.55,
+      width: 5.84,
+      az: -0.23,
+      el: 0.62,
+      pre: 3.9,
+      post: 8,
+      speed: 0.19,
+      label: '判定开启',
+    },
+    {
+      key: 'point',
+      id: 0,
+      title: '低速骑枪',
+      subtitle: '握枪手与马颈近景',
+      lance: true,
+      wrist: true,
+      x: 0.36,
+      y: 1.83,
+      width: 2.55,
+      az: -0.07,
+      el: 0.44,
+      pre: 3.3,
+      post: 3.5,
+      speed: 0.105,
+      label: '首次接触',
+    },
+  ]
+}
