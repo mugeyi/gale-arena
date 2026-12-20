@@ -1,0 +1,247 @@
+{
+  "purpose": "公开示例的封存与评测流程回归，不计入外部盲测",
+  "source": "f010346ff62ac23cb40ebe136b24653d86285c7d",
+  "command": "node ../test.mjs ../screen2 --full",
+  "GALE_WORKERS": 4,
+  "inputs": [
+    "example.json",
+    "wheel-plan.json"
+  ],
+  "files": {
+    "evaluate.mjs": "f8f1cb9c724c61baeb02a9aa81581fc10cb3002a8d7f3998c498fab1d95fa4db",
+    "trace.mjs": "1ce4a5f7c5c5e6ab3802252fe9796c0c436f742a256f32e57c1d088c20732fc2",
+    "test.mjs": "3785bc94e9b21024548ee6aa8be1ceb5e4616e58c38498cfb4d7c287374b4080"
+  },
+  "quick": {
+    "pairs": 2,
+    "battles": 4,
+    "seed": 382,
+    "verified": [
+      {
+        "file": "cup-1-2-standard.json",
+        "ids": [
+          1,
+          2
+        ],
+        "sha256": "7f422b1d81bdc8c87a710c618828862cddb3b293baccd34cc2d588ad9de071ca",
+        "pairs": 1
+      },
+      {
+        "file": "cup-1-2-slopes.json",
+        "ids": [
+          1,
+          2
+        ],
+        "sha256": "3344bf42942bd97496640c600ce54b7a42fcfd2f6f18767bdf727bbbd910100f",
+        "pairs": 1
+      }
+    ]
+  },
+  "summary": {
+    "script": "f8f1cb9c724c61baeb02a9aa81581fc10cb3002a8d7f3998c498fab1d95fa4db",
+    "zip": "085812ce7f22d8e29d898e0628d17648fb5ddc20a302ed06fa9e8b284d7684fe",
+    "manifestHash": "e486d88d38bdd123a2c54bb6dffad7e68cc73c6f8b5487f32ad56c35f92b1ea1",
+    "engine": "2c5b482c66b6f468357da408736cd8b1963433ca5b729f53a1007e684a160b94",
+    "runtime": [
+      "v26.14.0",
+      "win32",
+      "x64"
+    ],
+    "protocol": {
+      "format": "gale-cup/8",
+      "api": "gale-plan/8",
+      "rules": "gale-m4/4"
+    },
+    "mode": "run",
+    "lock": "75343b6ccba9f6a7d0b7b0be8b4f487c7b66ce5b8de79d38f81b05f8f35df1b0",
+    "players": [
+      {
+        "name": "近卫斜阵",
+        "cost": 550,
+        "budget": 262144,
+        "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+        "sha256": "d6c3ca86363cb8d712bf842923303aa952cb4c3444b40f9685c9fbc22e07bc09"
+      },
+      {
+        "name": "双翼·斜退",
+        "cost": 9058,
+        "budget": 262144,
+        "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b",
+        "sha256": "3fba1cd38acb72c3bf89ba76d6acf645ca59e5b6f041ad9c59c88948eb44e3ba"
+      }
+    ],
+    "seeds": [
+      2783917517,
+      3984260016,
+      1046602693
+    ],
+    "fields": [
+      "standard",
+      "infantry",
+      "mounted",
+      "bows",
+      "line",
+      "mixed"
+    ],
+    "pairs": 36,
+    "battles": 72,
+    "reports": [
+      {
+        "file": "cup-1-2-standard.json",
+        "ids": [
+          1,
+          2
+        ],
+        "sha256": "13536d1dfb40cd5efda12a6b3fc876420fc28044d7c6e240da90429d5c40d024",
+        "pairs": 18
+      },
+      {
+        "file": "cup-1-2-slopes.json",
+        "ids": [
+          1,
+          2
+        ],
+        "sha256": "ea77c2fcca0a6f29c2fce380c8594d6001903a1d8c3a4f6777d1c486dcae7061",
+        "pairs": 18
+      }
+    ],
+    "table": [
+      {
+        "id": "b3e955e86492f688dfbd6e3a5b2ccd3ce96ee256785c5fc60ff5d432f52da29b",
+        "name": "双翼·斜退",
+        "win": 24,
+        "draw": 6,
+        "loss": 6,
+        "points": 78,
+        "byField": {
+          "standard": {
+            "win": 3,
+            "draw": 2,
+            "loss": 1,
+            "points": 11
+          },
+          "infantry": {
+            "win": 4,
+            "draw": 0,
+            "loss": 2,
+            "points": 12
+          },
+          "mounted": {
+            "win": 6,
+            "draw": 0,
+            "loss": 0,
+            "points": 18
+          },
+          "bows": {
+            "win": 5,
+            "draw": 1,
+            "loss": 0,
+            "points": 16
+          },
+          "line": {
+            "win": 0,
+            "draw": 3,
+            "loss": 3,
+            "points": 3
+          },
+          "mixed": {
+            "win": 6,
+            "draw": 0,
+            "loss": 0,
+            "points": 18
+          }
+        },
+        "byTerrain": {
+          "standard": {
+            "win": 12,
+            "draw": 2,
+            "loss": 4,
+            "points": 38
+          },
+          "slopes": {
+            "win": 12,
+            "draw": 4,
+            "loss": 2,
+            "points": 40
+          }
+        },
+        "byOpponent": {
+          "1": {
+            "win": 24,
+            "draw": 6,
+            "loss": 6,
+            "points": 78
+          }
+        }
+      },
+      {
+        "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+        "name": "近卫斜阵",
+        "win": 6,
+        "draw": 6,
+        "loss": 24,
+        "points": 24,
+        "byField": {
+          "standard": {
+            "win": 1,
+            "draw": 2,
+            "loss": 3,
+            "points": 5
+          },
+          "infantry": {
+            "win": 2,
+            "draw": 0,
+            "loss": 4,
+            "points": 6
+          },
+          "mounted": {
+            "win": 0,
+            "draw": 0,
+            "loss": 6,
+            "points": 0
+          },
+          "bows": {
+            "win": 0,
+            "draw": 1,
+            "loss": 5,
+            "points": 1
+          },
+          "line": {
+            "win": 3,
+            "draw": 3,
+            "loss": 0,
+            "points": 12
+          },
+          "mixed": {
+            "win": 0,
+            "draw": 0,
+            "loss": 6,
+            "points": 0
+          }
+        },
+        "byTerrain": {
+          "standard": {
+            "win": 4,
+            "draw": 2,
+            "loss": 12,
+            "points": 14
+          },
+          "slopes": {
+            "win": 2,
+            "draw": 4,
+            "loss": 12,
+            "points": 10
+          }
+        },
+        "byOpponent": {
+          "2": {
+            "win": 6,
+            "draw": 6,
+            "loss": 24,
+            "points": 24
+          }
+        }
+      }
+    ]
+  }
+}
