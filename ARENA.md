@@ -10,13 +10,15 @@
 
 原 M4.2 已完成多排转向换排、定点守位并队、连续转向回正和步行局部绕行。局部路线受通行空间限制，步行正向行军也可能改变。详见 [STRATEGY.md](STRATEGY.md)。单场 v11、扩展容量 v12、战术状态 v13、算法状态 v14、协同状态 v15、扩容 v16 和个人战果 v17 从第 0 步起保存 `combatVersion: 2` 与 `movementVersion: 1`，导入先复算，再按本场规则续演。主工程和新包拒绝 v2–v10 及缺少版本标记的中途文件。
 
-赛事文件与单场战报分开识别。`gale-cup/11` 只接受 `gale-plan/11` 与 `gale-m4/4` 的组合，使用战斗 V2。战斗 V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 均按原上限与计费复算，均不能使用 planner。cup/8 配 plan/8 可用原算法指令。cup/9 配 plan/9 增加 `planner.coordination`。显式声明 `planner.capacity` 需要 cup/10 或更高版本，cup/10 配 plan/10 仍可复算。[个人战果](V32.md)需要 cup/11。使用新能力请从当前六份赛程起步。旧赛事 cup/1–4 请在隔离的旧环境复算。最近一代旧赛事的标识为 `gale-cup/4`、`gale-plan/5`、`gale-m4/3`。旧版 Gale-Strategy-Kit.zip 与 M42-r2 共用这三个历史标识。赛事不包含单场移动版本，策略指纹只覆盖策略内容。相同标识不能证明新旧内核一致。现行 verify 会复算整份赛事并拒绝不一致结果，即使一致也不能反推来源。封存成绩请用生成时的包复算，保留原 ZIP 和成绩。新比较应统一使用本版，并将 KIT-MANIFEST.json 和运行时版本与赛事一起保存。不要合并两个版本的成绩。
+赛事文件与单场战报分开识别。`gale-cup/11` 只接受 `gale-plan/11` 与 `gale-m4/4` 的组合，使用战斗 V2。战斗 V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 均按原上限与计费复算，均不能使用 planner。cup/8 配 plan/8 可用原算法指令。cup/9 配 plan/9 增加 `planner.coordination`。显式声明 `planner.capacity` 需要 cup/10 或更高版本，cup/10 配 plan/10 仍可复算。[个人战果](V32.md)需要 cup/11。使用新能力请从主工程赛程或独立包 examples/benchmark.json起步。旧赛事 cup/1–4 请在隔离的旧环境复算。最近一代旧赛事的标识为 `gale-cup/4`、`gale-plan/5`、`gale-m4/3`。旧版 Gale-Strategy-Kit.zip 与 M42-r2 共用这三个历史标识。赛事不包含单场移动版本，策略指纹只覆盖策略内容。相同标识不能证明新旧内核一致。现行 verify 会复算整份赛事并拒绝不一致结果，即使一致也不能反推来源。封存成绩请用生成时的包复算，保留原 ZIP 和成绩。新比较应统一使用本版，并将 KIT-MANIFEST.json 和运行时版本与赛事一起保存。不要合并两个版本的成绩。
 
 ## 给策略作者
 
-将 [STRATEGY.md](STRATEGY.md) 和下面这段任务交给各位作者。如需本地自测，可给同一份 Gale-Strategy-Kit-v30-CombatV2-r1.zip。开发包包含命令行模拟器及公开示例，不含网页。使用 Node.js 24.2 或更高版本，无需安装依赖。实测 Node 26.14.0。
+将 [STRATEGY.md](STRATEGY.md) 和下面这段任务交给各位作者。如需本地自测，可给同一份 Gale-Strategy-Kit-v34-CombatV2-r1.zip。开发包包含命令行模拟器及公开示例，不含网页。使用 Node.js 24.2 或更高版本，无需安装依赖。实测 Node 26.14.0。
 
-> 请按照附带的策略接口 v10 独立设计一套《将弈》指挥策略。比赛地图为《长风隘》（Gale Pass）。只交付一份 UTF-8 JSON，不要附带可执行代码。使用全新名称。考虑六套满编编制和标准、坡地两种规则。主帅和骑兵均可失马，失马生还者起身后保留原身份，仍可单独受令。对手与正式种子未知。目标是循环赛累计积分最大化。每组同编制同种子换边，胜 3 分、平 1 分、负 0 分。双方均可用相同的公开观测和算法预算。可用 [v30 路径搜索、多人匹配和预测样例](V30.md)，参考 [v29 战术计算库和候补](V29.md)，也可从 [巡隙合击](strategy/search.source.json)了解全军搜索与逐人选令，最终交付编译后的文件。可以使用 [AI 作者工具](AUTHORING.md) 离线编译与调试。请自行检查优先级、主帅命令和兜底规则。
+> 请按照附带的策略接口 v11 独立设计一套《将弈》指挥策略。比赛地图为《长风隘》（Gale Pass）。只交付一份 UTF-8 JSON，不要附带可执行代码。使用全新名称。考虑六套满编编制和标准、坡地两种规则。主帅和骑兵均可失马，失马生还者起身后保留原身份，仍可单独受令。对手与正式种子未知。目标是循环赛累计积分最大化。每组同编制同种子换边，胜 3 分、平 1 分、负 0 分。双方均可用相同的公开观测和算法预算。可用包内 TOOLS.md 查阅搜索、协同与预测示例，或从 examples/search.source.json 了解全军搜索与逐人选令。交付前用 node strategy.js check 核验正式文件。请自行检查优先级、主帅命令和兜底规则。
+
+以下路径均指主工程。独立包请从 examples/basic.json 开始，详见[快速开始](KIT.md)。
 
 - 起步可复制 example.json、[失马编组示例](mount-plan.json)、[弓兵换装示例](bow-plan.json)、[枪骑偏好示例](ride-plan.json)或[接敌时机示例](ride-initiative.json)。[双翼·斜退](wheel-plan.json)与编号 1 的开局相同，仅为骑乘枪骑增加有限时长的脱离命令。完整程序、条件、观测、编组和限制见 STRATEGY.md。注册只接收 name、rules 和可选的 program、unitProgram、planner。单份文件上限 131072 字节，有 planner 时为 524288 字节。检查文件会显示静态成本与 SHA-256 指纹。
 - 内置编号 0 至 11 为铁壁推进、双翼奔袭、诱敌回射、游阵应变、纵深反击、机动补位、择机增援、侧翼重整、步骑轮换、依阵回射、盾枪合阵、审势合阵。
@@ -33,7 +35,7 @@
 
 ## 命令行
 
-在本目录或开发包解压目录运行。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
+在主工程根目录运行。V34 独立包改用 node strategy.js cup，空赛程位于 examples/benchmark.json。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
 
 ```powershell
 node cup.js check example.json trend.json
@@ -56,7 +58,7 @@ node cup.js replay my-cup.json 1 my-match.json --swap
 }
 ```
 
-上面是 V2 自定义赛程。可直接执行 `node cup.js run cup-v2.json v2-local.json` 跑一组内置换边赛。六份随包赛程均使用 V2。执行 `node cup.js run cup-demo.json demo-local.json example.json trend.json` 可运行 36 组。限制为 2 至 16 位选手、1 至 64 个不重复的 uint32 种子、1 至 6 个互异编制，每次最多 2048 组。标准和坡地分别建赛。建议先公开训练用种子，正式对比前锁定策略指纹和赛程，再用未参与调参的多批种子检验。不同赛程的总积分不可直接比较。
+上面是 V2 自定义赛程。可直接执行 `node cup.js run cup-v2.json v2-local.json` 跑一组内置换边赛。主工程六份赛程均使用 V2。执行 `node cup.js run cup-demo.json demo-local.json example.json trend.json` 可运行 36 组。限制为 2 至 16 位选手、1 至 64 个不重复的 uint32 种子、1 至 6 个互异编制，每次最多 2048 组。标准和坡地分别建赛。建议先公开训练用种子，正式对比前锁定策略指纹和赛程，再用未参与调参的多批种子检验。不同赛程的总积分不可直接比较。
 
 ### V2 人马三方赛
 

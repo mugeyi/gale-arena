@@ -1,9 +1,11 @@
+param([ValidateSet('core','arena','research')][string]$Kind = 'core', [string]$ArchiveDir = '')
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 $folder = Join-Path $PSScriptRoot ('.work/kit-' + [guid]::NewGuid().ToString('N'))
 try {
   New-Item -ItemType Directory -Path $folder | Out-Null
-  $name = & node ./kit-manifest.mjs $folder
+  if ($Kind -eq 'research' -and !$ArchiveDir) { throw "Specify -ArchiveDir pointing to the released V30 challenge folder" }
+  $name = & node ./kit-manifest.mjs $folder $Kind $ArchiveDir
   if ($LASTEXITCODE -ne 0 -or $name -notmatch '^Gale-Strategy-Kit-v[\w-]+\.zip$') { throw 'Kit manifest failed' }
   $output = Join-Path $PSScriptRoot $name
   if (Test-Path -LiteralPath $output) { throw "Already exists: $name. Verify it or choose a new revision." }

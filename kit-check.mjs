@@ -22,7 +22,8 @@ const run = (...args) =>
   })
 try {
   assert(!dir.startsWith(resolve('.') + '\\'))
-  const files = [...Object.keys(manifest.files), 'KIT-MANIFEST.json', 'package.json'].sort()
+  const shipped = { ...manifest.files, ...manifest.resources }
+  const files = [...Object.keys(shipped), 'KIT-MANIFEST.json'].sort()
   const zip = resolve(name)
   const names = execFileSync('tar.exe', ['-tf', zip], { encoding: 'utf8' }).trim().split(/\r?\n/)
   assert.deepEqual(
@@ -56,7 +57,7 @@ try {
     [manifest.format, manifest.api, manifest.rules],
     ['gale-cup/11', 'gale-plan/11', 'gale-m4/4'],
   )
-  for (const [f, digest] of Object.entries(manifest.files))
+  for (const [f, digest] of Object.entries(shipped))
     assert.equal(sha(readFileSync(join(dir, f))), digest, f)
   assert.deepEqual([manifest.extendedReportVersion, manifest.tacticalReportVersion], [12, 13])
   assert.equal(manifest.plannerReportVersion, 14)
@@ -64,7 +65,7 @@ try {
   assert.equal(manifest.expandedReportVersion, 16)
   assert.equal(manifest.feedbackReportVersion, 17)
   const schedules = []
-  for (const f of Object.keys(manifest.files)) {
+  for (const f of Object.keys(manifest.resources)) {
     assert(!/^(classic\.js|mount-contact\.js|history\/|combat-lab\/|baseline-)/.test(f), f)
     if (!f.endsWith('.json') || f.endsWith('.source.json') || Array.isArray(local(f).rules))
       continue
@@ -72,9 +73,12 @@ try {
     assert.deepEqual([format, api, rules], [manifest.format, manifest.api, manifest.rules], f)
     schedules.push(f)
   }
-  assert.equal(schedules.length, 6)
+  assert.deepEqual(schedules, ['examples/benchmark.json'])
+  // Extra fixtures supplied by the test harness, never shipped as runtime dependencies.
+  for (const f of ['cup-v2.json', 'trend.json'])
+    writeFileSync(join(dir, f), readFileSync(f), { flag: 'wx' })
   assert.throws(
-    () => run('cup.js', 'run', resolve('history/schedules/mount-cup.json'), 'old.json'),
+    () => run('strategy.js', 'cup', 'run', resolve('history/schedules/mount-cup.json'), 'old.json'),
     /历史赛事/,
   )
   assert.throws(
@@ -82,12 +86,15 @@ try {
       run(
         '--input-type=module',
         '-e',
-        "import {restore} from './replay.js'; import {readFileSync} from 'node:fs'; restore(JSON.parse(readFileSync(process.argv[1])))",
+        "import {restore} from './engine/replay.js'; import {readFileSync} from 'node:fs'; restore(JSON.parse(readFileSync(process.argv[1])))",
         resolve('mounts-v24/replay-17.json'),
       ),
     /历史战报/,
   )
-  assert.throws(() => run('league.js', '--v24'), /仅支持战斗 V2/)
+  assert.throws(
+    () => run('strategy.js', 'match', '--v24'),
+    (e) => e.status === 1 && /仅支持战斗 V2/.test(JSON.parse(e.stdout).error),
+  )
   const plans = files.filter(
     (f) => f.endsWith('.json') && !f.endsWith('.source.json') && Array.isArray(local(f).rules),
   )
@@ -100,13 +107,13 @@ try {
     writeFileSync(join(dir, f), body)
     plans.push(f)
   }
-  const checked = run('cup.js', 'check', ...plans)
+  const checked = run('strategy.js', 'cup', 'check', ...plans)
   for (const f of plans) {
     const meta = await inspectPlan(parsePlan(readFileSync(join(dir, f))))
     assert(checked.includes(meta.id), f)
   }
   let examples = 0
-  for (const [, body] of readFileSync(join(dir, 'AUTHORING.md'), 'utf8').matchAll(
+  for (const [, body] of readFileSync(join(dir, 'TOOLS.md'), 'utf8').matchAll(
     /\x60{3}json\r?\n([\s\S]*?)\x60{3}/g,
   )) {
     const file = 'doc-source-' + examples++
@@ -115,7 +122,7 @@ try {
     assert.equal((await inspectPlan(local(file + '.json'))).id, result.info.id)
   }
   assert.equal(examples, 2)
-  const built = JSON.parse(run('strategy.js', 'build', 'strategy/flank.source.json', 'flank.json'))
+  const built = JSON.parse(run('strategy.js', 'build', 'examples/flank.source.json', 'flank.json'))
   const bill = JSON.parse(run('strategy.js', 'check', 'flank.json'))
   assert.equal(built.info.id, bill.id)
   assert.equal(bill.accepted, true)
@@ -127,7 +134,7 @@ try {
   assert.equal(rows[1].issued.id, 0)
   assert.equal(rows.at(-1).tick, 10)
   const template = JSON.parse(
-    run('strategy.js', 'expand', 'strategy/coordination.source.json', 'mine.source.json'),
+    run('strategy.js', 'expand', 'examples/coordination.source.json', 'mine.source.json'),
   )
   const coordination = JSON.parse(run('strategy.js', 'build', 'mine.source.json', 'team.json'))
   assert.deepEqual(template.info, coordination.info)
@@ -140,7 +147,7 @@ try {
     .split(/\r?\n/)
     .map(JSON.parse)
   assert(traced.some((r) => r.dispatch?.round > 1 && r.selection.preference.reason === 'matched'))
-  run('league.js', '17', 'team.json', '1', 'team-match.json')
+  run('strategy.js', 'match', '17', 'team.json', '1', 'team-match.json')
   assert.equal(local('team-match.json').version, 15)
   const example30 = JSON.parse(run('strategy.js', 'sample', 'route', 'route.source.json'))
   const route = JSON.parse(run('strategy.js', 'build', 'route.source.json', 'my-route.json'))
@@ -150,10 +157,10 @@ try {
     JSON.parse(run('strategy.js', 'profile', 'my-route.json', '3')).referenceMatched,
     true,
   )
-  run('league.js', '17', 'my-route.json', '1', 'route-match.json')
+  run('strategy.js', 'match', '17', 'my-route.json', '1', 'route-match.json')
   assert.equal(local('route-match.json').version, 16)
   const search = JSON.parse(
-    run('strategy.js', 'build', 'strategy/search.source.json', 'my-search.json'),
+    run('strategy.js', 'build', 'examples/search.source.json', 'my-search.json'),
   )
   assert.deepEqual(local('my-search.json'), read('p3-checks/search.json'))
   const analysis = JSON.parse(run('strategy.js', 'check', 'my-search.json'))
@@ -165,12 +172,20 @@ try {
     .map(JSON.parse)[1]
   assert.equal(order.planner.order, 2)
   assert.equal(order.planner.team['@选点'], 152)
-  run('cup.js', 'run', 'cup-v2-small.json', 'planner-cup.json', 'my-search.json', 'trend.json')
-  run('cup.js', 'verify', 'planner-cup.json')
-  run('cup.js', 'replay', 'planner-cup.json', '1', 'planner-match.json')
+  run(
+    'strategy.js',
+    'cup',
+    'run',
+    'examples/benchmark.json',
+    'planner-cup.json',
+    'my-search.json',
+    'trend.json',
+  )
+  run('strategy.js', 'cup', 'verify', 'planner-cup.json')
+  run('strategy.js', 'cup', 'replay', 'planner-cup.json', '1', 'planner-match.json')
   assert.equal(local('planner-match.json').version, 14)
   const relief = JSON.parse(
-    run('strategy.js', 'build', 'strategy/relief.source.json', 'my-relief.json'),
+    run('strategy.js', 'build', 'examples/relief.source.json', 'my-relief.json'),
   )
   assert.deepEqual(local('my-relief.json'), read('p2-checks/relief.json'))
   assert.equal(relief.info.id, JSON.parse(run('strategy.js', 'check', 'my-relief.json')).id)
@@ -180,16 +195,24 @@ try {
     .map(JSON.parse)
   assert.equal(orders[1].signals['前哨'].u0, 4)
   assert.equal(orders[1].layout.cols, 11)
-  run('league.js', '17', 'my-relief.json', '1', 'tactical.json')
+  run('strategy.js', 'match', '17', 'my-relief.json', '1', 'tactical.json')
   const tactical = local('tactical.json')
   assert.equal(tactical.version, 13)
-  const cfg = { ...read('cup-small.json'), entries: [read('example.json'), read('trend.json')] }
-  run('cup.js', 'run', 'cup-small.json', 'tiny.json', 'example.json', 'trend.json')
+  const cfg = { ...read('cup-v2-small.json'), entries: [read('example.json'), read('trend.json')] }
+  run(
+    'strategy.js',
+    'cup',
+    'run',
+    'examples/benchmark.json',
+    'tiny.json',
+    'examples/basic.json',
+    'trend.json',
+  )
   assert.deepEqual(local('tiny.json'), await tournament(cfg))
-  run('cup.js', 'verify', 'tiny.json')
-  run('cup.js', 'run', 'cup-v2.json', 'combat.json')
+  run('strategy.js', 'cup', 'verify', 'tiny.json')
+  run('strategy.js', 'cup', 'run', 'cup-v2.json', 'combat.json')
   assert.deepEqual(local('combat.json'), await tournament(read('cup-v2.json')))
-  run('cup.js', 'replay', 'combat.json', '1', 'v2.json')
+  run('strategy.js', 'cup', 'replay', 'combat.json', '1', 'v2.json')
   assert.equal(local('v2.json').version, 11)
   assert.equal(local('v2.json').combatVersion, 2)
   const results = read('combat-checks/movement.json').runs
@@ -204,8 +227,8 @@ try {
       `
      import {readFileSync} from 'node:fs'
      import {createHash} from 'node:crypto'
-     import {restore,archive} from './replay.js'
-     import {finish} from './sim.js'
+     import {restore,archive} from './engine/replay.js'
+     import {finish} from './engine/sim.js'
      const {b}=restore(JSON.parse(readFileSync('stop.json')))
      finish(b)
      console.log(createHash('sha256').update(JSON.stringify(archive(b))).digest('hex'))
@@ -213,7 +236,7 @@ try {
     ).trim()
     assert.equal(digest, hash, name + '/' + side)
   }
-  run('league.js', '17', 'example.json', 'trend.json', 'single.json')
+  run('strategy.js', 'match', '17', 'examples/basic.json', 'trend.json', 'single.json')
   const { restore } = await import('./replay.js')
   assert.deepEqual(archive(restore(local('single.json')).b), local('single.json'))
   assert.deepEqual(archive(restore(tactical).b), tactical)

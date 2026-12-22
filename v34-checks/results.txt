@@ -1,0 +1,68 @@
+> gale-pass@34.0.0 test
+> node audit-run.mjs core
+
+Checking core combat-tests.mjs
+v26.14.0 win32 49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd
+PASS V2-only imports, constructors, scheduled jobs and archive identity
+PASS simultaneous casualties, both winners, time limit precedence and inert terminal states
+PASS seed 17 golden archive, private state, contact, interception, seek, resume and tamper checks
+PASS slope mirror, 9 previews and 23 clips
+Checking core cup-tests.js
+PASS versions, input checks, fingerprints, private observations and budgets
+PASS isolated snapshots and detection of mirror divergence
+PASS timeout ties, repeatability and edited report rejection
+PASS V2 paired scoring, verification, both replay directions and static indexing
+Checking core m3-tests.js
+┌─────────┬───────┬─────────┬─────────────────────┬────────────────────┐
+│ (index) │ speed │ version │ driftPerMeter       │ worstStretch       │
+├─────────┼───────┼─────────┼─────────────────────┼────────────────────┤
+│ 0       │ 2.6   │ 18      │ 0.35158324904374183 │ null               │
+│ 1       │ 2.6   │ 19      │ 0.08000000000000064 │ 1.0939425816374502 │
+│ 2       │ 4.5   │ 18      │ 0.3085864821430829  │ null               │
+│ 3       │ 4.5   │ 19      │ 0.08000000000000024 │ 1.0729079668193648 │
+│ 4       │ 6.35  │ 18      │ 0.33201566803190113 │ null               │
+│ 5       │ 6.35  │ 19      │ 0.0800000000000006  │ 1.022976954519042  │
+└─────────┴───────┴─────────┴─────────────────────┴────────────────────┘
+PASS support slip and inverse kinematics
+PASS approach, animation contact and formation poses
+PASS 11 pre/post visual checkpoint states
+Checking core motion-tests.js
+PASS 13 clips, timing, interpolation, release and return
+PASS impact onset, grip constraint, four distinct walk phases
+PASS 40 filmed checkpoints
+Checking core compare-tests.js
+PASS setup validation, no hidden inputs or arbitrary programs
+PASS standard 173 45 0 0 [ 2104, 2104 ]
+PASS infantry 173 44 233 233 [ 2129, 1956 ]
+PASS mounted 0 41 1 154 [ 2129, 1592 ]
+PASS bows 4294967295 47 148 148 [ 1970, 2108 ]
+PASS line 5147 44 241 244 [ 1423, 1169 ]
+PASS mixed 7901 40 1 159 [ 1879, 1511 ]
+PASS all rosters, 1200 tracks, duplicate, two-way mirror checks, full terminal states and negative controls
+
+> gale-pass@34.0.0 test:kit
+> node kit-check.mjs
+
+PASS coordination expand, compile, cache, trace and v15 ea84f44f691cebf888f899a8d7124d6d5c8a8ffbf6579b5a6e368031c946561d
+PASS planner build, trace, cup and v14 387ea83c5131a774684b8da4309e46491a4c783fb045837c998d7d484019de1a
+PASS tactics build, trace, v13 match 4698067bcf9e2ad54b92f08b16b7a9c6e01bf71920991dbacb1290ac4e063b8d
+PASS 34.0.0+combat.2.1 80 files, 7 plans, 1 V2 schedules, old inputs rejected, paired cup, single match, 8 continuations
+ZIP 8f735685fa649ec91e398be462f661201b298d53bb9fc62983cba2fb015b493d engine 49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd
+
+> gale-pass@34.0.0 test:v34
+> node v34-checks/test.mjs --extras
+
+PASS core 80 files
+PASS independent resources, tamper rejection, workers, resume, review, 3 paired cups and v17
+PASS arena 9 files
+PASS research 42 files
+PASS public V27 inputs, batch schedule and optional packs
+PASS V34 .work/v34-JSdaux/evidence.json
+
+node strategy.js doctor --resources OK
+node strategy.js build examples/intercept.source.json mine.json OK
+node strategy.js check mine.json OK
+node strategy.js test mine.json trial --against 0,1 --seeds 17 --stop-after 1 false
+node strategy.js resume trial --jobs 2 true
+node strategy.js review trial 1 a:lord 0 10 --explain OK
+.work/v34-quick-KKudjH

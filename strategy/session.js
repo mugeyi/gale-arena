@@ -21,17 +21,29 @@ export function integer(text, min, max) {
   return Number(text)
 }
 
-export function environment() {
-  const root = new URL('../', import.meta.url)
+export function environment(resources = false) {
+  const modules = new URL('../', import.meta.url)
+  const packaged =
+    modules.pathname.endsWith('/engine/') &&
+    (existsSync(new URL('../KIT-MANIFEST.json', modules)) ||
+      !existsSync(new URL('package.json', modules)))
+  const root = packaged ? new URL('../', modules) : modules
   const path = new URL('KIT-MANIFEST.json', root)
   const engine = digest(sources(['cup.js', 'league.js', 'sim.js']))
   const tools = sources(['strategy.js'])
   const pkg = read(new URL('package.json', root))
   let manifest = null
-  if (existsSync(path)) {
+  if (packaged) {
+    check(existsSync(path) && pkg.name === 'gale-strategy-kit', '缺少开发包清单或包标识')
     const kit = read(path)
+    check(kit.files['strategy.js'] && kit.files['package.json'], '缺少开发包入口')
+    for (const [f, h] of Object.entries(tools))
+      check(kit.files['engine/' + f] === h, '工具清单不符 · ' + f)
     check(kit.engine === engine && kit.version === pkg.version, '开发包版本或内核不符')
-    for (const [f, h] of Object.entries(kit.files)) {
+    if (resources) check(kit.resources?.['README.md'], '缺少资料清单')
+    const entries = Object.entries(kit.files)
+    if (resources) entries.push(...Object.entries(kit.resources))
+    for (const [f, h] of entries) {
       check(
         /^(?:[\w-]+\/)*[\w.-]+$/.test(f) &&
           !f.includes('..') &&
@@ -39,9 +51,8 @@ export function environment() {
         '开发包文件不符 · ' + f,
       )
     }
-    for (const [f, h] of Object.entries(tools)) check(kit.files[f] === h, '工具清单不符 · ' + f)
     manifest = sha(readFileSync(path))
-  } else check(pkg.name !== 'gale-strategy-kit', '缺少 KIT-MANIFEST.json')
+  } else check(!resources && pkg.name !== 'gale-strategy-kit', '需要独立开发包')
   return {
     version: pkg.version,
     protocol: currentCup,

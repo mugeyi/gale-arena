@@ -82,7 +82,7 @@
 
 ## 交付包与文件边界
 
-- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v33-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
+- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v34-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。打包时将模块树原样置于 engine/，模块内的相对路径保持不变。根入口调用同一 launch。清单 files 记录运行文件，resources 记录文档和示例，doctor --resources 校验两组。研究和赛事扩展各有独立 SHA256.json，扩展不参与内核和续跑身份。ZIP 哈希和内核指纹用途不同。
 - 根目录是现行实现。`baseline-v*/` 与 [封存内核](mounts-v24/kit/) 用于对应版本的复核。无版本后缀的 `Gale-Strategy-Kit.zip` 是历史包。根目录的 `*-before.json`、`*-results.json`、`*-web.json` 及 [mounts-v24](mounts-v24/) 中的验收数据可能是回归输入。不得将这些文件当作临时缓存覆盖。
 - `.work/` 存放隔离副本。`.experiments/` 存放实验结果与断点，例如 [mount-study.js](mount-study.js)、[mount-balance.js](mount-balance.js)、[ride-parity.js](ride-parity.js) 及 [wheel-trial.js](wheel-trial.js) 的 v24 输出。共享的 `studyInputs` 纳入 `replay.js`，`studyKey` 纳入 Node 版本、上下文和依赖哈希。旧结果要按入口检查指纹。忽略规则见 [.gitignore](.gitignore)，字节与 LFS 规则见 [.gitattributes](.gitattributes)。
 
@@ -112,5 +112,6 @@
 | `npm.cmd run test:v29:crosscheck`、`node v29-checks/field.mjs` | 前者仅在内存对照候补和预算。后者在 `.experiments/v29-field-*` 下新建副本，检查两方向改瞄及非零协同表的恢复。在 v29 环境中，`node v29-checks/verify.mjs` 只读核对已记录的证据。 |
 | `npm.cmd run test:v29`、`npm.cmd run test:v29 -- --kit` | [v29 专项](v29-checks/test.mjs)在全新 `.experiments/coordination-v29-*` 中展开模块、对照规则、验证续跑、复算与换边。后者使用实际 ZIP。保留本地 v28 原包可同时验证旧输入。 |
 | `npm.cmd run test:v28`、`npm.cmd run test:v28 -- --kit` | [v28 专项检查](v28-checks/test.mjs) 在新建的 `.experiments/author-v28-*` 中写自测记录、损坏副本和结果。后者从当前 ZIP 解包运行。 |
+| `npm.cmd run test:v34` | [专项检查](v34-checks/test.mjs)在 .work/v34-* 解压、模拟删改、复算并写 evidence.json。加 `-- --extras` 检查两份扩展。 |
 | `npm.cmd run test:kit` | [kit-check.mjs](kit-check.mjs) 读取已生成的现行 ZIP，在系统临时目录解包，核对清单、示例、单场、赛事和续演，结束清理。 |
 | 单独运行 CLI | `cup.js check` 检查策略，`verify` 复算赛事，`run` 和 `replay` 独占创建指定输出。`league.js` 单局独占创建指定输出，批量分支可写 `.experiments/`。直接跑网页验收也可能写入历史目录，例如 [compare-browser.js](compare-browser.js) 会写入 `mounts-v24/compare/`。 |

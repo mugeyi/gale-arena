@@ -18,7 +18,7 @@ function read(file) {
   return parsePlan(readFileSync(file))
 }
 const usage =
-  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数或 full]\n  check 策略... | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  failures 自测目录\n  两种跟踪都支持 --explain [--radius 3] --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
+  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数或 full]\n  check 策略... | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor [--resources]\n  match 种子 赤方 蓝方 新战报 [--slopes] | cup check|run|verify|replay ...\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  failures 自测目录\n  两种跟踪都支持 --explain [--radius 3] --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
 export async function main([cmd, ...args]) {
   if (cmd === 'sample' && (args.length === 2 || args.length === 3)) {
     const [task, out, n] = args
@@ -76,7 +76,8 @@ export async function main([cmd, ...args]) {
   }
 
   if (cmd === 'failures' && args.length === 1) return emit(await failures(args[0]))
-  if (cmd === 'doctor' && !args.length) return emit(environment())
+  if (cmd === 'doctor' && (!args.length || (args.length === 1 && args[0] === '--resources')))
+    return emit(environment(args.length === 1))
   if (cmd === 'test' || cmd === 'resume') {
     const string = { type: 'string' }
     const { values, positionals: p } = parseArgs({

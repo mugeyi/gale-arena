@@ -1,8 +1,8 @@
 # 《将弈》AI 策略开发工具
 
-以 Node.js 24.2 或更新版本在开发包根目录运行。离线编写、编译、诊断和复盘均不需要第三方依赖。网页和比赛只读取[正式策略 JSON](STRATEGY.md)，编写时可选用命名源码。两种方式共用同一个校验器和战斗 V2 内核。
+以下示例在主工程根目录用 Node.js 24.2 或更新版本运行。V34 独立包的路径与命令见包内 TOOLS.md，参阅[快速开始](KIT.md)。离线编写、编译、诊断和复盘均不需要第三方依赖。网页和比赛只读取[正式策略 JSON](STRATEGY.md)，编写时可选用命名源码。两种方式共用同一个校验器和战斗 V2 内核。
 
-**v33**　[接敌窗口与拦截预判](V33.md)支持 `trace`、`review` 的 `--radius` 参数，随包附可编辑的 `strategy/intercept.source.json`。
+**v33**　[接敌窗口与拦截预判](V33.md)支持 `trace`、`review` 的 `--radius` 参数，独立包示例位于 `examples/intercept.source.json`。
 
 **v32**　[上拍个人战果与性能诊断](V32.md)支持 `planner.feedback` 和 `profile 策略 full`。参赛接口为 gale-plan/11。
 
