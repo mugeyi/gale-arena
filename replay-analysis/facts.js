@@ -59,7 +59,7 @@ function ordered(value) {
   if (!obj(value)) return value
   return Object.fromEntries(Object.keys(value).sort().map(k=>[k,ordered(value[k])]))
 }
-export async function identities(plans,path,maxRules=32,tactical=false,advanced=false,coordinated=false,expanded=false) {
+export async function identities(plans,path,maxRules=32,tactical=false,advanced=false,coordinated=false,expanded=false,feedback=false) {
   check(array(plans),path)
   return Promise.all(plans.map(async(p,i)=>{
     const ref=path+'/'+i
@@ -67,6 +67,8 @@ export async function identities(plans,path,maxRules=32,tactical=false,advanced=
       p.rules.length<=maxRules && p.rules.every(obj) && (p.program===undefined || array(p.program)),ref)
     check(!Object.hasOwn(p,'unitProgram') || (tactical && array(p.unitProgram) && p.unitProgram.length>0 && p.unitProgram.length<=(p.planner?256:64)),ref+'/unitProgram')
     check(!Object.hasOwn(p,'planner')||(advanced&&obj(p.planner)),ref+'/planner')
+    if(p.planner && Object.hasOwn(p.planner,'feedback'))
+      check(feedback && p.planner.feedback===true,ref+'/planner/feedback')
     if(p.planner && Object.hasOwn(p.planner,'capacity'))
       check(expanded && p.planner.capacity==='expanded',ref+'/planner/capacity')
     else if(p.planner) check(p.rules.length<=512,ref+'/rules')

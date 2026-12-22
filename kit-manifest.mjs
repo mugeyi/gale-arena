@@ -8,17 +8,18 @@ import {
   plannerReportVersion,
   coordinationReportVersion,
   expandedReportVersion,
+  feedbackReportVersion,
 } from './combat-v2/version.js'
 import { currentCup } from './arena.js'
 import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 
-export const name = 'Gale-Strategy-Kit-v31-CombatV2-r1.zip'
+export const name = 'Gale-Strategy-Kit-v32-CombatV2-r1.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '31.0.0+combat.2.1',
+  version: '32.0.0+combat.2.1',
   engines: { node: '>=24.2.0' },
 }
 const docs = [
@@ -30,9 +31,11 @@ const docs = [
   'V29.md',
   'V30.md',
   'V31.md',
+  'V32.md',
 ]
 const files = new Set([
   ...docs,
+  'strategy/feedback.source.json',
   'strategy/flank.source.json',
   'strategy/relief.source.json',
   'strategy/search.source.json',
@@ -67,6 +70,7 @@ export const manifest = {
   plannerReportVersion,
   coordinationReportVersion,
   expandedReportVersion,
+  feedbackReportVersion,
   movementVersion: demo.movementVersion,
   combatVersion: demo.combatVersion,
   engine: sha(JSON.stringify(engine)),

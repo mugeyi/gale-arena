@@ -154,7 +154,8 @@ while (b.tick < 135) {
 }
 const save = archive(tape.seek(103))
 assert.equal(save.version, 16)
-assert.equal(save.api, currentCup.api)
+// V16 retains its original wire contract even when the current cup advances.
+assert.equal(save.api, 'gale-plan/10')
 const resume = restore(save).b
 assert.deepEqual(archive(resume), save)
 while (resume.tick < b.tick) step(resume)

@@ -1,6 +1,6 @@
 # 《将弈》本地策略联赛
 
-当前赛事格式 `gale-cup/10`，策略接口 `gale-plan/10`，模拟规则 `gale-m4/4`。20 Hz 固定步长，每半秒一次命令。每方都可以启用 planner，默认每拍静态预算 1048576。显式启用 [expanded](V30.md) 后为 2097152。未启用 planner 时沿用 262144。无需联网、密钥或额外软件服务。
+当前赛事格式 `gale-cup/11`，策略接口 `gale-plan/11`，模拟规则 `gale-m4/4`。20 Hz 固定步长，每半秒一次命令。每方都可以启用 planner，默认每拍静态预算 1048576。显式启用 [expanded](V30.md) 后为 2097152。未启用 planner 时沿用 262144。无需联网、密钥或额外软件服务。
 
 新赛程可用旧策略，未声明的换装偏好按自动执行。单局偏好不覆盖联赛报名文件。新赛程按本版本重新计算，成绩不与旧规则混排。
 
@@ -8,9 +8,9 @@
 
 ## 现行内核与封存赛事
 
-原 M4.2 已完成多排转向换排、定点守位并队、连续转向回正和步行局部绕行。局部路线受通行空间限制，步行正向行军也可能改变。详见 [STRATEGY.md](STRATEGY.md)。单场 v11、扩展容量 v12、战术状态 v13、算法状态 v14、协同状态 v15 和扩容 v16 从第 0 步起保存 `combatVersion: 2` 与 `movementVersion: 1`，导入先复算，再按本场规则续演。主工程和新包拒绝 v2–v10 及缺少版本标记的中途文件。
+原 M4.2 已完成多排转向换排、定点守位并队、连续转向回正和步行局部绕行。局部路线受通行空间限制，步行正向行军也可能改变。详见 [STRATEGY.md](STRATEGY.md)。单场 v11、扩展容量 v12、战术状态 v13、算法状态 v14、协同状态 v15、扩容 v16 和个人战果 v17 从第 0 步起保存 `combatVersion: 2` 与 `movementVersion: 1`，导入先复算，再按本场规则续演。主工程和新包拒绝 v2–v10 及缺少版本标记的中途文件。
 
-赛事文件与单场战报分开识别。`gale-cup/10` 只接受 `gale-plan/10` 与 `gale-m4/4` 的组合，使用战斗 V2。战斗 V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 均按原上限与计费复算，均不能使用 planner。cup/8 配 plan/8 可用原算法指令。cup/9 配 plan/9 增加 `planner.coordination`。显式声明 `planner.capacity` 需要 cup/10。使用新能力请从当前六份赛程起步。旧赛事 cup/1–4 请在隔离的旧环境复算。最近一代旧赛事的标识为 `gale-cup/4`、`gale-plan/5`、`gale-m4/3`。旧版 Gale-Strategy-Kit.zip 与 M42-r2 共用这三个历史标识。赛事不包含单场移动版本，策略指纹只覆盖策略内容。相同标识不能证明新旧内核一致。现行 verify 会复算整份赛事并拒绝不一致结果，即使一致也不能反推来源。封存成绩请用生成时的包复算，保留原 ZIP 和成绩。新比较应统一使用本版，并将 KIT-MANIFEST.json 和运行时版本与赛事一起保存。不要合并两个版本的成绩。
+赛事文件与单场战报分开识别。`gale-cup/11` 只接受 `gale-plan/11` 与 `gale-m4/4` 的组合，使用战斗 V2。战斗 V2 的 cup/5 配 plan/5、cup/6 配 plan/6、cup/7 配 plan/7 均按原上限与计费复算，均不能使用 planner。cup/8 配 plan/8 可用原算法指令。cup/9 配 plan/9 增加 `planner.coordination`。显式声明 `planner.capacity` 需要 cup/10 或更高版本，cup/10 配 plan/10 仍可复算。[个人战果](V32.md)需要 cup/11。使用新能力请从当前六份赛程起步。旧赛事 cup/1–4 请在隔离的旧环境复算。最近一代旧赛事的标识为 `gale-cup/4`、`gale-plan/5`、`gale-m4/3`。旧版 Gale-Strategy-Kit.zip 与 M42-r2 共用这三个历史标识。赛事不包含单场移动版本，策略指纹只覆盖策略内容。相同标识不能证明新旧内核一致。现行 verify 会复算整份赛事并拒绝不一致结果，即使一致也不能反推来源。封存成绩请用生成时的包复算，保留原 ZIP 和成绩。新比较应统一使用本版，并将 KIT-MANIFEST.json 和运行时版本与赛事一起保存。不要合并两个版本的成绩。
 
 ## 给策略作者
 
@@ -46,8 +46,8 @@ node cup.js replay my-cup.json 1 my-match.json --swap
 
 ```json
 {
-  "format":"gale-cup/10",
-  "api":"gale-plan/10",
+  "format":"gale-cup/11",
+  "api":"gale-plan/11",
   "rules":"gale-m4/4",
   "entries":[0,1],
   "fields":["standard","mixed"],

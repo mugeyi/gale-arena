@@ -31,7 +31,13 @@ function cli(...args) {
     .map((x) => JSON.parse(x))
 }
 const env = cli('doctor')[0]
-assert.equal(env.engine, 'ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d')
+// Keep the original V31 engine pinned when using its archived ZIP.
+if (env.version.startsWith('31.'))
+  assert.equal(env.engine, 'ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d')
+else {
+  assert.equal(env.version, '32.0.0')
+  assert.equal(env.engine, (await import('../kit-manifest.mjs')).manifest.engine)
+}
 const base = { name: '观测对照', rules: [{ group: '*', mode: 'attack' }] }
 function save(name, p) {
   const file = join(dir, name + '.json')

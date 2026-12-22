@@ -33,15 +33,20 @@ export function declarations(code) {
       typeof code === 'object' &&
       !Array.isArray(code) &&
       Object.keys(code).every((k) =>
-        ['tables', 'team', 'unit', 'coordination', 'capacity'].includes(k),
+        ['tables', 'team', 'unit', 'coordination', 'capacity', 'feedback'].includes(k),
       ),
     'planner',
-    '只允许 tables、team、unit、coordination、capacity',
+    '只允许 tables、team、unit、coordination、capacity、feedback',
   )
   valid(
     !Object.hasOwn(code, 'capacity') || code.capacity === 'expanded',
     'planner.capacity',
     '只能声明 expanded',
+  )
+  valid(
+    !Object.hasOwn(code, 'feedback') || code.feedback === true,
+    'planner.feedback',
+    '仅可显式声明 true',
   )
   const limits = profile({ planner: code })
   const tables = new Set()

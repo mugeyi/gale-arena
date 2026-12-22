@@ -126,7 +126,11 @@ export async function compile(source, { optimize = true } = {}) {
     check(advanced && typeof source.cache === 'boolean', 'cache 仅限算法源码且应为布尔值')
   const limits = advanced ? profile({ planner: source.planner ?? {} }) : profile()
   if (advanced && 'planner' in source)
-    keys(source.planner, ['team', 'unit', 'tables', 'coordination', 'capacity'], 'planner')
+    keys(
+      source.planner,
+      ['team', 'unit', 'tables', 'coordination', 'capacity', 'feedback'],
+      'planner',
+    )
   const { functions = {}, modules = {}, program = [], rules } = source
   check(
     object(functions) && object(modules) && Array.isArray(rules) && Array.isArray(program),
@@ -255,6 +259,7 @@ export async function compile(source, { optimize = true } = {}) {
   if (advanced) {
     const code = source.planner ?? {}
     plan.planner = {}
+    if ('feedback' in code) plan.planner.feedback = code.feedback
     if ('capacity' in code) plan.planner.capacity = code.capacity
     if ('coordination' in code) plan.planner.coordination = structuredClone(code.coordination)
     if ('tables' in code) plan.planner.tables = structuredClone(code.tables)

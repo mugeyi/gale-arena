@@ -54,7 +54,7 @@ try {
   )
   assert.deepEqual(
     [manifest.format, manifest.api, manifest.rules],
-    ['gale-cup/10', 'gale-plan/10', 'gale-m4/4'],
+    ['gale-cup/11', 'gale-plan/11', 'gale-m4/4'],
   )
   for (const [f, digest] of Object.entries(manifest.files))
     assert.equal(sha(readFileSync(join(dir, f))), digest, f)
@@ -62,6 +62,7 @@ try {
   assert.equal(manifest.plannerReportVersion, 14)
   assert.equal(manifest.coordinationReportVersion, 15)
   assert.equal(manifest.expandedReportVersion, 16)
+  assert.equal(manifest.feedbackReportVersion, 17)
   const schedules = []
   for (const f of Object.keys(manifest.files)) {
     assert(!/^(classic\.js|mount-contact\.js|history\/|combat-lab\/|baseline-)/.test(f), f)

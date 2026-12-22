@@ -32,9 +32,15 @@ export const coordinationCup = Object.freeze({
   rules: 'gale-m4/4',
 })
 export const expandedReportVersion = 16
-export const currentCup = Object.freeze({
+export const expandedCup = Object.freeze({
   format: 'gale-cup/10',
   api: 'gale-plan/10',
+  rules: 'gale-m4/4',
+})
+export const feedbackReportVersion = 17
+export const currentCup = Object.freeze({
+  format: 'gale-cup/11',
+  api: 'gale-plan/11',
   rules: 'gale-m4/4',
 })
 // Read-only names used by the original acceptance harness.

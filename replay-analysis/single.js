@@ -57,14 +57,15 @@ function background(range,u,rows,events){
 }
 export async function single(f){
   const {version,movementVersion,ruleset,plans,units,mounts,tick,result,seed,slopes,counts,memory,arrows}=f
-  const expanded=version===16
+  const feedback=version===17
+  const expanded=feedback||version===16
   const coordinated=expanded||version===15
   const advanced=coordinated||version===14
   const tactical=advanced||version===13
   const extended=version===12||tactical
   const current=version===11||extended
-  check(expanded?f.api==='gale-plan/10':coordinated?f.api==='gale-plan/9':advanced?f.api==='gale-plan/8':tactical?f.api==='gale-plan/7':extended?f.api==='gale-plan/6':!Object.hasOwn(f,'api'),'/api','策略版本不符')
-  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 至 v16 或历史 v10、ruleset 63')
+  check(feedback?f.api==='gale-plan/11':expanded?f.api==='gale-plan/10':coordinated?f.api==='gale-plan/9':advanced?f.api==='gale-plan/8':tactical?f.api==='gale-plan/7':extended?f.api==='gale-plan/6':!Object.hasOwn(f,'api'),'/api','策略版本不符')
+  check((current||version===10)&&ruleset===63,'/version','只接受正式 v11 至 v17 或历史 v10、ruleset 63')
   check(current ? f.combatVersion===2 : !Object.hasOwn(f,'combatVersion'),'/combatVersion','战斗版本不符')
   check(!Object.hasOwn(f,'trial')&&!Object.hasOwn(f,'notes'),'/version','不接受实验或轨迹文件')
   check(movementVersion===1||(!current&&movementVersion===undefined),'/movementVersion','未知移动版本')
@@ -76,8 +77,11 @@ export async function single(f){
   }
   check(!flags.rankReturn||flags.rankTurns,'/rankReturn')
   check(array(plans,2),'/plans')
-  const players=await identities(plans,'/plans',expanded?2048:advanced?512:extended?128:32,tactical,advanced,coordinated,expanded)
-  check(expanded===plans.some(p=>p.planner?.capacity==='expanded'),'/plans','扩容策略版本不符')
+  const players=await identities(plans,'/plans',expanded?2048:advanced?512:extended?128:32,tactical,advanced,coordinated,expanded,feedback)
+  check(feedback===plans.some(p=>p.planner?.feedback===true),'/plans','战果策略版本不符')
+  check(feedback===Object.hasOwn(f,'credit'),'/credit')
+  if(feedback) check(array(f.credit,units?.length)&&f.credit.every(r=>obj(r)&&int(r.lastDamage)&&int(r.lastHorseDamage)&&int(r.lastHits)),'/credit')
+  if(!feedback) check(expanded===plans.some(p=>p.planner?.capacity==='expanded'),'/plans','扩容策略版本不符')
   if(!expanded) check(coordinated===plans.some(p=>!!p.planner?.coordination),'/plans','协同策略版本不符')
   roster(f)
   check(array(memory,2)&&memory.every(r=>array(r,extended?64:16)&&r.every(numeric)),'/memory')
@@ -141,7 +145,7 @@ export async function single(f){
     id,idx,j,k,role:roles[k],team,mount:mount??na,hp,dead,savedTick:tick,ref:'/units/'+id
   }))
   const snapshots=mounts.map(m=>gesture(m,units))
-  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory,...(tactical?{tactics:f.tactics}:{}),...(advanced?{tables:f.tables}:{}),firstZero:log.firstZero}
+  const saved={phase:tick?'X':'initial',tick,units,mounts,arrows,memory,...(tactical?{tactics:f.tactics}:{}),...(advanced?{tables:f.tables}:{}),...(feedback?{credit:f.credit}:{}),firstZero:log.firstZero}
   return {kind:'match',info,read(view,q){
     for(const k of ['unit','attacker','victim']) if(q[k]!==undefined) check(int(q[k],units.length-1),k,'人员编号越界')
     if(view==='summary') return {level:'L1',sides}

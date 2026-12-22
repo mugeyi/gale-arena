@@ -1,0 +1,166 @@
+{
+  "base": "43afbf54eff38e45bd6059eafc419e63af8dca60",
+  "root": {
+    "version": "32.0.0",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "781657c2c9f2c2fead4d17715b8d64581967393da0b360392085c641a192a0c8",
+    "tools": "66430a4185501b04c7725fc02a28b1bd7d6d7604a7d7a25ced5bc5144631c50e",
+    "manifest": null,
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "env": {
+    "version": "32.0.0+combat.2.1",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "781657c2c9f2c2fead4d17715b8d64581967393da0b360392085c641a192a0c8",
+    "tools": "66430a4185501b04c7725fc02a28b1bd7d6d7604a7d7a25ced5bc5144631c50e",
+    "manifest": "4e61ca9559b2e0fa150a8bba4416416cdd8cda1ccaac64eba08d906c079f968f",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "zip": "acaed31fc1bf811b1e300f80744dce9974e86c01b3a262a052930620e4c9b5e3",
+  "battle": {
+    "total": 8028,
+    "horse": 1328,
+    "fullShots": 668,
+    "late": 112,
+    "beats": 227,
+    "tick": 2267,
+    "state": "7582a59feb702e39a5a3194d19ebb064b75aac59195118f893a3ad1f553eaf22",
+    "events": "c3d734d82bcf3e90ea0b7e9d43c64f7a1497b23c0103af8b9afc53cea1698090"
+  },
+  "pair": [
+    {
+      "state": "eac078e6fe02c92d230d3784f2d7187ab64c875e13a3653eec732631f8ecc635",
+      "events": "e2f8a70b02b2dda6b91c076e7a57283538a0f342dc9bb19bf1e5510669b1c3b1"
+    },
+    {
+      "state": "481283282551b68d94f6f511eb093409b6bda68064eee45351d500b5063d8b78",
+      "events": "eaddb482b35253e8c3ebbd600aa8de3adc7b57b9694d16b3e52dc5f79272d787"
+    }
+  ],
+  "performance": {
+    "before": {
+      "version": "31.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/10",
+        "api": "gale-plan/10",
+        "rules": "gale-m4/4"
+      },
+      "engine": "ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d",
+      "tools": "bb16abe6ae7a561a8dc03ae3dd587951df943bf4b513ea79e9490290d72205ab",
+      "manifest": "e3cff00a7797fdf134f620da952a39ff629674b717d310cecd941f1febd19cee",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "now": {
+      "version": "32.0.0",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "781657c2c9f2c2fead4d17715b8d64581967393da0b360392085c641a192a0c8",
+      "tools": "66430a4185501b04c7725fc02a28b1bd7d6d7604a7d7a25ced5bc5144631c50e",
+      "manifest": null,
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "previous": {
+      "full": {
+        "n": 163,
+        "median": 11.659699999999248,
+        "p95": 39.19830000000002
+      },
+      "opening": {
+        "n": 24,
+        "median": 34.134500000000116,
+        "p95": 55.26970000000006
+      },
+      "heap": 77597872,
+      "state": "dec56c6ad66502dc8a63619854908764d1c5693dc3bd008716f20e4f934f7c73"
+    },
+    "normal": {
+      "full": {
+        "n": 163,
+        "median": 4.416,
+        "p95": 14.576
+      },
+      "opening": {
+        "n": 24,
+        "median": 12.195,
+        "p95": 15.504
+      },
+      "traced": {
+        "n": 163,
+        "median": 11.153,
+        "p95": 34.763
+      },
+      "tracedOpening": {
+        "n": 24,
+        "median": 33.159,
+        "p95": 44.414
+      },
+      "heap": 109200848,
+      "state": "dec56c6ad66502dc8a63619854908764d1c5693dc3bd008716f20e4f934f7c73",
+      "cost": 377026,
+      "terminal": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1629
+      }
+    },
+    "expanded": {
+      "full": {
+        "n": 163,
+        "median": 4.493,
+        "p95": 13.229
+      },
+      "opening": {
+        "n": 24,
+        "median": 11.82,
+        "p95": 13.229
+      },
+      "traced": {
+        "n": 163,
+        "median": 12.062,
+        "p95": 35.308
+      },
+      "tracedOpening": {
+        "n": 24,
+        "median": 32.352,
+        "p95": 34.879
+      },
+      "heap": 127946424,
+      "state": "6f9cdbf9585eb8d253db608cbde2ea465b208a445bf74358b36b8fb9253b7ee9",
+      "cost": 377026,
+      "terminal": {
+        "winner": -1,
+        "reason": "both",
+        "tick": 1629
+      }
+    },
+    "oldCup": [
+      {
+        "state": "ee1eb1b13ad99bf263b7b2e802e825677622a56593c1b4ff13f060dcc623c16b",
+        "events": "e768a19928e69b7a4d725d3cfaef1651c4230682798a71439be12e9a31ac0888"
+      },
+      {
+        "state": "a47830e0cdc003dd844e5efcc95fe9b07d27d56bac9b8caa0aaed7365ce05d90",
+        "events": "7769943895f53cbbdfcd1404920d2f23b3a57deca281fa439d4a3f060b00b5b0"
+      }
+    ]
+  }
+}

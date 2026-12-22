@@ -1,6 +1,7 @@
 import { limits, profile, previous, sizeError, planBytes } from './plan-limits.js'
 import {
   currentCup,
+  expandedCup,
   coordinationCup,
   plannerCup,
   tacticalCup,
@@ -22,6 +23,7 @@ function checkVersion(spec) {
     throw Error('历史赛事请在原版环境复算。本版仅支持战斗 V2。')
   const profile = [
     currentCup,
+    expandedCup,
     coordinationCup,
     plannerCup,
     tacticalCup,
@@ -105,10 +107,13 @@ async function inspect(p, api) {
   }
   check(!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(p.name), '名称含控制字符')
   const bill = meterProgram(p)
-  if (api !== currentCup.api) check(!bill.planner?.capacity, '扩容需要 gale-plan/10 与 gale-cup/10')
-  if (api !== currentCup.api && api !== coordinationCup.api)
+  if (api !== currentCup.api)
+    check(!bill.planner?.feedback, '战果反馈需要 gale-plan/11 与 gale-cup/11')
+  if (api !== currentCup.api && api !== expandedCup.api)
+    check(!bill.planner?.capacity, '扩容需要 gale-plan/10 与 gale-cup/10')
+  if (api !== currentCup.api && api !== expandedCup.api && api !== coordinationCup.api)
     check(!bill.planner?.coordination, '协同指令需要 gale-plan/9 与 gale-cup/9')
-  if (![currentCup.api, coordinationCup.api, plannerCup.api].includes(api))
+  if (![currentCup.api, expandedCup.api, coordinationCup.api, plannerCup.api].includes(api))
     check(!bill.planner, 'planner 需要 gale-plan/8 与 gale-cup/8 或以上')
   if (prior) check(bill.v5, '策略超出 gale-plan/5 的范围，请使用 gale-cup/10')
   if (api === capacityCup.api)
@@ -186,6 +191,8 @@ function run(spec, { i, j, field, seed }, swap) {
   if (spec.api !== currentCup.api)
     for (const k of [i, j]) {
       const bill = meterProgram(spec.entries[k])
+      check(!bill.planner?.feedback, '战果反馈与赛事版本不符')
+      if (spec.api === expandedCup.api) continue
       check(
         spec.api === coordinationCup.api
           ? !bill.planner?.capacity
@@ -303,6 +310,7 @@ export function mirror(a, b) {
   )
   for (const u of a.units) {
     const v = b.units[other(u.id)]
+    check(JSON.stringify(a.credit?.[u.id]) === JSON.stringify(b.credit?.[v.id]), '换边个人战果不符')
     check(
       u.hp === v.hp &&
         u.mounted === v.mounted &&

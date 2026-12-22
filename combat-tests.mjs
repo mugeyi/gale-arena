@@ -34,7 +34,12 @@ for (const f of Object.keys(modules))
   assert(!/^(classic\.js|mount-contact\.js|history\/|baseline-|combat-lab\/)/.test(f), f)
 assert.deepEqual([hz, limit], [20, 2400])
 assert.deepEqual({ format, api, rules }, currentCup)
-assert.deepEqual(currentCup, { format: 'gale-cup/10', api: 'gale-plan/10', rules: 'gale-m4/4' })
+assert.deepEqual((await import('./combat-v2/version.js')).expandedCup, {
+  format: 'gale-cup/10',
+  api: 'gale-plan/10',
+  rules: 'gale-m4/4',
+})
+assert.deepEqual(currentCup, { format: 'gale-cup/11', api: 'gale-plan/11', rules: 'gale-m4/4' })
 for (const f of ['cup-small', 'cup-demo', 'mount-cup', 'bow-cup', 'cup-v2', 'cup-v2-small']) {
   const spec = read(f + '.json')
   if (!spec.entries.length) spec.entries = [0, 1]
@@ -76,7 +81,10 @@ console.log('PASS V2-only imports, constructors, scheduled jobs and archive iden
 // Both starting distances come from the pre-cutover V2 engine. The closing
 // phase changes when the commanders meet, so use its own boundary fixture.
 const attack = { name: '进', rules: [{ group: '*', mode: 'attack' }] }
-for (const [start, distance] of [[0, 1.7], [limit - 20, 1.8]]) {
+for (const [start, distance] of [
+  [0, 1.7],
+  [limit - 20, 1.8],
+]) {
   for (const winner of [-1, 0, 1]) {
     const duel = startBattle(7, attack, attack, [0, 0, 0, 0, 0])
     duel.tick = start

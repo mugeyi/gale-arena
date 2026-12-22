@@ -98,7 +98,10 @@ export function meterProgram(p, current = true, archery = current, horses = arch
       }
       if (
         model &&
-        ((self && e === 'me.slot') ||
+        ((self &&
+          p.planner.feedback &&
+          ['me.lastDamage', 'me.lastHorseDamage', 'me.lastHits'].includes(e)) ||
+          (self && e === 'me.slot') ||
           (item && e === 'it.slot') ||
           (e.startsWith('@') && readable(model, e, self, phase)))
       )
@@ -336,6 +339,7 @@ export function meterProgram(p, current = true, archery = current, horses = arch
     planBytes(p) <= previous.bytes
   const planner = model
     ? {
+        ...(p.planner.feedback ? { feedback: true } : {}),
         ...(p.planner.capacity ? { capacity: p.planner.capacity } : {}),
         cells: model.cells,
         team: [...model.team],

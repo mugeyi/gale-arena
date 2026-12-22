@@ -1,6 +1,6 @@
 {
   "name": "gale-pass",
-  "version": "31.0.0",
+  "version": "32.0.0",
   "description": "将弈 · AI 战术竞技场 | Gale Arena · AI Tactical Arena",
   "scripts": {
     "start": "node server.js",
@@ -16,6 +16,7 @@
     "test:strategy": "node strategy-checks/test.mjs",
     "test:tactics": "node p2-checks/test.mjs",
     "test:v29:crosscheck": "node v29-checks/crosscheck.mjs",
+    "test:v32": "node v32-checks/test.mjs",
     "test:v31": "node v31-checks/test.mjs",
     "test:v30": "node v30-checks/test.mjs",
     "test:v29": "node v29-checks/test.mjs",

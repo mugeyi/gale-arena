@@ -1,0 +1,18 @@
+{
+  "source": "gale-source/2",
+  "name": "循迹追击",
+  "planner": {
+    "feedback": true,
+    "unit": [
+      "if (me.lastDamage > 0) { order(0); }",
+      "else if (me.lastHorseDamage > 0) { order(1); }",
+      "else if (me.lastHits > 0) { order(0); }",
+      "else { order(2); }"
+    ]
+  },
+  "rules": [
+    { "group": "*", "mode": "attack", "target": "lord", "ignore": 0 },
+    { "group": "*", "mode": "attack", "target": "lance" },
+    { "group": "*", "mode": "attack", "target": "weak", "targetLimit": 2 }
+  ]
+}

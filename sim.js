@@ -29,6 +29,7 @@ import {
   interruptLoadout,
   straightAcceleration,
 } from './cavalry.js'
+import { emptyCredit, recordCredit } from './combat-v2/credit.js'
 import { attach, down, recoveryLeft, unseat, recover, slide } from './mounts.js'
 import { bypass } from './bypass.js'
 import {
@@ -169,6 +170,7 @@ export function init(
     b.tactics = bills.map((bill, t) => (bill.tactical ? tacticalState(t ? other : counts) : null))
   if (bills.some((x) => x.planner))
     b.tables = accepted.map((p) => (p.planner ? tableState(p.planner) : null))
+  if (accepted.some((p) => p.planner?.feedback)) b.credit = b.units.map(emptyCredit)
   attach(b)
   if (b.plans.some((p) => p.rules.some(rankTurn))) b.rankTurns = true
   return b
@@ -247,6 +249,7 @@ function orders(b, live, trace) {
   ]
   for (let team of [0, 1]) {
     let [own, enemies] = snapshots[team]
+    if (b.plans[team].planner?.feedback) for (const u of own) Object.assign(u, b.credit[u.id])
     if (b.tables?.[team])
       for (const roster of snapshots[team]) for (const u of roster) u.slot = b.units[u.id].idx
     // A batch shares the team's immutable diagnostics. Only live, selected
@@ -777,7 +780,10 @@ export function step(b, trace) {
   assertBattle(b)
   if (b.result) return
   const live = b.units.filter((u) => u.hp > 0)
-  if (b.tick % 10 === 0) orders(b, live, trace)
+  if (b.tick % 10 === 0) {
+    orders(b, live, trace)
+    if (b.credit) b.credit = b.units.map(emptyCredit)
+  }
   b.tick++
   b.notes = []
   for (const u of live) u.braced = formed(u, live)
@@ -839,6 +845,7 @@ export function step(b, trace) {
   b.arrows = b.arrows.filter((a) => field.advance(b, live, a, hits))
   // Decide every recipient from the same post-movement snapshot. No
   // dismount, shield change or casualty can reroute the next simultaneous hit.
+  const hitStart = b.events.length
   const losses = new Map()
   for (let [u, v, kind, raw, penalty, part] of hits) {
     if (field.horsePart(part)) {
@@ -877,6 +884,7 @@ export function step(b, trace) {
       ...(kind.startsWith('charge') ? [u.approach] : penalty ? [null, penalty] : []),
     ])
   }
+  if (b.credit && b.events.length > hitStart) recordCredit(b, b.events.slice(hitStart))
   if (losses.size) {
     for (const [v, n] of losses) v.hp = Math.max(0, v.hp - n)
     for (const u of live) if (u.mounted && (!u.hp || !b.mounts[u.mount].hp)) unseat(b, u)
@@ -916,6 +924,7 @@ export function report(b) {
       tick: b.tick,
       memory: b.memory,
       ...(b.tactics ? { tactics: b.tactics } : {}),
+      ...(b.credit ? { credit: b.credit } : {}),
       ...(b.tables ? { tables: b.tables } : {}),
       decisions: b.decisions,
       units: b.units,

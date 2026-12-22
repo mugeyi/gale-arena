@@ -1,3 +1,5 @@
+import { creditStep } from '../combat-v2/credit.js'
+
 // Offline only. Keep ordered debrief attribution separate from event amounts.
 // Consume every hit, including non-selected actors and steps before a trace window.
 const inc = (o, k) => {
@@ -40,6 +42,7 @@ export function insights(b, ids, from) {
         preferences: {},
         starts: 0,
         hits: 0,
+        credit: { damage: 0, horse: 0, hits: 0 },
         damage: 0,
         horse: 0,
         excess: 0,
@@ -49,6 +52,23 @@ export function insights(b, ids, from) {
   )
   const bounds = []
   function settle(events, rows) {
+    if (b.tick > from && events.length)
+      creditStep(
+        events,
+        b.units,
+        (id, mounted) => (mounted ? horses[id] : hp[id]),
+        (r) => {
+          const a = actors[r.id]
+          if (a) {
+            a.credit.hits += r.hits
+            a.credit[r.mounted ? 'horse' : 'damage'] += r.loss
+          }
+          for (const key of [r.id, r.target]) {
+            const row = rows?.get(key)
+            if (row) (row.credit ??= []).push({ ...r, tick: b.tick })
+          }
+        },
+      )
     for (const [tick, kind, id, target, person, , , mount] of events) {
       const unit = b.units[id]
       if (kind === 'unseated' && unit.k === 5) sides[unit.team].fall = tick
@@ -164,6 +184,13 @@ export function insights(b, ids, from) {
   return {
     settle,
     observe,
-    output: { attribution: 'debrief-order/1', coverage, actors, bounds, sides },
+    output: {
+      attribution: 'debrief-order/1',
+      creditMethod: 'proportional/1',
+      coverage,
+      actors,
+      bounds,
+      sides,
+    },
   }
 }

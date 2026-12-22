@@ -1,6 +1,6 @@
 import { insights } from './insights.js'
 import { cupBytes } from '../plan-limits.js'
-import { coordinationCup, plannerCup } from '../combat-v2/version.js'
+import { expandedCup, coordinationCup, plannerCup } from '../combat-v2/version.js'
 import { prepare, currentCup } from '../arena.js'
 import { presets, roles } from '../orders.js'
 import { startBattle, step, finish, report, limit } from '../sim.js'
@@ -178,8 +178,10 @@ async function stored(path, n) {
   check(statSync(path).size <= cupBytes, '赛事大于 64 MiB')
   const cup = read(path)
   check(
-    [currentCup.format, coordinationCup.format, plannerCup.format].includes(cup.spec?.format),
-    '仅支持 cup/8 至 cup/10 赛事',
+    [currentCup.format, expandedCup.format, coordinationCup.format, plannerCup.format].includes(
+      cup.spec?.format,
+    ),
+    '仅支持 cup/8 至 cup/11 赛事',
   )
   const { spec, jobs, players } = await prepare(cup.spec)
   const number = integer(n, 1, jobs.length)

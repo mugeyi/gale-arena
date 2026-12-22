@@ -708,7 +708,7 @@ export function decide(
     }
   }
   execute(plan, ctx)
-  const lower = plan.planner?.capacity === 'expanded' ? numericLoop : null
+  const lower = vm ? numericLoop : null
   if (plan.planner?.team) runBlock(plan.planner.team, ctx, value, bounded, lower)
   if (vm && trace) vm.log.team = Object.fromEntries(vm.team)
   if (plan.unitProgram || vm)
@@ -720,6 +720,12 @@ export function decide(
       const row = watches?.get(u.id)
       if (vm && row) {
         row.planner ??= {}
+        if (plan.planner.feedback)
+          row.feedback = {
+            lastDamage: u.lastDamage,
+            lastHorseDamage: u.lastHorseDamage,
+            lastHits: u.lastHits,
+          }
         row.planner.unit = Object.fromEntries(vm.actor.vars)
         row.planner.order = vm.actor.order
         if (vm.actor.choices) row.planner.choices = vm.actor.choices
