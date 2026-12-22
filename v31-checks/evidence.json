@@ -1,0 +1,158 @@
+{
+  "baseline": "3dad84d408a6d3233e6a73dcd5ae364068f6eacf",
+  "root": {
+    "version": "31.0.0",
+    "protocol": {
+      "format": "gale-cup/10",
+      "api": "gale-plan/10",
+      "rules": "gale-m4/4"
+    },
+    "engine": "ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d",
+    "tools": "bb16abe6ae7a561a8dc03ae3dd587951df943bf4b513ea79e9490290d72205ab",
+    "manifest": null,
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "kit": {
+    "version": "31.0.0+combat.2.1",
+    "protocol": {
+      "format": "gale-cup/10",
+      "api": "gale-plan/10",
+      "rules": "gale-m4/4"
+    },
+    "engine": "ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d",
+    "tools": "bb16abe6ae7a561a8dc03ae3dd587951df943bf4b513ea79e9490290d72205ab",
+    "manifest": "e3cff00a7797fdf134f620da952a39ff629674b717d310cecd941f1febd19cee",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "zip": "1a1e76e074b6de7468c79a5197a4547ad9e90c07727080dbc70c01045e07b31f",
+  "shared": {
+    "counts": [
+      1,
+      50,
+      50
+    ],
+    "preferred": [
+      99,
+      61
+    ],
+    "claims": [
+      14,
+      0
+    ],
+    "hashes": {
+      "state": "5abb908e26d3fc7586eda2b8409778885e6518b1a0407dfb2ad02d7a2aadab48",
+      "events": "c3d734d82bcf3e90ea0b7e9d43c64f7a1497b23c0103af8b9afc53cea1698090"
+    },
+    "sides": [
+      {
+        "team": 0,
+        "lord": 49,
+        "firstHit": {
+          "tick": 980,
+          "kind": "arrow",
+          "id": 84,
+          "target": 49,
+          "amount": 14,
+          "loss": 14,
+          "remaining": 132,
+          "excess": 0,
+          "part": "person"
+        },
+        "lastHit": {
+          "tick": 2267,
+          "kind": "strike",
+          "id": 67,
+          "target": 49,
+          "amount": 7,
+          "loss": 6,
+          "remaining": 0,
+          "excess": 1,
+          "part": "person"
+        },
+        "fall": 1026,
+        "death": 2267,
+        "firstBreach": {
+          "tick": 264,
+          "id": 86,
+          "mounted": true
+        },
+        "soloSteps": 0,
+        "soloClose": 0,
+        "alive": 10,
+        "hp": 0,
+        "nearest": 1.3099949939594808,
+        "nearbyAllies": 2
+      },
+      {
+        "team": 1,
+        "lord": 99,
+        "firstHit": {
+          "tick": 980,
+          "kind": "arrow",
+          "id": 34,
+          "target": 99,
+          "amount": 14,
+          "loss": 14,
+          "remaining": 132,
+          "excess": 0,
+          "part": "person"
+        },
+        "lastHit": {
+          "tick": 2267,
+          "kind": "strike",
+          "id": 17,
+          "target": 99,
+          "amount": 7,
+          "loss": 6,
+          "remaining": 0,
+          "excess": 1,
+          "part": "person"
+        },
+        "fall": 1026,
+        "death": 2267,
+        "firstBreach": {
+          "tick": 264,
+          "id": 36,
+          "mounted": true
+        },
+        "soloSteps": 0,
+        "soloClose": 0,
+        "alive": 10,
+        "hp": 0,
+        "nearest": 1.3099949939594808,
+        "nearbyAllies": 2
+      }
+    ],
+    "losses": 1
+  },
+  "cross": {
+    "before": {
+      "version": "30.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/10",
+        "api": "gale-plan/10",
+        "rules": "gale-m4/4"
+      },
+      "engine": "ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d",
+      "tools": "7dd5a1ad2f67884d288fecc95e5a855c1dad216ed151a1034a3c59d76254b7f1",
+      "manifest": "956c11c1bc4d4f8ee6e22ef93abad447b1c671591cf98ade09b9586c10c48217",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "hashes": [
+      {
+        "state": "a47830e0cdc003dd844e5efcc95fe9b07d27d56bac9b8caa0aaed7365ce05d90",
+        "events": "7769943895f53cbbdfcd1404920d2f23b3a57deca281fa439d4a3f060b00b5b0"
+      },
+      {
+        "state": "ee1eb1b13ad99bf263b7b2e802e825677622a56593c1b4ff13f060dcc623c16b",
+        "events": "e768a19928e69b7a4d725d3cfaef1651c4230682798a71439be12e9a31ac0888"
+      }
+    ]
+  }
+}

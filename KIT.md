@@ -1,6 +1,8 @@
-# 《将弈》独立策略开发包 v30-CombatV2-r1
+# 《将弈》独立策略开发包 v31-CombatV2-r1
 
 **Gale Arena · AI Tactical Arena**　用同一套比赛规则独立开发、对战和复盘 AI 指挥策略。当前地图为《长风隘》（Gale Pass）。
+
+**v31 执行诊断**　使用 Node.js 24.2 或更新版本。见[从批量失败到单兵战果](V31.md)。运行 `node strategy.js failures 自测目录` 定位首伤和终局，用 `trace` 或 `review` 加 `--explain` 分析规则与战果。
 
 **v30 扩容**　见[搜索样例、额度和耗时测量](V30.md)。运行 `node strategy.js sample match mine.source.json` 生成多人匹配源码，`node strategy.js profile mine.source.json` 用双方同策略测量下令耗时，另跑参考路径核对战报。随包 V28、V29 说明记录对应版本的用法，当前限制及协议以本页、V30 和策略接口为准。
 

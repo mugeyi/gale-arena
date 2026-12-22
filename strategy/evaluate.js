@@ -234,3 +234,45 @@ export async function recorded(dir, group) {
     number: item.number,
   }
 }
+
+// Read through the checked cache, never trust a stale summary or count an
+// unfinished pair as a draw. Each review vector is an argv array, not shell text.
+export async function failures(dir) {
+  const run = await load(dir),
+    losses = [],
+    draws = [],
+    pending = []
+  for (const item of run.jobs) {
+    const number = item.number
+    if (!existsSync(pathFor(dir, number))) {
+      pending.push(number)
+      continue
+    }
+    const row = restoreRow(dir, run, item)
+    if (row.winner === 0) continue
+    const { terrain, opponent } = run.batches[item.batch]
+    const { field, seed, reason, tick, sides } = row
+    const window = (end) => [
+      'review',
+      dir,
+      String(number),
+      'a:lord',
+      String(Math.max(0, Math.floor((end - 1) / 10) * 10)),
+      String(end - 1),
+      '--explain',
+    ]
+    ;(row.winner < 0 ? draws : losses).push({
+      number,
+      opponent,
+      terrain,
+      field,
+      seed,
+      reason,
+      tick,
+      sides: sides.map(({ alive, lord, first, mounts }) => ({ alive, lord, first, mounts })),
+      review: window(sides[0].first ?? tick),
+      terminal: window(tick),
+    })
+  }
+  return { key: run.key, total: run.jobs.length, pending, losses, draws }
+}

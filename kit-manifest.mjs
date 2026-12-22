@@ -13,15 +13,24 @@ import { currentCup } from './arena.js'
 import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 
-export const name = 'Gale-Strategy-Kit-v30-CombatV2-r1.zip'
+export const name = 'Gale-Strategy-Kit-v31-CombatV2-r1.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '30.0.0+combat.2.1',
+  version: '31.0.0+combat.2.1',
   engines: { node: '>=24.2.0' },
 }
-const docs = ['STRATEGY.md', 'ARENA.md', 'KIT.md', 'AUTHORING.md', 'V28.md', 'V29.md', 'V30.md']
+const docs = [
+  'STRATEGY.md',
+  'ARENA.md',
+  'KIT.md',
+  'AUTHORING.md',
+  'V28.md',
+  'V29.md',
+  'V30.md',
+  'V31.md',
+]
 const files = new Set([
   ...docs,
   'strategy/flank.source.json',

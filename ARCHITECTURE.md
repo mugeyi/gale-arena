@@ -52,6 +52,10 @@
 
 **双窗。** [wheel.html](wheel.html) → [wheel.js](wheel.js) 展示 A、B 分别对同一固定对手的比赛。[compare-setup.js](compare-setup.js) 校验配置并用 `sessionStorage` 暂存，[compare-track.js](compare-track.js) 从实际命令与装备生成观察记录并核对换边。双窗共享观察时间，比赛状态各自独立。
 
+## v31 离线执行诊断
+
+[命令行](strategy/cli.js)调用[自测缓存校验](strategy/evaluate.js)定位失败，按需通过[跟踪器](strategy/trace.js)向[离线统计](strategy/insights.js)提交每步事件与选择器命中的行。统计不写入战斗或正式存档。[源码编译](strategy/syntax.js)将连续条件转为嵌套条件，[提示](strategy/diagnose.js)不参与准入。
+
 ## v30 容量和计算
 
 [准入上限](plan-limits.js)按每方声明选择。数组、循环次数、候补长度、文件和计算预算分别校验。`columnStride` 仅对超过 512 条规则的输入采用 2048 偏移。[数值循环](numeric-loop.js)在扩容方本次决策内将已验证的循环组合为固定操作，复用原数值运算、地形和舍入。各人进入时重新读取本地量，退出写回已赋值的量。带跟踪或不支持的循环走原解释器，不生成可执行源码。两条路径共享计费器。
@@ -70,7 +74,7 @@
 
 ## 交付包与文件边界
 
-- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v30-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
+- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v31-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。清单另收录作者工具依赖、说明、配置和示例，含文件哈希、包版本、协议与移动版本。ZIP 哈希和内核指纹用途不同。
 - 根目录是现行实现。`baseline-v*/` 与 [封存内核](mounts-v24/kit/) 用于对应版本的复核。无版本后缀的 `Gale-Strategy-Kit.zip` 是历史包。根目录的 `*-before.json`、`*-results.json`、`*-web.json` 及 [mounts-v24](mounts-v24/) 中的验收数据可能是回归输入。不得将这些文件当作临时缓存覆盖。
 - `.work/` 存放隔离副本。`.experiments/` 存放实验结果与断点，例如 [mount-study.js](mount-study.js)、[mount-balance.js](mount-balance.js)、[ride-parity.js](ride-parity.js) 及 [wheel-trial.js](wheel-trial.js) 的 v24 输出。共享的 `studyInputs` 纳入 `replay.js`，`studyKey` 纳入 Node 版本、上下文和依赖哈希。旧结果要按入口检查指纹。忽略规则见 [.gitignore](.gitignore)，字节与 LFS 规则见 [.gitattributes](.gitattributes)。
 
@@ -93,6 +97,7 @@
 | `npm.cmd run test:planner` | [算法测试](p3-checks/test.mjs)在内存逐格核对搜索和分配，检查容量、换边、复算和静态读取。只写终端。`node p3-checks/compatibility.mjs` 验证本地 v25 和 v26 留档，并跨版本比较 v11 至 v13 文件。 |
 | `npm.cmd run test:tactics` | [P2 检查](p2-checks/test.mjs)在内存验证编组、快照、分火、动态队形、换边和战报，不改写证据。 |
 | `npm.cmd run test:strategy` | [专项检查](strategy-checks/test.mjs)在内存运行编译、边界、混编、换边和复算，输出到终端。 |
+| `npm.cmd run test:v31`、`npm.cmd run test:v31 -- --kit` | [v31 专项](v31-checks/test.mjs)仅在新的 `.experiments/v31-*` 写入合成输入、试验缓存和记录。后者解压当前包。 |
 | `npm.cmd run test:v30`、`npm.cmd run test:v30 -- --kit` | [v30 专项](v30-checks/test.mjs)在新的 `.experiments/v30-*` 中校验准入、跟踪、六编制、旧包和终局复算。要保留 v29 原包。`node v30-checks/verify.mjs` 只读核对交付记录，`--local` 还核对 ZIP、截图和本机产物。 |
 | `npm.cmd run test:v29:crosscheck`、`node v29-checks/field.mjs` | 前者仅在内存对照候补和预算。后者在 `.experiments/v29-field-*` 下新建副本，检查两方向改瞄及非零协同表的恢复。在 v29 环境中，`node v29-checks/verify.mjs` 只读核对已记录的证据。 |
 | `npm.cmd run test:v29`、`npm.cmd run test:v29 -- --kit` | [v29 专项](v29-checks/test.mjs)在全新 `.experiments/coordination-v29-*` 中展开模块、对照规则、验证续跑、复算与换边。后者使用实际 ZIP。保留本地 v28 原包可同时验证旧输入。 |

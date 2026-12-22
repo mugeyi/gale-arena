@@ -93,18 +93,22 @@ function parse(text, part, functions, one) {
     }
     return e
   }
+  function branch(depth) {
+    if (depth > 16) fail('语句嵌套过深')
+    need('(')
+    const cond = expression()
+    need(')')
+    const row = ['if', cond, block(depth + 1)]
+    if (take('else')) row.push(take('if') ? [branch(depth + 1)] : block(depth + 1))
+    return row
+  }
   function block(depth) {
     if (depth > 16) fail('语句嵌套过深')
     if (depth) need('{')
     const rows = []
     while (token && token !== '}') {
       if (take('if')) {
-        need('(')
-        const cond = expression()
-        need(')')
-        const row = ['if', cond, block(depth + 1)]
-        if (take('else')) row.push(block(depth + 1))
-        rows.push(row)
+        rows.push(branch(depth))
       } else if (token === 'each' || token === 'for') {
         const op = advance(),
           alias = identifier()

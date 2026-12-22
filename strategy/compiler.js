@@ -10,7 +10,7 @@ import {
 import { inspectPlan } from '../arena.js'
 import { expandTactics } from './tactics.js'
 import { cacheRules } from './cache.js'
-import { lifetime } from './diagnose.js'
+import { lifetime, explainName, advisories } from './diagnose.js'
 
 const variable = (x) => typeof x === 'string' && x.startsWith('$')
 const identifier = (x) => typeof x === 'string' && /^[\p{L}_][\p{L}\p{N}_]{0,63}$/u.test(x)
@@ -281,6 +281,7 @@ export async function compile(source, { optimize = true } = {}) {
     return {
       ...result,
       info,
+      warnings: advisories(result.plan),
       variables: Object.fromEntries(map),
       labels: Object.fromEntries(labels),
       origins,
@@ -289,6 +290,7 @@ export async function compile(source, { optimize = true } = {}) {
   } catch (err) {
     // An optional optimization must never make a legal original fail admission.
     if (shared.length) return compile(source, { optimize: false })
+    err.message = explainName(plan, err.message)
     const index = err.message.match(/rules\[(\d+)\]/)?.[1]
     if (origins[index] && origins[index] !== 'rules[' + index + ']')
       err.message += ' · 源码 ' + origins[index]

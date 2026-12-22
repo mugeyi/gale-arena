@@ -1,3 +1,4 @@
+import { insights } from './insights.js'
 import { cupBytes } from '../plan-limits.js'
 import { coordinationCup, plannerCup } from '../combat-v2/version.js'
 import { prepare, currentCup } from '../arena.js'
@@ -276,7 +277,12 @@ export async function trace(args, options, review, emit) {
   )
   let decisionBeats = 0,
     firstDecision
-  while (b.tick < from && !b.result) step(b)
+  const analysis = options.explain ? insights(b, ids, from) : null
+  while (b.tick < from && !b.result) {
+    const offset = b.events.length
+    step(b)
+    analysis?.settle(b.events.slice(offset))
+  }
   check(!b.result, '起步超出对局')
   if (!summary) emit(header)
   while (!b.result && b.tick <= to) {
@@ -296,6 +302,7 @@ export async function trace(args, options, review, emit) {
       decisionBeats++
     }
     const events = b.events.slice(offset)
+    analysis?.settle(events, rows)
     const targets = new Map()
     let commands = 0,
       aboveLimit = 0,
@@ -303,6 +310,7 @@ export async function trace(args, options, review, emit) {
     const reasons = {}
     for (const [id, row] of rows) {
       observe(row, b.units[id], b, events, totals, stats[id])
+      analysis?.observe(row)
       if (row.selection) {
         const { target, limit, tier } = row.selection
         targets.set(target, (targets.get(target) ?? 0) + 1)
@@ -327,6 +335,7 @@ export async function trace(args, options, review, emit) {
   const result = {
     end: b.result,
     post: b.tick,
+    ...(analysis ? { analysis: analysis.output } : {}),
     decisionBeats,
     firstDecision,
     stats,
@@ -337,5 +346,5 @@ export async function trace(args, options, review, emit) {
     hashes: b.result ? verify(b, expected) : null,
   }
   if (summary) emit({ ...header, ...result })
-  else if (b.result || task || ids.length > 1) emit(result)
+  else if (analysis || b.result || task || ids.length > 1) emit(result)
 }

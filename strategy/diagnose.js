@@ -132,7 +132,7 @@ export async function diagnose(plan) {
   } catch (err) {
     return {
       accepted: false,
-      error: err.message,
+      error: explainName(plan, err.message),
       ...err.bill,
       ...(err.bill ? { costs: costs(err.bill) } : {}),
     }
@@ -166,7 +166,75 @@ export async function diagnose(plan) {
           ).info,
         }
       : {}),
+    warnings: advisories(plan),
     shadowing: bill.planner?.dispatch ? 'dynamic-order' : 'static',
     shadowed: bill.planner?.dispatch ? [] : shadowed(plan.rules),
   }
+}
+
+// Visit statement blocks only, in the same order as planner.weigh. Never
+// reinterpret expression arguments as declarations on malformed input.
+function walk(block, path, visit, depth = 0) {
+  if (!Array.isArray(block) || depth > 16) return
+  block.forEach((row, i) => {
+    if (!Array.isArray(row)) return
+    const at = path + '[' + i + ']'
+    visit(row, at)
+    if (row[0] === 'if') walk(row[2], at + '[2]', visit, depth + 1)
+    if (['if', 'for', 'each'].includes(row[0])) walk(row[3], at + '[3]', visit, depth + 1)
+  })
+}
+
+export function explainName(plan, message) {
+  const match = /^(planner\.(team|unit)(?:\[\d+\])+) · 不支持的表达式或观测字段 · (@[^.\s]+)$/.exec(
+    message,
+  )
+  if (!match) return message
+  const [, use, part, name] = match
+  let after = false,
+    later
+  const names = new Set()
+  for (const section of part === 'team' ? ['team'] : ['team', 'unit']) {
+    walk(plan.planner?.[section], 'planner.' + section, ([op, key], at) => {
+      if (use.startsWith(at + '[')) after = true
+      if (op !== 'set' || typeof key !== 'string' || !key.startsWith('@')) return
+      if (after && key === name) later ??= at
+      if (key !== name && key.slice(0, 2) === name.slice(0, 2) && names.size < 3) names.add(key)
+    })
+  }
+  if (later) return message + ' · 先使用后定义，赋值位于 ' + later
+  return (
+    message +
+    ' · 本段不可见或未定义，请检查拼写' +
+    (names.size ? '，相近名称 ' + [...names].join('、') : '')
+  )
+}
+
+export function advisories(plan) {
+  const warnings = []
+  let dynamic = false
+  walk(plan.planner?.unit, 'planner.unit', ([op, n], path) => {
+    if (op === 'order' || op === 'orders') dynamic = true
+    if (op === 'order' && Number.isInteger(n) && plan.rules[n]?.quota !== undefined)
+      warnings.push({
+        code: 'single-quota',
+        path,
+        rule: n,
+        hint: '单令落选不自动回退，可使用 orders 候补',
+      })
+    if (op === 'publish')
+      warnings.push({ code: 'next-beat', path, hint: '本拍发布，全军段下一拍可读' })
+  })
+  for (const path of shadowed(plan.rules))
+    warnings.push({
+      code: dynamic ? 'possible-shadow' : 'shadow',
+      path,
+      hint: dynamic ? '自然顺序可能遮蔽，需复核动态选令' : '前置规则已覆盖该兵种',
+    })
+  if (
+    plan.rules.some((r) => JSON.stringify(r.score)?.includes('"it.claims"')) &&
+    !plan.rules.some((r) => r.targetLimit !== undefined)
+  )
+    warnings.push({ code: 'no-registration', hint: '仅显式 targetLimit 登记，本策略没有登记令' })
+  return warnings
 }

@@ -3,7 +3,7 @@ import { api, parsePlan, inspectPlan } from '../arena.js'
 import { limits, sizeError, sourceBytes } from '../plan-limits.js'
 import { parseArgs } from 'node:util'
 import { trace } from './trace.js'
-import { evaluate } from './evaluate.js'
+import { evaluate, failures } from './evaluate.js'
 import { searchSource } from './searches.js'
 import { profilePlan } from './profile.js'
 import { environment, integer } from './session.js'
@@ -18,7 +18,7 @@ function read(file) {
   return parsePlan(readFileSync(file))
 }
 const usage =
-  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数]\n  check 策略... | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  两种跟踪都支持 --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
+  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数]\n  check 策略... | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  failures 自测目录\n  两种跟踪都支持 --explain --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
 export async function main([cmd, ...args]) {
   if (cmd === 'sample' && (args.length === 2 || args.length === 3)) {
     const [task, out, n] = args
@@ -75,6 +75,7 @@ export async function main([cmd, ...args]) {
     return
   }
 
+  if (cmd === 'failures' && args.length === 1) return emit(await failures(args[0]))
   if (cmd === 'doctor' && !args.length) return emit(environment())
   if (cmd === 'test' || cmd === 'resume') {
     const string = { type: 'string' }
@@ -104,6 +105,7 @@ export async function main([cmd, ...args]) {
       args,
       allowPositionals: true,
       options: {
+        explain: bool,
         summary: bool,
         swap: bool,
         task: { type: 'string' },
