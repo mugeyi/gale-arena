@@ -9,7 +9,7 @@ import {
   readdirSync,
 } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { bundle, sha, manifest } from '../kit-manifest.mjs'
+import { bundle, sha, manifest, researchPins, researchName } from '../kit-manifest.mjs'
 import { environment } from '../strategy/session.js'
 import { tournament } from '../arena.js'
 import { archive, restore } from '../replay.js'
@@ -146,8 +146,8 @@ console.log(
 if (process.argv.includes('--extras')) {
   extract('arena', bundle('arena'))
   // Reconstruct the expected research archive from its pinned public inputs, after validating paths.
-  const name = manifest.name.replace('CombatV2', 'research')
-  const pins = JSON.parse(readFileSync('kit/public-v27.json'))
+  const name = researchName
+  const pins = researchPins()
   for (const f of Object.keys(pins)) {
     const path = join(dir, 'published', f)
     mkdirSync(resolve(path, '..'), { recursive: true })
@@ -161,9 +161,9 @@ if (process.argv.includes('--extras')) {
     for (const [f, h] of Object.entries(json(k + '/SHA256.json')))
       assert.equal(sha(readFileSync(join(dir, f))), h)
   const plans = Object.keys(pins)
-    .filter((f) => f.startsWith('v27/plans/'))
+    .filter((f) => f.includes('/plans/'))
     .map((f) => 'research/' + f)
-  assert.equal(plans.length, 6)
+  assert.equal(plans.length, 11)
   assert(
     cli('check', ...plans)
       .trim()
@@ -174,7 +174,7 @@ if (process.argv.includes('--extras')) {
   const trial = JSON.parse(invoke('arena/batch.mjs', 'examples/basic.json', 'practice', '17', '1'))
   assert.equal(trial.remaining, 23)
   assert.deepEqual(result('doctor', '--resources'), env)
-  console.log('PASS public V27 inputs, batch schedule and optional packs')
+  console.log('PASS V27 and V30 inputs, batch schedule and optional packs')
 }
 const path = join(dir, 'evidence.json')
 writeFileSync(path, JSON.stringify(evidence, null, 2) + '\n', { flag: 'wx' })

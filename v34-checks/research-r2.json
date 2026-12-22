@@ -1,0 +1,115 @@
+{
+  "root": {
+    "version": "34.0.0",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+    "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+    "manifest": null,
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "packages": {
+    "core": {
+      "name": "Gale-Strategy-Kit-v34-CombatV2-r1.zip",
+      "files": 80,
+      "bytes": 267016,
+      "sha256": "8f735685fa649ec91e398be462f661201b298d53bb9fc62983cba2fb015b493d"
+    },
+    "arena": {
+      "name": "Gale-Strategy-Kit-v34-arena-r1.zip",
+      "files": 9,
+      "bytes": 4009,
+      "sha256": "5e0327f5fc8cd2dd3bad28c1302ad73ebceb05bfdf9d9e3caccd075039a26430"
+    },
+    "research": {
+      "name": "Gale-Strategy-Kit-v34-research-r2.zip",
+      "files": 55,
+      "bytes": 475035,
+      "sha256": "ed7a6ba4a9255b13f7301f78f6f585c36ad3a8e2fd76d4c428347d9486b9f6ac"
+    }
+  },
+  "matches": [
+    {
+      "file": "cup-0-1-flat.json",
+      "sha256": "a7a30d2dd7b9fa3096508370764d0511401f6b278e3521932fdf60cfa186a629"
+    },
+    {
+      "file": "cup-0-2-flat.json",
+      "sha256": "5023dbbb42f08dbf6357570c5d09a720b0941cec9a5352a07cba1a6eec6994d5"
+    },
+    {
+      "file": "cup-0-3-flat.json",
+      "sha256": "4fe96f19f098bd83c690b1ea7958eb067250cda39020668dc3c448074d9b566b"
+    }
+  ],
+  "env": {
+    "version": "34.0.0+combat.2.1",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+    "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+    "manifest": "ca9745debb3108bcaab68804079cd1b1ae821bdc80b5fca1daac5f1ac95069c3",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "practice": {
+    "battles": 10,
+    "reports": [
+      {
+        "opponent": 1,
+        "terrain": "flat",
+        "file": "cup-0-1-flat.json",
+        "sha256": "06aea64587dcc686decc87a5eafe790f661732ca2f41a6f05f0e62152f246a4e",
+        "pairs": 1,
+        "points": 0
+      },
+      {
+        "opponent": 2,
+        "terrain": "flat",
+        "file": "cup-0-2-flat.json",
+        "sha256": "dd1f6a0f4726338b1bf13490a6b26b76004e7175cf655f2663b626910cb97745",
+        "pairs": 1,
+        "points": 0
+      },
+      {
+        "opponent": 3,
+        "terrain": "flat",
+        "file": "cup-0-3-flat.json",
+        "sha256": "c802db6f21050f179b60ccbcc9c4ebac25897ebd112e72c1a54ac50a8fb2da39",
+        "pairs": 1,
+        "points": 0
+      },
+      {
+        "opponent": 4,
+        "terrain": "flat",
+        "file": "cup-0-4-flat.json",
+        "sha256": "4b1f4e1eb08e64cf205813e9ebb78ca346fa815450792b048b89f15ca6787cc8",
+        "pairs": 1,
+        "points": 0
+      },
+      {
+        "opponent": 5,
+        "terrain": "flat",
+        "file": "cup-0-5-flat.json",
+        "sha256": "9f61cb886c76145d363ccd3099e18e69216ae7bd44a1ef5f89394834d9ef8d74",
+        "pairs": 1,
+        "points": 0
+      }
+    ],
+    "totals": {
+      "win": 0,
+      "draw": 0,
+      "loss": 5,
+      "points": 0
+    }
+  }
+}

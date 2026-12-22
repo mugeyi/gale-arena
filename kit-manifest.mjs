@@ -58,6 +58,12 @@ export const manifest = {
   resources: hashes(resources),
 }
 
+export const researchName = name.replace('CombatV2-r1', 'research-r2')
+export const researchPins = () => ({
+  ...JSON.parse(readFileSync('kit/public-v27.json')),
+  ...JSON.parse(readFileSync('kit/public-v30.json')),
+})
+
 export function bundle(kind = 'core', archiveDir) {
   if (kind === 'core')
     return { name, files: { ...runtime, ...resources, 'KIT-MANIFEST.json': json(manifest) } }
@@ -68,6 +74,7 @@ export function bundle(kind = 'core', archiveDir) {
     files['arena/README.md'] = readFileSync('kit/arena.md')
     files['arena/batch.mjs'] = readFileSync('kit/batch.mjs')
   } else if (kind === 'research') {
+    files['research/v30/REPORT.md'] = readFileSync('kit/v30-report.md')
     files['research/README.md'] = readFileSync('kit/research.md')
     for (const [, f] of readFileSync('STRATEGY.md', 'utf8').matchAll(/\]\(([\w-]+\.json)\)/g))
       files['research/' + f] = readFileSync(f)
@@ -82,14 +89,14 @@ export function bundle(kind = 'core', archiveDir) {
     ])
       files['research/' + key + '.json'] = readFileSync('strategy/' + key + '.json')
     // Only published challenge inputs pinned in the repository. Never scan organizer data.
-    for (const [f, digest] of Object.entries(JSON.parse(readFileSync('kit/public-v27.json')))) {
+    for (const [f, digest] of Object.entries(researchPins())) {
       const bytes = readFileSync(join(archiveDir, f))
       if (sha(bytes) !== digest) throw Error('公开资料与原交付不一致 ' + f)
       files['research/' + f] = bytes
     }
   } else throw Error('Unknown bundle ' + kind)
   files[kind + '/SHA256.json'] = json(hashes(files))
-  return { name: name.replace('CombatV2', kind), files }
+  return { name: kind === 'research' ? researchName : name.replace('CombatV2', kind), files }
 }
 
 if (import.meta.main) {

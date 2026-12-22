@@ -10,14 +10,19 @@
 
 [指南生成](../kit/guides.mjs)复用策略接口与编写、战果、协同、诊断章节。旧 ARENA.md 的作者口令指向 v30 包和 v10 协议，实际策略接口已为 v11，复制口令可能漏用个人战果。已更新版本和路径。主工程根目录的旧命令仍可用。旧包专属脚本与旧证据须在对应版本使用。
 
+## 研究包 r2 增补
+
+以 7cf9821 为基线，核心和赛事扩展仍为 r1。研究包 r2 保留 V27 六份稿件，并加入 V30 五份封存成品及研究版报告。逐组双视角 CSV 按官方 R 编号排序，以 S1 至 S3 代替抽签值。仅提取[指定原件](../kit/v30-inputs.json)，核对哈希、360 组双方对应关系及五方积分，输出按[交付清单](../kit/public-v30.json)复核。已持有 r1 的作者在干净目录解压核心和 r2 即可。本轮 Node.js 26.14.0 执行 `npm.cmd run test:v34 -- --extras` 通过，55 个研究文件逐项核对，11 份策略全部通过 check。另执行研究包 README 示例，五组十场完成。见 [r2 验收证据](research-r2.json)。未复算历史全赛。下方原始验收数据属于 r1。
+
 ## 构建与复验
 
-在仓库根目录使用 PowerShell。每条构建命令只生成一个包。同名 ZIP 存在时拒绝覆盖。研究包额外需要此前公开分发的 V30 挑战赛目录，目录下含 v27/plans 等文件。只读取 [13 个指定文件](../kit/public-v27.json)，逐项核对原交付 SHA256。核心包、赛事扩展及核心验收均不需要这份外部输入。
+在仓库根目录使用 PowerShell。每条构建命令只生成一个包。同名 ZIP 存在时拒绝覆盖。研究包需要此前公开分发的 V30 挑战赛目录（含 [V27 资料](../kit/public-v27.json)）和 V30 正式归档目录（含 sealed、TABLES.md 等）。准备脚本输出到新目录。核心包、赛事扩展及核心验收均不需要这份外部输入。
 
 ```powershell
 .\build-kit.ps1
 .\build-kit.ps1 -Kind arena
-.\build-kit.ps1 -Kind research -ArchiveDir 'D:\公开资料\Gale-v30-AI-Challenge'
+node kit/prepare-research.mjs 'D:\公开资料\Gale-v30-AI-Challenge' 'D:\评测归档\2026-12-22-r1' .work/research-inputs
+.\build-kit.ps1 -Kind research -ArchiveDir .work/research-inputs
 npm.cmd test
 npm.cmd run test:kit
 npm.cmd run test:v34

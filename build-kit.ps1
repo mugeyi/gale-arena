@@ -4,7 +4,7 @@ Push-Location -LiteralPath $PSScriptRoot
 $folder = Join-Path $PSScriptRoot ('.work/kit-' + [guid]::NewGuid().ToString('N'))
 try {
   New-Item -ItemType Directory -Path $folder | Out-Null
-  if ($Kind -eq 'research' -and !$ArchiveDir) { throw "Specify -ArchiveDir pointing to the released V30 challenge folder" }
+  if ($Kind -eq 'research' -and !$ArchiveDir) { throw "Specify -ArchiveDir pointing to the output of kit/prepare-research.mjs" }
   $name = & node ./kit-manifest.mjs $folder $Kind $ArchiveDir
   if ($LASTEXITCODE -ne 0 -or $name -notmatch '^Gale-Strategy-Kit-v[\w-]+\.zip$') { throw 'Kit manifest failed' }
   $output = Join-Path $PSScriptRoot $name
