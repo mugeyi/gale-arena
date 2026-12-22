@@ -1,0 +1,28 @@
+{
+  "source": "gale-source/2",
+  "name": "截锋",
+  "planner": {
+    "team": [
+      "each @v in enemies {",
+      "  if (@v.role == 5) { @vx = @v.vx; @vz = @v.vz; }",
+      "}"
+    ],
+    "unit": [
+      "if (me.role == 3 && me.mounted) {",
+      "  @x = enemy.x - me.x; @z = enemy.z - me.z;",
+      "  @dx = @vx - me.vx; @dz = @vz - me.vz;",
+      "  @t = clamp(-(@x * @dx + @z * @dz) / max(0.001, @dx * @dx + @dz * @dz), 0, 0.5);",
+      "  @gap = hypot(@x + @dx * @t, @z + @dz * @t);",
+      "  if (@gap <= 3) { u0 = 3; }",
+      "  if (u0 > 0 || time >= 15) { order(0); } else { order(1); }",
+      "  u0 = max(0, u0 - 1);",
+      "}"
+    ]
+  },
+  "rules": [
+    { "group": "lance", "mode": "attack", "target": "lord", "ignore": 0 },
+    { "group": "lance", "mode": "move", "at": [35, 0], "target": "lord", "ignore": 0 },
+    { "group": "lord", "mode": "hold", "at": [-52, 0] },
+    { "group": "*", "mode": "attack" }
+  ]
+}

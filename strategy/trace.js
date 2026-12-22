@@ -209,6 +209,12 @@ async function stored(path, n) {
 // selected actor per tick in pre-step order. Only b.notes survives until the next step.
 export async function trace(args, options, review, emit) {
   const { swap = false, summary = false } = options
+  const radius = Number(options.radius ?? 3)
+  check(
+    options.radius === undefined || summary || options.explain,
+    '--radius 需配合 --explain 或 --summary',
+  )
+  check(radius > 0 && radius <= 60, '接敌观测半径须大于 0 且不超过 60 米')
   let entries, field, slopes, seed, expected, source
   if (review) {
     const saved = await stored(args.shift(), args.shift())
@@ -279,7 +285,8 @@ export async function trace(args, options, review, emit) {
   )
   let decisionBeats = 0,
     firstDecision
-  const analysis = options.explain ? insights(b, ids, from) : null
+  const analysis =
+    options.explain || options.radius !== undefined ? insights(b, ids, from, radius) : null
   while (b.tick < from && !b.result) {
     const offset = b.events.length
     step(b)
@@ -294,7 +301,9 @@ export async function trace(args, options, review, emit) {
     const rows = new Map(
       ids.map((id) => {
         const { x, z, hp, mounted } = b.units[id]
-        return [id, { id, tick, actor: { x, z, hp, mounted } }]
+        const row = { id, tick, actor: { x, z, hp, mounted } }
+        if (analysis && hp) row.engagement = analysis.sample(b.units[id])
+        return [id, row]
       }),
     )
     step(b, rows)

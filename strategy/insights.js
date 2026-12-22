@@ -1,3 +1,4 @@
+import { contactLog } from './contact.js'
 import { creditStep } from '../combat-v2/credit.js'
 
 // Offline only. Keep ordered debrief attribution separate from event amounts.
@@ -7,7 +8,7 @@ const inc = (o, k) => {
 }
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z)
 const isCav = (u) => u.k === 3 || u.k === 4
-export function insights(b, ids, from) {
+export function insights(b, ids, from, radius = 3) {
   const hp = b.units.map((u) => u.hp),
     horses = b.units.map((u) => b.mounts?.[u.mount]?.hp ?? 0)
   const commanders = b.units.filter((u) => u.k === 5).sort((a, c) => a.team - c.team)
@@ -50,6 +51,7 @@ export function insights(b, ids, from) {
       },
     ]),
   )
+  const contact = contactLog(commanders, from, radius)
   const bounds = []
   function settle(events, rows) {
     if (b.tick > from && events.length)
@@ -140,6 +142,7 @@ export function insights(b, ids, from) {
   }
   function observe(row) {
     const a = actors[row.id]
+    if (row.engagement) contact.observe(row, a)
     for (const r of row.rules ?? []) {
       const rule = coverage[row.team][r.rule]
       rule.offers++
@@ -184,7 +187,9 @@ export function insights(b, ids, from) {
   return {
     settle,
     observe,
+    sample: contact.sample,
     output: {
+      radius,
       attribution: 'debrief-order/1',
       creditMethod: 'proportional/1',
       coverage,

@@ -1,5 +1,7 @@
 # 《将弈》策略接口 v11
 
+[V33 接敌诊断](V33.md)可定位两次决策之间的短时接近与未起手原因。新增离线观测不会改变策略可见信息。
+
 [V32 个人战果](V32.md)可通过 `planner.feedback` 显式启用，单兵可读 `me.lastDamage`、`me.lastHorseDamage`、`me.lastHits`。其余策略无需迁移。
 
 保留 V31 作者工具的[执行诊断与连续条件](V31.md)。

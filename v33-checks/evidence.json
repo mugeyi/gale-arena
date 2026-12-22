@@ -1,0 +1,349 @@
+{
+  "baseline": "b2fb488c35ac83a16fe0b186f48f9bb4c4c4c67c",
+  "root": {
+    "version": "33.0.0",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+    "tools": "c9443a80b2c8395306ddcd4fdd4a8f51e2211a2f3414a401f6af35dad2d3cf9a",
+    "manifest": null,
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "env": {
+    "version": "33.0.0+combat.2.1",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+    "tools": "c9443a80b2c8395306ddcd4fdd4a8f51e2211a2f3414a401f6af35dad2d3cf9a",
+    "manifest": "196c20bc02fe2ed1f0b53f345aa89583e295ad19ece4214673186f986e5cbc94",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "before": {
+    "version": "32.0.0+combat.2.1",
+    "protocol": {
+      "format": "gale-cup/11",
+      "api": "gale-plan/11",
+      "rules": "gale-m4/4"
+    },
+    "engine": "781657c2c9f2c2fead4d17715b8d64581967393da0b360392085c641a192a0c8",
+    "tools": "66430a4185501b04c7725fc02a28b1bd7d6d7604a7d7a25ced5bc5144631c50e",
+    "manifest": "4e61ca9559b2e0fa150a8bba4416416cdd8cda1ccaac64eba08d906c079f968f",
+    "node": "v26.14.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "zip": "27897f60d8af6f52dd638e3b9751bc4e4d6245b13735b0eb28be18d0161a21a8",
+  "info": {
+    "name": "截锋",
+    "cost": 5701,
+    "budget": 1048576,
+    "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983"
+  },
+  "openings": [
+    "cf0057c7a9a4562f99d5e0b3c451c31e815ab1e12a2e7fca8879e05e977f9a86",
+    "2e53a5112c67f09ba2e9022d2ceb906ad46abfefb8b08fc34957f3179ce7be22",
+    "fdd07f1741edf67d71b955e16c6825ae0c47ceb4adafaa2ce6b408f71b3f9b3e",
+    "77cfa3ff479c18a734fbc92f5d041142d47bc40d234e356d8b22b47ca608bc76",
+    "363199117b3e3b17525360ca3c7a0696b23692175beefb01ba63ed82ffe3d98e",
+    "18da246e58784b8883a3c414c15dfaa471f387d9caf22080bcaed0c8dc59b8dc",
+    "108bb83d42e0eeaae922038a9044fe1294be88542b4865fcff6b833b747c2dd3",
+    "90d6f159ec9912674cdf936d66201b0eedadde169e7be889f6ea0340c06d98c7",
+    "20664fd382c3e11af3000f4ae602568ec18c509668767188a2b665eb296ed2e5",
+    "9cdba583cc732ab2b2195fb1879577d6fd432828b4e8cb4ebbaef6f8b004f226",
+    "bbf05ca349ead4ca1097b850859b75a56b49a69105f460d621c5f1e47f42198b",
+    "ba7615be6f5c7523fa162d30eb59c7a0b2a88f54cbea0c4f71407ebd6493fda3"
+  ],
+  "games": [
+    {
+      "hashes": {
+        "state": "5282b1b6bc365dae8709eb64fbdcb79a5c6f5f7e6c7a3e4a509eaf0311422d27",
+        "events": "c6af6c737ed7693eb4beb4492648b98371f1bffbede800b01db8eec95d25b4ad"
+      },
+      "tick": 796,
+      "close": 20
+    },
+    {
+      "hashes": {
+        "state": "5b6f520539ec5232f86907d960936e089a257f9c708ec39c3d196c3b913e37d9",
+        "events": "18809ae59ffd970ac07852f3ce7304bbcbab8a5e92db6076620553abba281ded"
+      },
+      "tick": 796,
+      "close": 20
+    }
+  ],
+  "lab": {
+    "isolated": "f2c187e03f5608b3a51205a94af5241077cd25bc93f6c1946d408f378160fabd",
+    "samples": 28,
+    "totals": {
+      "official": {
+        "between": 18,
+        "started": 0,
+        "hit": 0
+      },
+      "off": {
+        "between": 18,
+        "started": 0,
+        "hit": 0
+      },
+      "sampled": {
+        "between": 18,
+        "started": 0,
+        "hit": 0
+      },
+      "trial": {
+        "between": 9,
+        "started": 8,
+        "hit": 0
+      },
+      "predict": {
+        "between": 0,
+        "started": 7,
+        "hit": 0
+      }
+    },
+    "retreat": [
+      {
+        "enabled": false,
+        "tick": 600,
+        "near": 128,
+        "changes": 0,
+        "damage": 0,
+        "horse": 0,
+        "ms": [
+          9.842999999999961,
+          6.155599999999936
+        ]
+      },
+      {
+        "enabled": true,
+        "tick": 600,
+        "near": 95,
+        "changes": 3,
+        "damage": 0,
+        "horse": 23,
+        "ms": [
+          10.418900000000008,
+          9.35719999999992
+        ]
+      }
+    ],
+    "facing": {
+      "before": {
+        "x": -39.9381,
+        "z": 4.3313,
+        "a": 1.5789,
+        "distance": 75.5823,
+        "shots": 0,
+        "hp": 110,
+        "targetHP": 110
+      },
+      "after": {
+        "x": -40,
+        "z": 4.48,
+        "a": 0,
+        "distance": 75.6528,
+        "shots": 0,
+        "hp": 110,
+        "targetHP": 110
+      },
+      "normal": {
+        "x": -35.52,
+        "z": 0,
+        "a": 0,
+        "distance": 71.04,
+        "shots": 0,
+        "hp": 110,
+        "targetHP": 110
+      }
+    },
+    "lateral": {
+      "before": {
+        "x": -7,
+        "z": 0,
+        "a": 0,
+        "distance": 14,
+        "shots": 2,
+        "hp": 67,
+        "targetHP": 106
+      },
+      "after": {
+        "x": -3.603,
+        "z": -9.1516,
+        "a": -0.8634,
+        "distance": 14.0062,
+        "shots": 0,
+        "hp": 67,
+        "targetHP": 110
+      },
+      "normal": {
+        "x": -4.675,
+        "z": 0,
+        "a": 0,
+        "distance": 34.675,
+        "shots": 0,
+        "hp": 67,
+        "targetHP": 110
+      }
+    },
+    "facingEngine": "da880c2e8a26f156d8f3c4a770c24d352118f4973c2f7c9d403f1a9c68adbab2",
+    "lateralEngine": "7201b5fe75188e6d15b4f1a42a47344dc44e6a8a64a0af6e6d1251796b923f87"
+  },
+  "practice": {
+    "script": "c6f43bab776775935599fb65a67eb2f8b490e24027885fb069e28097f7d728e5",
+    "pairs": 12,
+    "reports": [
+      {
+        "file": "flat-17.json",
+        "pairs": 6,
+        "sha256": "c51a0def2be8e6033079259828be0730cc4f14ad88f261b3536a7706db87a17a"
+      },
+      {
+        "file": "slopes-17.json",
+        "pairs": 6,
+        "sha256": "832f8d6dd66c9c4ec84613c2ec3ac8f99d24a0f0f83e7ead699cd8e4c5d41609"
+      }
+    ],
+    "totals": [
+      {
+        "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+        "name": "截锋",
+        "points": 21,
+        "win": 6,
+        "draw": 3,
+        "loss": 3
+      },
+      {
+        "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+        "name": "双翼奔袭",
+        "points": 12,
+        "win": 3,
+        "draw": 3,
+        "loss": 6
+      }
+    ],
+    "manualVerify": true,
+    "observation": {
+      "field": "mounted",
+      "seed": 17,
+      "slot": 30,
+      "sample": [
+        {
+          "tick": 284,
+          "lord": 99,
+          "lordDistance": 3.046535714941759,
+          "mode": "attack",
+          "transit": false,
+          "target": 99,
+          "nearest": 60,
+          "near": 1.1546369599725266,
+          "distance": 3.046535714941759,
+          "reach": 1.76,
+          "facing": 1.7247801370146425,
+          "bearing": 1.7247801370146425,
+          "error": 0,
+          "cooldown": 0,
+          "switching": false,
+          "pending": 0,
+          "wind": 0,
+          "aim": false,
+          "reason": "range"
+        },
+        {
+          "tick": 285,
+          "lord": 99,
+          "lordDistance": 2.9994411421529996,
+          "mode": "attack",
+          "transit": false,
+          "target": 99,
+          "nearest": 60,
+          "near": 1.1540311619366304,
+          "distance": 2.9994411421529996,
+          "reach": 1.76,
+          "facing": 1.7701531073524428,
+          "bearing": 1.7701531073524428,
+          "error": 0,
+          "cooldown": 0,
+          "switching": false,
+          "pending": 0,
+          "wind": 0,
+          "aim": false,
+          "reason": "range"
+        },
+        {
+          "tick": 286,
+          "lord": 99,
+          "lordDistance": 2.982439487952814,
+          "mode": "attack",
+          "transit": false,
+          "target": 99,
+          "nearest": 71,
+          "near": 1.1579726307577507,
+          "distance": 2.982439487952814,
+          "reach": 1.76,
+          "facing": 1.8198044755304472,
+          "bearing": 1.8198044755304472,
+          "error": 0,
+          "cooldown": 0,
+          "switching": false,
+          "pending": 0,
+          "wind": 0,
+          "aim": false,
+          "reason": "range"
+        },
+        {
+          "tick": 287,
+          "lord": 99,
+          "lordDistance": 3.0105486589735784,
+          "mode": "attack",
+          "transit": false,
+          "target": 99,
+          "nearest": 71,
+          "near": 1.1554271246621284,
+          "distance": 3.0105486589735784,
+          "reach": 1.76,
+          "facing": 1.8708407061940213,
+          "bearing": 1.8708407061940213,
+          "error": 0,
+          "cooldown": 0,
+          "switching": false,
+          "pending": 0,
+          "wind": 0,
+          "aim": false,
+          "reason": "range"
+        }
+      ],
+      "flat": {
+        "hashes": {
+          "state": "8c8a7a67161db622af3dee48c6cc0567ae937d32070be2bc9bef7b358c121a7c",
+          "events": "6c9dcd6b0b799272ae8defee9169c2d34ef4eac0ab884c655556d3b7911e1075"
+        },
+        "steps": 1929,
+        "starts": 40,
+        "between": 1,
+        "damage": 12,
+        "horse": 66
+      },
+      "slopes": {
+        "hashes": {
+          "state": "3fc5679299b0f8ecf9ba97453a408cf1f82eff2a381a37e390a31865a6f52b70",
+          "events": "251c8a39a443dd17430bcedb62bed31dc42673a076f3d126a0da3ed3463e0082"
+        },
+        "steps": 2259,
+        "starts": 44,
+        "between": 0,
+        "damage": 48,
+        "horse": 66
+      }
+    }
+  }
+}

@@ -526,6 +526,7 @@ function move(b, u, live, choices, trace) {
   let left = distance(u, goal)
   if (left > 0.16 && !(aim && d <= reach && goal === u)) face = towards(u, goal)
   if (u.wind && (c?.mode === 'move' || (bowRole && u.secondary && c?.transit))) {
+    if (trace?.id === u.id && trace.engagement) trace.engagement.cancelledWind = u.wind
     u.wind = 0
     u.animEnd = -100
   }
@@ -669,18 +670,59 @@ function move(b, u, live, choices, trace) {
     if (closing > 0 && (d - delta * 2 <= reach + 0.07 || (forwardMount && d - delta <= 4.05)))
       aim = true
   }
-  if (
-    !changing(u) &&
-    !reserveHands(u) &&
-    (!drawingBlade || defending) &&
-    !u.wind &&
-    aim &&
-    b.tick >= u.ready &&
-    Math.abs(wrap(towards(u, target) - (equipped(u) ? u.a : (u.look ?? u.a)))) < 0.42
-  ) {
-    if (waiting(b, u, target)) return
-    if (lance && u.run >= 8 && giveWay(b, u, target, live)) return
+  // Use the same gate for diagnostics and action start. Keep the original
+  // short circuit order. The reason only leaves the engine on traced steps.
+  let blocked = null
+  if (changing(u)) blocked = 'switching'
+  else if (reserveHands(u)) blocked = 'hands'
+  else if (drawingBlade && !defending) blocked = 'blade'
+  else if (u.wind) blocked = 'windup'
+  else if (!aim) {
+    if (!c) blocked = 'no-command'
+    else if (c.mode === 'move') blocked = 'move'
+    else if (c.transit) blocked = 'transit'
+    else if (u.watch) blocked = 'watch'
+    else blocked = d > reach ? 'range' : 'no-aim'
+  } else if (!(b.tick >= u.ready)) blocked = 'cooldown'
+  else if (!(Math.abs(wrap(towards(u, target) - (equipped(u) ? u.a : (u.look ?? u.a)))) < 0.42))
+    blocked = 'facing'
+  const probe = trace?.id === u.id && trace.engagement
+  if (probe) {
+    const bearing = towards(u, target)
+    const facing = equipped(u) ? u.a : (u.look ?? u.a)
+    Object.assign(probe, {
+      mode: c?.mode ?? null,
+      transit: !!c?.transit,
+      target: target.id,
+      nearest: closest.id,
+      near: dmin,
+      distance: d,
+      reach,
+      facing,
+      bearing,
+      error: wrap(bearing - facing),
+      cooldown: Math.max(0, u.ready - b.tick),
+      switching: changing(u),
+      pending: u.pending ?? 0,
+      wind: u.wind,
+      aim: !!aim,
+      reason: blocked,
+    })
+  }
+  if (!blocked) {
+    if (waiting(b, u, target)) {
+      if (probe) probe.reason = 'obstructed'
+      return
+    }
+    if (lance && u.run >= 8 && giveWay(b, u, target, live)) {
+      if (probe) probe.reason = 'give-way'
+      return
+    }
     target = balance.select(b, u, target, choices)
+    if (probe) {
+      probe.reason = 'started'
+      probe.actionTarget = target.id
+    }
     u.wind = wind
     if (counter) u.turnBack = b.tick + wind
     u.aim = target.id

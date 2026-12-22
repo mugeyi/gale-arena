@@ -35,7 +35,7 @@ const env = cli('doctor')[0]
 if (env.version.startsWith('31.'))
   assert.equal(env.engine, 'ae4b795efbdad7bf3125975e52ef66d850e9cbd8bc442e18e89980104057029d')
 else {
-  assert.equal(env.version, '32.0.0')
+  assert.equal(env.version, JSON.parse(readFileSync('package.json')).version)
   assert.equal(env.engine, (await import('../kit-manifest.mjs')).manifest.engine)
 }
 const base = { name: '观测对照', rules: [{ group: '*', mode: 'attack' }] }
