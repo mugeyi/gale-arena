@@ -15,7 +15,7 @@ import { evidence, hash, read } from './combat-acceptance/evidence.mjs'
 
 mkdirSync('.experiments', { recursive: true })
 const save = evidence('browser-only', {
-  sources: sources(['main.js', 'cup-worker.js', 'moves.js', 'passage-view.js', 'server.js']),
+  sources: sources(['main.js', 'match-worker.js', 'skin-worker.js', 'pose-worker.js', 'cup-worker.js', 'moves.js', 'passage-view.js', 'server.js']),
 })
 const upload = (file) => ({
   name: 'sample.json',

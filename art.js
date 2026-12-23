@@ -1,7 +1,7 @@
 import { weapon, weaponFinish } from './weapons.js'
 import { fieldKit } from './armour.js'
+import { poseQueue } from './pose-queue.js'
 import { prepareCompany, companyPool } from './company.js'
-import { gripSpace } from './pike-grip.js'
 import { swordRange } from './sword-shield.js'
 import { horse, horsePart, bitPosition } from './warhorse.js'
 import { prepareHorses, horsePool } from './horse-runtime.js'
@@ -18,7 +18,7 @@ import { arrowLength, arrowRest, pushOff, releaseArrow } from './bow-release.js'
 import { gesture, impacts, ease } from './motion.js'
 import { shieldSurface, resolveOverlaps, bowGuards } from './pose-contact.js'
 import { plantFeet, fitSupport } from './footwork.js'
-import { rankAt, motionSample, renderFraction, riderAim, saddleYaw, followThrough, travelSpeed } from './view-motion.js'
+import { currentGrip, rankAt, motionSample, renderFraction, riderAim, saddleYaw, followThrough, travelSpeed } from './view-motion.js'
 import { contactPose, highGuard, actionFeedback } from './contact-pose.js'
 import { upperBody, elbow as solveElbow } from './body-ik.js'
 import { hoofPath, solveLeg, mountedPhase } from './stride.js'
@@ -252,8 +252,9 @@ function local(x, y, z, a = 0, rx = 0, ry = 0) {
 // Node callers can inject it or exercise the archived V2 geometry probes.
 const horseAsset = typeof window === 'undefined' ? null : await prepareHorses()
 const companyAsset = typeof window === 'undefined' ? null : await prepareCompany()
-export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
-  const company = people && companyPool(scene,people)
+export function soldiers(scene, horseSource = horseAsset, people=companyAsset, stream) {
+  const sampler = stream && poseQueue()
+  const company = people && companyPool(scene, people, true)
   const mounts = horseSource && horsePool(scene, horseSource, ground)
   const parts = new Map(),
     mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.53, metalness: 0.17 })
@@ -282,7 +283,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
      `,
       )
   }
-  const depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking })
+  const depth = new T.MeshDepthMaterial({ colorWrite: false })
   depth.onBeforeCompile = fadeProgram
   mat.onBeforeCompile = (shader) => {
     fadeProgram(shader)
@@ -372,6 +373,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       motion,
     )
   }
+  const partMatrix = new M()
   function part(name, build, base, col, x = 0, y = 0, z = 0, a = 0, rx = 0, ry = 0) {
     let mesh = parts.get(name)
     if (!mesh) {
@@ -398,16 +400,29 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       dissolve.array[mesh.count] = fading
       dissolve.needsUpdate = true
     }
-    mesh.setMatrixAt(mesh.count, new M().multiplyMatrices(base, local(x, y, z, a, rx, ry)))
-    mesh.setColorAt(mesh.count++, col)
+    // setMatrixAt copies the elements. Hand-held props already have a full transform.
+    const matrix = x || y || z || a || rx || ry
+      ? partMatrix.multiplyMatrices(base, local(x, y, z, a, rx, ry))
+      : base
+    mesh.setMatrixAt(mesh.count, matrix)
+    const c = mesh.instanceColor?.array, i = mesh.count * 3
+    if (!c || c[i] !== Math.fround(col.r) || c[i+1] !== Math.fround(col.g) || c[i+2] !== Math.fround(col.b)) {
+      mesh.setColorAt(mesh.count, col)
+      mesh.userData.colorsChanged = true
+    }
+    mesh.count++
   }
+  // The instance buffer copies each segment before the next one is built.
+  const linkMatrix = new M(), linkRotation = new T.Quaternion()
+  const linkAxis = new V(0, 1, 0), linkDelta = new V(), linkScale = new V()
+  const strapTop = new V(), strapBuckle = new V(), reinLoose = new V(), reinWithers = new V()
   function reinLink(a, b, col, stirrup = false) {
-    const d = b.clone().sub(a)
+    const d = linkDelta.subVectors(b, a)
     const len = d.length()
-    const matrix = new M().compose(
+    const matrix = linkMatrix.compose(
       a,
-      new T.Quaternion().setFromUnitVectors(new V(0, 1, 0), d.normalize()),
-      new V(1, len, 1),
+      linkRotation.setFromUnitVectors(linkAxis, d.normalize()),
+      linkScale.set(1, len, 1),
     )
     part(
       stirrup ? 'stirrupLeather' : 'bridleLines',
@@ -418,8 +433,8 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
   }
   function stirrup(base, shoe, side, bob, col) {
     part('stirrup', (s) => horsePart(s, 'stirrup', 3), shoe, col)
-    const top = new V(-0.105, 1.55 + 0.034 * bob, 0.295 * side).applyMatrix4(base)
-    const buckle = new V(0.097, 0.09, 0).applyMatrix4(shoe)
+    const top = strapTop.set(-0.105, 1.55 + 0.034 * bob, 0.295 * side).applyMatrix4(base)
+    const buckle = strapBuckle.set(0.097, 0.09, 0).applyMatrix4(shoe)
     reinLink(top, buckle, col, true)
   }
   function reins(rig, base, hands, acting, col, bob) {
@@ -429,8 +444,8 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
         : new V(0.08, 1.692 + 0.034 * bob, 0).applyMatrix4(base)
     for (const f of [-1, 1]) {
       const head = rig.bit ? rig.bit(f) : bitPosition(rig, f)
-      const loose = new V(0.73, 1.717 + 0.012 * bob, 0.264 * f).applyMatrix4(base)
-      const withers = new V(0.341, 1.724 + 0.022 * bob, f * 0.151).applyMatrix4(base)
+      const loose = reinLoose.set(0.73, 1.717 + 0.012 * bob, 0.264 * f).applyMatrix4(base)
+      const withers = reinWithers.set(0.341, 1.724 + 0.022 * bob, f * 0.151).applyMatrix4(base)
       reinLink(head, loose, col)
       reinLink(loose, withers, col)
       reinLink(withers, wrist, col)
@@ -442,6 +457,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
     const { u, k, base, near, bob, power, phase, hit, fall, gallop, velocity, acting } = state
     if (mounts) {
       const actor = state.actor ?? mounts.pose(u, base, velocity, state.metres, t/hz, fall, state.alpha,near)
+      if (detached && !actor.mesh.material.transparent) stream?.submit(actor.mesh.skeleton)
       if (detached && state.carryLance) {
         const saddle = actor.seat.clone().multiply(local(0, 0.812, 0))
         const slot = poleRest(u, null)
@@ -549,6 +565,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
     rigs.begin()
     mounts?.begin()
     company?.begin()
+    stream?.begin()
     if (high && pending.length) pending.shift()()
     time.value = t
     for (let m of parts.values()) m.count = 0
@@ -559,23 +576,45 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       detached = [],
       guards = [],
       shields = [[], []]
+    const queue = sampler?.begin() ? sampler : null
+    const pendingPoses = []
+    // Prepare gait jobs before the main loop needs saddles and rein anchors.
+    // Keep the exact visibility gate: activating a hidden gait changes mix order.
+    function movement(u) {
+      const air = departure(b, u, t, settle)
+      const m = isMounted(u) || !!(air && t < air.h.exit),
+        f = renderFraction(u, b, t)
+      const x = T.MathUtils.lerp(u.px ?? u.x, u.x, f),
+        z = T.MathUtils.lerp(u.pz ?? u.z, u.z, f)
+      const fall = u.dead && !air ? clamp((t + settle - u.dead) / 14, 0, 1) : 0
+      const motion = motionSample(b, u, f)
+      const metres =
+        u.path - (1 - f) * (air && m ? Math.hypot(u.x - u.px, u.z - u.pz) : Math.hypot(u.vx, u.vz) / hz)
+      const gaitTime = Math.max(0, Math.min(u.dead || Infinity, b.tick - 1 + f)) / hz
+      const cycle = m && mounts ? strideAt(u,b.tick,f) : undefined
+      const elevation = ground(x, z)
+      bounds.center.set(x, elevation + 1.45, z)
+      const showMount = mounts && m && (!sun || !outsideCamera(bounds.center, 4.5, sun))
+      if (queue && showMount) mounts.queue(queue, u, motion.velocity, metres, gaitTime, fall, cycle)
+      return { air, m, f, x, z, fall, motion, metres, gaitTime, cycle, elevation, showMount }
+    }
+    const rides = []
+    if (queue && mounts) {
+      for (const u of b.units) {
+        if (u.k >= 3 && !(u.dead && t - u.dead > 125)) rides[u.id] = movement(u)
+      }
+      queue.flush()
+    }
     for (let i = 0; i < b.units.length; i++) {
       const u = b.units[i]
-      const air = departure(b, u, t, settle)
-      let k = u.k,
-        m = isMounted(u) || !!(air && t < air.h.exit),
-        bow = k === 2 || k === 4,
-        col = colors[u.team],
-        f = renderFraction(u, b, t)
-      let x = T.MathUtils.lerp(u.px ?? u.x, u.x, f),
-        z = T.MathUtils.lerp(u.pz ?? u.z, u.z, f)
-      let fall = u.dead && !air ? clamp((t + settle - u.dead) / 14, 0, 1) : 0
       if (u.dead && t - u.dead > 125) continue
+      const { air, m, f, x, z, fall, motion, metres, gaitTime, cycle, elevation, showMount } = rides[u.id] ?? movement(u)
+      const k = u.k, bow = k === 2 || k === 4, col = colors[u.team]
       const collapse = ease(fall),
         fold = Math.sin(collapse * Math.PI)
       const impact = recent.get(u.id)
       const guard = impact?.guard ?? 0
-      const { velocity, bend, braced, cancel, gap, stop, start, mountAhead } = motionSample(b, u, f)
+      const { velocity, bend, braced, cancel, gap, stop, start, mountAhead } = motion
       const lost = air?.h.gesture
       const withheld = cancel && cancel.end===cancel.tick+1 && u.field?.mode==='shoot' && u.field.end===cancel.end
       const interrupt = (cancel?.hurt || withheld) && !air && !u.dead
@@ -606,14 +645,10 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       const breath = Math.sin((u.dead ? u.dead : t) * 0.125 + u.id)
       let power = clamp(velocity / 2.6, 0, 1) * (1 - fall)
       if (air && !m) power = mixSeat(power, air)
-      const metres =
-        u.path - (1 - f) * (air && m ? Math.hypot(u.x - u.px, u.z - u.pz) : Math.hypot(u.vx, u.vz) / hz)
       const riding = m
-      const gaitTime = Math.max(0, Math.min(u.dead || Infinity, b.tick - 1 + f)) / hz
       let phase = (riding ? mountedPhase(metres, gaitTime) : metres * (m ? 1.94 : 3.9)) + u.id * 2.31
       const freedom = ease((gap-4.5)/2)
       const march = freedom && !m && !air && !u.dead ? marchAt(u,b.tick,f) : null
-      const cycle = m && mounts ? strideAt(u,b.tick,f) : undefined
       if(cycle!==undefined)phase=(cycle+u.id*.3677)*Math.PI*2
       if (march) {
         march.approachPhase = phase
@@ -628,16 +663,16 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       yaw = followThrough(u, t, endTick, yaw)
       let base = local(
         x,
-        ground(x, z) + (m ? 0.35 : 0.17) * fall - Math.max(0, t - (u.dead || Infinity) - 90) * 0.021,
+        elevation + (m ? 0.35 : 0.17) * fall - Math.max(0, t - (u.dead || Infinity) - 90) * 0.021,
         z,
         0,
         ease((fall - 0.14) / 0.86) * (u.idx % 2 ? 1.56 : -1.56),
         -yaw + (u.team ? Math.PI : 0),
       ).clone()
-      bounds.center.set(x, ground(x, z) + 1.45, z)
+      bounds.center.set(x, elevation + 1.45, z)
       let near =
         high &&
-        Math.hypot(camera.position.x - x, camera.position.z - z, camera.position.y - ground(x, z) - 1.5) <
+        Math.hypot(camera.position.x - x, camera.position.z - z, camera.position.y - elevation - 1.5) <
           13 &&
         visible.intersectsSphere(bounds)
       const seatWeight = m ? 1 : (air?.seat ?? 0)
@@ -694,7 +729,7 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
           local(0, 0, 0, seatWeight * pitch * (1 - fall) + (mounts ? 0 : 0.032 * gallop * Math.sin(phase)), bank * 0.52),
         )
       }
-      const actor = mounts && m && (!sun || !outsideCamera(bounds.center, 4.5, sun))
+      const actor = showMount
         ? mounts.pose(u,base,velocity,metres,gaitTime,fall,1,near,cycle) : null
       const rider = actor && !fall ? riderMotion(actor,velocity,bend) : null
       const travel = march ? freedom*(1-ease((draw-.04)/.47)) : 0
@@ -767,9 +802,10 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
       const bowHand = [0.371 + hx, 0.116 + hy, 0.167 + hzGrip]
 
       const state = {
+        elevation,
         joint: b,
         rank: rankAt(b, u, f),
-        grip: k === 1 && company ? gripSpace(u, b.units) : null,
+        grip: k === 1 && company ? currentGrip(b, u) : null,
         mountAhead,
         lanceShield: k === 3 && (foe?.k === 0 || !!foe?.buckler),
         gap,
@@ -836,10 +872,20 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
         const arrow = b.arrows.find((a) => a.id === u.id && a.start === endTick)
         if (arrow) state.launch = { arrow, path: arrowPath(b, arrow, t), brace: tipOfBow(k)[0] }
       }
-      if (company && (!air || (company.cavalry && air.down && u.dead === air.h.exit && (k === 3 || k === 4))) && (!sun || !outsideCamera(bounds.center, m ? 4.5 : pole ? 3.8 : 2.9, sun)))
-        state.human = company.pose(state,t)
+      // Reuse the same shadow-aware test for this actor's equipment pass.
+      state.outside = !!sun && outsideCamera(bounds.center, m ? 4.5 : pole ? 3.8 : 2.9, sun)
+      if (company && !state.outside && (!air || (company.cavalry && air.down && u.dead === air.h.exit && (k === 3 || k === 4))))
+        state.human = company.pose(state, t, queue)
+      // Only publish the horse after the rider has finished turning its neck.
+      if (typeof state.human === 'function') pendingPoses.push(state)
+      else if (actor) stream?.submit(actor.mesh.skeleton)
       poses[u.id] = state
       if ((k === 0 || u.buckler) && fall < 0.72) guards.push(state)
+    }
+    queue?.flush()
+    for (const state of pendingPoses) {
+      state.human = state.human()
+      if (state.actor) stream?.submit(state.actor.mesh.skeleton)
     }
     bowGuards(poses, t)
     for (const s of guards) shields[1 - s.u.team].push(shieldSurface(s))
@@ -918,14 +964,12 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
         slashWeight,
         bowHand,
       } = state
-      if (sun) {
-        bounds.center.set(x, ground(x, z) + 1.45, z)
-        if (outsideCamera(bounds.center, m ? 4.5 : pole ? 3.8 : 2.9, sun)) continue
-      }
+      if (state.outside) continue
       if (acting && fall < 0.7 && (!acting.archery || acting.contactBlend))
         resolveOverlaps(state, shields[u.team], poses[u.aim], t)
       const human = state.human
       human?.contact?.(shields[u.team])
+      if (human) company.finishActor(u.id, stream)
       if (m) {
         if (recent.get(u.id)?.mount) state.hit = Math.max(state.hit, recent.get(u.id).mount)
         drawHorse(state, col, t, true)
@@ -1271,11 +1315,20 @@ export function soldiers(scene, horseSource = horseAsset, people=companyAsset) {
         colors[0],
       )
     }
+    stream?.flush()
     stringGeo.setDrawRange(0, si / 3)
     stringGeo.attributes.position.needsUpdate = true
     for (let m of parts.values()) {
+      if (!m.count) continue
+      m.instanceMatrix.clearUpdateRanges()
+      m.instanceMatrix.addUpdateRange(0, m.count * 16)
       m.instanceMatrix.needsUpdate = true
-      m.instanceColor.needsUpdate = true
+      if (m.userData.colorsChanged) {
+        m.instanceColor.clearUpdateRanges()
+        m.instanceColor.addUpdateRange(0, m.count * 3)
+        m.instanceColor.needsUpdate = true
+        m.userData.colorsChanged = false
+      }
     }
     return detached
   }

@@ -10,6 +10,7 @@ import { recording, archive, restore } from './replay.js'
 import { analysis } from './analysis.js'
 import { world } from './world.js'
 import { stepView as step, seekView } from './view-motion.js'
+import { matchRunner } from './match-runner.js'
 import { startBattle, stats, hz, report, step as advanceMatch } from './sim.js'
 import { plans, labels, roster } from './orders.js'
 const $ = (s) => document.querySelector(s)
@@ -54,7 +55,9 @@ const audio = soundscape($('#sound'), view.camera)
 $('#director').onclick = view.direct
 let poseTime = 0
 let tape
+const runner = matchRunner()
 function seek(t) {
+  runner.stop()
   running = false
   acc = 0
   settle = 0
@@ -86,7 +89,7 @@ $('#next').onclick = () => {
   else if (!b.result) {
     running = false
     acc = 0
-    step(b)
+    step(b, runner.advance)
     poseTime = b.tick
     tape.save(b)
     if (b.result) end()
@@ -160,20 +163,26 @@ saddleDemo.onclick = () => {
   demoTime = demoTime === null ? 0 : null
   saddleDemo.textContent = demoTime === null ? '上下马演示' : '结束演示'
 }
+// Leave stable counters and SVG buttons in the DOM across live ticks.
+const hudMarkup = new WeakMap()
+function updateMarkup(element, html) {
+  if (hudMarkup.get(element) === html) return
+  element.innerHTML = html
+  hudMarkup.set(element, html)
+}
 function refresh() {
   review.refresh(b, tape)
-  let totals = []
   sides.forEach((s, i) => {
     let alive = b.units.filter((u) => u.team === i && u.hp)
-    totals.push(alive.length)
-    $(i ? '#b' : '#r').textContent = alive.length
+    const total = $(i ? '#b' : '#r')
+    if (total.textContent !== String(alive.length)) total.textContent = alive.length
     s.querySelectorAll('button').forEach((btn, j) => {
       let a = alive.filter((u) => u.k === (j ? j - 1 : 5)),
         hp = a[0]?.hp || 0,
         maximum = j ? 1 : capHP(a[0] ?? b.units.find((u) => u.team === i && u.k === 5), stats)
-      btn.querySelector('b').innerHTML = j
+      updateMarkup(btn.querySelector('b'), j
         ? a.length + '<i> / ' + counts[i][j - 1] + '</i>'
-        : hp + ' / ' + maximum
+        : hp + ' / ' + maximum)
       btn.style.setProperty('--hp', (100 * hp) / maximum + '%')
       btn.style.opacity = a.length ? 1 : 0.48
       if (j >= 3) {
@@ -192,7 +201,8 @@ function refresh() {
               ready
             : '')
         const word = btn.querySelector('span')
-        word.dataset.drawn = ready ? '剑' + ready : ''
+        const drawn = ready ? '剑' + ready : ''
+        if (word.dataset.drawn !== drawn) word.dataset.drawn = drawn
         word.classList.toggle('drawn', ready > 0)
       }
       riderRow(btn, b, a, i, j ? j - 1 : 5)
@@ -205,7 +215,7 @@ function refresh() {
       if (!u.team)
         for (let v of b.units) if (v.team) gap = Math.min(gap, Math.hypot(u.x - v.x, u.z - v.z))
   const distance = Number.isFinite(gap) ? ' · ' + Math.round(gap) + ' m' : ''
-  $('#phase').textContent = b.result
+  let phase = b.result
     ? '战局已定'
     : running
       ? distance
@@ -216,14 +226,16 @@ function refresh() {
         : b.tick
           ? '已暂停'
           : '布阵中' + distance
-  if (b.slopes) $('#phase').textContent += ' · 坡地行军'
-  $('#phase').textContent += ' · 战斗 V' + b.combatVersion
+  if (b.slopes) phase += ' · 坡地行军'
+  phase += ' · 战斗 V' + b.combatVersion
+  const status = $('#phase')
+  if (status.childElementCount || status.textContent !== phase) status.textContent = phase
   if (b.result) $('#phase').append(showSummary)
   if (!running && !b.tick && !tape.last &&
       b.units.some(u => u.mounted && (u.k === 3 || u.k === 4))) {
     $('#phase').append(saddleDemo)
   } else demoTime = null
-  $('#play').innerHTML =
+  updateMarkup($('#play'),
     icon(running ? 'pause' : 'play') +
     (running
       ? '暂停'
@@ -233,10 +245,11 @@ function refresh() {
           : '重播'
         : b.tick
           ? '继续交锋'
-          : '开始交锋')
+          : '开始交锋'))
   for (let s of selects) s.disabled = running || (!!b.tick && !b.result)
 }
 function restart() {
+  runner.stop()
   demoTime = null
   saddleDemo.textContent = '上下马演示'
   poseTime = 0
@@ -260,6 +273,7 @@ function toggle() {
     else restart()
   }
   running = !running
+  if (running) runner.start(b)
   refresh()
 }
 function end() {
@@ -532,7 +546,7 @@ function frame(now) {
     acc += Math.min(0.25, dt / 1000) * hz * speed
     let prev = b.tick
     while (acc >= 1 && !b.result) {
-      step(b)
+      step(b, runner.advance)
       audio.collect(b)
       tape.save(b)
       acc--

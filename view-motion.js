@@ -5,6 +5,26 @@ import { gripSpace } from './pike-grip.js'
 import { step, wrap, clamp, hz } from './sim.js'
 import {sampleStride} from './horse-clock.js'
 const history = new WeakMap()
+// Formation and grip space depend on the fixed simulation state only.
+// Interpolation, weapon travel and grip adjustment still run every draw.
+// The same observation becomes history immediately before advancing a tick.
+const pikeSamples = new WeakMap()
+function pikeSample(b, u) {
+  let sample = pikeSamples.get(u)
+  if (sample?.tick !== b.tick || sample.units !== b.units) {
+    sample = {
+      tick: b.tick,
+      units: b.units,
+      rank: pikeRank(u, b.units, +!!u.braced || Math.min(1, (u.setTicks || 0) / 6)),
+      grip: gripSpace(u, b.units),
+    }
+    pikeSamples.set(u, sample)
+  }
+  return sample
+}
+export function currentGrip(b, u) {
+  return pikeSample(b, u).grip
+}
 // Include a short lead-in for the turning and fall animation when scrubbing.
 const windowSize = 32
 // Read only the matching fixed step, including after a replay seek.
@@ -21,7 +41,9 @@ export function travelSpeed(u, tick, f) {
   const last = trailSample(u, tick - 1)?.travelSpeed ?? now
   return last + f * (now - last)
 }
-const motionDepth = 16
+// Start/stop detection uses eight candidates. Its nested lookback still
+// reads the full history ring; cancellation and smoothing need fewer.
+const motionDepth = 8
 const rotation = new WeakMap()
 const viewAngle = (u) => wrap((u.look ?? u.a) - u.a)
 function saddleAim(u, ring, tick, ago) {
@@ -137,6 +159,13 @@ export function releaseMotion(b, u, h) {
 // and normal replays always advance through the shared fixed-step engine.
 export function stepView(b, advance = step) {
   if (b.result) return
+  const contacts = new Map()
+  for (const note of b.notes) {
+    if (!note.hit && note.code !== 'yield') continue
+    let list = contacts.get(note.id)
+    if (!list) contacts.set(note.id, list = [])
+    list.push(note)
+  }
   for (const u of b.units) {
     if (u.dead) continue
     let ring = history.get(u)
@@ -156,13 +185,14 @@ export function stepView(b, advance = step) {
     s.turn = wrap(u.a - (u.pa ?? u.a))
     s.braced = +!!u.braced
     if (u.k === 1) {
-      s.rank = pikeRank(u,b.units,s.braced || Math.min(1, (u.setTicks || 0) / 6))
-      s.grip = gripSpace(u, b.units)
+      const sample = pikeSample(b, u)
+      s.rank = sample.rank
+      s.grip = sample.grip
       s.travelSpeed = travelled(u)
     }
     s.space = clearance(b, u)
     if (u.k === 1) s.cover = u.cover
-    s.contacts = b.notes.filter(n => n.id === u.id && (n.hit || n.code === 'yield'))
+    s.contacts = contacts.get(u.id) ?? []
     s.pre = u.pre
     s.end = u.animEnd
     s.wind = u.wind
@@ -193,7 +223,7 @@ export function followThrough(u, t, end, yaw) {
 export function rankAt(b, u, f) {
   if (u.k !== 1) return null
   let weight = 0, rear = 0
-  const current = pikeRank(u,b.units,+!!u.braced || Math.min(1, (u.setTicks || 0) / 6))
+  const current = pikeSample(b, u).rank
   for (let n = 0; n <= 4; n++) {
     const sample = n ? trailSample(u, b.tick - n) : null
     const rank = sample ? sample.rank : current
@@ -230,10 +260,12 @@ export function motionSample(b, u, f) {
             : n === 3
               ? 0.16 * (1 - f)
               : 0
-      velocity += w * (h.speed - speed)
-      bend += w * (h.turn - turn)
-      braced += w * (h.braced - line)
-      gap += w * (h.space - space)
+      if (w) {
+        velocity += w * (h.speed - speed)
+        bend += w * (h.turn - turn)
+        braced += w * (h.braced - line)
+        gap += w * (h.space - space)
+      }
       if ((u.k < 3 || u.up) && !stop && n <= 8 && later < 1.9 && h.speed >= 1.9) {
         const previous = ring[(tick + windowSize - n - 1) % windowSize]
         if (previous?.tick === h.tick - 1 && previous.speed >= 1.9) stop = { ...h, age: n - 1 + f }

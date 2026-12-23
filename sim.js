@@ -741,12 +741,19 @@ function move(b, u, live, choices, trace) {
   }
 }
 export function separate(live) {
+  // Work on a separate ordering so combat, targeting and ties still see the
+  // original unit order. Rebuild the sweep after every simultaneous move.
+  const line = live.slice()
+  let largest = 0
+  for (const u of line) largest = Math.max(largest, u.r)
   for (let pass = 0; pass < 3; pass++) {
-    for (let u of live) {
-      let dx = 0,
-        dz = 0
-      for (let v of live) {
-        if (v === u) continue
+    line.sort((a, b) => a.x - b.x)
+    for (const u of line) u.dx = u.dz = 0
+    for (let i = 0; i < line.length; i++) {
+      const u = line[i], reach = u.r + largest + 0.3
+      for (let j = i + 1; j < line.length; j++) {
+        const v = line[j]
+        if (v.x - u.x >= reach) break
         let x = u.x - v.x,
           z = u.z - v.z,
           r = u.r + v.r
@@ -770,13 +777,18 @@ export function separate(live) {
           x *= d
         }
         let f = ((r - d) * 0.5) / d
-        dx += Math.trunc(x * f * 1e8)
-        dz += Math.trunc(z * f * 1e8)
+        // Each pair contributes opposite integer corrections. Sums stay
+        // within exact integer range even with all 100 actors overlapping.
+        const dx = Math.trunc(x * f * 1e8), dz = Math.trunc(z * f * 1e8)
+        u.dx += dx
+        u.dz += dz
+        v.dx -= dx
+        v.dz -= dz
       }
-      u.dx = dx / 1e8
-      u.dz = dz / 1e8
     }
     for (let u of live) {
+      u.dx /= 1e8
+      u.dz /= 1e8
       u.x = clamp(u.x + u.dx, -X, X)
       u.z = clamp(u.z + u.dz, -Z, Z)
     }

@@ -33,6 +33,12 @@ export function serve(port = 5173) {
       )
         throw Error()
       let data = await readFile(new URL(url, import.meta.url))
+      // Isolate the live viewer and its module workers for shared pose
+      // buffers. Other pages, including comparison tools, stay independent.
+      if (url === 'index.html' || url.endsWith('-worker.js')) {
+        res.setHeader('Cross-Origin-Opener-Policy', 'same-origin')
+        res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp')
+      }
       res.writeHead(200, { 'Content-Type': contentTypes[extname(url)] })
       res.end(data)
     } catch {

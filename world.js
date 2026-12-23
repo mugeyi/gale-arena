@@ -6,6 +6,8 @@ import { followHeight } from './dismount-motion.js'
 import { isMounted } from './cavalry.js'
 import { renderFraction, trailSample } from './view-motion.js'
 import { director } from './director.js'
+import { skinBatches } from './skin-batches.js'
+import { skinStream } from './skin-stream.js'
 import { closeArcher, focusHeight, archerOffset } from './archer-camera.js'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -54,6 +56,41 @@ function groundContact(g) {
   return stamp
 }
 
+// The ground only receives shadows. Trim fully invisible bands from both
+// ends of its single indexed draw, without dropping any off-camera casters.
+function groundBands(mesh) {
+  const g = mesh.geometry
+  const { widthSegments: w, heightSegments: h } = g.parameters
+  const indices = g.index.array, original = indices.slice()
+  const bands = [], point = new T.Vector3()
+  let cursor = 0
+  for (let z = 0; z < h; z += 16) {
+    const end = Math.min(h, z + 16)
+    const bounds = new T.Box3()
+    for (let i = z * (w + 1); i < (end + 1) * (w + 1); i++)
+      bounds.expandByPoint(point.fromBufferAttribute(g.attributes.position, i))
+    bands.push({ bounds: bounds.expandByScalar(0.1), start: cursor })
+    // Keep adjacent grid rows together in the post-transform vertex cache.
+    for (let x = 0; x < w; x += 16) {
+      const count = 6 * Math.min(16, w - x)
+      for (let row = z; row < end; row++) {
+        const start = 6 * (row * w + x)
+        indices.set(original.subarray(start, start + count), cursor)
+        cursor += count
+      }
+    }
+  }
+  const frustum = new T.Frustum(), projection = new T.Matrix4()
+  mesh.onBeforeRender = (renderer, scene, camera) => {
+    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    let first = 0, last = bands.length
+    while (first < last && !frustum.intersectsBox(bands[first].bounds)) first++
+    while (last > first && !frustum.intersectsBox(bands[last - 1].bounds)) last--
+    const start = bands[first]?.start ?? cursor
+    g.setDrawRange(start, (bands[last]?.start ?? cursor) - start)
+  }
+}
+
 function terrain(scene, weather) {
   let g = new T.PlaneGeometry(230, 184, 440, 352).rotateX(-Math.PI / 2),
     p = g.attributes.position,
@@ -72,6 +109,7 @@ function terrain(scene, weather) {
   const tile = passTile(rnd)
   const contact = groundContact(g)
   let mesh = new T.Mesh(g, passGround(tile, weather))
+  groundBands(mesh)
   mesh.receiveShadow = true
   scene.add(mesh)
   // Stitch all four boundaries to the outer foothills without changing the playable mesh.
@@ -275,6 +313,9 @@ export function world(surface = null, roster = null) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(40, 1, 0.095, 520),
     controls = new OrbitControls(camera, canvas)
+  // The world root stays at identity. Animated actors already update their
+  // whole hierarchy during posing, before the props and reins are attached.
+  scene.matrixWorldAutoUpdate = false
   renderer.toneMapping = T.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.01
   const auto = director(camera, controls)
@@ -320,7 +361,22 @@ export function world(surface = null, roster = null) {
   ceiling.geometry.dispose()
   ceiling.material.dispose()
   outskirts(scene, tile, contact)
-  let update = soldiers(scene),
+  // Terrain, vegetation and ruins are built in world space. Wind and
+  // weather animate shader inputs, and grass culling only changes visibility.
+  const scenery = new Set(scene.children.filter(child => child !== sky && !child.isLight))
+  // Both Basic and PCF sample the native depth texture only. Preserve
+  // alpha-tested wind shaders on foliage and skip redundant RGBA writes.
+  const solidDepth = new T.MeshDepthMaterial({ colorWrite: false })
+  for (const child of scenery) {
+    child.updateMatrixWorld(true)
+    if (child.castShadow) {
+      child.customDepthMaterial ??= solidDepth
+      child.customDepthMaterial.colorWrite = false
+    }
+  }
+  const stream = skinStream()
+  const renderActors = skinBatches(scene, sun, stream, grass)
+  let update = soldiers(scene, undefined, undefined, stream),
     effects = trail(scene)
   let high = true,
     follow = -1,
@@ -496,7 +552,10 @@ export function world(surface = null, roster = null) {
     if (pin) pin.drawn = false
     const detached = update(b, t, settle, camera, high, sun.position, pin)
     effects(b, t, camera, high, detached)
-    renderer.render(scene, camera)
+    for (const child of scene.children) {
+      if (child.visible && !child.userData.posedWorld && !scenery.has(child)) child.updateMatrixWorld()
+    }
+    renderActors(renderer, camera)
   }
   return {
     get following() {

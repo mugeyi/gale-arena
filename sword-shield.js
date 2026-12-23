@@ -118,9 +118,11 @@ function solve(a, s, side, goal, weight, reach) {
   if (x.lengthSq() < 0.5) return
   const frame = new Matrix4().makeBasis(x, y, x.clone().cross(y))
   fore.quaternion.slerp(rot(fore.parent.matrixWorld).invert().multiply(rot(frame)), weight).normalize()
-  fore.updateWorldMatrix(false, true)
+  if (a.hierarchy) a.hierarchy.forearm(fore, hand)
+  else fore.updateWorldMatrix(false, true)
   hand.quaternion.copy(rot(hand.parent.matrixWorld).invert().multiply(q))
-  hand.updateWorldMatrix(false, true)
+  if (a.hierarchy) a.hierarchy.hand(hand)
+  else hand.updateWorldMatrix(false, true)
 }
 
 export function guardShield(a, s, c, reach) {

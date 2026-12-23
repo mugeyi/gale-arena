@@ -544,7 +544,8 @@ export function holdPike(a, s, human, control, reach, shields) {
     const bare = ease((g - 0.61) / 0.11) * (1 - ease((g - 1.49) / 0.11))
     const squeeze = 1 - 0.18 * bare
     a.bones['Grip' + id].scale.set(squeeze, 1, squeeze)
-    b.updateWorldMatrix(false, true)
+    if (a.hierarchy) a.hierarchy.hand(b)
+    else b.updateWorldMatrix(false, true)
   }
   human.right = a.socket('WeaponR')
   human.left = a.socket('WeaponL')

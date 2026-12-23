@@ -1,3 +1,4 @@
+import { compileLayers, deferEuler, updateSkin } from './pose-sampler.js'
 import { equip } from './armour.js'
 import { combatLayers } from './combat-clips.js'
 import { dismounted } from './combat-v2/mounted-data.js'
@@ -94,14 +95,58 @@ export async function prepareCompany(bytes, motionBytes, riderBytes, arsenalByte
       )
     }
   }
-  return { root, clips, palettes, meshes }
+  return { root, clips, palettes, meshes, bindLayers: compileLayers(clips, T.AnimationMixer) }
 }
-function create(source, scene, u) {
+// Walk the fixed GLB hierarchy in parent-first order. Finger chains have
+// no attachments or IK inputs. Their final parent transforms are known
+// only after weapon and shield contact, so publish them once at frame end.
+function poseHierarchy(root) {
+  const body = [], fingers = []
+  root.traverse(node => {
+    if (node === root) return
+    if (node.isBone && /^(Finger|Thumb)/.test(node.name)) fingers.push(node)
+    else body.push(node)
+  })
+  function update(list, compose = true) {
+    for (let i = 0; i < list.length; i++) {
+      const node = list[i]
+      if (node.isSkinnedMesh) {
+        node.updateMatrixWorld(true)
+      } else {
+        if (compose && node.matrixAutoUpdate) node.matrix.compose(node.position, node.quaternion, node.scale)
+        node.matrixWorld.multiplyMatrices(node.parent.matrixWorld, node.matrix)
+        node.matrixWorldNeedsUpdate = false
+      }
+    }
+  }
+  return {
+    update(compose = true) {
+      root.updateWorldMatrix(false, false, true)
+      update(body, compose)
+    },
+    // Fingers are only needed at publication. Contact corrections may
+    // revisit a wrist several times, but only the sockets are read here.
+    hand: updateHand,
+    forearm: updateThrough,
+    finish() { update(fingers) },
+  }
+}
+function create(source, scene, u, deferFingers) {
   const root = clone(source.root)
   root.name = 'Soldier-' + u.id
   root.matrixAutoUpdate = false
+  root.userData.posedWorld = true
+  // SkeletonUtils clones per mesh. Reunite only skins that shared one
+  // skeleton in the GLB, keeping the palette private to this character.
+  const skins = new Map()
   for (const n of source.meshes) {
     const o = root.getObjectByName(n)
+    const original = source.root.getObjectByName(n).skeleton
+    if (skins.has(original)) o.skeleton = skins.get(original)
+    else {
+      o.skeleton.update = updateSkin
+      skins.set(original, o.skeleton)
+    }
     o.geometry = source.palettes[n][u.team]
     if (n !== 'Uniform') o.visible = (n === 'hood1') === (u.k === 2 || u.k === 4)
   }
@@ -117,48 +162,85 @@ function create(source, scene, u) {
     bones[b.name] = b
     inv[b.name] = skin.boneInverses[i]
   })
-  const mixer = new T.AnimationMixer(root)
+  if (deferFingers && source.bindLayers) deferEuler(skin.bones)
+  const sample = source.bindLayers?.(bones)
+  const mixer = sample ? null : new T.AnimationMixer(root)
   const actions = new Map()
   scene.add(root)
-  const socket = (n) => bones[n].matrixWorld.clone().multiply(inv[n]).setPosition(pos(bones[n].matrixWorld))
+  const socket = (n, target = new M()) => {
+    const world = bones[n].matrixWorld
+    return target.multiplyMatrices(world, inv[n]).copyPosition(world)
+  }
   const wrists = u.k === 1 ? [bones.HandL, bones.HandR].map(b => [b, b.position.clone()]) : []
-  return { k: u.k, team: u.team, root, mixer, actions, bones, socket, wrists, restore: [], outfit: equip(source, root, u) }
+  const restore = sample ? [] : [
+    'ThighL', 'ThighR', 'CalfL', 'CalfR', 'FootL', 'FootR', 'UpperL', 'UpperR',
+    'ForearmL', 'ForearmR', 'HandL', 'HandR', 'Lumbar', 'Thorax',
+  ].map(name => [bones[name], bones[name].quaternion.clone()])
+  const hierarchy = deferFingers && sample ? poseHierarchy(root) : null
+  const updatePose = hierarchy ? hierarchy.update : () => root.updateMatrixWorld(true)
+  return { k: u.k, team: u.team, root, mixer, actions, bones, socket, wrists, restore, hierarchy, updatePose,
+    skins, sample, outfit: equip(source, root, u) }
 }
 // Analytic two-link solve using the baked bend plane. Preserve the hand or
 // ankle orientation independently of the changes to its parent chain.
-function aim(b, from, to) {
-  const parent = rot(b.parent.matrixWorld)
-  const d = new Q().setFromUnitVectors(from.normalize(), to.normalize())
-  b.quaternion.premultiply(parent.clone().invert().multiply(d).multiply(parent))
-  b.updateWorldMatrix(false, true)
+// The two intermediate IK rotations only need the wrist/ankle transform.
+// Its fingers, toes and weapon sockets follow once the final rotation is set.
+// During an IK iteration only the pivot changed. The descendants already
+// have current local matrices from the full sample or previous correction.
+function propagate(bone, end) {
+  bone.matrixWorld.multiplyMatrices(bone.parent.matrixWorld, bone.matrix)
+  if (bone !== end) for (const child of bone.children) propagate(child, end)
+}
+function updateThrough(bone, end) {
+  bone.updateWorldMatrix(false, false)
+  for (const child of bone.children) propagate(child, end)
+}
+function updateHand(hand) {
+  hand.updateWorldMatrix(false, false)
+  for (const child of hand.children) {
+    if (!child.name.startsWith('Finger') && !child.name.startsWith('Thumb')) child.updateWorldMatrix(false, true)
+  }
+}
+// Synchronous IK scratch. No goal, socket or returned pose retains these values.
+const parentQ = new Q(), deltaQ = new Q(), localQ = new Q()
+const jointBase = new V(), jointMid = new V(), jointTip = new V(), jointAxis = new V()
+const jointBend = new V(), jointDir = new V(), jointSocket = new M()
+const slotMatrix = new M(), slotAngles = new T.Euler(), slotPosition = new V()
+function aim(b, from, to, end) {
+  parentQ.setFromRotationMatrix(b.parent.matrixWorld)
+  deltaQ.setFromUnitVectors(from.normalize(), to.normalize())
+  b.quaternion.premultiply(localQ.copy(parentQ).invert().multiply(deltaQ).multiply(parentQ))
+  if (end) updateThrough(b, end)
+  else b.updateWorldMatrix(false, true)
 }
 function reach(a, n, j, end, matrix, pole) {
   const b = a.bones,
-    base = pos(b[n].matrixWorld),
-    mid = pos(b[j].matrixWorld),
-    tip = pos(b[end].matrixWorld)
+    base = jointBase.setFromMatrixPosition(b[n].matrixWorld),
+    mid = jointMid.setFromMatrixPosition(b[j].matrixWorld),
+    tip = jointTip.setFromMatrixPosition(b[end].matrixWorld)
   const l = base.distanceTo(mid),
     r = mid.distanceTo(tip)
-  const axis = pos(matrix).sub(base)
+  const axis = jointAxis.setFromMatrixPosition(matrix).sub(base)
   const len = T.MathUtils.clamp(axis.length(), Math.abs(l - r) + 0.001, l + r - 0.0002)
   axis.normalize()
   const x = (l * l + len * len - r * r) / (2 * len)
-  const dir = pole ?? mid.clone().sub(base)
+  const dir = pole ?? jointDir.copy(mid).sub(base)
   dir.addScaledVector(axis, -dir.dot(axis)).normalize()
-  const bend = axis
-    .clone()
+  const bend = jointBend.copy(axis)
     .multiplyScalar(x)
     .addScaledVector(dir, Math.sqrt(Math.max(0, l * l - x * x)))
-  aim(b[n], mid.sub(base), bend)
-  const pivot = pos(b[j].matrixWorld)
-  aim(b[j], pos(b[end].matrixWorld).sub(pivot), base.addScaledVector(axis, len).sub(pivot))
-  const q = rot(b[end].parent.matrixWorld)
+  aim(b[n], mid.sub(base), bend, b[end])
+  const pivot = mid.setFromMatrixPosition(b[j].matrixWorld)
+  aim(b[j], tip.setFromMatrixPosition(b[end].matrixWorld).sub(pivot), base.addScaledVector(axis, len).sub(pivot), b[end])
+  const q = localQ.setFromRotationMatrix(b[end].parent.matrixWorld)
     .invert()
-    .multiply(rot(matrix))
-    .multiply(rot(a.socket(end)).invert())
-    .multiply(rot(b[end].matrixWorld))
+    .multiply(deltaQ.setFromRotationMatrix(matrix))
+    .multiply(deltaQ.setFromRotationMatrix(a.socket(end, jointSocket)).invert())
+    .multiply(deltaQ.setFromRotationMatrix(b[end].matrixWorld))
   b[end].quaternion.copy(q)
-  b[end].updateWorldMatrix(false, true)
+  if (a.hierarchy && (end === 'HandL' || end === 'HandR')) {
+    updateHand(b[end])
+  } else b[end].updateWorldMatrix(false, true)
 }
 // Match the two playback rates at impact while keeping the exact simulation
 // contact frame. The first and last parts retain their unwarped timing.
@@ -451,40 +533,45 @@ function respond(state, s, t) {
   if (layer) layer[2] += weight
   else state.list.push([name, s.k === 0 ? Math.min(1, (t - tick) / 9) : 0.19, weight])
 }
-export function companyPool(scene, source) {
+export function companyPool(scene, source, deferFingers = false) {
   const actors = new Map()
   const arsenal = !!source.clips['Act_01/base']
   const cavalry = !!source.clips['CavalryFall/base']
-  return {
+  const pool = {
     cavalry,
     actors,
     begin() {
       for (const a of actors.values()) a.root.visible = false
     },
-    pose(s, t) {
-      const { u, m, k, base, actor, rider } = s
+    finishActor(id, stream) {
+      const a = actors.get(id)
+      a.hierarchy?.finish()
+      if (stream) for (const skin of a.skins.values()) stream.submit(skin)
+    },
+    pose(s, t, queue) {
+      const { u, m, k } = s
       let a = actors.get(u.id)
       // A new roster reuses numeric IDs. The uniform, pike wrist rest
       // positions and armour binding all belong to the original role/team.
       if (a && (a.k !== u.k || a.team !== u.team)) {
         a.root.removeFromParent()
-        a.root.traverse(o => {
-          if (o.isSkinnedMesh) o.skeleton.dispose()
-        })
+        for (const skin of a.skins.values()) skin.dispose()
         a = null
       }
       if (!a) {
-        a = create(source, scene, u)
+        a = create(source, scene, u, deferFingers)
         actors.set(u.id, a)
       }
-      const { root, bones: b, actions, mixer, socket } = a
+      const { root, bones: b } = a
       a.outfit(!!s.near)
       root.visible = true
-      // Undo post-animation IK before the mixer's unchanged-value shortcut.
+      // Compiled layers compare against the current bone and overwrite IK
+      // directly. Only the fallback mixer's unchanged-value cache needs restore.
       for (const [bone, p] of a.wrists) bone.position.copy(p)
       if (a.hips) b.Pelvis.position.copy(a.hips)
-      for (const [bone, q] of a.restore) bone.quaternion.copy(q)
-      a.restore.length = 0
+      for (const [bone, q] of a.restore) {
+        if (!bone.quaternion.equals(q)) bone.quaternion.copy(q)
+      }
       if(s.joint)easeLance(s,t)
       const state = plan(s, t, source.clips['MixWalk/base'] ? 'mix' : !!source.clips['CMUWalk/base'])
       if (cavalry && (m || s.air)) riderPlan(state, s, t)
@@ -504,40 +591,35 @@ export function companyPool(scene, source) {
       const sword = arsenal && s.sword && prepareSword(s, state, t)
       const pike = k === 1 && s.grip && prepareGrip(s, state, t, trailSample)
       if (arsenal) respond(state, s, t)
-      // Quaternion blending is order dependent. Canonicalize activation order after seeks.
-      const signature = state.list.map((row) => row[0]).join('|')
-      if (signature !== a.signature) {
-        mixer.stopAllAction()
-        a.signature = signature
-      }
-      for (const [name, time, w] of state.list) {
-        let action = actions.get(name)
-        if (!action) {
-          action = mixer.clipAction(source.clips[name])
-          actions.set(name, action)
+      const job = queue && a.sample?.queue?.(queue, state.list)
+      // All plans are submitted before resolving IK in the same unit order.
+      if (job) return () => pool.finishPose(a, s, t, state, sword, pike, actionTime, job)
+      return pool.finishPose(a, s, t, state, sword, pike, actionTime)
+    },
+    finishPose(a, s, t, state, sword, pike, actionTime, job) {
+      const { u, m, k, base, actor, rider } = s
+      const { root, bones: b, actions, mixer, socket } = a
+      if (a.sample) a.sample(state.list, job)
+      else {
+        // Quaternion blending is order dependent. Canonicalize activation order after seeks.
+        const signature = state.list.map((row) => row[0]).join('|')
+        if (signature !== a.signature) {
+          mixer.stopAllAction()
+          a.signature = signature
         }
-        if (!action.isScheduled()) action.play()
-        action.setEffectiveWeight(w)
-        action.time = time * action.getClip().duration
+        for (const [name, time, w] of state.list) {
+          let action = actions.get(name)
+          if (!action) {
+            action = mixer.clipAction(source.clips[name])
+            actions.set(name, action)
+          }
+          if (!action.isScheduled()) action.play()
+          action.setEffectiveWeight(w)
+          action.time = time * action.getClip().duration
+        }
+        mixer.update(0)
       }
-      mixer.update(0)
-      for (const n of [
-        'ThighL',
-        'ThighR',
-        'CalfL',
-        'CalfR',
-        'FootL',
-        'FootR',
-        'UpperL',
-        'UpperR',
-        'ForearmL',
-        'ForearmR',
-        'HandL',
-        'HandR',
-        'Lumbar',
-        'Thorax',
-      ])
-        a.restore.push([b[n], b[n].quaternion.clone()])
+      for (const [bone, q] of a.restore) q.copy(bone.quaternion)
       root.matrix.copy(m && actor ? actor.seat : base)
       if (state.drop) {
         const { tx, y, floor, tz, roll, bend } = s.air
@@ -563,7 +645,7 @@ export function companyPool(scene, source) {
         root.matrix.elements[13] -= 0.17 * s.fall
       }
       root.matrixWorldNeedsUpdate = true
-      root.updateMatrixWorld(true)
+      a.updatePose()
       if (pike?.setback > 0) {
         // Shorten the forward step as the feet separate. Keep the world
         // root on the simulated path and run the ordinary foot solve below.
@@ -582,7 +664,7 @@ export function companyPool(scene, source) {
         }
         root.matrix.elements[13] += lift
         root.matrixWorldNeedsUpdate = true
-        root.updateMatrixWorld(true)
+        a.updatePose(false)
       } else if (s.fall && !m && t - u.dead < 90) {
         for (const id of ['L', 'R']) {
           const foot = socket('Foot' + id)
@@ -608,7 +690,7 @@ export function companyPool(scene, source) {
         }
         root.matrix.elements[13] -= gap * support
         root.matrixWorldNeedsUpdate = true
-        root.updateMatrixWorld(true)
+        a.updatePose(false)
         for (const d of [-1, 1]) {
           const loose = actor.seat.clone().multiply(new M().makeTranslation(-0.11, 1.01, d * 0.432))
           shoes.push([d, loose])
@@ -618,7 +700,7 @@ export function companyPool(scene, source) {
           const knee = pos(b.CalfR.matrixWorld)
           root.matrix.elements[13] += (ground(knee.x, knee.z) + 0.076 - knee.y) * state.kneel
           root.matrixWorldNeedsUpdate = true
-          root.updateMatrixWorld(true)
+          a.updatePose(false)
         }
         const goals = []
         for (const [side, id] of [
@@ -662,7 +744,7 @@ export function companyPool(scene, source) {
         }
         if (!m && down > 0) {
           root.matrix.elements[13] -= Math.min(down, 0.16)
-          root.updateMatrixWorld(true)
+          a.updatePose(false)
         }
         for (const [side, id, target] of goals) {
           if (state.kneel && id === 'R' && state.kneel >= 0.999) continue
@@ -831,13 +913,15 @@ export function companyPool(scene, source) {
         const axis = restY.clone().transformDirection(rear)
         const p = pos(rear)
         const offset = axis.multiplyScalar(k === 1 ? offhandSocket : s.acting.gripOffset)
-        for (let i = 0; i < 5; i++)
-          for (const id of ['L', 'R']) {
-            const h = pos(b['Upper' + id].matrixWorld)
-            if (id === 'L') h.sub(offset)
-            const dist = p.distanceTo(h)
-            if (dist > 0.623) p.lerp(h, 1 - 0.623 / dist)
-          }
+        // Both shoulder centres stay fixed throughout all five projections.
+        const left = pos(b.UpperL.matrixWorld).sub(offset)
+        const right = pos(b.UpperR.matrixWorld)
+        for (let i = 0; i < 5; i++) {
+          const dl = p.distanceTo(left)
+          if (dl > 0.623) p.lerp(left, 1 - 0.623 / dl)
+          const dr = p.distanceTo(right)
+          if (dr > 0.623) p.lerp(right, 1 - 0.623 / dr)
+        }
         for (const id of ['L', 'R']) {
           const goal = rear.clone().setPosition(id === 'L' ? p.clone().add(offset) : p)
           reach(
@@ -864,12 +948,12 @@ export function companyPool(scene, source) {
         const inv = s.hands.clone().invert()
         function sync() {
           for (const key of ['right', 'left']) {
-            const local = inv.clone().multiply(human[key])
-            const { x, y, z } = new T.Euler().setFromRotationMatrix(local, 'YZX')
+            const local = slotMatrix.multiplyMatrices(inv, human[key])
+            const { x, y, z } = slotAngles.setFromRotationMatrix(local, 'YZX')
             const slot = s.acting[key]
-            slot.p = pos(local).toArray()
+            slot.p = slotPosition.setFromMatrixPosition(local).toArray()
             slot.r = [z, x, y]
-            slot.start = pos(b[key === 'right' ? 'UpperR' : 'UpperL'].matrixWorld)
+            slot.start = slotPosition.setFromMatrixPosition(b[key === 'right' ? 'UpperR' : 'UpperL'].matrixWorld)
               .applyMatrix4(inv)
               .toArray()
           }
@@ -925,4 +1009,5 @@ export function companyPool(scene, source) {
       return human
     },
   }
+  return pool
 }
