@@ -1,4 +1,6 @@
-# 将弈 · V36 独立策略开发包
+# 将弈 · V37 独立策略开发包
+
+射击和近帅复盘可先试 `node strategy.js trace 17 0 1 b:30 291 330 --outcomes --summary`，见[战果归因](kit/tools.md)。
 
 长分支与多人分工从 examples/first.source.json 开始，见[首命中、个人阵位和协同诊断](kit/tools.md)。可直接运行 `node strategy.js trace 17 examples/first.source.json 0 a:3 0 10 --explain --signals --summary`。
 

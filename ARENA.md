@@ -35,7 +35,7 @@
 
 ## 命令行
 
-在主工程根目录运行。V36 独立包改用 node strategy.js cup，空赛程位于 examples/benchmark.json。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
+在主工程根目录运行。V37 独立包改用 node strategy.js cup，空赛程位于 examples/benchmark.json。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
 
 ```powershell
 node cup.js check example.json trend.json

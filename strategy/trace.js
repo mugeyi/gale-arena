@@ -1,3 +1,4 @@
+import { outcomes } from './outcomes.js'
 import { signals } from './signals.js'
 import { insights } from './insights.js'
 import { cupBytes } from '../plan-limits.js'
@@ -213,8 +214,8 @@ export async function trace(args, options, review, emit) {
   const { swap = false, summary = false } = options
   const radius = Number(options.radius ?? 3)
   check(
-    options.radius === undefined || summary || options.explain,
-    '--radius 需配合 --explain 或 --summary',
+    options.radius === undefined || summary || options.explain || options.outcomes,
+    '--radius 需配合 --outcomes、--explain 或 --summary',
   )
   check(radius > 0 && radius <= 60, '接敌观测半径须大于 0 且不超过 60 米')
   let entries, field, slopes, seed, expected, source
@@ -295,6 +296,15 @@ export async function trace(args, options, review, emit) {
     firstDecision
   const analysis =
     options.explain || options.radius !== undefined ? insights(b, ids, from, radius) : null
+  const ledger = options.outcomes ? outcomes(b, ids, header, radius) : null
+  function advance(rows) {
+    const offset = b.events.length
+    ledger?.before(rows)
+    step(b, rows)
+    const events = b.events.slice(offset)
+    ledger?.after(rows, events)
+    return events
+  }
   const probe = options.signals ? signals(b, ids) : null
   if (analysis)
     for (const [team, rules] of Object.entries(analysis.output.coverage)) {
@@ -302,15 +312,13 @@ export async function trace(args, options, review, emit) {
       if (map) for (const row of rules) row.source = map.rules[row.rule]
     }
   while (b.tick < from && !b.result) {
-    const offset = b.events.length
-    step(b)
-    analysis?.settle(b.events.slice(offset))
+    const events = advance(ledger ? new Map(ids.map((id) => [id, { id }])) : undefined)
+    analysis?.settle(events)
   }
   check(!b.result, '起步超出对局')
   if (!summary) emit(header)
   while (!b.result && b.tick <= to) {
-    const tick = b.tick,
-      offset = b.events.length
+    const tick = b.tick
     const live = tick % 10 === 0 ? b.units.filter((u) => u.hp > 0) : null
     const rows = new Map(
       ids.map((id) => {
@@ -321,13 +329,12 @@ export async function trace(args, options, review, emit) {
       }),
     )
     if (live) probe?.sample()
-    step(b, rows)
+    const events = advance(rows)
     const totals = live ? allocations(b, live) : null
     if (live) {
       if (task) recordTask(task, live, tick)
       decisionBeats++
     }
-    const events = b.events.slice(offset)
     analysis?.settle(events, rows)
     const targets = new Map()
     let commands = 0,
@@ -369,6 +376,7 @@ export async function trace(args, options, review, emit) {
       }
   }
   const result = {
+    outcomes: ledger?.output(),
     coordination: probe?.output(),
     end: b.result,
     post: b.tick,
@@ -383,5 +391,5 @@ export async function trace(args, options, review, emit) {
     hashes: b.result ? verify(b, expected) : null,
   }
   if (summary) emit({ ...header, ...result })
-  else if (probe || analysis || b.result || task || ids.length > 1) emit(result)
+  else if (ledger || probe || analysis || b.result || task || ids.length > 1) emit(result)
 }

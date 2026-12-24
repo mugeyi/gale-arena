@@ -44,6 +44,7 @@ export const tools =
   adapt(
     [
       readFileSync('kit/tools.md', 'utf8').trimEnd(),
+      chapter('V37.md', '查一次射击和一次破防'),
       chapter('V36.md', '首命中、个人阵位和协同诊断'),
       chapter('AUTHORING.md', '从一份可运行的策略开始'),
       chapter('V29.md', '选择战术计算模块'),
