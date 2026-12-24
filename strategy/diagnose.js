@@ -174,7 +174,7 @@ export async function diagnose(plan) {
 
 // Visit statement blocks only, in the same order as planner.weigh. Never
 // reinterpret expression arguments as declarations on malformed input.
-function walk(block, path, visit, depth = 0) {
+export function walk(block, path, visit, depth = 0) {
   if (!Array.isArray(block) || depth > 16) return
   block.forEach((row, i) => {
     if (!Array.isArray(row)) return

@@ -1,4 +1,4 @@
-// Standalone example. Run from a V35 kit root with a NEW results directory.
+// Standalone example. Run from a V36 kit root with a NEW results directory.
 // Vary one time threshold. Do not tune against the second panel.
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'

@@ -14,8 +14,9 @@ import { name, researchName, bundle, sha, manifest, researchPins } from '../kit-
 import { environment } from '../strategy/session.js'
 
 mkdirSync('.work', { recursive: true })
-const stage = mkdtempSync(resolve('.work/release35-')),
-  folder = 'Gale-V35-AI-Challenge',
+const version = manifest.version.split('.')[0]
+const stage = mkdtempSync(resolve('.work/release' + version + '-')),
+  folder = 'Gale-V' + version + '-AI-Challenge',
   dir = join(stage, folder)
 mkdirSync(dir)
 const read = (f) => JSON.parse(readFileSync(join(dir, f)))

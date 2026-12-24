@@ -82,9 +82,13 @@
 
 ## 交付包与文件边界
 
-- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v35-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。打包时将模块树原样置于 engine/，模块内的相对路径保持不变。根入口调用同一 launch。清单 files 记录运行文件，resources 记录文档和示例，doctor --resources 校验两组。研究和赛事扩展各有独立 SHA256.json，扩展不参与内核和续跑身份。ZIP 哈希和内核指纹用途不同。
+- [build-kit.ps1](build-kit.ps1) 在 `.work/kit-*` 暂存，调用 [kit-manifest.mjs](kit-manifest.mjs)，在根目录生成带版本的 ZIP，拒绝覆盖同名包。当前分发为 `Gale-Strategy-Kit-v36-CombatV2-r1.zip`，只含命令行所需模块与配套资料，使用方法见 [KIT.md](KIT.md)。[source-inputs.js](source-inputs.js) 从 `cup.js`、`league.js`、`sim.js` 递归收集本地相对模块，按路径和内容 SHA-256 计算 `engine`。计算生成的导入路径需要显式补入口。打包时将模块树原样置于 engine/，模块内的相对路径保持不变。根入口调用同一 launch。清单 files 记录运行文件，resources 记录文档和示例，doctor --resources 校验两组。研究和赛事扩展各有独立 SHA256.json，扩展不参与内核和续跑身份。ZIP 哈希和内核指纹用途不同。
 - 根目录是现行实现。`baseline-v*/` 与 [封存内核](mounts-v24/kit/) 用于对应版本的复核。无版本后缀的 `Gale-Strategy-Kit.zip` 是历史包。根目录的 `*-before.json`、`*-results.json`、`*-web.json` 及 [mounts-v24](mounts-v24/) 中的验收数据可能是回归输入。不得将这些文件当作临时缓存覆盖。
 - `.work/` 存放隔离副本。`.experiments/` 存放实验结果与断点，例如 [mount-study.js](mount-study.js)、[mount-balance.js](mount-balance.js)、[ride-parity.js](ride-parity.js) 及 [wheel-trial.js](wheel-trial.js) 的 v24 输出。共享的 `studyInputs` 纳入 `replay.js`，`studyKey` 纳入 Node 版本、上下文和依赖哈希。旧结果要按入口检查指纹。忽略规则见 [.gitignore](.gitignore)，字节与 LFS 规则见 [.gitattributes](.gitattributes)。
+
+## v36 多人派令
+
+strategy/syntax.js 解析 first，compiler.js 进行拆组和准入，origins.js 记录位置。signals.js 只在离线追踪时复制决策前状态，逐表做清零对照。详见 [V36](V36.md)。
 
 ## v35 作者实验
 
@@ -98,6 +102,7 @@ experiment.json、original-*、batch-* 与 comparison.json 写在指定实验目
 
 | 入口 | 检查对象与可能写入的位置 |
 | --- | --- |
+| `npm.cmd run test:v36` | [V36](v36-checks/test.mjs) 使用 .work 下新目录，核对编译、命令、协同和来源。 |
 | `npm.cmd run test:v35` | [V35](v35-checks/test.mjs) 使用 .work 下新建目录，核对比较、暂停、缓存、诊断和用种。大样本 `npm.cmd run test:v35:bench -- .work/新目录` 需要本机 V34 完整包和 V35 三包，分别跑 552 组。 |
 | `node --import ./replay-analysis/guard.mjs replay-analysis/verify.mjs` | [静态分析器](replay-analysis/README.md)专用 S0–S2 检查，读取五份固定输入，不启动战斗或复算。默认仅输出到终端。追加未存在的目录参数时，全部通过后才写入新证据。保留 `evidence/` 与 `evidence-fix/` 原件。 |
 | `npm.cmd test`、`npm.cmd run test:core` | 在副本运行 `coreChecks`，覆盖模拟、策略、赛事、动作、人马与自选对照。 |

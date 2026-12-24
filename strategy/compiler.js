@@ -10,7 +10,8 @@ import {
 import { inspectPlan } from '../arena.js'
 import { expandTactics } from './tactics.js'
 import { cacheRules } from './cache.js'
-import { lifetime, explainName, advisories } from './diagnose.js'
+import { positions, locate, describe } from './origins.js'
+import { lifetime, explainName, advisories, walk } from './diagnose.js'
 
 const variable = (x) => typeof x === 'string' && x.startsWith('$')
 const identifier = (x) => typeof x === 'string' && /^[\p{L}_][\p{L}\p{N}_]{0,63}$/u.test(x)
@@ -100,8 +101,12 @@ function shareConditions(plan) {
   return shared
 }
 
-export async function compile(source, { optimize = true } = {}) {
-  if (source && Object.hasOwn(source, 'tactics')) source = expandTactics(source)
+export async function compile(source, { optimize = true, text } = {}) {
+  const context = { locations: new WeakMap(), generated: new WeakSet(), guards: [], branches: {} }
+  const tactics = source && Object.hasOwn(source, 'tactics')
+  if (tactics) source = expandTactics(source)
+  const coords = positions(text)
+  const sourceMap = { rules: [], statements: {}, splits: [], first: context.branches }
   keys(
     source,
     [
@@ -176,28 +181,66 @@ export async function compile(source, { optimize = true } = {}) {
         include(modules[name], [...stack, name])
         continue
       }
-      check(flat.length < limits.rules, '模块展开后规则过多')
-      if ('label' in rule) {
+      const path = (stack.length ? 'modules.' + stack.at(-1) : 'rules') + '[' + index + ']'
+      const site = { path, ...coords.get(path) }
+      const slots = rule.splitSlots
+      if ('splitSlots' in rule) {
         check(
-          identifier(rule.label) && !labels.has(rule.label),
-          '规则标签非法或重复 · ' + rule.label,
+          advanced &&
+            identifier(rule.label) &&
+            ['hold', 'move'].includes(rule.mode) &&
+            Array.isArray(rule.at) &&
+            Array.isArray(slots) &&
+            slots.length > 0 &&
+            slots.length <= 50 &&
+            slots.every((n) => Number.isInteger(n) && n >= 0 && n < 50) &&
+            new Set(slots).size === slots.length,
+          'splitSlots 需要命名的 move/hold、at 和非重复槽号 0–49' + describe(site),
         )
-        labels.set(rule.label, flat.length)
+        sourceMap.splits.push({
+          ...site,
+          label: rule.label,
+          groups: slots.map((slot, i) => ({ slot, rule: flat.length + i })),
+          added: slots.length - 1,
+          impact: '逐槽独立分组、配额、队形偏移和行军限速，不能保证抵达',
+        })
       }
-      spend(planBytes(rule))
-      const copy = structuredClone(rule)
-      delete copy.label
-      origins.push((stack.length ? 'modules.' + stack.at(-1) : 'rules') + '[' + index + ']')
-      flat.push(copy)
+      for (const slot of slots ?? [undefined]) {
+        check(flat.length < limits.rules, '模块展开后规则过多' + describe(site))
+        const label = slots ? rule.label + '_' + slot : rule.label
+        if ('label' in rule) {
+          check(
+            identifier(label) && !labels.has(label),
+            '规则标签非法或重复 · ' +
+              label +
+              describe(site) +
+              describe(sourceMap.rules[labels.get(label)]),
+          )
+          labels.set(label, flat.length)
+        }
+        spend(planBytes(rule))
+        const copy = structuredClone(rule)
+        delete copy.label
+        if (slots) {
+          delete copy.splitSlots
+          const match = ['=', 'me.slot', slot]
+          copy.if = 'if' in copy ? ['and', match, copy.if] : match
+        }
+        origins.push(path)
+        sourceMap.rules.push({ ...site, label, slot })
+        flat.push(copy)
+      }
     }
   }
   include(rules, [])
+  let current
   function expand(e, bindings = new Map(), stack = [], depth = 0) {
     spend(typeof e === 'string' ? e.length + 1 : 1)
     check(depth < 100, '源码表达式展开过深')
     if (advanced && typeof e === 'string' && e.startsWith('=') && e.length > 1)
       e = formula(e.slice(1), functions)
     if (Array.isArray(e)) {
+      if (context.locations.has(e)) current = context.locations.get(e)
       const [op, name, ...args] = e
       if (op === 'member' || op === 'signal') {
         // Group names are literals, even if they happen to look like registers.
@@ -205,7 +248,7 @@ export async function compile(source, { optimize = true } = {}) {
         return structuredClone(e)
       }
       if (op === 'ref') {
-        check(e.length === 2 && labels.has(name), '未找到规则标签 · ' + name)
+        check(e.length === 2 && labels.has(name), '未找到规则标签 · ' + name + describe(current))
         return labels.get(name)
       }
       if (op === 'call') {
@@ -244,7 +287,7 @@ export async function compile(source, { optimize = true } = {}) {
     try {
       expressions(r, (e) => expand(e))
     } catch (error) {
-      throw Error(origins[i] + ' · ' + error.message)
+      throw Error(origins[i] + ' · ' + error.message + describe(sourceMap.rules[i]))
     }
   }
   const plan = { name: source.name, program: named, rules: flat }
@@ -265,9 +308,49 @@ export async function compile(source, { optimize = true } = {}) {
     if ('tables' in code) plan.planner.tables = structuredClone(code.tables)
     for (const part of ['team', 'unit'])
       if (part in code) {
-        const lines = statements(code[part], part, functions)
+        const lines = statements(code[part], part, functions, context)
         check(Array.isArray(lines), 'planner.' + part + ' 需要语句块')
+        walk(lines, 'planner.' + part, (row, path) => {
+          const site = { path, ...(context.locations.get(row) ?? coords.get(path)) }
+          sourceMap.statements[path] = site
+          context.locations.set(row, site)
+        })
+        current = undefined
         plan.planner[part] = expand(lines)
+        if (context.guards.length) {
+          check(!Object.hasOwn(functions, 'ref'), 'first 不允许自定义函数遮蔽 ref')
+          const spellings = new Map()
+          for (const [name, i] of labels) {
+            const folded = name.normalize('NFKC').toLowerCase()
+            check(
+              !spellings.has(folded),
+              'first 规则标签易混淆' +
+                describe(sourceMap.rules[spellings.get(folded)]) +
+                describe(sourceMap.rules[i]),
+            )
+            spellings.set(folded, i)
+          }
+          // Only generated set/equality operands may name a latch, even via macros.
+          const reserved = new Set(context.guards)
+          function checkGuard(original, expanded) {
+            if (!Array.isArray(expanded)) return
+            expanded.forEach((value, i) => {
+              if (reserved.has(value))
+                check(
+                  i === 1 && context.generated.has(original),
+                  'first 临时名冲突 · ' + value + describe(context.locations.get(original)),
+                )
+              checkGuard(original?.[i], value)
+            })
+          }
+          checkGuard(lines, plan.planner.unit)
+          checkGuard(null, [
+            plan.planner.team,
+            plan.rules.flatMap(Object.values),
+            plan.unitProgram,
+            plan.program,
+          ])
+        }
       }
   }
   const shared = optimize ? shareConditions(plan) : []
@@ -286,7 +369,12 @@ export async function compile(source, { optimize = true } = {}) {
     return {
       ...result,
       info,
-      warnings: advisories(result.plan),
+      sourceMap,
+      warnings: advisories(result.plan).map((w) => ({
+        ...w,
+        source: locate(sourceMap, w.path),
+        target: sourceMap.rules[w.rule],
+      })),
       variables: Object.fromEntries(map),
       labels: Object.fromEntries(labels),
       origins,
@@ -294,11 +382,13 @@ export async function compile(source, { optimize = true } = {}) {
     }
   } catch (err) {
     // An optional optimization must never make a legal original fail admission.
-    if (shared.length) return compile(source, { optimize: false })
+    if (shared.length) return compile(source, { optimize: false, text })
     err.message = explainName(plan, err.message)
     const index = err.message.match(/rules\[(\d+)\]/)?.[1]
-    if (origins[index] && origins[index] !== 'rules[' + index + ']')
-      err.message += ' · 源码 ' + origins[index]
+    if (origins[index]) err.message += describe(sourceMap.rules[index])
+    err.message += describe(
+      locate(sourceMap, err.message.match(/planner\.(?:unit|team)(?:\[\d+\])+/)?.[0]),
+    )
     throw err
   }
 }

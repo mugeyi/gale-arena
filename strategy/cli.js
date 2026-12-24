@@ -2,6 +2,7 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs'
 import { api, parsePlan, inspectPlan } from '../arena.js'
 import { limits, sizeError, sourceBytes, profile } from '../plan-limits.js'
 import { parseArgs } from 'node:util'
+import { locate } from './origins.js'
 import { trace } from './trace.js'
 import { evaluate, failures } from './evaluate.js'
 import { searchSource } from './searches.js'
@@ -23,7 +24,7 @@ function read(file) {
   return parsePlan(readFileSync(file))
 }
 const usage =
-  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数或 full]\n  check 策略... [--brief] | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor [--resources]\n  match 种子 赤方 蓝方 新战报 [--field mounted] [--slopes] | cup check|run|verify|replay ...\n  compare 清单.json 新目录 [--reuse 旧实验目录] [--jobs 2] [--stop-after 3] [--resume]\n  report 实验目录 [--base 0] [--coverage 1] | seeds 记录目录或文件...\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  failures 自测目录\n  两种跟踪都支持 --explain [--radius 3] --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
+  '用法  node strategy.js\n  sample route|match|forecast 新源码 [规模] | profile 策略或源码 [拍数或 full]\n  check 策略... [--brief] | expand 源码 新源码 | build 源码 新文件 [--no-optimize] | doctor [--resources]\n  match 种子 赤方 蓝方 新战报 [--field mounted] [--slopes] | cup check|run|verify|replay ...\n  compare 清单.json 新目录 [--reuse 旧实验目录] [--jobs 2] [--stop-after 3] [--resume]\n  report 实验目录 [--base 0] [--coverage 1] | seeds 记录目录或文件...\n  test 策略 新目录 [--against 0,1] [--fields standard,line] [--terrain flat,slopes] [--seeds 17,19] [--jobs 2] [--stop-after 3] [--resume]\n  resume 自测目录 [--jobs 2] [--stop-after 5]\n  trace 种子 红方 蓝方 选择器 [起步 [止步]] [--field line] [--slopes]\n  review 自测目录或赛事 组号 选择器 [起步 [止步]]\n  failures 自测目录\n  两种跟踪都支持 --signals --explain [--radius 3] --swap --summary --task a:0:1，选择器示例 1,29 或 a:guard,b:35'
 export async function main([cmd, ...args]) {
   if (cmd === 'seeds' && args.length) return emit(collect(args))
   if (cmd === 'compare' || cmd === 'report') {
@@ -142,7 +143,8 @@ export async function main([cmd, ...args]) {
   ) {
     const [src, out] = args
     if (statSync(src).size > sourceBytes) throw Error('源码超过 4 MiB')
-    const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(src)))
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(src)),
+      data = JSON.parse(text)
     if (cmd === 'expand') {
       const expanded = expandTactics(data)
       const bytes = Buffer.from(JSON.stringify(expanded, null, 2) + '\n')
@@ -152,11 +154,25 @@ export async function main([cmd, ...args]) {
       emit({ file: out, bytes: bytes.length, info })
       return
     }
-    const { plan, ...map } = await compile(data, { optimize: args.length === 2 })
+    const { plan, ...map } = await compile(data, { text, optimize: args.length === 2 })
     const bytes = Buffer.from(JSON.stringify(plan))
     await inspectPlan(parsePlan(bytes))
+    const bill = meterProgram(plan)
+    const breakdown = costs(bill)
+    for (const row of breakdown.hotspots) row.source = locate(map.sourceMap, row.path)
+    for (const split of map.sourceMap.splits)
+      for (const group of split.groups) {
+        group.cost = bill.items
+          .filter((row) => row.path.startsWith('rules[' + group.rule + ']'))
+          .reduce((n, row) => n + row.cost, 0)
+      }
+    const perRule = map.sourceMap.rules.map((source) => ({ source, cost: 0 }))
+    for (const item of bill.items) {
+      const i = /^rules\[(\d+)\]/.exec(item.path)?.[1]
+      if (i !== undefined) perRule[i].cost += item.cost
+    }
     writeFileSync(out, bytes, { flag: 'wx' })
-    emit({ file: out, api, bytes: bytes.length, ...map, costs: costs(meterProgram(plan)) })
+    emit({ file: out, api, bytes: bytes.length, ...map, costs: { ...breakdown, perRule } })
     return
   }
 
@@ -193,6 +209,7 @@ export async function main([cmd, ...args]) {
       allowPositionals: true,
       options: {
         explain: bool,
+        signals: bool,
         radius: { type: 'string' },
         summary: bool,
         swap: bool,

@@ -76,7 +76,8 @@ export async function entry(path, bytes) {
   }
   const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
   const source = data?.source !== undefined
-  const compiled = source ? Buffer.from(JSON.stringify((await compile(data)).plan)) : bytes
+  const built = source ? await compile(data, { text: new TextDecoder().decode(bytes) }) : null
+  const compiled = source ? Buffer.from(JSON.stringify(built.plan)) : bytes
   const plan = parsePlan(compiled)
   const meta = {
     ...(await inspectPlan(plan)),
@@ -86,5 +87,5 @@ export async function entry(path, bytes) {
     compiled: sha(compiled),
   }
   if (index !== null) check(meta.sha256 === digest(builtin[index]), '内置策略不符 · ' + index)
-  return { plan, bytes, compiled, meta }
+  return { plan, bytes, compiled, meta, sourceMap: built?.sourceMap }
 }

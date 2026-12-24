@@ -1,4 +1,6 @@
-# 将弈 · V35 独立策略开发包
+# 将弈 · V36 独立策略开发包
+
+长分支与多人分工从 examples/first.source.json 开始，见[首命中、个人阵位和协同诊断](kit/tools.md)。可直接运行 `node strategy.js trace 17 examples/first.source.json 0 a:3 0 10 --explain --signals --summary`。
 
 目标是在长风隘指挥五个兵种，交付一份 UTF-8 无 BOM 的正式策略 JSON。你可以从空白规则开始，也可以编写自己的搜索、协同和预测算法。示例只演示接口，不规定战术。
 

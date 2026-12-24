@@ -1,3 +1,4 @@
+import { signals } from './signals.js'
 import { insights } from './insights.js'
 import { cupBytes } from '../plan-limits.js'
 import { expandedCup, coordinationCup, plannerCup } from '../combat-v2/version.js'
@@ -262,6 +263,7 @@ export async function trace(args, options, review, emit) {
     expected,
     ids: entries.map((e) => e.meta.id),
     players: entries.map((e) => e.meta),
+    sourceMaps: entries.some((e) => e.sourceMap) ? entries.map((e) => e.sourceMap) : undefined,
     from,
     to,
     ...(ids.length === 1 ? { id: ids[0], team: b.units[ids[0]].team } : {}),
@@ -293,6 +295,12 @@ export async function trace(args, options, review, emit) {
     firstDecision
   const analysis =
     options.explain || options.radius !== undefined ? insights(b, ids, from, radius) : null
+  const probe = options.signals ? signals(b, ids) : null
+  if (analysis)
+    for (const [team, rules] of Object.entries(analysis.output.coverage)) {
+      const map = entries[team].sourceMap
+      if (map) for (const row of rules) row.source = map.rules[row.rule]
+    }
   while (b.tick < from && !b.result) {
     const offset = b.events.length
     step(b)
@@ -312,6 +320,7 @@ export async function trace(args, options, review, emit) {
         return [id, row]
       }),
     )
+    if (live) probe?.sample()
     step(b, rows)
     const totals = live ? allocations(b, live) : null
     if (live) {
@@ -327,6 +336,16 @@ export async function trace(args, options, review, emit) {
     const reasons = {}
     for (const [id, row] of rows) {
       observe(row, b.units[id], b, events, totals, stats[id])
+      const map = entries[row.team].sourceMap
+      if (map && row.dispatch) {
+        for (const offer of row.rules) offer.source = map.rules[offer.rule]
+        row.dispatch.source = map.rules[row.winner]
+        if (row.planner?.unit)
+          for (const [key, branches] of Object.entries(map.first)) {
+            const branch = row.planner.unit[key]
+            if (branch) (row.dispatch.first ??= []).push({ key, branch, ...branches[branch - 1] })
+          }
+      }
       analysis?.observe(row)
       if (row.selection) {
         const { target, limit, tier } = row.selection
@@ -350,6 +369,7 @@ export async function trace(args, options, review, emit) {
       }
   }
   const result = {
+    coordination: probe?.output(),
     end: b.result,
     post: b.tick,
     ...(analysis ? { analysis: analysis.output } : {}),
@@ -363,5 +383,5 @@ export async function trace(args, options, review, emit) {
     hashes: b.result ? verify(b, expected) : null,
   }
   if (summary) emit({ ...header, ...result })
-  else if (analysis || b.result || task || ids.length > 1) emit(result)
+  else if (probe || analysis || b.result || task || ids.length > 1) emit(result)
 }

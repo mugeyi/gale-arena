@@ -1,0 +1,22 @@
+{
+ "source":"gale-source/2",
+ "name":"双哨",
+ "planner":{
+   "tables":[["求援",50]],"coordination":["求援"],
+   "team":"@支援 = 求援[0];",
+   "unit":[
+     "publish(求援, 7);",
+     "first {",
+     "  when (me.slot == 0) order(ref(封口_0));",
+     "  when (me.slot == 1) order(ref(封口_1));",
+     "  when (@支援 > 0) orders(ref(增援),ref(推进));",
+     "  otherwise order(ref(推进));",
+     "}"
+   ]
+ },
+ "modules":{"前线":[
+   {"label":"封口","splitSlots":[0,1],"group":"*","mode":"move","at":[-18,"=if(me.slot == 0,-12,12)"]},
+   {"label":"增援","group":"*","quota":1,"mode":"hold","at":[-14,0]}
+ ]},
+ "rules":[{"use":"前线"},{"label":"推进","group":"*","mode":"attack"}]
+}

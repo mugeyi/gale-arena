@@ -1,0 +1,533 @@
+{
+  "base": "7c0abaeecb6bbe8e94cb783848a45d1813d9bf90",
+  "unit": {
+    "env": {
+      "version": "36.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "af1b7909562e3ef8e0399baff30abe5896aa5138ad3f558d860f3de643c50aad",
+      "manifest": "ed1e06cb60e40a1c72ca6cc84e4dac9dfd58d2d8af9fe2623c4624be0502c0d2",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "example": {
+      "name": "双哨",
+      "cost": 5104,
+      "budget": 1048576,
+      "id": "232d1dbeb80c51ebffd74656b2e5c71c82d0020e40878f80c52a3b5b521dace4"
+    },
+    "branches": [
+      {
+        "n": 16,
+        "cost": 12251,
+        "bytes": 1668,
+        "beats": 139,
+        "tick": 1382,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1382
+        },
+        "events": "ffdcbca9d994c3d51f6827cd383fa6e0e5d0a2fe377fa20f200de78bb05fea64",
+        "decisions": "eafdd3f2e323326a2796036a5f132dc31a77f97f2b3463e95b7ad5f97ed5c178"
+      },
+      {
+        "n": 17,
+        "cost": 12901,
+        "bytes": 1758,
+        "beats": 139,
+        "tick": 1382,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1382
+        },
+        "events": "ffdcbca9d994c3d51f6827cd383fa6e0e5d0a2fe377fa20f200de78bb05fea64",
+        "decisions": "eafdd3f2e323326a2796036a5f132dc31a77f97f2b3463e95b7ad5f97ed5c178"
+      },
+      {
+        "n": 24,
+        "cost": 17451,
+        "bytes": 2388,
+        "beats": 139,
+        "tick": 1382,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1382
+        },
+        "events": "ffdcbca9d994c3d51f6827cd383fa6e0e5d0a2fe377fa20f200de78bb05fea64",
+        "decisions": "eafdd3f2e323326a2796036a5f132dc31a77f97f2b3463e95b7ad5f97ed5c178"
+      },
+      {
+        "n": 32,
+        "cost": 22651,
+        "bytes": 3108,
+        "beats": 139,
+        "tick": 1382,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1382
+        },
+        "events": "ffdcbca9d994c3d51f6827cd383fa6e0e5d0a2fe377fa20f200de78bb05fea64",
+        "decisions": "eafdd3f2e323326a2796036a5f132dc31a77f97f2b3463e95b7ad5f97ed5c178"
+      },
+      {
+        "n": 64,
+        "cost": 43451,
+        "bytes": 5988,
+        "beats": 139,
+        "tick": 1382,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1382
+        },
+        "events": "ffdcbca9d994c3d51f6827cd383fa6e0e5d0a2fe377fa20f200de78bb05fea64",
+        "decisions": "eafdd3f2e323326a2796036a5f132dc31a77f97f2b3463e95b7ad5f97ed5c178"
+      }
+    ],
+    "positions": [
+      {
+        "face": 0,
+        "joint": [
+          [
+            -18,
+            -12.605
+          ],
+          [
+            -18,
+            12.605
+          ]
+        ],
+        "split": [
+          [
+            -18,
+            -12
+          ],
+          [
+            -18,
+            12
+          ]
+        ],
+        "costs": [
+          1650,
+          2200
+        ],
+        "added": 1
+      },
+      {
+        "face": 90,
+        "joint": [
+          [
+            -17.395,
+            -12
+          ],
+          [
+            -18.605,
+            12
+          ]
+        ],
+        "split": [
+          [
+            -18,
+            -12
+          ],
+          [
+            -18,
+            12
+          ]
+        ],
+        "costs": [
+          1650,
+          2200
+        ],
+        "added": 1
+      }
+    ],
+    "channels": {
+      "unreferenced": [
+        0,
+        0,
+        0
+      ],
+      "unread": [
+        1,
+        0,
+        0
+      ],
+      "unknown": [
+        1,
+        1,
+        0
+      ],
+      "unchanged": [
+        1,
+        2,
+        0
+      ],
+      "changed": [
+        1,
+        2,
+        50
+      ]
+    },
+    "changed": 34,
+    "coverage": [
+      [
+        "封口_0",
+        87,
+        {
+          "1": 87
+        }
+      ],
+      [
+        "封口_1",
+        87,
+        {
+          "1": 87
+        }
+      ],
+      [
+        "增援",
+        86,
+        {
+          "1": 86
+        }
+      ],
+      [
+        "推进",
+        3563,
+        {
+          "1": 48,
+          "2": 3515
+        }
+      ]
+    ],
+    "rejected": 11,
+    "assigned": [
+      1,
+      50,
+      50
+    ],
+    "claims": [
+      14,
+      0
+    ],
+    "trace": {
+      "state": "c2476bb9b72af09275f1ac3af3dcd763ebdd406f1fca99a2644e60c38a44bc8d",
+      "events": "29494c51f09eae58b2879fd18747a7d1ad0e2f8d050f01d8d2764d149b02985e"
+    },
+    "mixed": [
+      {
+        "beats": 132,
+        "fall": true,
+        "turned": true,
+        "arrival": 191,
+        "tick": 1317,
+        "result": {
+          "winner": 1,
+          "reason": "commander",
+          "tick": 1317
+        },
+        "events": "f1e963a0fd29627094eeba91a97bd3fad9f1a5ccd00f70276c2247d362e751e6",
+        "decisions": "17194f9040244907dc63d756c1ec7c6924df19aa54edd859adf6ccbcd5f6e4c5"
+      },
+      {
+        "beats": 132,
+        "fall": true,
+        "turned": true,
+        "arrival": 191,
+        "tick": 1317,
+        "result": {
+          "winner": 0,
+          "reason": "commander",
+          "tick": 1317
+        },
+        "events": "6cf046bde06e8cb3d1e530fe5190822a8ec8cfc2810632f3c27f5433510e265d",
+        "decisions": "0dc692cc85573e0e7fba78c4fdbe3427ccbbdb8f1f92218e2c5f22b385d60d17"
+      }
+    ]
+  },
+  "lab": {
+    "invalid": 9,
+    "done": 8,
+    "reused": 8,
+    "verifiedCup": true
+  },
+  "sources": [
+    {
+      "env": {
+        "version": "34.0.0+combat.2.1",
+        "protocol": {
+          "format": "gale-cup/11",
+          "api": "gale-plan/11",
+          "rules": "gale-m4/4"
+        },
+        "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+        "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+        "manifest": "ca9745debb3108bcaab68804079cd1b1ae821bdc80b5fca1daac5f1ac95069c3",
+        "node": "v26.14.0",
+        "platform": "win32",
+        "arch": "x64"
+      },
+      "rows": [
+        {
+          "name": "coordination",
+          "id": "ea84f44f691cebf888f899a8d7124d6d5c8a8ffbf6579b5a6e368031c946561d",
+          "cost": 196904,
+          "compiled": "b97b3346fa025c7b636e49008bbd93d72ff83c808ee3221b50b1e8077d8aa83a"
+        },
+        {
+          "name": "feedback",
+          "id": "83c7efb62a50b603f26a0b7b8d6723e9cb27b1dbf08a246070f7480272bb7693",
+          "cost": 4350,
+          "compiled": "a1ff887484f75a33a898de0abfb7ade89448866dbc6c7aac8a0584385cfa095f"
+        },
+        {
+          "name": "flank",
+          "id": "85bbe5878fb915ce9d9147cef4a3e71d8873c2a03ad94efae0053d43823d1b44",
+          "cost": 28712,
+          "compiled": "76e3aa7a08d4deede55b72a05888039aaa131ba2cd27904744e38d2dc5824d24"
+        },
+        {
+          "name": "intercept",
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "cost": 5701,
+          "compiled": "e947ce95d7f7fc112ae8f8f7deed4ad3722cdf4706570e4f90539764677d1f8d"
+        },
+        {
+          "name": "relief",
+          "id": "4698067bcf9e2ad54b92f08b16b7a9c6e01bf71920991dbacb1290ac4e063b8d",
+          "cost": 34647,
+          "compiled": "0b26aea3ba85413f7c3f8d3bd6d2ea16b756b0fbfb9b5b2e136d48f3e55009e0"
+        },
+        {
+          "name": "search",
+          "id": "387ea83c5131a774684b8da4309e46491a4c783fb045837c998d7d484019de1a",
+          "cost": 146665,
+          "compiled": "b401eea9af11a957904276a9cefd19c04ab7d3e23e8fe6cfa9e2779ac429e519"
+        }
+      ]
+    },
+    {
+      "env": {
+        "version": "35.0.0+combat.2.1",
+        "protocol": {
+          "format": "gale-cup/11",
+          "api": "gale-plan/11",
+          "rules": "gale-m4/4"
+        },
+        "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+        "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+        "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+        "node": "v26.14.0",
+        "platform": "win32",
+        "arch": "x64"
+      },
+      "rows": [
+        {
+          "name": "coordination",
+          "id": "ea84f44f691cebf888f899a8d7124d6d5c8a8ffbf6579b5a6e368031c946561d",
+          "cost": 196904,
+          "compiled": "b97b3346fa025c7b636e49008bbd93d72ff83c808ee3221b50b1e8077d8aa83a"
+        },
+        {
+          "name": "feedback",
+          "id": "83c7efb62a50b603f26a0b7b8d6723e9cb27b1dbf08a246070f7480272bb7693",
+          "cost": 4350,
+          "compiled": "a1ff887484f75a33a898de0abfb7ade89448866dbc6c7aac8a0584385cfa095f"
+        },
+        {
+          "name": "flank",
+          "id": "85bbe5878fb915ce9d9147cef4a3e71d8873c2a03ad94efae0053d43823d1b44",
+          "cost": 28712,
+          "compiled": "76e3aa7a08d4deede55b72a05888039aaa131ba2cd27904744e38d2dc5824d24"
+        },
+        {
+          "name": "intercept",
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "cost": 5701,
+          "compiled": "e947ce95d7f7fc112ae8f8f7deed4ad3722cdf4706570e4f90539764677d1f8d"
+        },
+        {
+          "name": "relief",
+          "id": "4698067bcf9e2ad54b92f08b16b7a9c6e01bf71920991dbacb1290ac4e063b8d",
+          "cost": 34647,
+          "compiled": "0b26aea3ba85413f7c3f8d3bd6d2ea16b756b0fbfb9b5b2e136d48f3e55009e0"
+        },
+        {
+          "name": "search",
+          "id": "387ea83c5131a774684b8da4309e46491a4c783fb045837c998d7d484019de1a",
+          "cost": 146665,
+          "compiled": "b401eea9af11a957904276a9cefd19c04ab7d3e23e8fe6cfa9e2779ac429e519"
+        }
+      ]
+    }
+  ],
+  "baselineZip": "42c47246c300f17f0ae6cb07739f902d0e61ba9ef9ab6cdea7fdc368e925530a",
+  "regression": {
+    "before": {
+      "version": "34.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+      "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+      "manifest": "ca9745debb3108bcaab68804079cd1b1ae821bdc80b5fca1daac5f1ac95069c3",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "after": {
+      "version": "36.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "af1b7909562e3ef8e0399baff30abe5896aa5138ad3f558d860f3de643c50aad",
+      "manifest": "ed1e06cb60e40a1c72ca6cc84e4dac9dfd58d2d8af9fe2623c4624be0502c0d2",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "cups": [
+      {
+        "i": 0,
+        "terrain": "flat",
+        "sha256": "d6b598652bcde613fc35d6261393b8395cafe9e8c2a4f0f7cda261c716e1d313"
+      },
+      {
+        "i": 0,
+        "terrain": "slopes",
+        "sha256": "f905c1cf687f6030b4e0eb1742a41f07b486cdf765e7ed7ac67edc4431d75c28"
+      },
+      {
+        "i": 1,
+        "terrain": "flat",
+        "sha256": "b200237e4c13d411c7e54bad89848b55b80f1c9f030aca14eee2af121b28d578"
+      },
+      {
+        "i": 1,
+        "terrain": "slopes",
+        "sha256": "dcac8a572bcf4b286c5a3baafc2c1ed8c7daf5e83e0ede98c275e3673df91ff5"
+      },
+      {
+        "i": 2,
+        "terrain": "flat",
+        "sha256": "e80f7c7d81214eb4ae180d4a35bf664aaf8517937f23af1eeb18cf237fcee36e"
+      },
+      {
+        "i": 2,
+        "terrain": "slopes",
+        "sha256": "fc776c73a247ef7bb0b075cc44bf2172eee9cac96d3b7c5662aec73b19ccc045"
+      }
+    ],
+    "verified": 72,
+    "matches": 12,
+    "matchHash": "f1eb2d889e0df050fcdfb64611d707a17d95aff7cd015c2241a256534181c9e1"
+  },
+  "resume": [
+    {
+      "i": 0,
+      "entries": [
+        {
+          "name": "铁壁推进",
+          "id": "d756527cc5877208037446b236291ca6dc0bc2cf4e60e7db9531b83b16d800a9",
+          "cost": 3480,
+          "budget": 262144
+        },
+        {
+          "name": "双翼奔袭",
+          "id": "fb1427f0ccaf16ca464937e363ad3124f4b636969d4fbacf25a70bfa93ad4f91",
+          "cost": 1058,
+          "budget": 262144
+        }
+      ],
+      "pairs": 24,
+      "hash": "4c4ea81685b853215500f8d0d8107d59fc59bfb8c870035310ac173c46cb7ef4",
+      "cups": [
+        "d6b598652bcde613fc35d6261393b8395cafe9e8c2a4f0f7cda261c716e1d313",
+        "f905c1cf687f6030b4e0eb1742a41f07b486cdf765e7ed7ac67edc4431d75c28"
+      ]
+    },
+    {
+      "i": 1,
+      "entries": [
+        {
+          "name": "破阵玄机",
+          "id": "65b894e2375e575e017c36e71ae34cad4a66d8ec2eb275ee91bbe72bfe0b35c0",
+          "cost": 112695,
+          "budget": 1048576
+        },
+        {
+          "name": "承天御澜",
+          "id": "faef4efca5e740bab53e85b37de48e0eb2aaf0950300d4a8ff43e737b5c5fac2",
+          "cost": 164269,
+          "budget": 1048576
+        }
+      ],
+      "pairs": 24,
+      "hash": "7c5a76326228b3118cc5ea81e336e238338a13c661d94c2f95aba40f4af1c8ae",
+      "cups": [
+        "b200237e4c13d411c7e54bad89848b55b80f1c9f030aca14eee2af121b28d578",
+        "dcac8a572bcf4b286c5a3baafc2c1ed8c7daf5e83e0ede98c275e3673df91ff5"
+      ]
+    },
+    {
+      "i": 2,
+      "entries": [
+        {
+          "name": "v35-synthetic",
+          "id": "dc2716fd169d3f5b6af2dad2c00ac278fea88cd8c043898558ed7ea2a00497f5",
+          "cost": 1100,
+          "budget": 1048576
+        },
+        {
+          "name": "近卫斜阵",
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "cost": 550,
+          "budget": 262144
+        }
+      ],
+      "pairs": 24,
+      "hash": "2275f9616aadf7f79b8abc630cf9a97a4cedb9c4c3b4a825525d1f08dfac2b2c",
+      "cups": [
+        "e80f7c7d81214eb4ae180d4a35bf664aaf8517937f23af1eeb18cf237fcee36e",
+        "fc776c73a247ef7bb0b075cc44bf2172eee9cac96d3b7c5662aec73b19ccc045"
+      ]
+    }
+  ],
+  "packages": {
+    "core": {
+      "file": "Gale-Strategy-Kit-v36-CombatV2-r1.zip",
+      "files": 86,
+      "sha256": "96e32e21321da1dbdcc8580aa9f68b931839ca413afc6c00494b5e03e3f9e281"
+    },
+    "arena": {
+      "file": "Gale-Strategy-Kit-v36-arena-r1.zip",
+      "files": 9,
+      "sha256": "9056d73032ce12082f9f3d4a97f931dcdb43d2ea1a297020a0df1af1ccbc6daa"
+    },
+    "research": {
+      "file": "Gale-Strategy-Kit-v36-research-r1.zip",
+      "files": 56,
+      "sha256": "4a45e602c0429eea147fac97206f652c9acb27c4b9dead3a22be32d3ba784858"
+    },
+    "full": {
+      "file": "Gale-Strategy-Kit-v36-Complete-r1.zip",
+      "files": 151,
+      "sha256": "eeeb9c69aaa6ace3c308fce2a0594a3110bdddc8f9130e40c7a4ae5641986f59"
+    }
+  }
+}

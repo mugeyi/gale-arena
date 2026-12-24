@@ -8,12 +8,12 @@ import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 import { guide, tools } from './kit/guides.mjs'
 
-export const name = 'Gale-Strategy-Kit-v35-CombatV2-r1.zip'
+export const name = 'Gale-Strategy-Kit-v36-CombatV2-r1.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '35.0.0+combat.2.1',
+  version: '36.0.0+combat.2.1',
   engines: { node: '>=24.2.0' },
 }
 export const sha = (data) => createHash('sha256').update(data).digest('hex')
@@ -37,7 +37,7 @@ const resources = {
   'examples/benchmark.json': readFileSync('cup-v2-small.json'),
   'examples/compare.json': readFileSync('kit/compare.json'),
 }
-for (const key of ['flank', 'relief', 'search', 'feedback', 'coordination', 'intercept'])
+for (const key of ['flank', 'relief', 'search', 'feedback', 'coordination', 'intercept', 'first'])
   resources['examples/' + key + '.source.json'] = readFileSync('strategy/' + key + '.source.json')
 
 const demo = archive(startBattle())
