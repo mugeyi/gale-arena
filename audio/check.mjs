@@ -8,7 +8,7 @@ import { sources } from '../source-inputs.js'
 import { serve } from '../server.js'
 import { startBattle, step, report } from '../sim.js'
 import { clips } from './clips.js'
-import { stepCues, spatial } from './cues.js'
+import { groups, stepCues, spatial } from './cues.js'
 
 const b = startBattle(17)
 const cues = []
@@ -18,10 +18,43 @@ while (!b.result) {
 }
 const expected = hash(report(b))
 const byKind = Object.groupBy(cues, (c) => c.name)
-// The two gait sounds need visual interpolation. Check those on the page.
-for (const k of Object.keys(clips)) if (!['hoof', 'step'].includes(k)) assert(byKind[k]?.length, k)
+// The gait sounds need visual interpolation. Check those on the page.
+for (const [k, takes] of Object.entries(clips)) {
+  if (!['hoof', 'step', 'harness', 'tack'].includes(k)) assert(byKind[k]?.length, k)
+  assert(takes.length >= 2, k)
+}
+for (const { name, id, group } of cues) assert(clips[name] && b.units[id] && groups[group], name)
 assert.equal(byKind.bow[0].tick, 209)
+assert.equal(byKind.flyby[0].tick, 214)
+assert.equal(byKind.pierce[0].tick, 220)
 assert.equal(byKind.neigh[0].tick, 341)
+for (const { from, to } of byKind.flyby) {
+  assert(Number.isFinite(from.y + to.y) && Math.hypot(to.x - from.x, to.z - from.z) > 0)
+}
+// Compare a shaft catch, blade, pike and arrow at the same shield.
+const contacts = []
+stepCues(
+  {
+    tick: 7,
+    arrows: [],
+    units: [{ k: 0 }, { k: 1 }, { k: 0 }],
+    notes: [
+      { id: 1, code: 'shaft' },
+      { id: 0, target: 2, code: 'bind' },
+    ],
+    events: [
+      [7, 'strike-block', 0, 2, 8],
+      [7, 'strike-block', 1, 2, 8],
+      [7, 'arrow-block', 0, 2, 2],
+      [7, 'cut-mount', 0, 2, 0, null, null, 9],
+    ],
+  },
+  contacts,
+)
+assert.deepEqual(
+  contacts.map((c) => c.name),
+  ['shaft', 'guard', 'cut', 'shield', 'guard', 'clash'],
+)
 for (const c of byKind.hurt) {
   assert(
     b.events.some(
@@ -48,7 +81,9 @@ const save = evidence('audio', {
   expected,
   sources: {
     ...sources(['main.js', 'server.js', 'audio/check.mjs']),
-    ...Object.fromEntries([...assets, 'index.html', 'style.css'].map((f) => [f, sha(readFileSync(f))])),
+    ...Object.fromEntries(
+      [...assets, 'index.html', 'style.css'].map((f) => [f, sha(readFileSync(f))]),
+    ),
   },
 })
 const server = serve(0)
@@ -59,7 +94,7 @@ const errors = [],
   levels = {},
   requests = []
 try {
-  for (const f of ['audio/check.mjs', 'audio/README.md', 'audio/test.ogg'])
+  for (const f of ['audio/check.mjs', 'audio/README.md', 'audio/test.ogg', 'audio/pass.wav'])
     assert.equal((await fetch(base + f)).status, 404)
   browser = await chromium.launch({
     channel: 'msedge',
@@ -74,25 +109,41 @@ try {
       requests.push([r.url().slice(base.length), r.headers()['content-type']])
   })
   await page.addInitScript(
-    (mapping) => {
+    ({ mapping, ranges }) => {
       const connect = AudioNode.prototype.connect,
         start = AudioBufferSourceNode.prototype.start
       window.shots = []
       window.decoded = []
+      window.loops = []
       const decode = AudioContext.prototype.decodeAudioData
       AudioContext.prototype.decodeAudioData = async function (bytes) {
         const buffer = await decode.call(this, bytes)
         const data = buffer.getChannelData(0)
+        const peak = (v) => v.reduce((p, sample) => Math.max(p, Math.abs(sample)), 0)
+        if (buffer.numberOfChannels === 1) {
+          window.takes = ranges.map(([at, length]) => {
+            const first = Math.round(at * buffer.sampleRate)
+            const last = Math.round((at + length) * buffer.sampleRate)
+            return peak(data.subarray(first, last))
+          })
+        }
         window.decoded.push({
           duration: buffer.duration,
           channels: buffer.numberOfChannels,
-          peak: data.reduce((p, v) => Math.max(p, Math.abs(v)), 0),
+          peak: peak(data),
         })
         return buffer
       }
       AudioBufferSourceNode.prototype.start = function (...args) {
+        if (this.loop) {
+          window.loops.push({
+            duration: this.buffer.duration,
+            offset: args[1],
+            tick: game.battle.tick,
+          })
+        }
         if (!this.loop && args.length === 3) {
-          window.shots.push({ name: mapping[args[1]], tick: game.battle.tick })
+          window.shots.push({ name: mapping[args[1]], at: args[1], tick: game.battle.tick })
         }
         return start.apply(this, args)
       }
@@ -109,7 +160,12 @@ try {
         return connect.call(this, dest, ...args)
       }
     },
-    Object.fromEntries(Object.entries(clips).flatMap(([k, rows]) => rows.map(([t]) => [t, k]))),
+    {
+      mapping: Object.fromEntries(
+        Object.entries(clips).flatMap(([k, rows]) => rows.map(([t]) => [t, k])),
+      ),
+      ranges,
+    },
   )
   await page.goto(base)
   await page.waitForFunction(() => !!window.game)
@@ -127,7 +183,10 @@ try {
         mix = box('#mix')
       return {
         gap: Math.round(
-          Math.min(nav.left - left.right, score.bottom > nav.top ? nav.left - score.right : Infinity),
+          Math.min(
+            nav.left - left.right,
+            score.bottom > nav.top ? nav.left - score.right : Infinity,
+          ),
         ),
         right: Math.round(innerWidth - nav.right),
         mix: mix.width,
@@ -156,6 +215,13 @@ try {
   const decoded = await page.evaluate(() => window.decoded)
   assert.equal(decoded.length, 6)
   assert(decoded.every((d) => d.peak > 0.05 && d.peak < 1))
+  assert.equal(decoded.filter((d) => d.channels === 2).length, 5)
+  const takes = await page.evaluate(() => window.takes)
+  assert.equal(takes.length, ranges.length)
+  assert(takes.every((p) => p > 0.1 && p < 1))
+  const deployment = await page.evaluate(() => window.loops)
+  assert.equal(deployment.length, 2)
+  assert(deployment.every((loop) => loop.offset === 0))
   assert(decoded.some((d) => d.channels === 1 && d.duration >= ranges.at(-1)[0] + ranges.at(-1)[1]))
   assert.deepEqual(requests.map((r) => r[0]).sort(), assets.sort())
   assert(requests.every((r) => r[1] === 'audio/ogg'))
@@ -183,7 +249,29 @@ try {
     Object.entries(Object.groupBy(shots, (x) => x.name)).map(([k, v]) => [k, v.length]),
   )
   console.log('Voices through first pause', counts)
-  for (const k of ['hoof', 'step', 'bow', 'clash', 'cry', 'rally', 'hurt']) assert(counts[k], k)
+  for (const k of [
+    'hoof',
+    'step',
+    'tack',
+    'harness',
+    'bow',
+    'flyby',
+    'clash',
+    'cry',
+    'rally',
+    'hurt',
+  ])
+    assert(counts[k], k)
+  for (const [name, played] of Object.entries(Object.groupBy(shots, (x) => x.name))) {
+    const recent = Math.floor(clips[name].length / 2)
+    for (let i = 1; i < played.length; i++) {
+      const prev = played.slice(Math.max(0, i - recent), i)
+      assert(!prev.some((p) => p.at === played[i].at), name)
+    }
+  }
+  const firstBattle = await page.evaluate(() => window.loops[2])
+  assert(firstBattle.tick >= byKind.bow[0].tick && firstBattle.offset === 0)
+  assert(deployment.every((loop) => loop.duration !== firstBattle.duration))
   await page.click('#inspect')
   const seek = (t) =>
     page.locator('#scrub').evaluate((s, t) => {
@@ -203,10 +291,13 @@ try {
   )
   // At quarter speed the pose shows tick 209 once the engine reaches 210.
   assert(firstBow.tick >= 210 && firstBow.tick <= 211)
+  await page.waitForTimeout(250)
   await page.keyboard.press('m')
   await phase('quiet', false)
   await page.keyboard.press('m')
   await phase('battle')
+  const resumed = await page.evaluate(() => window.loops.slice(-2))
+  assert(resumed.some((loop) => loop.duration === firstBattle.duration && loop.offset > 0))
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true })
     document.dispatchEvent(new Event('visibilitychange'))
@@ -228,15 +319,20 @@ try {
   await seek(b.tick)
   await page.waitForTimeout(200)
   assert.equal(await page.evaluate(() => game.audio.audible), false)
-  // Feed a draw to the spectator alone, without modifying the real match.
-  const draw = await page.evaluate(() => {
-    const preview = { tick: 1, events: [], units: [] }
-    game.audio.update(preview, true)
+  // Exercise the exact visible-time boundaries and a draw on the spectator alone.
+  const transitions = await page.evaluate(() => {
+    const preview = { tick: 0, events: [[1, 'fire', 0, 1]], units: [] }
+    const phases = []
+    for (const tick of [0, 1, 100, 101]) {
+      preview.tick = tick
+      game.audio.update(preview, true)
+      phases.push(game.audio.phase)
+    }
     preview.result = { winner: -1 }
     game.audio.update(preview, false)
-    return game.audio.phase
+    return [...phases, game.audio.phase]
   })
-  assert.equal(draw, 'return')
+  assert.deepEqual(transitions, ['pass', 'battle', 'battle', 'pass', 'return'])
   await page.click('#mixToggle')
   await setVolume('voices', 39)
   await page.reload()
@@ -248,10 +344,15 @@ try {
     browser: browser.version(),
     layout,
     decoded,
+    takes: { count: takes.length, minPeak: Math.min(...takes), maxPeak: Math.max(...takes) },
+    deployment,
+    firstBattle,
+    resumed,
     levels,
     firstBow,
     counts,
-    draw,
+    draw: transitions.at(-1),
+    transitions,
     errors,
   })
   console.log('PASS audio, replay and final report', expected)

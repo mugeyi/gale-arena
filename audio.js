@@ -2,7 +2,13 @@ import { clips } from './audio/clips.js'
 import { groups, footfalls, spatial, stepCues } from './audio/cues.js'
 
 const tracks = ['pass', 'battle', 'wind', 'field', 'victory', 'return']
-const labels = { pass: '长风隘', battle: '交锋', victory: '定局', return: '收兵', quiet: '已暂停' }
+const labels = {
+  pass: '隘口晨哨',
+  battle: '勃艮第战鼓',
+  victory: '军旗高扬',
+  return: '暮色休兵',
+  quiet: '已暂停',
+}
 
 function inCombat(events, pose) {
   // Five seconds of quiet before returning to the marching theme. A seek
@@ -69,12 +75,13 @@ export function soundscape(button, camera) {
     previous,
     count = 0
   let phase = 'quiet',
-    start = 0,
-    offset = 0,
+    scoreGain,
     finishAt = 0
   const channels = {},
     buffers = {},
-    loops = {}
+    loops = new Map(),
+    offsets = new Map(),
+    recentTakes = new Map()
   const active = new Set(),
     queue = [],
     cooldown = new Map()
@@ -104,6 +111,9 @@ export function soundscape(button, camera) {
       node.gain.value = level / 100
       node.connect(limiter)
     }
+    // Leave the user's volume control independent of momentary ducking.
+    scoreGain = ac.createGain()
+    scoreGain.connect(channels.music)
     // A missing take must not block the other channels or the spectator.
     Promise.allSettled(tracks.map(load)).then(() => {
       ready = true
@@ -112,7 +122,13 @@ export function soundscape(button, camera) {
   }
   function show() {
     const missing = tracks.some((name) => !buffers[name])
-    const text = !enabled ? '已静音' : !ready ? '加载中' : missing ? '部分声音未载入' : labels[phase]
+    const text = !enabled
+      ? '已静音'
+      : !ready
+        ? '加载中'
+        : missing
+          ? '部分声音未载入'
+          : labels[phase]
     ui.show(enabled, text)
   }
   async function toggle() {
@@ -144,8 +160,12 @@ export function soundscape(button, camera) {
         filter = ac.createBiquadFilter()
       filter.frequency.value = position.cutoff
       pan.pan.value = position.pan
+      if (position.endPan != null) {
+        pan.pan.setValueAtTime(position.pan, ac.currentTime)
+        pan.pan.linearRampToValueAtTime(position.endPan, ac.currentTime + 0.18)
+      }
       gain.connect(filter).connect(pan).connect(channels[channel])
-    } else gain.connect(channels[channel])
+    } else gain.connect(channel === 'score' ? scoreGain : channels[channel])
     const voice = { node, gain: gain.gain }
     active.add(voice)
     node.onended = () => active.delete(voice)
@@ -153,14 +173,27 @@ export function soundscape(button, camera) {
   }
   function fade(voice, seconds) {
     const t = ac.currentTime
+    voice.gain.cancelScheduledValues(t)
     voice.gain.setTargetAtTime(0, t, seconds / 5)
     voice.node.stop(t + seconds)
+  }
+  function stopLoop(name, seconds) {
+    const voice = loops.get(name)
+    offsets.set(
+      name,
+      (voice.offset + Math.max(0, ac.currentTime - voice.start)) % buffers[name].duration,
+    )
+    loops.delete(name)
+    if (seconds) fade(voice, seconds)
   }
   function silence() {
     queue.length = 0
     if (phase === 'quiet') return
-    if (phase === 'pass' || phase === 'battle') offset = Math.max(0, ac.currentTime - start)
     phase = 'quiet'
+    // Save each cursor before fading the entire mix, including outgoing themes.
+    for (const name of loops.keys()) stopLoop(name)
+    scoreGain.gain.cancelScheduledValues(ac.currentTime)
+    scoreGain.gain.setTargetAtTime(1, ac.currentTime, 0.06)
     for (const voice of active) fade(voice, 0.065)
     active.clear()
     cooldown.clear()
@@ -175,34 +208,49 @@ export function soundscape(button, camera) {
   function score(next) {
     if (phase === next) return
     const t = ac.currentTime
-    if (phase === 'quiet') {
-      const when = t + 0.015
-      start = when - offset
-      for (const name of ['pass', 'battle', 'wind']) {
-        if (!buffers[name]) continue
-        const loop = (loops[name] = source(name, name === 'wind' ? 'ambient' : 'music', 0))
-        loop.node.loop = true
-        loop.node.start(when, offset % loop.node.buffer.duration)
+    // Independent tempi. First contact starts the drum intro even after a
+    // long deployment. Each theme subsequently resumes on its own clock.
+    const theme = buffers[next] ? next : next === 'battle' ? 'pass' : 'battle'
+    for (const name of loops.keys()) {
+      if (name !== 'wind' && name !== theme) stopLoop(name, 0.84)
+    }
+    for (const name of [theme, 'wind']) {
+      if (!buffers[name]) continue
+      const wind = name === 'wind'
+      if (!loops.has(name)) {
+        const voice = source(name, wind ? 'ambient' : 'score', 0)
+        voice.node.loop = true
+        voice.start = t + 0.012
+        voice.offset = offsets.get(name) ?? 0
+        voice.node.start(voice.start, voice.offset)
+        loops.set(name, voice)
       }
+      const level = wind ? (next === 'battle' ? 0.13 : 0.27) : name === 'battle' ? 0.62 : 0.76
+      loops.get(name).gain.setTargetAtTime(level, t, phase === 'quiet' ? 0.09 : 0.23)
     }
-    // Both 32-bar arrangements share the downbeat. Speed changes affect
-    // the field sounds only, never the tuning or rhythm of the score.
-    const fadeTime = phase === 'quiet' ? 0.14 : 0.6
-    for (const name of ['pass', 'battle']) {
-      const level = name === next || !buffers[next] ? (name === 'battle' ? 0.78 : 0.68) : 0
-      loops[name]?.gain.setTargetAtTime(level, t, fadeTime)
-    }
-    loops.wind?.gain.setTargetAtTime(next === 'battle' ? 0.12 : 0.25, t, fadeTime)
     phase = next
     show()
   }
   function finish(winner) {
     phase = winner === -1 ? 'return' : 'victory'
-    for (const voice of Object.values(loops)) fade(voice, 0.61)
+    for (const name of loops.keys()) stopLoop(name, 0.61)
     const track = buffers[phase]
     if (track) source(phase, 'music', 0.78).node.start(ac.currentTime + 0.18)
     finishAt = ac.currentTime + (track?.duration ?? 1) + 0.2
     show()
+  }
+
+  function take(name, tick, id) {
+    const takes = clips[name]
+    const recent = recentTakes.get(name) ?? []
+    let index = ((tick * 31 + id * 17) >>> 0) % takes.length
+    // A regular stride or attack can repeatedly select the same few takes.
+    // Exclude the last half of the bank, without consulting simulation RNG.
+    while (recent.includes(index)) index = (index + 1) % takes.length
+    recent.push(index)
+    if (recent.length > Math.floor(takes.length / 2)) recent.shift()
+    recentTakes.set(name, recent)
+    return takes[index]
   }
 
   function play(b, pose, following) {
@@ -215,7 +263,8 @@ export function soundscape(button, camera) {
         continue
       }
       const u = b.units[cue.id]
-      cue.position = spatial(camera, u)
+      cue.position = spatial(camera, cue.from ?? u)
+      if (cue.to) cue.position.endPan = spatial(camera, cue.to).pan
       cue.rank = cue.position.volume + (u.id === following ? 2 : 0) + (u.k === 5 ? 0.35 : 0)
       due.push(cue)
     }
@@ -228,15 +277,19 @@ export function soundscape(button, camera) {
       if (channel === 'voices' && !['cry', 'rally'].includes(name) && t < cooldown.get('voice'))
         continue
       if (id !== following && (group === 'step' || group === 'hoof')) position.volume *= 0.8
-      const takes = clips[name]
-      const variant = (tick * 31 + id * 17) >>> 0
-      const [at, length] = takes[variant % takes.length]
+      const [at, length] = take(name, tick, id)
       const volume = gain * position.volume * (id === following ? 1.18 : 1)
       const { node } = source('field', channel, volume, position)
-      node.playbackRate.value = 0.9 + ((id * 13 + (tick % 7)) % 19) / 100
+      const pitch = ((id * 13 + tick) % 17) - 8
+      node.playbackRate.value = 1 + pitch * (channel === 'voices' ? 0.006 : 0.009)
       node.start(t + delay, at, length)
+      if (name === 'rally' || name === 'cry' || name === 'charge') {
+        scoreGain.gain.cancelScheduledValues(t)
+        scoreGain.gain.setTargetAtTime(0.68, t, 0.04)
+        scoreGain.gain.setTargetAtTime(1, t + 0.8, 0.32)
+      }
       cooldown.set(group, t + interval)
-      if (channel === 'voices') cooldown.set('voice', t + (name === 'rally' ? 1.45 : 0.37))
+      if (channel === 'voices') cooldown.set('voice', t + (name === 'rally' ? 1.45 : 0.52))
       count++
     }
   }
@@ -246,7 +299,8 @@ export function soundscape(button, camera) {
     if (b !== previous) {
       silence()
       previous = b
-      offset = 0
+      offsets.clear()
+      recentTakes.clear()
     }
     const ending = phase === 'victory' || phase === 'return'
     if (b.result) {
