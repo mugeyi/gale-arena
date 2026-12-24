@@ -14,7 +14,7 @@
 
 ## 给策略作者
 
-将 [STRATEGY.md](STRATEGY.md) 和下面这段任务交给各位作者。如需本地自测，可给同一份 Gale-Strategy-Kit-v34-CombatV2-r1.zip。开发包包含命令行模拟器及公开示例，不含网页。使用 Node.js 24.2 或更高版本，无需安装依赖。实测 Node 26.14.0。
+将 [STRATEGY.md](STRATEGY.md) 和下面这段任务交给各位作者。如需本地自测，可给同一份 Gale-Strategy-Kit-v35-CombatV2-r1.zip。开发包包含命令行模拟器及公开示例，不含网页。使用 Node.js 24.2 或更高版本，无需安装依赖。实测 Node 26.14.0。
 
 > 请按照附带的策略接口 v11 独立设计一套《将弈》指挥策略。比赛地图为《长风隘》（Gale Pass）。只交付一份 UTF-8 JSON，不要附带可执行代码。使用全新名称。考虑六套满编编制和标准、坡地两种规则。主帅和骑兵均可失马，失马生还者起身后保留原身份，仍可单独受令。对手与正式种子未知。目标是循环赛累计积分最大化。每组同编制同种子换边，胜 3 分、平 1 分、负 0 分。双方均可用相同的公开观测和算法预算。可用包内 TOOLS.md 查阅搜索、协同与预测示例，或从 examples/search.source.json 了解全军搜索与逐人选令。交付前用 node strategy.js check 核验正式文件。请自行检查优先级、主帅命令和兜底规则。
 
@@ -35,7 +35,7 @@
 
 ## 命令行
 
-在主工程根目录运行。V34 独立包改用 node strategy.js cup，空赛程位于 examples/benchmark.json。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
+在主工程根目录运行。V35 独立包改用 node strategy.js cup，空赛程位于 examples/benchmark.json。输出文件需使用新名称，避免覆盖历史记录。示例依次检查、建赛、复算、导出第 1 组换边战报。verify 和 replay 都会完整复算赛事。若只想快速看一组，网页在首次导入复算后可以逐组查看。
 
 ```powershell
 node cup.js check example.json trend.json

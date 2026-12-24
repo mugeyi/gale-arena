@@ -8,12 +8,12 @@ import { startBattle } from './sim.js'
 import { archive } from './replay.js'
 import { guide, tools } from './kit/guides.mjs'
 
-export const name = 'Gale-Strategy-Kit-v34-CombatV2-r1.zip'
+export const name = 'Gale-Strategy-Kit-v35-CombatV2-r1.zip'
 export const spec = {
   name: 'gale-strategy-kit',
   private: true,
   type: 'module',
-  version: '34.0.0+combat.2.1',
+  version: '35.0.0+combat.2.1',
   engines: { node: '>=24.2.0' },
 }
 export const sha = (data) => createHash('sha256').update(data).digest('hex')
@@ -30,11 +30,12 @@ for (const f of Object.keys({ ...engine, ...sources(['strategy.js']) }))
   runtime['engine/' + f] = readFileSync(f)
 
 const resources = {
-  'README.md': readFileSync('KIT.md', 'utf8').replace('](kit/tools.md)', '](TOOLS.md)'),
+  'README.md': readFileSync('KIT.md', 'utf8').replaceAll('](kit/tools.md)', '](TOOLS.md)'),
   'STRATEGY.md': guide,
   'TOOLS.md': tools,
   'examples/basic.json': readFileSync('example.json'),
   'examples/benchmark.json': readFileSync('cup-v2-small.json'),
+  'examples/compare.json': readFileSync('kit/compare.json'),
 }
 for (const key of ['flank', 'relief', 'search', 'feedback', 'coordination', 'intercept'])
   resources['examples/' + key + '.source.json'] = readFileSync('strategy/' + key + '.source.json')
@@ -58,7 +59,7 @@ export const manifest = {
   resources: hashes(resources),
 }
 
-export const researchName = name.replace('CombatV2-r1', 'research-r2')
+export const researchName = name.replace('CombatV2-r1', 'research-r1')
 export const researchPins = () => ({
   ...JSON.parse(readFileSync('kit/public-v27.json')),
   ...JSON.parse(readFileSync('kit/public-v30.json')),
@@ -74,6 +75,7 @@ export function bundle(kind = 'core', archiveDir) {
     files['arena/README.md'] = readFileSync('kit/arena.md')
     files['arena/batch.mjs'] = readFileSync('kit/batch.mjs')
   } else if (kind === 'research') {
+    files['research/compare-23.json'] = readFileSync('kit/compare-23.json')
     files['research/v30/REPORT.md'] = readFileSync('kit/v30-report.md')
     files['research/README.md'] = readFileSync('kit/research.md')
     for (const [, f] of readFileSync('STRATEGY.md', 'utf8').matchAll(/\]\(([\w-]+\.json)\)/g))

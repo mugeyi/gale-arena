@@ -1,0 +1,47 @@
+{
+  "candidates": [
+    "../examples/basic.json",
+    "../examples/intercept.source.json"
+  ],
+  "opponents": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    "v27/plans/Codex.json",
+    "v27/plans/DeepSeek.json",
+    "v27/plans/Gemini.json",
+    "v27/plans/Grok.json",
+    "v27/plans/MiniMax.json",
+    "v27/plans/Muse.json",
+    "v30/plans/Codex.json",
+    "v30/plans/DeepSeek.json",
+    "v30/plans/Gemini.json",
+    "v30/plans/Grok.json",
+    "v30/plans/Muse.json"
+  ],
+  "fields": [
+    "standard",
+    "infantry",
+    "mounted",
+    "bows",
+    "line",
+    "mixed"
+  ],
+  "terrain": [
+    "flat",
+    "slopes"
+  ],
+  "seeds": [
+    17
+  ],
+  "purpose": "practice"
+}

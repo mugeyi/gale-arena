@@ -7,6 +7,7 @@ import { startBattle, step, finish, report, limit } from '../sim.js'
 import { statSync } from 'node:fs'
 import { check, integer, entry, digest, environment, read } from './session.js'
 import { recorded } from './evaluate.js'
+import { reserve } from './seeds.js'
 
 function select(b, text, swap) {
   const ids = new Set()
@@ -236,12 +237,17 @@ export async function trace(args, options, review, emit) {
   }
   if (swap) entries.reverse()
   const [selector, first = '0', last = summary ? String(limit - 1) : first] = args
+  check(
+    +first !== limit && +last !== limit,
+    '步前需要 0 至 2399 的整数，查看结算 2400 请用 2399 或 --summary',
+  )
   const from = integer(first, 0, limit - 1),
     to = integer(last, from, limit - 1)
   const start = () =>
     startBattle(seed, ...entries.map((e) => e.plan), presets[field], presets[field], slopes)
   const b = start()
   const ids = select(b, selector, swap)
+  reserve(review ? 'review' : 'trace', [seed])
   const task = options.task ? taskFor(b, options.task, swap) : null
   const env = environment()
   if (expected) verify(finish(start()), expected)

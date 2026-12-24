@@ -5,10 +5,11 @@ import { availableParallelism } from 'node:os'
 import { currentCup, prepare, standings, names } from '../arena.js'
 import { entry, environment, read, sha, digest, integer, check } from './session.js'
 import { compute } from './workers.js'
+import { reserve } from './seeds.js'
 
 // Publish complete, immutable objects. Another invocation can race us but must
 // produce the same bytes. A killed process may only leave an unused .partial.
-function publish(file, bytes) {
+export function publish(file, bytes) {
   if (!existsSync(file)) {
     const temp = file + '.' + randomUUID() + '.partial'
     writeFileSync(temp, bytes, { flag: 'wx', flush: true })
@@ -22,7 +23,7 @@ function publish(file, bytes) {
 }
 const json = (value) => Buffer.from(JSON.stringify(value) + '\n')
 const pathFor = (dir, n) => join(dir, 'pair-' + n + '.json')
-function same(a, b, label) {
+export function same(a, b, label) {
   if (digest(a) === digest(b)) return
   if (a && b && typeof a === 'object' && typeof b === 'object')
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
@@ -178,21 +179,91 @@ function summarize(dir, run) {
 // "resume" is self-contained. Repeating "test --resume" additionally checks
 // the caller's current input bytes, requested order of opponents and schedule.
 export async function evaluate(file, dir, options) {
+  const { workers, count } = executionOptions(options)
+  const run = file ? await request(file, options) : await load(dir)
+  if (file && options.resume) same((await load(dir)).settings, run.settings, 'request')
+  else if (file) {
+    mkdirSync(dir)
+    saveInputs(dir, run)
+  }
+  reserve(file ? 'test' : 'resume', run.settings.seeds, 'development', run.key)
+  return execute(run, dir, workers, count)
+}
+
+export function executionOptions(options) {
   const workers = integer(options.jobs ?? String(Math.min(4, availableParallelism())), 1, 32)
   const count =
     options['stop-after'] === undefined
       ? Infinity
       : integer(options['stop-after'], 1, Number.MAX_SAFE_INTEGER)
-  const run = file ? await request(file, options) : await load(dir)
-  if (file && options.resume) same((await load(dir)).settings, run.settings, 'request')
-  else if (file) {
-    mkdirSync(dir)
-    for (const [i, e] of run.entries.entries()) {
-      publish(join(dir, 'input-' + i + '.json'), e.bytes)
-      if (e.meta.source) publish(join(dir, 'plan-' + i + '.json'), e.compiled)
-    }
-    publish(join(dir, 'run.json'), json({ settings: run.settings, key: run.key }))
+  return { workers, count }
+}
+
+function saveInputs(dir, run) {
+  for (const [i, e] of run.entries.entries()) {
+    publish(join(dir, 'input-' + i + '.json'), e.bytes)
+    if (e.meta.source) publish(join(dir, 'plan-' + i + '.json'), e.compiled)
   }
+  publish(join(dir, 'run.json'), json({ settings: run.settings, key: run.key }))
+}
+
+// A comparison shard is an ordinary test directory. Bind it to the frozen
+// schedule before restoring any pair, including when producing a read-only report.
+export async function shard(dir, entries, schedule, workers, count, inspect, lookup) {
+  const settings = {
+    format: 'gale-test/1',
+    mode: 'development',
+    ...schedule,
+    entries: entries.map((e) => e.meta),
+  }
+  let run
+  if (existsSync(join(dir, 'run.json'))) {
+    run = await load(dir)
+    same(settings, run.settings, 'shard')
+  } else {
+    run = await prepareRun(settings, entries)
+    if (!inspect) {
+      mkdirSync(dir, { recursive: true })
+      saveInputs(dir, run)
+    } else
+      check(
+        !existsSync(dir) || !run.jobs.some((j) => existsSync(pathFor(dir, j.number))),
+        '分片缺少 run.json',
+      )
+  }
+  let imported = 0
+  if (lookup && !inspect)
+    for (const { number, batch, job } of run.jobs) {
+      if (existsSync(pathFor(dir, number))) continue
+      const { opponent, terrain } = run.batches[batch]
+      const row = lookup(entries[0].meta, entries[opponent].meta, terrain, job.field, job.seed)
+      if (!row) continue
+      check(
+        Object.keys(job).every((k) => job[k] === row[k]),
+        '候选缓存与分组不符',
+      )
+      publish(pathFor(dir, number), json({ row, checksum: digest([run.key, number, row]) }))
+      imported++
+    }
+  const status = await execute(run, dir, workers, inspect ? 0 : count, inspect)
+  status.imported = imported
+  return {
+    status,
+    rows: run.jobs.map(({ batch, index, number, job }) => {
+      const { opponent, terrain, rows } = run.batches[batch]
+      return {
+        number,
+        opponentId: entries[opponent].meta.id,
+        terrain,
+        field: job.field,
+        seed: job.seed,
+        row: rows[index],
+      }
+    }),
+  }
+}
+
+async function execute(run, dir, workers, count, inspect = false) {
   const pending = []
   for (const item of run.jobs) {
     if (existsSync(pathFor(dir, item.number)))
@@ -218,7 +289,7 @@ export async function evaluate(file, dir, options) {
     reused: run.jobs.length - pending.length,
     computed: work.map((x) => x.number),
     remaining,
-    ...(!remaining ? { totals: summarize(dir, run) } : {}),
+    ...(!remaining && !inspect ? { totals: summarize(dir, run) } : {}),
   }
 }
 

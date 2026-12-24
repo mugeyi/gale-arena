@@ -67,6 +67,14 @@ try {
   const schedules = []
   for (const f of Object.keys(manifest.resources)) {
     assert(!/^(classic\.js|mount-contact\.js|history\/|combat-lab\/|baseline-)/.test(f), f)
+    if (f === 'examples/compare.json') {
+      const example = local(f)
+      assert.equal(example.purpose, 'practice')
+      assert.deepEqual(example.opponents, [0, 1])
+      assert.equal(example.candidates.length, 2)
+      for (const path of example.candidates) assert(manifest.resources['examples/' + path])
+      continue
+    }
     if (!f.endsWith('.json') || f.endsWith('.source.json') || Array.isArray(local(f).rules))
       continue
     const { format, api, rules } = local(f)

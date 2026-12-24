@@ -1,4 +1,4 @@
-# 将弈 · V34 独立策略开发包
+# 将弈 · V35 独立策略开发包
 
 目标是在长风隘指挥五个兵种，交付一份 UTF-8 无 BOM 的正式策略 JSON。你可以从空白规则开始，也可以编写自己的搜索、协同和预测算法。示例只演示接口，不规定战术。
 
@@ -16,6 +16,20 @@ node strategy.js review trial 1 a:lord 0 10 --explain
 ```
 
 看到 `accepted: true` 代表正式文件通过检查。等 test 或 resume 返回 complete 为 true 后，查看 trial/summary.json 的胜平负，按组复盘。只交 mine.json，保留源码和试验记录。内置对手可用 0 至 11，建议留出未调参的种子和对手，开发自测与正式盲测分开。
+
+## 比较两稿
+
+在 PowerShell 中运行以下命令。示例有 2 个候选、2 个对手和 2 种地形，共 8 个换边组。清单中的相对路径从清单所在目录算起。可将 examples/compare.json 另存后改为自己的文件路径。
+
+```powershell
+$env:GALE_SEED_DIR = 'my-seeds'
+node strategy.js compare examples/compare.json lab --stop-after 1
+node strategy.js resume lab --jobs 2
+node strategy.js report lab --coverage 1
+node strategy.js seeds my-seeds
+```
+
+查看 lab/comparison.json 的 comparisons 和 cells。先看 regressed 对应的负分差，进入 lab 目录后把该组 review 数组作为参数传给 node ../strategy.js。对照稿默认是第一稿。规则覆盖按需重演，结果在 report 的标准输出。安装研究扩展后可用 research/compare-23.json 运行完整的 552 组公开对照。详见[作者工具](kit/tools.md)。
 
 ## 按需阅读
 

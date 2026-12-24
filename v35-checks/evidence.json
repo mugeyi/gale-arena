@@ -1,0 +1,843 @@
+{
+  "baseline": "744b38952c1cbbd83b3f95acae1dbaf7e5457705",
+  "date": "2026-12-24",
+  "sourceRoot": ".work/",
+  "source": {
+    "unit": "v35-unit-id9Opn/evidence.json",
+    "release": "release35-KH23Gk/release.json",
+    "comparison": "v35-bench/verified.json",
+    "reorder": "v35-bench/reorder-Z2jwXT/evidence.json",
+    "regression": "v35-bench/cross-FIa8Z8/regression.json",
+    "tuning": "v35-bench/tuning/result.json",
+    "timingConcurrent": "timing35-sFFqE9/timing.json",
+    "timingAlone": "timing35-rN7ANA/timing.json"
+  },
+  "unit": {
+    "env": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "invalid": 9,
+    "start": {
+      "dir": "run",
+      "key": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "total": 8,
+      "batches": 2,
+      "computed": 1,
+      "reused": 0,
+      "imported": 0,
+      "remaining": 7,
+      "complete": false,
+      "ranking": null,
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 0,
+          "unchanged": 0,
+          "regressed": 0,
+          "missing": 4,
+          "pairedDelta": 0
+        }
+      ]
+    },
+    "stopped": {
+      "dir": "run",
+      "key": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "total": 8,
+      "batches": 2,
+      "computed": 3,
+      "reused": 1,
+      "imported": 0,
+      "remaining": 4,
+      "complete": false,
+      "ranking": null,
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 0,
+          "unchanged": 0,
+          "regressed": 0,
+          "missing": 4,
+          "pairedDelta": 0
+        }
+      ]
+    },
+    "done": {
+      "dir": "run",
+      "key": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "total": 8,
+      "batches": 2,
+      "computed": 4,
+      "reused": 4,
+      "imported": 0,
+      "remaining": 0,
+      "complete": true,
+      "ranking": [
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "points": 4,
+          "rank": 1
+        },
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 4,
+          "rank": 1
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 2,
+          "unchanged": 1,
+          "regressed": 1,
+          "missing": 0,
+          "pairedDelta": 0
+        }
+      ]
+    },
+    "reused": {
+      "dir": "second",
+      "key": "355b817470738f4aed69e28e08f928c94480b9439a8789f58fec0e491b2c9dea",
+      "total": 8,
+      "batches": 2,
+      "computed": 0,
+      "reused": 8,
+      "imported": 8,
+      "sourceKey": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "remaining": 0,
+      "complete": true,
+      "ranking": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 4,
+          "rank": 1
+        },
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "points": 4,
+          "rank": 1
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "improved": 1,
+          "unchanged": 1,
+          "regressed": 2,
+          "missing": 0,
+          "pairedDelta": 0
+        }
+      ]
+    },
+    "mixed": {
+      "dir": "mixed",
+      "key": "59d976374213d51d9849d0721b2942d7cb685aabe2409473d046a311240ae88e",
+      "total": 8,
+      "batches": 2,
+      "computed": 1,
+      "reused": 4,
+      "imported": 4,
+      "sourceKey": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "remaining": 3,
+      "complete": false,
+      "ranking": null,
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 0,
+          "unchanged": 0,
+          "regressed": 1,
+          "missing": 3,
+          "pairedDelta": -2
+        }
+      ]
+    },
+    "restored": {
+      "dir": "run",
+      "key": "06b48cb4e6d8bc0baa40ce813bf93c46860b8505534e748ddb9b463da3d24415",
+      "total": 8,
+      "batches": 2,
+      "computed": 1,
+      "reused": 7,
+      "imported": 0,
+      "remaining": 0,
+      "complete": true,
+      "ranking": [
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "points": 4,
+          "rank": 1
+        },
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 4,
+          "rank": 1
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 2,
+          "unchanged": 1,
+          "regressed": 1,
+          "missing": 0,
+          "pairedDelta": 0
+        }
+      ]
+    },
+    "diff": {
+      "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+      "improved": 2,
+      "unchanged": 1,
+      "regressed": 1,
+      "missing": 0,
+      "pairedDelta": 0,
+      "changes": [
+        {
+          "index": 0,
+          "delta": -2,
+          "kind": "regressed"
+        },
+        {
+          "index": 2,
+          "delta": 1,
+          "kind": "improved"
+        },
+        {
+          "index": 3,
+          "delta": 1,
+          "kind": "improved"
+        }
+      ]
+    },
+    "covered": 1,
+    "used": [
+      11,
+      17,
+      19
+    ],
+    "seedBatches": 2,
+    "verifiedCup": true
+  },
+  "release": {
+    "env": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "packages": {
+      "core": {
+        "file": "Gale-Strategy-Kit-v35-CombatV2-r1.zip",
+        "files": 83,
+        "sha256": "d237a5edc734f56389533d5b80e66ca56e4ddb0bc5a4cd282eb5b1307ed881fb"
+      },
+      "arena": {
+        "file": "Gale-Strategy-Kit-v35-arena-r1.zip",
+        "files": 9,
+        "sha256": "3b339500ec54b11af25cdfabb414689c32e9c837cd596f03602e048516c25daf"
+      },
+      "research": {
+        "file": "Gale-Strategy-Kit-v35-research-r1.zip",
+        "files": 56,
+        "sha256": "8c03485324bed6174dc88dfc27efe26ae209eea1b3398b291ca112a4342a1418"
+      },
+      "full": {
+        "file": "Gale-Strategy-Kit-v35-Complete-r1.zip",
+        "files": 148,
+        "sha256": "bc0fd6d41c59cdcde60983a12a6104d1fea469234516791cca6afdaf003bb7d8"
+      }
+    }
+  },
+  "comparison": {
+    "old": {
+      "version": "34.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+      "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+      "manifest": "ca9745debb3108bcaab68804079cd1b1ae821bdc80b5fca1daac5f1ac95069c3",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "now": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "jobs": 14,
+    "matched": 552,
+    "perVersionBattles": 1104,
+    "proof": "815701cd949ce8dcd47b46836db05bc5a5dfcc30aeb34af8266d67e7846f53e5",
+    "manualMs": 668700,
+    "resumedMs": 514535,
+    "status": {
+      "dir": "../automatic",
+      "key": "3c0b5b1a5f6a8ce74e558f8d3e39c4797faf62e22381a6cd553ce77fda7fec4e",
+      "total": 552,
+      "batches": 4,
+      "computed": 551,
+      "reused": 1,
+      "imported": 0,
+      "remaining": 0,
+      "complete": true,
+      "ranking": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 377,
+          "rank": 1
+        },
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "points": 139,
+          "rank": 2
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "improved": 130,
+          "unchanged": 139,
+          "regressed": 7,
+          "missing": 0,
+          "pairedDelta": 238
+        }
+      ]
+    },
+    "candidates": [
+      {
+        "name": "近卫斜阵",
+        "win": 21,
+        "draw": 76,
+        "loss": 179,
+        "points": 139,
+        "weakest": {
+          "field": [
+            "mounted"
+          ],
+          "terrain": [
+            "slopes"
+          ],
+          "opponentId": [
+            "76361a93b6724e7485c2eefda3c6fbe55322ab7119940b81953a5ce637b7ed22",
+            "132454cb5a4240a7ef6b6f75ba2dcecfb40c5899bc1df32b8307041318326844",
+            "65b894e2375e575e017c36e71ae34cad4a66d8ec2eb275ee91bbe72bfe0b35c0",
+            "11c0f313ed163ee769165fd35f1f1e6b0f4736112e9b2145220d22579ccdb1c6",
+            "faef4efca5e740bab53e85b37de48e0eb2aaf0950300d4a8ff43e737b5c5fac2",
+            "80100ef781e03eb8f264ddd29250fe2d30e2d75b9537be116abd260ad42d28c6",
+            "864248032805e1536898e71c9b7a150137cdeac7d515455bc8a98e57ed4f23ee",
+            "a3896a298b48a97a72dc3925dc321858fd1941eec55d607c26089f1a8e45ce12"
+          ],
+          "seed": [
+            "17"
+          ]
+        }
+      },
+      {
+        "name": "截锋",
+        "win": 91,
+        "draw": 104,
+        "loss": 81,
+        "points": 377,
+        "weakest": {
+          "field": [
+            "standard"
+          ],
+          "terrain": [
+            "flat"
+          ],
+          "opponentId": [
+            "76361a93b6724e7485c2eefda3c6fbe55322ab7119940b81953a5ce637b7ed22",
+            "faef4efca5e740bab53e85b37de48e0eb2aaf0950300d4a8ff43e737b5c5fac2",
+            "864248032805e1536898e71c9b7a150137cdeac7d515455bc8a98e57ed4f23ee"
+          ],
+          "seed": [
+            "17"
+          ]
+        }
+      }
+    ],
+    "firstMissing": 551,
+    "baseReversed": true
+  },
+  "reorder": {
+    "status": {
+      "dir": "../run",
+      "key": "abc9220647ae460946a51044e0d547cac5008eb9ea1b77c61a0bbb90dda77da6",
+      "total": 552,
+      "batches": 4,
+      "computed": 0,
+      "reused": 552,
+      "imported": 552,
+      "sourceKey": "3c0b5b1a5f6a8ce74e558f8d3e39c4797faf62e22381a6cd553ce77fda7fec4e",
+      "remaining": 0,
+      "complete": true,
+      "ranking": [
+        {
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 377,
+          "rank": 1
+        },
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "points": 139,
+          "rank": 2
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "e088b6b6591b8a3fccdc6c94c0febd12fb7826923ff8f594871ee4c8dc851909",
+          "improved": 7,
+          "unchanged": 139,
+          "regressed": 130,
+          "missing": 0,
+          "pairedDelta": -238
+        }
+      ]
+    },
+    "elapsed": 6986.272,
+    "baseOne": {
+      "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+      "improved": 130,
+      "unchanged": 139,
+      "regressed": 7,
+      "missing": 0,
+      "pairedDelta": 238
+    },
+    "reverseVerified": 552,
+    "reviewed": 2,
+    "sample": "bows/flat/1d39f3bebb75d1c0fdda91481e0ae5ea2208c8714a262bd8d04bf02bc3c614f7/17",
+    "coverageDigest": "7dbf783811b3311be8a760bb9c6748ee23be412d005eb87bf6b9cf48228566fa",
+    "sources": [
+      {
+        "rules": 4,
+        "unobserved": [],
+        "beats": 240
+      },
+      {
+        "rules": 8,
+        "unobserved": [],
+        "beats": 219
+      }
+    ]
+  },
+  "regression": {
+    "before": {
+      "version": "34.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "49eef4ec1e3edffdc9c8b7a4d4fd0fbc15cdbc8acf850a311a4402a49b9357fd",
+      "tools": "9e62c8dd05ae6ce509bb32f04f3ca11a99c183fbfd70758e81c5e63179ac9900",
+      "manifest": "ca9745debb3108bcaab68804079cd1b1ae821bdc80b5fca1daac5f1ac95069c3",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "after": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "cups": [
+      {
+        "i": 0,
+        "terrain": "flat",
+        "sha256": "d6b598652bcde613fc35d6261393b8395cafe9e8c2a4f0f7cda261c716e1d313"
+      },
+      {
+        "i": 0,
+        "terrain": "slopes",
+        "sha256": "f905c1cf687f6030b4e0eb1742a41f07b486cdf765e7ed7ac67edc4431d75c28"
+      },
+      {
+        "i": 1,
+        "terrain": "flat",
+        "sha256": "b200237e4c13d411c7e54bad89848b55b80f1c9f030aca14eee2af121b28d578"
+      },
+      {
+        "i": 1,
+        "terrain": "slopes",
+        "sha256": "dcac8a572bcf4b286c5a3baafc2c1ed8c7daf5e83e0ede98c275e3673df91ff5"
+      },
+      {
+        "i": 2,
+        "terrain": "flat",
+        "sha256": "e80f7c7d81214eb4ae180d4a35bf664aaf8517937f23af1eeb18cf237fcee36e"
+      },
+      {
+        "i": 2,
+        "terrain": "slopes",
+        "sha256": "fc776c73a247ef7bb0b075cc44bf2172eee9cac96d3b7c5662aec73b19ccc045"
+      }
+    ],
+    "verified": 72,
+    "matches": 12,
+    "matchHash": "f1eb2d889e0df050fcdfb64611d707a17d95aff7cd015c2241a256534181c9e1"
+  },
+  "tuning": {
+    "environment": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "practice": {
+      "scores": [
+        {
+          "i": 0,
+          "name": "截锋",
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 6,
+          "win": 0,
+          "draw": 6,
+          "loss": 2,
+          "worstField": 2
+        },
+        {
+          "i": 1,
+          "name": "截锋-8",
+          "id": "f746b8c1f7adfb423e1f8cfd3c57028d9a1538ae88631e9e60074d698c127355",
+          "points": 14,
+          "win": 4,
+          "draw": 2,
+          "loss": 2,
+          "worstField": 6
+        },
+        {
+          "i": 2,
+          "name": "截锋-22",
+          "id": "910873cbca07100c504e4b8895ebf52b16cdc202a660590003d8aa4eb7dc197b",
+          "points": 8,
+          "win": 1,
+          "draw": 5,
+          "loss": 2,
+          "worstField": 2
+        }
+      ],
+      "computed": 16,
+      "imported": 8,
+      "changes": [
+        {
+          "improved": 4,
+          "regressed": 1,
+          "unchanged": 3,
+          "pairedDelta": 8
+        },
+        {
+          "improved": 1,
+          "regressed": 0,
+          "unchanged": 7,
+          "pairedDelta": 2
+        }
+      ]
+    },
+    "pick": {
+      "i": 1,
+      "name": "截锋-8",
+      "id": "f746b8c1f7adfb423e1f8cfd3c57028d9a1538ae88631e9e60074d698c127355",
+      "points": 14,
+      "win": 4,
+      "draw": 2,
+      "loss": 2,
+      "worstField": 6
+    },
+    "holdout": {
+      "scores": [
+        {
+          "i": 0,
+          "name": "截锋",
+          "id": "1546d45ed86c1763917ad0ac9c13df86e7859f82e3aff081ddbe4a6928240983",
+          "points": 16,
+          "win": 4,
+          "draw": 4,
+          "loss": 0,
+          "worstField": 8
+        },
+        {
+          "i": 1,
+          "name": "截锋-8",
+          "id": "f746b8c1f7adfb423e1f8cfd3c57028d9a1538ae88631e9e60074d698c127355",
+          "points": 15,
+          "win": 4,
+          "draw": 3,
+          "loss": 1,
+          "worstField": 7
+        }
+      ],
+      "computed": 16,
+      "imported": 0,
+      "changes": [
+        {
+          "improved": 1,
+          "regressed": 2,
+          "unchanged": 5,
+          "pairedDelta": -1
+        }
+      ]
+    },
+    "seeds": [
+      17,
+      104729
+    ]
+  },
+  "timingConcurrent": {
+    "env": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "pairsPerRun": 4,
+    "jobs": 2,
+    "rows": [
+      {
+        "mode": "manual",
+        "ms": 12685.435800000001,
+        "maxRssKiB": 328176,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 13440.790500000001,
+        "maxRssKiB": 348488,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 15939.245499999999,
+        "maxRssKiB": 325100,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "manual",
+        "ms": 15597.9226,
+        "maxRssKiB": 313892,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "manual",
+        "ms": 12414.551800000001,
+        "maxRssKiB": 322716,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 17990.4783,
+        "maxRssKiB": 308456,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      }
+    ],
+    "medianManualMs": 12685.435800000001,
+    "medianCompareMs": 15939.245499999999,
+    "overhead": 0.2564996387431955
+  },
+  "timingAlone": {
+    "env": {
+      "version": "35.0.0+combat.2.1",
+      "protocol": {
+        "format": "gale-cup/11",
+        "api": "gale-plan/11",
+        "rules": "gale-m4/4"
+      },
+      "engine": "293f931118270399874c0e993ffac0149e77a5e13d2d3fcb77abeb73130b7c57",
+      "tools": "ae4e65564a8ee93706f400d97d58f178398b183ae55a3f3e7b52ec85a9deeaaa",
+      "manifest": "07ec1abea19abd3177e2be7a0d42d5951e22bef8f245bdaa1b92e3db87c65916",
+      "node": "v26.14.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "pairsPerRun": 4,
+    "jobs": 2,
+    "rows": [
+      {
+        "mode": "manual",
+        "ms": 9923.2801,
+        "maxRssKiB": 322432,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 9896.4429,
+        "maxRssKiB": 318108,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 10419.7696,
+        "maxRssKiB": 319196,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "manual",
+        "ms": 10868.4738,
+        "maxRssKiB": 361172,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "manual",
+        "ms": 9988.364399999999,
+        "maxRssKiB": 328324,
+        "bytes": 52843,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      },
+      {
+        "mode": "compare",
+        "ms": 9963.3259,
+        "maxRssKiB": 319676,
+        "bytes": 65208,
+        "hash": "f163f22ff2aa8d4089c4384be11ea5c0b8a4557af667e217b3ea52d744e78851"
+      }
+    ],
+    "medianManualMs": 9988.364399999999,
+    "medianCompareMs": 9963.3259,
+    "overhead": -0.002506766773546887
+  },
+  "regressions": [
+    {
+      "index": 0,
+      "opponent": "铁壁推进",
+      "field": "standard",
+      "terrain": "flat",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 19,
+      "opponent": "双翼奔袭",
+      "field": "infantry",
+      "terrain": "slopes",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 53,
+      "opponent": "纵深反击",
+      "field": "mixed",
+      "terrain": "flat",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 65,
+      "opponent": "机动补位",
+      "field": "mixed",
+      "terrain": "flat",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 78,
+      "opponent": "择机增援",
+      "field": "standard",
+      "terrain": "slopes",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 82,
+      "opponent": "择机增援",
+      "field": "line",
+      "terrain": "slopes",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    },
+    {
+      "index": 87,
+      "opponent": "侧翼重整",
+      "field": "bows",
+      "terrain": "flat",
+      "seed": 17,
+      "points": [
+        3,
+        1
+      ]
+    }
+  ]
+}
